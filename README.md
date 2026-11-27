@@ -1,5 +1,7 @@
 # Bercyverse
 
+**Site en ligne : https://polku.github.io/bercyverse/**
+
 Une carte interactive de l'appareil public français : le budget de l'État 2026, ses missions, ses programmes et ses opérateurs, plus deux
 grands ensembles hors budget de l'État (Sécurité sociale, collectivités territoriales). Chaque montant renvoie à la page du document officiel
 dont il vient. Rien n'est estimé ni inventé : une donnée qu'on ne sait pas lire de façon sûre est écartée, pas devinée.
