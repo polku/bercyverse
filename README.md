@@ -1,5 +1,7 @@
 # Bercyverse
 
+<p align="center"><img src="web/public/bercyverse.jpg" alt="Bercyverse" width="360"></p>
+
 **Site en ligne : https://polku.github.io/bercyverse/**
 
 Une carte interactive de l'appareil public français : le budget de l'État 2026, ses missions, ses programmes et ses opérateurs, plus deux
