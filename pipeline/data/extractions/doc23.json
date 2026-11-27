@@ -1,0 +1,552 @@
+{
+ "document_id": 23,
+ "facts": [
+  {
+   "page_no": 70,
+   "operateur": "ENM - École nationale de la magistrature",
+   "programme_code": 166,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 48827732,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 48 827 732 48 827 732 48 913 866 48 913 866"
+  },
+  {
+   "page_no": 70,
+   "operateur": "ENM - École nationale de la magistrature",
+   "programme_code": 166,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 48827732,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 48 827 732 48 827 732 48 913 866 48 913 866"
+  },
+  {
+   "page_no": 70,
+   "operateur": "ENM - École nationale de la magistrature",
+   "programme_code": 166,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 48913866,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 48 827 732 48 827 732 48 913 866 48 913 866"
+  },
+  {
+   "page_no": 70,
+   "operateur": "ENM - École nationale de la magistrature",
+   "programme_code": 166,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 48913866,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 48 827 732 48 827 732 48 913 866 48 913 866"
+  },
+  {
+   "page_no": 129,
+   "operateur": "ENAP - École nationale de l'administration pénitentiaire",
+   "programme_code": 107,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 36198783,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 36 198 783 36 198 783 36 198 783 36 198 783"
+  },
+  {
+   "page_no": 129,
+   "operateur": "ENAP - École nationale de l'administration pénitentiaire",
+   "programme_code": 107,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 36198783,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 36 198 783 36 198 783 36 198 783 36 198 783"
+  },
+  {
+   "page_no": 129,
+   "operateur": "ENAP - École nationale de l'administration pénitentiaire",
+   "programme_code": 107,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 36198783,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 36 198 783 36 198 783 36 198 783 36 198 783"
+  },
+  {
+   "page_no": 129,
+   "operateur": "ENAP - École nationale de l'administration pénitentiaire",
+   "programme_code": 107,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 36198783,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 36 198 783 36 198 783 36 198 783 36 198 783"
+  },
+  {
+   "page_no": 254,
+   "operateur": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 11768183,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 11 768 183 11 768 183 12 618 183 12 618 183"
+  },
+  {
+   "page_no": 254,
+   "operateur": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 11768183,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 11 768 183 11 768 183 12 618 183 12 618 183"
+  },
+  {
+   "page_no": 254,
+   "operateur": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 12618183,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 11 768 183 11 768 183 12 618 183 12 618 183"
+  },
+  {
+   "page_no": 254,
+   "operateur": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 12618183,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 11 768 183 11 768 183 12 618 183 12 618 183"
+  },
+  {
+   "page_no": 254,
+   "operateur": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 425000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 425 000 425 000 425 000 425 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 425000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 425 000 425 000 425 000 425 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 425000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 425 000 425 000 425 000 425 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 425000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 425 000 425 000 425 000 425 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 17499606,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 17 499 606 17 499 606 17 649 606 17 649 606"
+  },
+  {
+   "page_no": 254,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 17499606,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 17 499 606 17 499 606 17 649 606 17 649 606"
+  },
+  {
+   "page_no": 254,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 17649606,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 17 499 606 17 499 606 17 649 606 17 649 606"
+  },
+  {
+   "page_no": 254,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 17649606,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 17 499 606 17 499 606 17 649 606 17 649 606"
+  },
+  {
+   "page_no": 254,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 470000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 470 000 470 000 470 000 470 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 470000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 470 000 470 000 470 000 470 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 470000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 470 000 470 000 470 000 470 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 470000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 470 000 470 000 470 000 470 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 470000,
+   "unit": "EUR",
+   "excerpt": "Transferts 470 000 470 000 470 000 470 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 470000,
+   "unit": "EUR",
+   "excerpt": "Transferts 470 000 470 000 470 000 470 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 470000,
+   "unit": "EUR",
+   "excerpt": "Transferts 470 000 470 000 470 000 470 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 470000,
+   "unit": "EUR",
+   "excerpt": "Transferts 470 000 470 000 470 000 470 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 25000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 25 000 25 000 25 000 25 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 25000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 25 000 25 000 25 000 25 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": 310,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 25000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 25 000 25 000 25 000 25 000"
+  },
+  {
+   "page_no": 254,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": 310,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 25000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 25 000 25 000 25 000 25 000"
+  },
+  {
+   "page_no": 73,
+   "operateur": "ENM - École nationale de la magistrature",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 283,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 283 283"
+  },
+  {
+   "page_no": 73,
+   "operateur": "ENM - École nationale de la magistrature",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 283,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 283 283"
+  },
+  {
+   "page_no": 131,
+   "operateur": "ENAP - École nationale de l'administration pénitentiaire",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 275,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 275 275"
+  },
+  {
+   "page_no": 131,
+   "operateur": "ENAP - École nationale de l'administration pénitentiaire",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 275,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 275 275"
+  },
+  {
+   "page_no": 260,
+   "operateur": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 69,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 69 69"
+  },
+  {
+   "page_no": 260,
+   "operateur": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 69,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 69 69"
+  },
+  {
+   "page_no": 263,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 164,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 164 164"
+  },
+  {
+   "page_no": 263,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 164,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 164 164"
+  },
+  {
+   "page_no": 263,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 5,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 5 5"
+  },
+  {
+   "page_no": 263,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 5,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 5 5"
+  },
+  {
+   "page_no": 265,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 5,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 5 5"
+  },
+  {
+   "page_no": 265,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 5,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 5 5"
+  },
+  {
+   "page_no": 265,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 3,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 3 5"
+  },
+  {
+   "page_no": 265,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 5,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 3 5"
+  }
+ ],
+ "missions": [
+  {
+   "page_no": 71,
+   "operateur": "ENM - École nationale de la magistrature",
+   "summary": "Établissement public administratif de l'État sous tutelle du ministère de la Justice, chargé du recrutement et de la formation des magistrats de l'ordre judiciaire, ainsi que de la formation de magistrats non professionnels, de collaborateurs du service public de la justice et de magistrats étrangers ; il mène aussi des recherches sur les pratiques judiciaires comparées.",
+   "excerpt": "L’École nationale de la magistrature (ENM ) est un établissement public administ ratif de l’État, placé sous la tutelle"
+  },
+  {
+   "page_no": 130,
+   "operateur": "ENAP - École nationale de l'administration pénitentiaire",
+   "summary": "Établissement public administratif rattaché au ministère de la Justice, école d'application chargée de la formation initiale et continue des fonctionnaires de l'administration pénitentiaire ; elle assure aussi une activité de recherche appliquée au champ pénitentiaire et valorise le patrimoine et l'histoire pénitentiaires.",
+   "excerpt": "rattaché au ministère de la Justice. Cette École d’application est chargée d’assurer la formation initiale et continue"
+  },
+  {
+   "page_no": 256,
+   "operateur": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "summary": "Établissement public administratif sous la double tutelle du ministère de la Justice et du ministère chargé des comptes publics, créé par la loi du 9 juillet 2010 ; il vise à améliorer la saisie, la gestion, la confiscation et la vente des avoirs criminels et assiste les magistrats, y compris en coopération internationale.",
+   "excerpt": "de procédure pénale et participe à intensifier la lutte contre l’économie souterraine. Ses missions visent à améliorer"
+  },
+  {
+   "page_no": 260,
+   "operateur": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "summary": "Établissement public national à caractère administratif qui, pour le compte du ministère de la Justice et de ses établissements publics, réalise les études préalables aux investissements immobiliers, assure la réalisation d'opérations de construction ou de réhabilitation et mène des missions d'assistance en gestion et valorisation du patrimoine immobilier.",
+   "excerpt": "• De réaliser toute étude et analyse préalable relative aux investissements immobiliers ainsi qu’à l’entretien"
+  },
+  {
+   "page_no": 263,
+   "operateur": "IERDJ - Institut des études et de la recherche sur le droit et la justice",
+   "summary": "Groupement d'intérêt public (devenu Institut Robert Badinter en 2025) qui promeut la réflexion et la recherche, et diffuse les connaissances sur les normes, la régulation juridique, les missions et le fonctionnement de la justice, en animant des programmes d'étude et de recherche.",
+   "excerpt": "Le Groupement a pour objet la promotion d’une réflex ion originale et prospective, le développement de la"
+  }
+ ],
+ "notes": [
+  "Lignes de total (Total, Total des subventions pour charges de service public, Total des transferts, Total des subventions pour charges d'investissement) non extraites ; lignes d'en-tête opérateur (montant global par opérateur, sans nature) non extraites.",
+  "Vérification des totaux p254 : SCSP 11 768 183 + 17 499 606 + 781 409 = 30 049 198 (LFI 2025) et 12 618 183 + 17 649 606 + 781 409 = 31 049 198 (PLF 2026), conformes ; investissement 425 000 + 470 000 + 25 000 = 920 000, conforme ; transferts 470 000, conforme. ENM (p70) et ENAP (p129) : un seul opérateur, totaux conformes.",
+  "Attribution des emplois : le bloc CONSOLIDATION DES EMPLOIS en haut des pages 73, 131, 260, 263, 265 est rattaché à l'opérateur de la fiche précédente (ENM, ENAP, AGRASC, APIJ, IERDJ) et recoupé avec les tableaux consolidés pages 70, 129 et 254 (ENM 283/283, ENAP 275/275, AGRASC 69/69, APIJ 164/164 et hors plafond 5/5, IERDJ 5/5 et hors plafond 3/5) : cohérent.",
+  "Lignes « – hors plafond » vides (ENM, ENAP, AGRASC) : aucun nombre, non extraites. Lignes dont contrats aidés / apprentis et « autres emplois en fonction » non extraites (hors périmètre).",
+  "IERDJ a pris le nom d'Institut Robert Badinter (p263, p265) ; le nom du tableau de crédits est conservé pour la cohérence.",
+  "Les pages 5 et 6 (sommaire) ne contiennent pas de tableau exploitable.",
+  "IERDJ, Subvention pour charges de service public (p254, ligne « 781 409 781 409 781 409 781 409 ») : 4 faits retirés car le validateur juge la segmentation des 4 colonnes ambiguë (groupes de milliers répétés) ; la valeur 781 409 pour les 4 colonnes est cependant cohérente avec le total SCSP (30 049 198 / 31 049 198). Aucun chiffre déduit."
+ ]
+}

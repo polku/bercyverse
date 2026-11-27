@@ -1,0 +1,28 @@
+{
+ "document_id": 251,
+ "titre": "Sénat - Rapport spécial PLF 2026 (synthèse) - Monde combattant, mémoire et liens avec la Nation",
+ "pages": [
+  {
+   "page_no": 3,
+   "organismes": [
+    {
+     "slug": "conseil-national-des-communes-compagnon-de-la-liberation",
+     "nom": "Conseil national des communes « Compagnon de la Libération »"
+    },
+    {
+     "slug": "ini",
+     "nom": "INI - Institution nationale des Invalides"
+    }
+   ]
+  },
+  {
+   "page_no": 4,
+   "organismes": [
+    {
+     "slug": "ini",
+     "nom": "INI - Institution nationale des Invalides"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{"document_id": 178,
+ "observations": [
+  {"page_no": 9, "organisme": "onf", "kind": "alerte",
+   "summary": "En fin de gestion, la quasi-totalité des opérateurs du ministère sont en déficit et la situation financière de l'ONF s'est dégradée.",
+   "excerpt": "En fin de gestion, l’exécution du budget de la quasi-totalité des opérateurs du MAASA est en déficit et la situation financières de l’Agence Bio et de l’ONF s’est dégradée."},
+  {"page_no": 54, "organisme": "onf", "kind": "alerte",
+   "summary": "La situation de l'ONF se dégrade à nouveau : son résultat net devient déficitaire et son besoin de financement reste élevé malgré la réduction de certains coûts.",
+   "excerpt": "L’ONF subit à nouveau une dégradation de sa situation, dont les principales raisons sont l’effondrement du marché du chêne, des charges exceptionnelles (reversement de TVA, provisions pour dépréciation) et une baisse des subventions publiques (notamment « France 2030 »). Malgré une réduction de certains coûts (personnel, achats externes), le résultat net devient déficitaire (-3,1 M€ contre 29,9 M€ en 2024), et le besoin de financement reste élevé (212 M€ contre 205 M€ en 2024)."},
+  {"page_no": 54, "organisme": "inao", "kind": "alerte",
+   "summary": "L'INAO et le CNPF perpétuent des déficits plus structurels, qui ne sont pas justifiés par des investissements.",
+   "excerpt": "L’INAO et le CNPF perpétuent des déficits plus structurels qui ne sont pas justifiés par des investissements."},
+  {"page_no": 54, "organisme": "cnpf", "kind": "alerte",
+   "summary": "L'INAO et le CNPF perpétuent des déficits plus structurels, qui ne sont pas justifiés par des investissements.",
+   "excerpt": "L’INAO et le CNPF perpétuent des déficits plus structurels qui ne sont pas justifiés par des investissements."},
+  {"page_no": 54, "organisme": "infoma", "kind": "alerte",
+   "summary": "La trésorerie de l'INFOMA est en nette dégradation, alors que celle des autres opérateurs est demeurée élevée toute l'année.",
+   "excerpt": "En dehors de l’INFOMA, dont la trésorerie est en nette dégradation (1,5 M€ au dernier budget rectificatif de 2025, contre 2,5 M€ au compte financier 2024), le niveau de trésorerie des opérateurs du MAASA est demeuré élevé toute l’année 2025."}
+ ],
+ "notes": ["ASP p52/54/60, IFCE, ODEADOM, CNPF p52 : descriptif ou position rapportee du CBCM, non retenus."]}

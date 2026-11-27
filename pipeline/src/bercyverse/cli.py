@@ -1,0 +1,436 @@
+import typer
+
+from . import db
+from .ingest import DocMeta, ingest_pdf
+
+app = typer.Typer(no_args_is_help=True, help="Pipeline documentaire Bercyverse.")
+
+
+@app.command("init-db")
+def init_db() -> None:
+    """Crée ou met à jour le schéma de la base."""
+    with db.connect() as conn:
+        db.apply_schema(conn)
+    typer.echo("Schéma appliqué.")
+
+
+@app.command("add-pdf")
+def add_pdf(
+    url: str,
+    title: str = typer.Option(None),
+    publisher: str = typer.Option(None),
+    doc_type: str = typer.Option(None),
+) -> None:
+    """Télécharge et indexe un PDF (page par page)."""
+    with db.connect() as conn:
+        doc_id = ingest_pdf(conn, DocMeta(url=url, title=title, publisher=publisher, doc_type=doc_type))
+        n = conn.execute("select n_pages from documents where id = %s", (doc_id,)).fetchone()[0]
+    typer.echo(f"Document {doc_id} : {n} pages.")
+
+
+@app.command("add-local-pdf")
+def add_local_pdf(
+    path: str,
+    url: str = typer.Option(..., help="URL officielle de la source (traçabilité)"),
+    title: str = typer.Option(None),
+    publisher: str = typer.Option(None),
+    doc_type: str = typer.Option(None),
+) -> None:
+    """Indexe un PDF téléchargé à la main (site protégé contre les robots)."""
+    from pathlib import Path
+
+    from .ingest import ingest_local_pdf
+
+    with db.connect() as conn:
+        doc_id = ingest_local_pdf(conn, Path(path).resolve(),
+                                  DocMeta(url=url, title=title, publisher=publisher, doc_type=doc_type))
+        n = conn.execute("select n_pages from documents where id = %s", (doc_id,)).fetchone()[0]
+    typer.echo(f"Document {doc_id} : {n} pages.")
+
+
+@app.command("load-operateurs")
+def load_operateurs(path: str, url: str, title: str = "Jaune opérateurs de l'État") -> None:
+    """Charge le CSV de la liste des opérateurs (PLF)."""
+    from pathlib import Path
+
+    from .load_operateurs import load_operateurs_csv
+
+    with db.connect() as conn:
+        doc_id, n = load_operateurs_csv(conn, Path(path).resolve(), url, title)
+    typer.echo(f"Document {doc_id} : {n} lignes insérées.")
+
+
+@app.command("collect-pap")
+def collect_pap(year: int = 2026) -> None:
+    """Collecte tous les PAP d'un PLF depuis le dossier de l'Assemblée nationale."""
+    from .collect_pap import collect
+
+    with db.connect() as conn:
+        ok, failed = collect(conn, year, log=typer.echo)
+    typer.echo(f"Terminé : {ok} documents OK, {failed} échecs.")
+
+
+@app.command("validate-extraction")
+def validate_extraction(path: str, load: bool = typer.Option(False, help="Charger les faits valides")) -> None:
+    """Valide mécaniquement un JSON d'extraction (et le charge si --load)."""
+    from pathlib import Path
+
+    from .extract_validate import unconfirmed_attributions, validate_file
+
+    with db.connect() as conn:
+        rep = validate_file(conn, Path(path), do_load=load)
+        warnings = unconfirmed_attributions(conn, rep) + rep.warnings
+    typer.echo(f"valides : {len(rep.valid_facts)} faits, {len(rep.valid_missions)} missions"
+               f"{' (chargés)' if load else ''} | rejetés : {len(rep.errors)}")
+    for e in rep.errors[:40]:
+        typer.echo("  ✗ " + e)
+    for w in warnings:
+        typer.echo("  ⚠ " + w)
+
+
+@app.command("resolve-credits")
+def resolve_credits(load: bool = typer.Option(False, help="Insérer les faits récupérés")) -> None:
+    """Récupère les lignes de crédits ambiguës par contraintes de somme (solution unique exigée)."""
+    from .resolve_credits import repair_programme_codes, run
+
+    with db.connect() as conn:
+        st = run(conn, load=load)
+        if load:
+            from .referentiel import link_aliases
+
+            typer.echo(f"codes programme alignés sur la ligne d'opérateur : {repair_programme_codes(conn)}")
+            rep = link_aliases(conn)  # rattache les nouveaux faits à leur organisme
+            orphan = conn.execute("select count(*) from faits_operateurs where organisme_id is null").fetchone()[0]
+            typer.echo(f"faits sans organisme après rattachement : {orphan} (non rapprochées : {len(rep.unmatched)})")
+    typer.echo(f"tableaux : {st.tables} | diagnostics : {st.diag}")
+    typer.echo(f"lignes levées grâce au jaune : {st.jaune}")
+    typer.echo(f"lignes résolues : {st.lines_solved} | cohérentes avec les faits déjà chargés : {st.consistent}")
+    typer.echo(f"CONFLITS avec des faits chargés : {len(st.conflicts)}")
+    for c in st.conflicts[:15]:
+        typer.echo(f"  ✗ doc{c[0]} p.{c[1]} {c[2][:50]} : {c[3]}")
+    typer.echo(f"faits nouveaux : {len(st.new_facts)}{' (chargés)' if load and not st.conflicts else ' (non chargés)'}")
+
+
+@app.command("build-referentiel")
+def build_referentiel() -> None:
+    """Construit le référentiel des organismes et rapproche les noms des documents."""
+    from pathlib import Path
+
+    from .referentiel import build_organismes, link_aliases, load_manual_aliases
+
+    manual = Path(__file__).resolve().parents[2] / "referentiel" / "alias_manuels.csv"
+    with db.connect() as conn:
+        n = build_organismes(conn)
+        nm, errs = load_manual_aliases(conn, manual)
+        typer.echo(f"alias manuels chargés : {nm}" + (f" | ERREURS : {errs}" if errs else ""))
+        rep = link_aliases(conn)
+    typer.echo(f"organismes (liste PLF) : {n} | graphies rapprochées : {sum(rep.by_method.values())} {rep.by_method}")
+    typer.echo(f"à relire (confiance < 0.9) : {len(rep.review)}")
+    for r in rep.review:
+        typer.echo(f"  ? {r[0][:55]!r} -> {r[1][:55]!r} [{r[2]} {r[3]}]")
+    typer.echo(f"non rapprochées : {len(rep.unmatched)} (organismes « hors liste PLF » créés : {rep.created})")
+    for u in rep.unmatched:
+        typer.echo(f"  ✗ {u}")
+
+
+@app.command("build-relations")
+def build_relations() -> None:
+    """Étape 4 : programmes financeurs et flux programme -> organisme, avec réconciliation des totaux."""
+    from .relations import build_flows, build_programmes, reconcile
+
+    with db.connect() as conn:
+        db.apply_schema(conn)
+        npr = build_programmes(conn)
+        res = build_flows(conn)
+        reconcile(conn, res)
+    typer.echo(f"programmes : {npr} | flux : {res.flows} | sans programme financeur : {len(res.skipped_no_funder)}"
+               f" | collisions : {len(res.collisions)}")
+    typer.echo(f"réconciliation avec les lignes « Total » : {res.recon_ok} tableaux exacts, "
+               f"{len(res.recon_partial)} partiels, {len(res.recon_bad)} INCOHÉRENTS")
+    for t in res.recon_bad:
+        typer.echo(f"  ✗ {t}")
+    for t in res.recon_partial[:12]:
+        typer.echo(f"  ~ partiel {t}")
+    for c in res.collisions[:10]:
+        typer.echo(f"  ! collision {c}")
+    for c in res.skipped_no_funder[:10]:
+        typer.echo(f"  ? sans financeur {c}")
+
+
+@app.command("load-credits-programmes")
+def load_credits_programmes() -> None:
+    """Totaux AE/CP par programme (récapitulation des PAP), lecture stricte confirmée par la variation imprimée."""
+    from . import credits_programmes as cp
+
+    with db.connect() as conn:
+        lignes, refus = cp.extraire(conn)
+        n = cp.charger(conn, lignes)
+        total = conn.execute("select count(*) from programmes").fetchone()[0]
+    typer.echo(f"{n}/{total} programmes chargés ; {len(refus)} lignes ambiguës laissées de côté, "
+               f"{total - n - len(refus)} programmes introuvables")
+    for c, (d, pg, t) in sorted(refus.items()):
+        typer.echo(f"  ? P{c} (doc {d} p.{pg}) : {t}")
+
+
+@app.command("collect-controles-organismes")
+def collect_controles_organismes(liste: str = "referentiel/controles_organismes.json") -> None:
+    """Ingère les rapports de la Cour des comptes consacrés à un organisme (liste relue à la main)."""
+    from pathlib import Path
+
+    from .collect_controles import collect_organismes
+
+    with db.connect() as conn:
+        typer.echo(str(collect_organismes(conn, Path(liste))))
+
+
+@app.command("prepare-tutelles")
+def prepare_tutelles(out: str = "data/tutelles_candidats.json") -> None:
+    """Fenêtres de texte où une tutelle est mentionnée à propos d'un organisme (à lire par un agent, puis valider)."""
+    from pathlib import Path
+
+    from . import tutelles
+
+    with db.connect() as conn:
+        typer.echo(str(tutelles.prepare(conn, Path(out))))
+
+
+@app.command("validate-tutelles")
+def validate_tutelles(path: str = "data/tutelles/tutelles.json", load: bool = typer.Option(False)) -> None:
+    """Valide (et charge avec --load) les tutelles extraites."""
+    import json
+    from pathlib import Path
+
+    from . import tutelles
+
+    with db.connect() as conn:
+        ok, err = tutelles.validate(conn, json.loads(Path(path).read_text(encoding="utf-8")))
+        typer.echo(f"valides : {len(ok)} | rejetées : {len(err)}")
+        for e in err[:40]:
+            typer.echo(f"  ✗ {e}")
+        if load:
+            if err:
+                typer.echo("des rejets subsistent : rien n'est chargé")
+                raise typer.Exit(1)
+            typer.echo(f"chargées : {tutelles.load(conn, ok)}")
+
+
+@app.command("build-ministeres")
+def build_ministeres() -> None:
+    """Ramène les libellés de tutelle à des ministères par domaine (referentiel/ministeres.csv)."""
+    from . import ministeres
+
+    with db.connect() as conn:
+        res = ministeres.build(conn)
+    typer.echo(str(res))
+    if not res["ok"]:
+        raise typer.Exit(1)
+
+
+@app.command("load-ventilation")
+def load_ventilation() -> None:
+    """Ventilation des crédits par titre (personnel, fonctionnement…) ; complète aussi les totaux de programmes manquants."""
+    from . import ventilation as vt
+
+    with db.connect() as conn:
+        titres, refus, nouveaux = vt.extraire(conn)
+        n = vt.charger(conn, titres, nouveaux)
+        total = conn.execute("select count(*) from programmes").fetchone()[0]
+        chiffres = conn.execute("select count(*) from credits_programmes").fetchone()[0]
+        flux_trop = conn.execute("""select c.programme_code from credits_programmes c join flux_financiers f
+            on f.programme_code=c.programme_code group by 1, c.cp_plf_2026 having sum(f.cp_plf_2026) > c.cp_plf_2026""").fetchall()
+    typer.echo(f"{n} lignes de titres ({len({t.code for t in titres})} programmes) ; {len(nouveaux)} totaux de programmes "
+               f"ajoutés (méthode titres) ; {chiffres}/{total} programmes chiffrés ; flux > total : {flux_trop}")
+    for c, why in sorted(refus.items()):
+        typer.echo(f"  ? P{c} : {why}")
+
+
+@app.command("load-interventions")
+def load_interventions() -> None:
+    """Destination des dépenses d'intervention (ménages, entreprises, collectivités…) par programme, validée par le titre 6."""
+    from . import interventions as iv
+
+    with db.connect() as conn:
+        cats, refus = iv.extraire(conn)
+        n = iv.charger(conn, cats)
+    typer.echo(f"{n} lignes ({len({c.code for c in cats})} programmes) ; {len(refus)} programmes écartés")
+    for c, why in sorted(refus.items()):
+        typer.echo(f"  ? P{c} : {why}")
+
+
+@app.command("load-ensembles")
+def load_ensembles() -> None:
+    """Sécurité sociale (PLFSS 2026) et collectivités (rapport finances locales) : lignes validées par leurs sommes."""
+    from . import ensembles as en
+
+    with db.connect() as conn:
+        lignes, docs = en.charger(conn)
+    typer.echo(f"{len(lignes)} lignes ; documents {docs}")
+
+
+@app.command("load-taxes-affectees")
+def load_taxes_affectees() -> None:
+    """Taxes affectées 2025/2026 des opérateurs (jaune p. 66), validées par le « Total général »."""
+    from . import taxes_affectees as ta
+
+    with db.connect() as conn:
+        (doc,) = conn.execute("select id from documents where doc_type='JAUNE'").fetchone()
+        typer.echo(str(ta.load(conn, doc)))
+
+
+@app.command("fetch-sites")
+def fetch_sites(limite: int = typer.Option(0, help="N'interroger que les N premiers organismes (essai)")) -> None:
+    """Cherche le site officiel de chaque opérateur dans Wikidata (appariement strict par nom, mis en cache)."""
+    from . import sites
+
+    with db.connect() as conn:
+        noms = {slug: name for slug, name in conn.execute("select slug, name from organismes where kind = 'operateur' order by id")}
+    cache = sites.construire(noms, limite or None)
+    trouves = sum(1 for v in cache.values() if v)
+    typer.echo(f"{trouves} sites trouvés sur {len(cache)} organismes interrogés.")
+
+
+@app.command("check-sites")
+def check_sites() -> None:
+    """Teste chaque site trouvé et écarte ceux qui ne répondent pas."""
+    from . import sites
+
+    res = sites.verifier_liens()
+    ok = sum(1 for v in res.values() if v and v.get("verif", {}).get("ok"))
+    trouves = sum(1 for v in res.values() if v)
+    typer.echo(f"{ok} liens valides sur {trouves} sites trouvés ({len(res)} organismes).")
+
+
+@app.command("import-sites")
+def import_sites(fichier: str) -> None:
+    """Importe les sites saisis à la main dans `sites_a_completer.csv` (colonne site_officiel_a_completer)."""
+    from . import sites
+
+    n, refus = sites.importer_csv(fichier)
+    typer.echo(f"{n} liens manuels enregistrés.")
+    for r in refus:
+        typer.echo(f"  refusé : {r}")
+
+
+@app.command("export-graph")
+def export_graph(out: str = "../web/public/data/graph.json") -> None:
+    """Exporte la base vers le JSON statique du graphe web (hiérarchie, flux, coordonnées stables)."""
+    from pathlib import Path
+
+    from .export_graph import export
+
+    with db.connect() as conn:
+        info = export(conn, Path(out))
+    typer.echo(f"exporté : {info}")
+
+
+@app.command("load-remunerations")
+def load_remunerations() -> None:
+    """Charge les rémunérations (somme des dix plus élevées) depuis le jaune des opérateurs."""
+    from .remunerations import load
+
+    with db.connect() as conn:
+        db.apply_schema(conn)
+        doc = conn.execute("select id from documents where doc_type='JAUNE'").fetchone()
+        if not doc:
+            raise typer.Exit("Jaune absent : faites d'abord add-local-pdf.")
+        st = load(conn, doc[0])
+    typer.echo(f"opérateurs : {st['records']} | valeurs : {st['values']} | insérées : {st['inserted']}")
+    typer.echo(f"noms NON reconnus : {len(st['unresolved'])}")
+    for page, u in st["unresolved"][:40]:
+        typer.echo(f"  ? p.{page} : …{u}")
+
+
+@app.command("check-jaune")
+def check_jaune() -> None:
+    """Recoupe flux_financiers avec le financement 2025/2026 du jaune (p. 48-65, k€). Aucune écriture."""
+    from .jaune_check import check
+
+    with db.connect() as conn:
+        doc = conn.execute("select id from documents where doc_type='JAUNE'").fetchone()
+        res, _ = check(conn, doc[0])
+    typer.echo(f"lignes du jaune : {res.rows} | CONFIRMÉES : {res.confirmed} | divergentes : {len(res.divergent)} | "
+               f"absentes chez nous : {len(res.missing_ours)} | organisme inconnu : {len(res.unknown_org)} | "
+               f"illisibles : {res.no_candidates}")
+    for d in res.divergent[:25]:
+        typer.echo(f"  ≠ p.{d[0]} {d[1][:40]} | {d[2]} | P{d[3]} | nous (k€) {d[4]} | jaune …{d[5]}")
+    for m in res.missing_ours[:30]:
+        typer.echo(f"  ∅ p.{m[0]} {m[1][:42]} | {m[2]} | financeurs P{m[3]}")
+    for u in res.unknown_org[:20]:
+        typer.echo(f"  ? p.{u[0]} {u[1][:70]}")
+
+
+@app.command("collect-controles")
+def collect_controles() -> None:
+    """Collecte les notes de la Cour des comptes et les synthèses des rapports spéciaux du Sénat (PLF 2026)."""
+    from .collect_controles import collect
+
+    with db.connect() as conn:
+        st = collect(conn, log=typer.echo)
+    typer.echo(f"Cour des comptes : {st['NEB'][0]} OK / {st['NEB'][1]} échecs | Sénat : {st['SENAT'][0]} OK / {st['SENAT'][1]} échecs")
+
+
+@app.command("prepare-controles")
+def prepare_controles(out: str = "data/controles_candidats") -> None:
+    """Écrit, par document, les pages candidates à l'extraction d'observations de contrôle."""
+    from pathlib import Path
+
+    from .controles import prepare
+
+    with db.connect() as conn:
+        res = prepare(conn, Path(out))
+    typer.echo(f"{len(res)} documents, {sum(res.values())} pages candidates -> {out}/")
+
+
+@app.command("validate-controles")
+def validate_controles(path: str, load: bool = typer.Option(False, help="Charger les observations valides")) -> None:
+    """Valide mécaniquement un JSON d'observations (et le charge si --load)."""
+    import json as _json
+    from pathlib import Path
+
+    from .controles import load as _load
+    from .controles import validate
+
+    with db.connect() as conn:
+        rep = validate(conn, _json.loads(Path(path).read_text(encoding="utf-8")))
+        n = _load(conn, rep) if load else 0
+    typer.echo(f"valides : {len(rep.valid)}{f' (chargées : {n})' if load else ''} | rejetées : {len(rep.errors)}")
+    for e in rep.errors[:30]:
+        typer.echo("  ✗ " + e)
+
+
+@app.command("load-controles")
+def load_controles() -> None:
+    """Valide tous les fichiers d'observations, applique la relecture manuelle et charge en base."""
+    from pathlib import Path
+
+    from .controles import load_all
+
+    root = Path(__file__).resolve().parents[2]
+    with db.connect() as conn:
+        db.apply_schema(conn)
+        st = load_all(conn, root / "data" / "controles", root / "referentiel" / "controles_revue.json")
+    typer.echo(f"fichiers : {st['fichiers']} | valides : {st['valides']} | exclues (relecture) : {st['exclues']} | "
+               f"corrigées : {st['corrigees']} | chargées : {st['chargees']}")
+    if st["rejetees"]:
+        typer.echo(f"REJETÉES : {len(st['rejetees'])} (rien n'a été chargé)")
+        for e in st["rejetees"][:20]:
+            typer.echo("  ✗ " + e)
+    if st["regles_inutilisees"]:
+        typer.echo(f"règles de relecture sans effet : {st['regles_inutilisees']}")
+
+
+@app.command("stats")
+def stats() -> None:
+    """Résumé du corpus."""
+    with db.connect() as conn:
+        for label, q in [
+            ("documents", "select count(*) from documents"),
+            ("pages", "select count(*) from pages"),
+            ("extraits", "select count(*) from chunks"),
+            ("opérateurs (lignes)", "select count(*) from operateurs_plf"),
+        ]:
+            typer.echo(f"{label}: {conn.execute(q).fetchone()[0]}")
+
+
+if __name__ == "__main__":
+    app()

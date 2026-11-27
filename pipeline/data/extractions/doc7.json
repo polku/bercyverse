@@ -1,0 +1,362 @@
+{
+ "document_id": 7,
+ "facts": [
+  {
+   "page_no": 61,
+   "operateur": "ANTS - Agence nationale des titres sécurisés",
+   "programme_code": 354,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 30500000,
+   "unit": "EUR",
+   "excerpt": "Transferts 30 500 000 30 500 000 29 500 000 29 500 000"
+  },
+  {
+   "page_no": 61,
+   "operateur": "ANTS - Agence nationale des titres sécurisés",
+   "programme_code": 354,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 30500000,
+   "unit": "EUR",
+   "excerpt": "Transferts 30 500 000 30 500 000 29 500 000 29 500 000"
+  },
+  {
+   "page_no": 61,
+   "operateur": "ANTS - Agence nationale des titres sécurisés",
+   "programme_code": 354,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 29500000,
+   "unit": "EUR",
+   "excerpt": "Transferts 30 500 000 30 500 000 29 500 000 29 500 000"
+  },
+  {
+   "page_no": 61,
+   "operateur": "ANTS - Agence nationale des titres sécurisés",
+   "programme_code": 354,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 29500000,
+   "unit": "EUR",
+   "excerpt": "Transferts 30 500 000 30 500 000 29 500 000 29 500 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "CNAPS - Conseil national des activités privées de sécurité",
+   "programme_code": 216,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 18016777,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 18 016 777 18 016 777 18 071 285 18 071 285"
+  },
+  {
+   "page_no": 134,
+   "operateur": "CNAPS - Conseil national des activités privées de sécurité",
+   "programme_code": 216,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 18016777,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 18 016 777 18 016 777 18 071 285 18 071 285"
+  },
+  {
+   "page_no": 134,
+   "operateur": "CNAPS - Conseil national des activités privées de sécurité",
+   "programme_code": 216,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 18071285,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 18 016 777 18 016 777 18 071 285 18 071 285"
+  },
+  {
+   "page_no": 134,
+   "operateur": "CNAPS - Conseil national des activités privées de sécurité",
+   "programme_code": 216,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 18071285,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 18 016 777 18 016 777 18 071 285 18 071 285"
+  },
+  {
+   "page_no": 134,
+   "operateur": "CNAPS - Conseil national des activités privées de sécurité",
+   "programme_code": 216,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 300000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 300 000 300 000 300 000 300 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "CNAPS - Conseil national des activités privées de sécurité",
+   "programme_code": 216,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 300000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 300 000 300 000 300 000 300 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "CNAPS - Conseil national des activités privées de sécurité",
+   "programme_code": 216,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 300000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 300 000 300 000 300 000 300 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "CNAPS - Conseil national des activités privées de sécurité",
+   "programme_code": 216,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 300000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 300 000 300 000 300 000 300 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": 216,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 15871744,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 15 871 744 15 871 744 17 000 000 17 000 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": 216,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 15871744,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 15 871 744 15 871 744 17 000 000 17 000 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": 216,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 17000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 15 871 744 15 871 744 17 000 000 17 000 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": 216,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 17000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 15 871 744 15 871 744 17 000 000 17 000 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": 216,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 49487597,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 49 487 597 49 487 597 54 000 000 54 000 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": 216,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 49487597,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 49 487 597 49 487 597 54 000 000 54 000 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": 216,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 54000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 49 487 597 49 487 597 54 000 000 54 000 000"
+  },
+  {
+   "page_no": 134,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": 216,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 54000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 49 487 597 49 487 597 54 000 000 54 000 000"
+  },
+  {
+   "page_no": 65,
+   "operateur": "ANTS - Agence nationale des titres sécurisés",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 163,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 163 163"
+  },
+  {
+   "page_no": 65,
+   "operateur": "ANTS - Agence nationale des titres sécurisés",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 163,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 163 163"
+  },
+  {
+   "page_no": 65,
+   "operateur": "ANTS - Agence nationale des titres sécurisés",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 8,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 8 8"
+  },
+  {
+   "page_no": 65,
+   "operateur": "ANTS - Agence nationale des titres sécurisés",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 8,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 8 8"
+  },
+  {
+   "page_no": 138,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 76,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 76 98"
+  },
+  {
+   "page_no": 138,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 98,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 76 98"
+  },
+  {
+   "page_no": 138,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 5,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 5 3"
+  },
+  {
+   "page_no": 138,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 3,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 5 3"
+  },
+  {
+   "page_no": 140,
+   "operateur": "CNAPS - Conseil national des activités privées de sécurité",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 217,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 217 217"
+  },
+  {
+   "page_no": 140,
+   "operateur": "CNAPS - Conseil national des activités privées de sécurité",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 217,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 217 217"
+  }
+ ],
+ "missions": [
+  {
+   "page_no": 63,
+   "operateur": "ANTS - Agence nationale des titres sécurisés",
+   "summary": "Établissement public administratif créé en 2007 pour répondre aux besoins des administrations en matière de titres sécurisés.",
+   "excerpt": "L’Agence nationale des titres sécurisés (ANTS) est un établissement public à caractère administratif, créé par le"
+  },
+  {
+   "page_no": 136,
+   "operateur": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "summary": "Agence créée par décret en 2023 pour mettre en œuvre et opérer le Réseau Radio du Futur (RRF), service de communications mobiles critiques de sécurité et de secours.",
+   "excerpt": "En application de l’article 11 de la loi n° 2023-22 du 24 janvier 2023 d’orientation et de programmation du ministère"
+  },
+  {
+   "page_no": 138,
+   "operateur": "CNAPS - Conseil national des activités privées de sécurité",
+   "summary": "Établissement public administratif sous tutelle du ministère de l'Intérieur, chargé de la régulation des activités privées de sécurité (surveillance, gardiennage, transport de fonds, etc.).",
+   "excerpt": "Le Conseil national des activités privées de sécurité (CNAPS), établissement public administratif placé sous la tutelle"
+  }
+ ],
+ "notes": [
+  "Attribution des emplois recoupée avec le tableau consolidé p.61 et p.134 : ANTS 163/163 (hors plafond 8/8), ACMOSS 76/98 (hors 5/3), CNAPS 217/217 ; le bloc CONSOLIDATION en haut de la p.138 concerne ACMOSS (fiche précédente), pas CNAPS dont l'en-tête figure plus bas ; la p.140 concerne CNAPS.",
+  "CNAPS : ligne « – hors plafond » vide, rien à extraire.",
+  "Totaux vérifiés : somme des natures = Total pour p.61 (P354) et p.134 (P216), sur les 4 colonnes, sans écart.",
+  "ACMOSS : nom d'opérateur réparti sur deux lignes dans le tableau, recomposé en une ligne.",
+  "p.140 CNAPS - Conseil national des activités privées de sécurité: '– hors plafond' : moins de 2 nombres ou ambigu, non extrait"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "document_id": 367,
+ "observations": [
+  {
+   "page_no": 4,
+   "organisme": "cinematheque-francaise",
+   "kind": "dysfonctionnement",
+   "summary": "La Cour relève que les collections s'enrichissent surtout par dépôt ou don, sans que des règles claires et précises de sélection soient établies.",
+   "excerpt": "Ces collections s’enrichissent constamment, par le dépôt ou le don plus que par les acquisitions, sans que soient clairement établies des règles claires et précises de sélection."
+  },
+  {
+   "page_no": 5,
+   "organisme": "cinematheque-francaise",
+   "kind": "alerte",
+   "summary": "La Cour constate que, malgré les efforts déployés, le nombre de visiteurs reste modeste et plutôt en légère diminution.",
+   "excerpt": "Force est de constater que malgré les efforts déployés autour des expositions, des itinérances, des publics scolaires et jeunes, de la programmation, le nombre de visiteurs reste modeste et, malgré quelques belles réussites, plutôt en légère diminution."
+  },
+  {
+   "page_no": 6,
+   "organisme": "cinematheque-francaise",
+   "kind": "dysfonctionnement",
+   "summary": "La Cour relève que le plan pluriannuel d'investissement lancé après des années sans schéma stratégique immobilier n'est ni financé, ni intégré à une stratégie immobilière plus générale.",
+   "excerpt": "Après des années sans schéma stratégique immobilier, la Cinémathèque française vient d’initier, avec le CNC, un plan pluriannuel d’investissement 2024-2029 pour un montant estimé à 17,6 M€. Ce plan n’est toutefois ni financé, ni intégré à une stratégie immobilière plus générale intégrant les problèmes de localisation des stockages."
+  },
+  {
+   "page_no": 6,
+   "organisme": "cinematheque-francaise",
+   "kind": "dysfonctionnement",
+   "summary": "La Cour constate que le site de Bercy a une surface insuffisante et une disposition inadaptée, notamment pour les expositions, et que le bâtiment est mal isolé et subit des infiltrations.",
+   "excerpt": "Non seulement sa surface est insuffisante pour accueillir les différentes activités, mais sa disposition est en grande partie inadaptée, par exemple pour les expositions. Construit en 1993, réhabilité et occupé en 2005, le bâtiment est mal isolé et subit des infiltrations."
+  },
+  {
+   "page_no": 8,
+   "organisme": "cinematheque-francaise",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de mettre en place sans délai une comptabilité analytique permettant un suivi des activités en coûts complets.",
+   "excerpt": "Recommandation n° 1. (CF) : Mettre en place sans délais une comptabilité analytique permettant un suivi des activités en coûts complets."
+  },
+  {
+   "page_no": 16,
+   "organisme": "cinematheque-francaise",
+   "kind": "dysfonctionnement",
+   "summary": "La Cour relève que le coût du projet de restauration du Napoléon n'a fait que progresser, ce qui interroge sur son évaluation et son pilotage.",
+   "excerpt": "Au fil des ans, le coût du projet n’a fait que progresser, interrogeant sur son évaluation et son pilotage. Déjà estimé à 2,5 M€ en 2019, il a plus que doublé en trois ans, atteignant près de 5,5 M€ dont 4,15 M€ pour la CF, en raison notamment de la décision prise en 2020 de faire composer et enregistrer une partition musicale entièrement originale."
+  },
+  {
+   "page_no": 39,
+   "organisme": "cinematheque-francaise",
+   "kind": "dysfonctionnement",
+   "summary": "La Cour constate que le fort Saint-Cyr est mal entretenu, avec un bâti très dégradé et des installations électriques, de chauffage et de téléphonie obsolètes.",
+   "excerpt": "Le site est mal entretenu ; le bâti est très dégradé pour l’isolation des plafonds ; les installations électriques, la chaufferie et la téléphonie y sont obsolètes."
+  },
+  {
+   "page_no": 39,
+   "organisme": "cinematheque-francaise",
+   "kind": "redondance",
+   "summary": "La Cour relève que le CNC poursuit au fort de Bois d'Arcy la même mission de conservation que la CF au fort Saint-Cyr, ce qui constitue un chevauchement.",
+   "excerpt": "Au fort de Bois d’Arcy, le CNC poursuit, depuis 1969, la même mission que la CF au fort Saint-Cyr."
+  },
+  {
+   "page_no": 41,
+   "organisme": "cinematheque-francaise",
+   "kind": "redondance",
+   "summary": "La Cour constate que les efforts de mutualisation entre la CF et le CNC n'ont eu aucun effet sur les coûts de stockage, faute d'avoir conduit au rapprochement des collections et à une réduction d'ampleur des doublons.",
+   "excerpt": "Les efforts de mutualisation entre la CF et le CNC (cf. supra) n’ont cependant eu aucun effet sur les coûts de stockage, sans doute parce qu’ils n’ont pas conduit au rapprochement des collections et à une réduction d’ampleur de doublons."
+  },
+  {
+   "page_no": 57,
+   "organisme": "cinematheque-francaise",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de travailler sans délai à la refondation statutaire de la Cinémathèque française, autour d'une gouvernance renouvelée intégrant pleinement le CNC et le ministère de la culture.",
+   "excerpt": "Recommandation n° 7. (CF, CNC, MC) : Travailler sans délai à la refondation statutaire de la Cinémathèque française notamment pour porter le projet annoncé de musée national du cinéma, autour d’une gouvernance renouvelée intégrant pleinement le CNC et le ministère de la culture, et permettant le développement d’une stratégie de long terme mieux partagée."
+  }
+ ]
+}

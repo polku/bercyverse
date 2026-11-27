@@ -1,0 +1,83 @@
+{
+ "commentaire": "Relecture manuelle des observations extraites (2026-11-25). Règle : on n'affiche que ce que les AUTEURS du document affirment sur l'organisme nommé ; une position rapportée à un tiers, un passage qui vise un autre objet, un simple descriptif ou un résumé qui excède l'extrait sont écartés.",
+ "exclure": [
+  {
+   "document_id": 179,
+   "page_no": 65,
+   "organisme": "agrasc",
+   "motif": "Position de l'AGRASC et du ministère rapportée (« partagent la recommandation »), pas une évaluation de l'AGRASC."
+  },
+  {
+   "document_id": 185,
+   "page_no": 48,
+   "organisme": "anct",
+   "motif": "Le constat vise le document de politique transversale, pas l'ANCT."
+  },
+  {
+   "document_id": 193,
+   "page_no": 7,
+   "organisme": "anr",
+   "motif": "Le jugement vise le CAS DAR ; l'ANR n'est citée que comme opérateur de France 2030 et interlocuteur."
+  },
+  {
+   "document_id": 223,
+   "page_no": 3,
+   "organisme": "anr",
+   "motif": "Intitulé de sommaire redondant avec les observations détaillées (p. 9, 53)."
+  },
+  {
+   "document_id": 223,
+   "page_no": 74,
+   "organisme": "anr",
+   "motif": "Le constat à nuancer porte sur une affirmation du ministère (budget vert), pas sur le fonctionnement de l'ANR."
+  },
+  {
+   "document_id": 237,
+   "page_no": 5,
+   "organisme": "ants",
+   "motif": "Passage essentiellement descriptif (réduction de dépenses, report de projets) ; la phrase critique est trop éloignée du nom."
+  },
+  {
+   "document_id": 206,
+   "page_no": 37,
+   "organisme": "apij",
+   "motif": "Explication factuelle d'un recul des restes à payer, sans jugement sur l'APIJ."
+  },
+  {
+   "document_id": 193,
+   "page_no": 21,
+   "organisme": "asp",
+   "motif": "Constat du contrôleur budgétaire (CBCM) rapporté par la Cour ; le résumé ajoutait un jugement absent de l'extrait."
+  },
+  {
+   "document_id": 223,
+   "page_no": 59,
+   "organisme": "cnes",
+   "motif": "Le résumé ajoutait « coûts de fonctionnement », absent de l'extrait ; la part de 20 % n'est pas définie."
+  },
+  {
+   "document_id": 251,
+   "page_no": 4,
+   "organisme": "ini",
+   "debut": "Par ailleurs, la réalisation de ces travaux",
+   "motif": "Passage descriptif (conséquences de travaux), sans évaluation."
+  },
+  {
+   "document_id": 247,
+   "page_no": 4,
+   "organisme": "ofpra",
+   "motif": "Fragment sans sujet (« et a proposé… ») dont l'attribution à la commission n'est pas visible dans l'extrait."
+  }
+ ],
+ "corriger": [
+  {
+   "document_id": 187,
+   "page_no": 6,
+   "organisme": "afitf",
+   "debut": "Cette situation est préjudiciable",
+   "excerpt": "Les recettes affectées au CAS issues des amendes radars sont certes préservées, dans la mesure où elles lui sont prioritairement attribuées (à hauteur de 507 M€), tandis que l’AFITF, attributaire du solde, absorbe en 2025 l’essentiel de l’écart entre recettes prévisionnelles et recettes constatées (de 245 M€ à 144 M€). Cette situation est préjudiciable pour l’AFITF et pour les recettes de l’État d’un point de vue général.",
+   "summary": "La Cour relève que l'AFITF, attributaire du solde des recettes d'amendes radars, absorbe en 2025 l'essentiel de l'écart entre recettes prévues et constatées, situation qu'elle juge préjudiciable pour l'agence et pour les recettes de l'État.",
+   "motif": "L'extrait seul (« Cette situation… ») était incompréhensible : élargi à la phrase précédente, recopiée mot pour mot."
+  }
+ ]
+}

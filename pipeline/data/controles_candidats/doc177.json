@@ -1,0 +1,72 @@
+{
+ "document_id": 177,
+ "titre": "Cour des comptes - Analyse de l'exécution budgétaire 2025 - Administration generale et territoriale Etat",
+ "pages": [
+  {
+   "page_no": 5,
+   "organismes": [
+    {
+     "slug": "ants",
+     "nom": "ANTS - Agence nationale des titres sécurisés"
+    },
+    {
+     "slug": "cnaps",
+     "nom": "CNAPS - Conseil national des activités privées de sécurité"
+    },
+    {
+     "slug": "acmoss",
+     "nom": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours"
+    }
+   ]
+  },
+  {
+   "page_no": 29,
+   "organismes": [
+    {
+     "slug": "acmoss",
+     "nom": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours"
+    }
+   ]
+  },
+  {
+   "page_no": 35,
+   "organismes": [
+    {
+     "slug": "ants",
+     "nom": "ANTS - Agence nationale des titres sécurisés"
+    },
+    {
+     "slug": "cnaps",
+     "nom": "CNAPS - Conseil national des activités privées de sécurité"
+    }
+   ]
+  },
+  {
+   "page_no": 43,
+   "organismes": [
+    {
+     "slug": "acmoss",
+     "nom": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours"
+    }
+   ]
+  },
+  {
+   "page_no": 44,
+   "organismes": [
+    {
+     "slug": "ants",
+     "nom": "ANTS - Agence nationale des titres sécurisés"
+    }
+   ]
+  },
+  {
+   "page_no": 71,
+   "organismes": [
+    {
+     "slug": "ants",
+     "nom": "ANTS - Agence nationale des titres sécurisés"
+    }
+   ]
+  }
+ ]
+}

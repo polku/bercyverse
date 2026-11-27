@@ -1,0 +1,10 @@
+{"document_id": 193,
+ "observations": [
+  {"page_no": 7, "organisme": "anr", "kind": "redondance",
+   "summary": "La Cour relève un risque accru de double financement et de redondance du CAS DAR avec les appels de France 2030, dont l'Agence nationale de la recherche est l'opérateur, et appelle à une mise en cohérence.",
+   "excerpt": "De plus, le risque de double financement et de redondance s’est accru avec le lancement de certains appels à projets de France 2030. Les discussions engagées avec l’Agence nationale de la recherche, opérateur de France 2030 et principale agence de financement de la recherche française, sont une première étape qui doit conduire à la mise en cohérence des modalités de gestion et des finalités du CAS DAR."},
+  {"page_no": 21, "organisme": "asp", "kind": "dysfonctionnement",
+   "summary": "Le solde de trésorerie de l'appel « animation des GIEE » géré par l'ASP équivalait à environ quatre campagnes annuelles, ce que la Cour juge incohérent avec les versements.",
+   "excerpt": "Par exemple, le solde de trésorerie de l’appel « animation des GIEE », géré par l’Agence de service et de paiement (ASP) s’élevait à 20,9 M€ au 31 décembre 2024, soit l’équivalent d’environ quatre campagnes annuelles"}
+ ],
+ "notes": ["Pages 23, 34, 35 : pas d'observation visant ANR/ASP en propre (p.35 redondance CAS DAR/France 2030, ANR seulement interlocuteur)."]}

@@ -1,0 +1,20 @@
+# Dépendances et builds
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.py[oc]
+.pytest_cache/
+*.log
+
+# Données brutes volumineuses : les PDF officiels se retéléchargent (URL dans la base, table `documents`)
+pipeline/data/raw/**/*.pdf
+pipeline/data/raw/.*.pdf
+
+# Local
+.claude/
+.env
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

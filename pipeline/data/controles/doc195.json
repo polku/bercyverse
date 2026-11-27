@@ -1,0 +1,16 @@
+{"document_id": 195,
+ "observations": [
+  {"page_no": 72, "organisme": "afitf", "kind": "recommandation",
+   "summary": "Dans son rapport de mars 2024, la Cour a recommandé la suppression de l'AFITF en raison de sa faible valeur ajoutée et la création d'une mission transports intégrée au budget de l'État.",
+   "excerpt": "Dans son rapport de mars 2024 sur l’Agence de financement des infrastructures de transport de France, la Cour des comptes a recommandé la suppression de l’AFITF en raison de sa faible valeur ajoutée et proposait la création d’une mission « Politique publique des transports » intégrée au budget de l’État."},
+  {"page_no": 95, "organisme": "ademe", "kind": "alerte",
+   "summary": "L'équilibre de trésorerie de l'ADEME n'a été atteint que grâce à un pilotage resserré ayant décalé des paiements, et un suivi renforcé est jugé nécessaire en 2026.",
+   "excerpt": "L’équilibre final n’a été atteint que grâce à un « pilotage particulièrement resserré », qui a conduit, tout au long de l’année, à décaler en 2026 des paiements pourtant éligibles à un règlement en 2025, à hauteur de 70 M€. Cette situation n’a pas généré de risque de soutenabilité pour cette année mais nécessite un suivi renforcé en 2026, tout particulièrement en entrée de gestion, au vu du niveau relativement faible de trésorerie propre et des solutions non-pérennes trouvées pour répondre aux tensions."},
+  {"page_no": 91, "organisme": "cerema", "kind": "alerte",
+   "summary": "Les niveaux de trésorerie globale et fléchée du CEREMA continuent de se dégrader entre 2024 et 2025.",
+   "excerpt": "S’agissant du CEREMA, les niveaux de trésorerie globale et fléchée continuent de se dégrader entre 2024 et 2025, en raison de la diminution de la SCSP mais également du niveau de dépenses élevé de programmes fléchés, notamment le programme « ponts », pour des niveaux de recettes moindres que les années passées."},
+  {"page_no": 91, "organisme": "ign", "kind": "alerte",
+   "summary": "L'enjeu pour l'IGN reste de sécuriser son modèle économique, et des encaissements tardifs en 2025 ont généré des tensions sur l'atterrissage.",
+   "excerpt": "L’enjeu pour l’établissement reste celui d’une sécurisation de son modèle économique, notamment par la confirmation de commandes de la part des ministères métiers pour les prochaines années140 et la fiabilisation de la perception de ses recettes sur l’année. En effet, des encaissements tardifs en 2025 ont généré des tensions sur l’atterrissage."}
+ ],
+ "notes": ["Pages afitf 7, 20, 36, 73, 74, 117 etc., asp 48/130, ensm 89, enim 90, ofb/brgm 93, ineris 95, sgp 110 : descriptif ou position rapportee, aucune observation.", "ADEME p19 : alerte de tresorerie possiblement rapportee d'un avis du CBCM, non retenue par prudence."]}

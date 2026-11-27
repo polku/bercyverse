@@ -1,0 +1,9 @@
+{"document_id": 33,
+ "facts": [
+  {"page_no": 59, "operateur": "FranceAgriMer", "programme_code": 149, "metric": "credits_ae", "nature": "Subvention pour charges de service public", "period": "LFI 2025", "value": 3515958, "unit": "EUR", "excerpt": "Subvention pour charges de service public 3 515 958  3 515 958  3 515 958  3 515 958"},
+  {"page_no": 59, "operateur": "FranceAgriMer", "programme_code": 149, "metric": "credits_cp", "nature": "Subvention pour charges de service public", "period": "LFI 2025", "value": 3515958, "unit": "EUR", "excerpt": "Subvention pour charges de service public 3 515 958  3 515 958  3 515 958  3 515 958"},
+  {"page_no": 59, "operateur": "FranceAgriMer", "programme_code": 149, "metric": "credits_ae", "nature": "Subvention pour charges de service public", "period": "PLF 2026", "value": 3515958, "unit": "EUR", "excerpt": "Subvention pour charges de service public 3 515 958  3 515 958  3 515 958  3 515 958"},
+  {"page_no": 59, "operateur": "FranceAgriMer", "programme_code": 149, "metric": "credits_cp", "nature": "Subvention pour charges de service public", "period": "PLF 2026", "value": 3515958, "unit": "EUR", "excerpt": "Subvention pour charges de service public 3 515 958  3 515 958  3 515 958  3 515 958"}
+ ],
+ "missions": [],
+ "notes": ["Un seul opérateur dans le tableau de récapitulation (p.59) : FranceAgriMer (P149). Aucune fiche opérateur (« Missions ») dans ce document : pas de mission extraite.", "Tableau de consolidation des emplois (p.59) vide (aucun ETPT) : aucun fait d'emploi.", "Lignes Total et Total des subventions ignorées ; somme des faits = total (3 515 958 pour chaque colonne), aucun écart."]}

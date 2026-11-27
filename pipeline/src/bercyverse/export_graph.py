@@ -1,0 +1,490 @@
+"""Export de la base vers un JSON statique pour le graphe web (étapes 5-6).
+
+Hiérarchie (celle de la loi de finances) : État -> mission -> programme -> [catégorie ->] organisme.
+Les flux financiers (programme financeur -> organisme) sont des arêtes distinctes.
+Les coordonnées sont calculées ici, de façon déterministe : elles sont donc stables et partageables.
+"""
+
+import colorsys
+import json
+import math
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import psycopg
+
+from .referentiel import key, slugify
+
+ROOT_ID = "etat"
+GAP = 3.0
+
+
+def node_size(budget_meur: float | None, kind: str) -> float:
+    if kind == "root":
+        return 30.0
+    if budget_meur is None or budget_meur <= 0:
+        return 4.0
+    return min(30.0, 4.0 + math.sqrt(budget_meur) / 5.5)
+
+
+def _collides(x, y, r, placed) -> bool:
+    return any((x - px) ** 2 + (y - py) ** 2 < (r + pr + GAP) ** 2 for px, py, pr in placed)
+
+
+def pack(r_self: float, radii: list[float]) -> tuple[list[tuple[float, float]], float]:
+    """Dispose des disques autour d'un disque central (spirale d'Archimède, glouton, déterministe)."""
+    placed = [(0.0, 0.0, r_self)]
+    pos: list[tuple[float, float]] = [(0.0, 0.0)] * len(radii)
+    order = sorted(range(len(radii)), key=lambda i: (-radii[i], i))
+    for i in order:
+        r = radii[i]
+        rho, theta = r_self + r + GAP, 0.0
+        while True:
+            x, y = rho * math.cos(theta), rho * math.sin(theta)
+            if not _collides(x, y, r, placed):
+                break
+            theta += 0.22
+            rho += 0.32
+        placed.append((x, y, r))
+        pos[i] = (x, y)
+    enclosing = max([r_self] + [math.hypot(x, y) + r for (x, y), r in zip(pos, radii)]) + GAP
+    return pos, enclosing
+
+
+def layout(children: dict[str, list[str]], sizes: dict[str, float], root: str) -> dict[str, tuple[float, float]]:
+    radius: dict[str, float] = {}
+    rel: dict[str, list[tuple[str, tuple[float, float]]]] = {}
+
+    def build(n: str) -> float:  # itératif non nécessaire : profondeur ≤ 5
+        kids = children.get(n, [])
+        r_self = 3.2 + sizes[n] * 0.55
+        if not kids:
+            radius[n] = r_self
+            return r_self
+        radii = [build(k) for k in kids]
+        pos, enc = pack(r_self, radii)
+        rel[n] = list(zip(kids, pos))
+        radius[n] = enc
+        return enc
+
+    build(root)
+    out: dict[str, tuple[float, float]] = {root: (0.0, 0.0)}
+
+    def place(n: str) -> None:
+        cx, cy = out[n]
+        for k, (dx, dy) in rel.get(n, []):
+            out[k] = (cx + dx, cy + dy)
+            place(k)
+
+    place(root)
+    return out
+
+
+def _palette(names: list[str]) -> dict[str, str]:
+    cols = {}
+    for i, n in enumerate(sorted(names)):
+        h = (i * 137.508) % 360 / 360
+        r, g, b = colorsys.hls_to_rgb(h, 0.64, 0.62)
+        cols[n] = "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
+    return cols
+
+
+def _meur(v) -> float | None:
+    return None if v is None else round(float(v) / 1e6, 3)
+
+
+def export(conn: psycopg.Connection, out_path: Path) -> dict:
+    progs = {r[0]: dict(code=r[0], title=r[1], mission=r[2], doc=r[3], page=r[4]) for r in conn.execute(
+        "select code, title, mission, document_id, start_page from programmes")}
+    orgs = {r[0]: dict(id=r[0], slug=r[1], name=r[2], sigle=r[3], kind=r[4], statut=r[5], parent=r[6],
+                       mission=r[7], pcode=r[8], plabel=r[9])
+            for r in conn.execute("""select id, slug, name, short_name, kind, statut, parent_id, mission,
+                                     programme_code, programme_label from organismes""")}
+    docs = {r[0]: dict(title=r[1], url=r[2]) for r in conn.execute("select id, title, url from documents")}
+
+    # code chef de file : colonne, sinon mode des faits, sinon mode des membres (catégories)
+    chef_facts: dict[int, Counter] = defaultdict(Counter)
+    for oid, code in conn.execute("select organisme_id, programme_code from faits_operateurs where programme_code is not null"):
+        chef_facts[oid][code] += 1
+    for o in orgs.values():
+        if o["pcode"] is None and chef_facts[o["id"]]:
+            o["pcode"] = chef_facts[o["id"]].most_common(1)[0][0]
+    members: dict[int, list[dict]] = defaultdict(list)
+    for o in orgs.values():
+        if o["parent"]:
+            members[o["parent"]].append(o)
+    for o in orgs.values():
+        if o["pcode"] is None and members[o["id"]]:
+            c = Counter(m["pcode"] for m in members[o["id"]] if m["pcode"] is not None)
+            if c:
+                o["pcode"] = c.most_common(1)[0][0]
+
+    # programmes référencés mais non documentés (ex. P124) : nœud « non documenté »
+    mission_by_key = {key(p["mission"]): p["mission"] for p in progs.values() if p["mission"]}
+    # Seuls les organismes rattachés DIRECTEMENT à un programme comptent : un membre d'une catégorie hérite du
+    # rattachement de sa catégorie (ex. les ARS : la liste cite P124, qui n'existe plus ; le PAP les finance par P155).
+    declared: dict[int, Counter] = defaultdict(Counter)
+    for o in orgs.values():
+        if o["parent"] is None and o["pcode"] is not None and o["pcode"] not in progs and (o["mission"] or o["plabel"]):
+            declared[o["pcode"]][(o["mission"], o["plabel"])] += 1
+    for o in orgs.values():
+        c = o["pcode"]
+        if o["parent"] is None and c is not None and c not in progs:
+            m, label = declared[c].most_common(1)[0][0] if declared[c] else (None, None)
+            progs[c] = dict(code=c, title=label or f"Programme {c}", doc=None, page=None, documented=False,
+                            mission=mission_by_key.get(key(m), m) if m else None)
+    for p in progs.values():
+        p.setdefault("documented", True)
+
+    # flux
+    flows = conn.execute("""select programme_code, organisme_id, nature, ae_plf_2026, cp_plf_2026, ae_lfi_2025,
+                                   cp_lfi_2025, document_id, page_no from flux_financiers""").fetchall()
+    inflow: dict[int, list[dict]] = defaultdict(list)
+    outflow: dict[int, list[dict]] = defaultdict(list)
+    for pc, oid, nature, a26, c26, a25, c25, doc, pg in flows:
+        f = dict(programme=pc, organisme=oid, nature=nature, ae26=_meur(a26), cp26=_meur(c26),
+                 ae25=_meur(a25), cp25=_meur(c25), doc=doc, page=pg)
+        inflow[oid].append(f)
+        outflow[pc].append(f)
+
+    credits = {r[0]: dict(ae26=_meur(r[1]), cp26=_meur(r[2]), ae25=_meur(r[3]), cp25=_meur(r[4]), doc=r[5], page=r[6])
+               for r in conn.execute("""select programme_code, ae_plf_2026, cp_plf_2026, ae_lfi_2025, cp_lfi_2025,
+                                               document_id, page_no from credits_programmes""")}
+
+    ventil: dict[int, list[dict]] = defaultdict(list)
+    for code, titre, lib, c25, c26, doc, page in conn.execute(
+            """select programme_code, titre, libelle, cp_lfi_2025, cp_plf_2026, document_id, page_no
+               from credits_programmes_titres order by programme_code, titre"""):
+        ventil[code].append(dict(titre=titre, libelle=lib, cp25=_meur(c25), cp26=_meur(c26), doc=doc, page=page))
+
+    interv: dict[int, list[dict]] = defaultdict(list)
+    for code, cat, lib, c26, doc, page in conn.execute(
+            """select programme_code, categorie, libelle, cp_plf_2026, document_id, page_no
+               from credits_interventions order by programme_code, categorie"""):
+        interv[code].append(dict(categorie=cat, libelle=lib, cp26=_meur(c26), doc=doc, page=page))
+
+    # missions (grands ensembles)
+    mission_names = sorted({p["mission"] for p in progs.values() if p["mission"]})
+    colors = _palette(mission_names + ["Hors mission"])
+    mid = {m: "m-" + slugify(m) for m in mission_names}
+    mid[None] = "m-hors-mission"
+
+    nodes: dict[str, dict] = {}
+    children: dict[str, list[str]] = defaultdict(list)
+
+    def add(node_id: str, **kw) -> None:
+        if node_id in nodes:
+            raise ValueError(f"identifiant en collision : {node_id}")
+        nodes[node_id] = dict(id=node_id, **kw)
+
+    add(ROOT_ID, name="Budget de l'État — PLF 2026", kind="root", territory=mid[None], parent=None, depth=0,
+        detail=dict(synthetique=True))
+    for m in mission_names + [None]:
+        if m is None and not any(p["mission"] is None for p in progs.values()) and not any(
+                o["pcode"] is None and not o["parent"] for o in orgs.values()):
+            continue
+        add(mid[m], name=m or "Hors mission", kind="mission", territory=mid[m], parent=ROOT_ID, depth=1, detail={})
+        children[ROOT_ID].append(mid[m])
+    for code in sorted(progs):
+        p = progs[code]
+        add(f"p{code}", name=f"P{code} · {p['title']}", kind="programme", territory=mid[p["mission"]],
+            parent=mid[p["mission"]], depth=2,
+            detail=dict(code=code, titre=p["title"], mission=p["mission"], documente=p["documented"],
+                        source=dict(doc=p["doc"], page=p["page"]) if p["doc"] else None))
+        children[mid[p["mission"]]].append(f"p{code}")
+
+    slug_of = {o["id"]: o["slug"] for o in orgs.values()}
+    for o in sorted(orgs.values(), key=lambda x: x["slug"]):
+        if o["parent"]:
+            par = slug_of[o["parent"]]
+        elif o["pcode"] is not None:
+            par = f"p{o['pcode']}"
+        else:
+            par = mid[None]
+        pm = progs.get(o["pcode"], {}).get("mission") if o["pcode"] is not None else None
+        o["node_parent"] = par
+        o["territory"] = mid[pm]
+    # profondeur : organisme sous programme = 3, sous catégorie = 4
+    for o in orgs.values():
+        o["depth"] = 4 if o["parent"] else 3
+    for o in sorted(orgs.values(), key=lambda x: x["slug"]):
+        if o["slug"] in nodes:
+            raise ValueError(f"slug en collision : {o['slug']}")
+        children[o["node_parent"]].append(o["slug"])
+
+    # détails des organismes
+    mission_txt = {}
+    for oid, summary, doc, page in conn.execute(
+            "select organisme_id, summary, document_id, page_no from missions_operateurs order by document_id, page_no"):
+        mission_txt.setdefault(oid, dict(texte=summary, doc=doc, page=page))
+    etpt: dict[int, dict] = defaultdict(dict)
+    for oid, metric, period, value, doc, page in conn.execute(
+            """select organisme_id, metric, period, value, document_id, page_no from faits_operateurs
+               where metric like 'etpt%' order by document_id, page_no"""):
+        e = etpt[oid].setdefault(metric.replace("etpt_", ""), dict(doc=doc, page=page))
+        if (e["doc"], e["page"]) == (doc, page):
+            e["lfi25" if period == "LFI 2025" else "plf26"] = int(value)
+
+    remun: dict[int, dict] = defaultdict(lambda: dict(annees={}))
+    for oid, annee, keur, doc, page in conn.execute(
+            """select organisme_id, annee, montant_keur, document_id, page_no from remunerations_operateurs
+               where organisme_id is not null order by annee"""):
+        r = remun[oid]
+        r["doc"] = doc
+        r["annees"][str(annee)] = dict(keur=float(keur), page=page)
+
+    obs: dict[int, list[dict]] = defaultdict(list)
+    for oid, kind, summary, excerpt, doc, page in conn.execute(
+            """select organisme_id, kind, summary, excerpt, document_id, page_no from observations_controle
+               order by organisme_id, document_id, page_no, id"""):
+        obs[oid].append(dict(kind=kind, summary=summary, excerpt=excerpt, doc=doc, page=page))
+
+    tut: dict[int, list[dict]] = defaultdict(list)
+    min_of: dict[int, list[str]] = defaultdict(list)  # organisme -> libellés de ministères (ordre stable, sans doublon)
+    for tid, oid, tutelle, excerpt, doc, page in conn.execute(
+            "select id, organisme_id, tutelle, excerpt, document_id, page_no from tutelles order by organisme_id, id"):
+        mins = [r[0] for r in conn.execute("select ministere from tutelles_ministeres where tutelle_id=%s order by 1", (tid,))]
+        tut[oid].append(dict(tutelle=tutelle, excerpt=excerpt, doc=doc, page=page,
+                             ministeres=["min-" + slugify(m) for m in mins]))
+        for m in mins:
+            if m not in min_of[oid]:
+                min_of[oid].append(m)
+
+    taxes: dict[int, dict] = defaultdict(dict)
+    for oid, annee, montant, doc, page in conn.execute(
+            "select organisme_id, annee, montant, document_id, page_no from taxes_affectees"):
+        taxes[oid][f"ta{annee % 100}"] = _meur(montant)
+        taxes[oid].update(doc=doc, page=page)
+
+    def org_budget(oid: int):
+        # crédits de paiement des programmes + taxes affectées (elles ne passent pas par un programme : pas de double compte)
+        v = [f["cp26"] for f in inflow.get(oid, []) if f["cp26"] is not None]
+        v += [taxes[oid]["ta26"]] if taxes.get(oid, {}).get("ta26") is not None else []
+        return round(sum(v), 3) if v else None
+
+    from . import sites as _sites
+
+    sites_wd = json.loads(_sites.CACHE.read_text(encoding="utf-8")) if _sites.CACHE.exists() else {}
+    # seuls les sites testés et qui répondent sont publiés, à leur adresse finale (après redirection)
+    sites_wd = {k: dict(v, url=v["verif"]["final"]) for k, v in sites_wd.items() if v and v.get("verif", {}).get("ok")}
+    if _sites.MANUEL.exists():  # saisies manuelles : prioritaires sur Wikidata
+        sites_wd.update({k: dict(v, qid="") for k, v in json.loads(_sites.MANUEL.read_text(encoding="utf-8")).items()})
+    for o in orgs.values():
+        d = dict(site=sites_wd.get(o["slug"]), statut=o["statut"], sigle=o["sigle"], programme=o["pcode"],
+                 categorie=orgs[o["parent"]]["name"] if o["parent"] else None,
+                 nb_membres=len(members.get(o["id"], [])), liste_plf=o["kind"] != "hors_liste_plf",
+                 mission=mission_txt.get(o["id"]), personnel=etpt.get(o["id"]),
+                 remuneration=remun.get(o["id"]), controles=obs.get(o["id"]), taxes_affectees=taxes.get(o["id"]), tutelles=tut.get(o["id"]),
+                 financements=[dict(programme=f["programme"], nature=f["nature"], ae26=f["ae26"], cp26=f["cp26"],
+                                    ae25=f["ae25"], cp25=f["cp25"], doc=f["doc"], page=f["page"])
+                               for f in sorted(inflow.get(o["id"], []), key=lambda f: -(f["cp26"] or 0))])
+        add(o["slug"], name=o["name"], kind=o["kind"], territory=o["territory"], parent=o["node_parent"],
+            depth=o["depth"], budget=org_budget(o["id"]), detail=d)
+
+    # ratio financement public / emploi : (CP des programmes + taxes affectées 2026) / ETPT PLF 2026 (sous + hors plafond).
+    # Uniquement quand les deux sont documentés ; la médiane (robuste) et la moyenne sont calculées sur ces organismes.
+    ratios: dict[str, float] = {}
+    for sl, n in nodes.items():
+        if n["kind"] not in ("operateur", "categorie", "hors_liste_plf") or not n.get("budget"):
+            continue
+        pers = n["detail"].get("personnel") or {}
+        sp = (pers.get("sous_plafond") or {}).get("plf26")
+        hp = (pers.get("hors_plafond") or {}).get("plf26")
+        if sp is None:
+            continue
+        etpt = sp + (hp or 0)
+        if etpt > 0:
+            ratios[sl] = n["budget"] * 1000 / etpt  # k€ par ETPT
+    vals = sorted(ratios.values())
+    stats_ratio = None
+    if vals:
+        h = len(vals) // 2
+        med = vals[h] if len(vals) % 2 else (vals[h - 1] + vals[h]) / 2
+        stats_ratio = dict(n=len(vals), mediane=round(med, 1), moyenne=round(sum(vals) / len(vals), 1),
+                           p25=round(vals[len(vals) // 4], 1), p75=round(vals[(3 * len(vals)) // 4], 1),
+                           p90=round(vals[(9 * len(vals)) // 10], 1))
+        for sl, v in ratios.items():
+            pers = nodes[sl]["detail"]["personnel"]
+            etpt = (pers["sous_plafond"]["plf26"]) + ((pers.get("hors_plafond") or {}).get("plf26") or 0)
+            rang = sum(1 for x in vals if x < v) / len(vals)
+            nodes[sl]["detail"]["ratio"] = dict(keur_par_etpt=round(v, 1), etpt=etpt, budget=nodes[sl]["budget"],
+                                                 percentile=round(100 * rang), x_mediane=round(v / med, 1))
+
+    # budgets : programme = crédits de paiement 2026 du programme (récapitulation du PAP) ; mission et racine = somme
+    # des programmes chiffrés. Un programme non chiffré reste sans montant (jamais estimé) et est compté à part.
+    for code, p in progs.items():
+        n = nodes[f"p{code}"]
+        verse = round(sum((f["cp26"] or 0) for f in outflow.get(code, [])), 3) or None
+        n["budget"] = credits[code]["cp26"] if code in credits else None
+        n["detail"]["credits"] = credits.get(code)
+        n["detail"]["verse_operateurs"] = verse
+        n["detail"]["ventilation"] = ventil.get(code)
+        n["detail"]["interventions"] = interv.get(code)
+        n["detail"]["beneficiaires"] = [
+            dict(organisme=slug_of[f["organisme"]], nature=f["nature"], cp26=f["cp26"], page=f["page"], doc=f["doc"])
+            for f in sorted(outflow.get(code, []), key=lambda f: -(f["cp26"] or 0))]
+    for m in mission_names + [None]:
+        if mid[m] in nodes:
+            ps = [c for c, p in progs.items() if p["mission"] == m]
+            nodes[mid[m]]["budget"] = round(sum(nodes[f"p{c}"].get("budget") or 0 for c in ps), 3) or None
+            nodes[mid[m]]["detail"]["couverture"] = dict(programmes=len(ps), chiffres=sum(1 for c in ps if c in credits),
+                                                         ventiles=sum(1 for c in ps if c in ventil))
+            agg_m: dict[int, float] = defaultdict(float)
+            for c in ps:
+                for v in ventil.get(c, []):
+                    agg_m[v["titre"]] += v["cp26"] or 0
+            nodes[mid[m]]["detail"]["ventilation_agregee"] = [dict(titre=t, cp26=round(x, 3)) for t, x in sorted(agg_m.items())] or None
+            agg_i: dict[tuple, float] = defaultdict(float)
+            for c in ps:
+                for v in interv.get(c, []):
+                    agg_i[(v["categorie"], v["libelle"])] += v["cp26"] or 0
+            nodes[mid[m]]["detail"]["interventions_agregees"] = [
+                dict(categorie=k[0], libelle=k[1], cp26=round(x, 3)) for k, x in sorted(agg_i.items())] or None
+    nodes[ROOT_ID]["budget"] = round(sum(n.get("budget") or 0 for n in nodes.values() if n["kind"] == "mission"), 3)
+    nodes[ROOT_ID]["detail"]["couverture"] = dict(programmes=len(progs), chiffres=len(credits), ventiles=len(ventil))
+    agg_r: dict[int, float] = defaultdict(float)
+    for lst in ventil.values():
+        for v in lst:
+            agg_r[v["titre"]] += v["cp26"] or 0
+    nodes[ROOT_ID]["detail"]["ventilation_agregee"] = [dict(titre=t, cp26=round(x, 3)) for t, x in sorted(agg_r.items())]
+    agg_ri: dict[tuple, float] = defaultdict(float)
+    for lst in interv.values():
+        for v in lst:
+            agg_ri[(v["categorie"], v["libelle"])] += v["cp26"] or 0
+    nodes[ROOT_ID]["detail"]["interventions_agregees"] = [
+        dict(categorie=k[0], libelle=k[1], cp26=round(x, 3)) for k, x in sorted(agg_ri.items())]
+
+    # grands ensembles hors budget de l'État (Sécurité sociale, collectivités) : nœuds rattachés à la racine, jamais ajoutés à son total
+    ens: dict[str, list[dict]] = defaultdict(list)
+    for e, sec, lib, v, an, doc, pg, ex in conn.execute(
+            "select ensemble, section, libelle, valeur_meur, annee, document_id, page_no, extrait from ensemble_lignes order by 1,2,3"):
+        ens[e].append(dict(section=sec, libelle=lib, meur=float(v), annee=an, doc=doc, page=pg, extrait=ex))
+    ens_docs = {x["doc"] for l in ens.values() for x in l}
+    for x in ens_docs:
+        if x not in docs:
+            r = conn.execute("select title, url from documents where id=%s", (x,)).fetchone()
+            docs[x] = dict(title=r[0], url=r[1])
+    ens_terr: list[dict] = []
+    if ens.get("secu"):
+        rb = next(x for x in ens["secu"] if x["section"] == "charges" and x["libelle"] == "Régimes de base")
+        br = [dict(nom=b, **{k: next(x for x in ens["secu"] if x["section"] == k and x["libelle"] == b)["meur"]
+                             for k in ("charges", "prestations", "produits", "resultat")})
+              for b in ("Maladie", "Vieillesse", "Famille", "AT-MP", "Autonomie")]
+        recu = next(x for x in ens["secu"] if x["section"] == "recu_etat")
+        ond = [x for x in ens["secu"] if x["section"] == "ondam"]
+        eco = [x for x in ens["secu"] if x["section"].startswith("ondam_economies")]
+        ret = [dict(libelle=x["libelle"], meur=x["meur"], annee=x["annee"], doc=x["doc"], page=x["page"], extrait=x["extrait"])
+               for x in ens["secu"] if x["section"] == "retraites_cor"]
+        aa = [dict(libelle=x["libelle"], meur=x["meur"], annee=x["annee"], doc=x["doc"], page=x["page"], extrait=x["extrait"])
+              for x in ens["secu"] if x["section"] == "agirc_arrco"]
+        add("secu", name="Sécurité sociale (régimes de base)", kind="ensemble", territory="ens-secu", parent=ROOT_ID, depth=1,
+            budget=rb["meur"], detail=dict(ensemble=dict(
+                branches=br, total=dict(charges=rb["meur"], resultat=next(x["meur"] for x in ens["secu"] if x["section"] == "resultat" and x["libelle"] == "Régimes de base"),
+                                        doc=rb["doc"], page=rb["page"], extrait=rb["extrait"]),
+                recu_etat=dict(meur=recu["meur"], doc=recu["doc"], page=recu["page"], extrait=recu["extrait"]),
+                ondam=[dict(libelle=x["libelle"], meur=x["meur"], doc=x["doc"], page=x["page"], extrait=x["extrait"]) for x in ond] or None,
+                retraites_cor=ret or None, agirc_arrco=aa or None,
+                ondam_economies=[dict(section=x["section"], libelle=x["libelle"], meur=x["meur"], doc=x["doc"], page=x["page"], extrait=x["extrait"]) for x in eco] or None)))
+        children[ROOT_ID].append("secu")
+        ens_terr.append(dict(id="ens-secu", name="Sécurité sociale", color="#5fd0c0"))
+    if ens.get("collectivites"):
+        tr = [x for x in ens["collectivites"] if x["section"].startswith("transferts_")]
+        apul = next(x for x in ens["collectivites"] if x["section"] == "depenses_apul")
+        niv = []
+        for code, nom in (("communes", "Communes"), ("gfp", "Groupements de communes à fiscalité propre"),
+                          ("departements", "Départements"), ("regions", "Régions et collectivités territoriales uniques")):
+            ls = {x["libelle"]: x for x in ens["collectivites"] if x["section"] == f"niveau_{code}"}
+            if ls:
+                niv.append(dict(code=code, nom=nom, annee=ls["total"]["annee"], doc=ls["total"]["doc"], page=ls["total"]["page"],
+                                extrait=ls["total"]["extrait"], **{k: v["meur"] for k, v in ls.items()}))
+        fon = []
+        for code, nom in (("communes", "Communes de 3 500 habitants ou plus"), ("gfp", "Groupements à fiscalité propre dans le champ"),
+                          ("departements", "Départements"), ("regions", "Régions et collectivités territoriales uniques")):
+            ls = [x for x in ens["collectivites"] if x["section"] == f"fonction_{code}"]
+            if ls:
+                fon.append(dict(code=code, nom=nom, annee=ls[0]["annee"], doc=ls[0]["doc"], page=ls[0]["page"],
+                                groupes=[dict(groupe=x["libelle"], meur=x["meur"], extrait=x["extrait"]) for x in ls]))
+        sol = [dict(libelle=x["libelle"], meur=x["meur"], doc=x["doc"], page=x["page"], extrait=x["extrait"])
+               for x in ens["collectivites"] if x["section"] == "solde_cn"]
+        add("collectivites", name="Collectivités territoriales", kind="ensemble", territory="ens-collectivites", parent=ROOT_ID, depth=1,
+            budget=round(sum(x["meur"] for x in tr), 3), detail=dict(ensemble=dict(
+                transferts=[dict(groupe=x["section"].split("_", 1)[1], libelle=x["libelle"], meur=x["meur"], doc=x["doc"], page=x["page"], extrait=x["extrait"]) for x in tr],
+                depenses_apul=dict(meur=apul["meur"], annee=apul["annee"], doc=apul["doc"], page=apul["page"], extrait=apul["extrait"]),
+                niveaux=niv or None, fonctions=fon or None, soldes_cn=sol or None)))
+        children[ROOT_ID].append("collectivites")
+        ens_terr.append(dict(id="ens-collectivites", name="Collectivités territoriales", color="#e58ab5"))
+
+    # coordonnées stables
+    sizes = {i: node_size(n.get("budget"), n["kind"]) for i, n in nodes.items()}
+    xy = layout(children, sizes, ROOT_ID)
+    for i, n in nodes.items():
+        n["x"], n["y"] = round(xy[i][0], 2), round(xy[i][1], 2)
+        n["size"] = round(sizes[i], 2)
+
+    # ministères : liste annexe (hors graphe, hors hiérarchie budgétaire) : pour un ministère, les organismes dont la tutelle
+    # le cite. Sert de point d'entrée / de retour pendant l'exploration.
+    mins: dict[str, list[tuple[str, dict]]] = defaultdict(list)
+    for o in orgs.values():
+        for m in min_of.get(o["id"], []):
+            mins[m].append((o["slug"], next(t for t in tut[o["id"]] if "min-" + slugify(m) in t["ministeres"])))
+    ministeres = [dict(id="min-" + slugify(m), name=m,
+                       organismes=[dict(organisme=sl, tutelle=t["tutelle"], doc=t["doc"], page=t["page"])
+                                   for sl, t in sorted(mins[m])]) for m in sorted(mins)]
+
+    # arêtes
+    edges = [dict(s=n["parent"], t=i, kind="hier") for i, n in nodes.items() if n["parent"]]
+
+    agg: dict[tuple[str, str], dict] = {}
+    for pc, oid, nature, a26, c26, *_ in flows:
+        e = agg.setdefault((f"p{pc}", slug_of[oid]), dict(s=f"p{pc}", t=slug_of[oid], kind="flux", amount=0.0, natures=[]))
+        e["amount"] = round(e["amount"] + (float(c26) / 1e6 if c26 is not None else 0.0), 3)
+        e["natures"].append(nature)
+    edges += list(agg.values())
+    if "secu" in nodes:  # flux État -> Sécurité sociale : « Reçus de l'État » (régimes de base), tableau 5
+        edges.append(dict(s=ROOT_ID, t="secu", kind="flux", amount=nodes["secu"]["detail"]["ensemble"]["recu_etat"]["meur"], natures=["Reçus de l'État"]))
+    if "collectivites" in nodes:
+        edges.append(dict(s=ROOT_ID, t="collectivites", kind="flux", amount=nodes["collectivites"]["budget"], natures=["Transferts financiers élargis de l'État"]))
+
+    used_docs = {n["detail"].get("source", {}).get("doc") for n in nodes.values() if n["detail"].get("source")}
+    for n in nodes.values():
+        d = n["detail"]
+        for f in d.get("financements", []) + d.get("beneficiaires", []):
+            used_docs.add(f.get("doc"))
+        for t in d.get("tutelles") or []:
+            used_docs.add(t.get("doc"))
+        if d.get("taxes_affectees"):
+            used_docs.add(d["taxes_affectees"].get("doc"))
+        if d.get("credits"):
+            used_docs.add(d["credits"].get("doc"))
+        for v in d.get("ventilation") or []:
+            used_docs.add(v.get("doc"))
+        for x in ((d.get("ensemble") or {}).get("retraites_cor") or []) + ((d.get("ensemble") or {}).get("agirc_arrco") or []) + ((d.get("ensemble") or {}).get("niveaux") or []) + ((d.get("ensemble") or {}).get("fonctions") or []) + ((d.get("ensemble") or {}).get("soldes_cn") or []):
+            used_docs.add(x.get("doc"))
+        for x in (d.get("ensemble") or {}).get("transferts", []) + ((d.get("ensemble") or {}).get("ondam") or []) + [d.get("ensemble", {}).get("depenses_apul"), d.get("ensemble", {}).get("recu_etat"), d.get("ensemble", {}).get("total")]:
+            if x:
+                used_docs.add(x.get("doc"))
+        for k in ("mission",):
+            if isinstance(d.get(k), dict):
+                used_docs.add(d[k].get("doc"))
+        for v in (d.get("personnel") or {}).values():
+            used_docs.add(v.get("doc"))
+        if d.get("remuneration"):
+            used_docs.add(d["remuneration"].get("doc"))
+        for c in d.get("controles") or []:
+            used_docs.add(c.get("doc"))
+    used_docs.discard(None)
+
+    data = dict(
+        root=ROOT_ID,
+        territories=[dict(id=mid[m], name=m or "Hors mission", color=colors[m or "Hors mission"])
+                     for m in mission_names + [None] if mid[m] in nodes] + ens_terr,
+        ministeres=ministeres,
+        stats_ratio=stats_ratio,
+        documents={str(d): docs[d] for d in sorted(used_docs)},
+        nodes=list(nodes.values()),
+        edges=edges,
+    )
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return dict(nodes=len(nodes), edges=len(edges), missions=len(mission_names),
+                bytes=out_path.stat().st_size, flux=len(agg))

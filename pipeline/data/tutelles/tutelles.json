@@ -1,0 +1,584 @@
+{
+ "tutelles": [
+  {
+   "organisme": "ademe",
+   "doc": 16,
+   "page": 287,
+   "excerpt": "L’Agence de l’environnement et de la maîtrise de l’énergie (ADEME) a été créée par la loi n° 90-1130 du 19 décembre 1990 sous forme d’établissement public à caractère industriel et commercial, placé sous la tutelle conjointe du ministère de la transition écologique et du ministère de l’enseignement supérieur, de la recherche et de l’innovation.",
+   "tutelles": [
+    "ministère de la transition écologique",
+    "ministère de l’enseignement supérieur, de la recherche et de l’innovation"
+   ]
+  },
+  {
+   "organisme": "aefe",
+   "doc": 6,
+   "page": 111,
+   "excerpt": "Créée par la loi n° 90-588 du 6 juillet 1990, l’Agence pour l’enseignement français à l’étranger (AEFE) est un établissement public national à caractère administratif, placé, sous la tutelle du ministère de l’Europe et des Affaires étrangères (MEAE).",
+   "tutelles": [
+    "ministère de l’Europe et des Affaires étrangères"
+   ]
+  },
+  {
+   "organisme": "afitf",
+   "doc": 16,
+   "page": 85,
+   "excerpt": "Placée sous la tutelle du ministre chargé des transports, elle a pour mission de concourir, dans le respect des objectifs du développement durable et selon les orientations du gouvernement, au financement :",
+   "tutelles": [
+    "ministre chargé des transports"
+   ]
+  },
+  {
+   "organisme": "afpa",
+   "doc": 36,
+   "page": 122,
+   "excerpt": "La création de cet établissement public, placé sous la tutelle conjointe des ministres chargés de l’emploi, de la formation professionnelle et du budget, tient à la nécessité pour l’État de pouvoir mieux appuyer ses politiques en faveur de l’emploi grâce à une meilleure coordination en tre les acteurs du service public de l’emploi, et doit également permettre d’engager la structure dans un redr essement financier durable sur les bases d’un modèle économique pérenne.",
+   "tutelles": [
+    "ministres chargés de l’emploi, de la formation professionnelle et du budget"
+   ]
+  },
+  {
+   "organisme": "agrasc",
+   "doc": 23,
+   "page": 256,
+   "excerpt": "Établissement public ad ministratif (EPA), l’AGRASC est placée sous la double tutelle du ministère de la Justice et du ministère chargé des comptes publics.",
+   "tutelles": [
+    "ministère de la Justice",
+    "ministère chargé des comptes publics"
+   ]
+  },
+  {
+   "organisme": "ancols",
+   "doc": 185,
+   "page": 81,
+   "excerpt": "Créée par la loi « Alur »167 et mise en place au 1er janvier 2015, l’ANCOLS est un établissement public administratif, opérateur de l’État rattaché au programme 135, placé sous la double tutelle des ministres chargés du logement et de l’économie.",
+   "tutelles": [
+    "ministres chargés du logement et de l’économie"
+   ]
+  },
+  {
+   "organisme": "andra",
+   "doc": 16,
+   "page": 342,
+   "excerpt": "L’ANDRA est placée sous la tutelle des ministères chargés de l’énergie, de l’environnement et de la recherche.",
+   "tutelles": [
+    "ministères chargés de l’énergie, de l’environnement et de la recherche"
+   ]
+  },
+  {
+   "organisme": "ansc",
+   "doc": 32,
+   "page": 204,
+   "excerpt": "L’agence du numérique de la sécurité civile, sous tutelle du ministère de l’intérieur et agissant en qualité de prestataire des services de l’État, a pour mission la transformation numérique des outils de traitement des communications d’urgence et de gestion des opérations des services d’incendie et de secours (SIS) et ceux de la sécurité civile",
+   "tutelles": [
+    "ministère de l’intérieur"
+   ]
+  },
+  {
+   "organisme": "antai",
+   "doc": 39,
+   "page": 51,
+   "excerpt": "L’Agence nationale de traitement automatisé des infractions (ANTAI), créée par décret n° 2011-348 du 29 mars 2011, est un établissement public administratif de l’État, placé sous la tutelle du ministre de l’intérieur.",
+   "tutelles": [
+    "ministre de l’intérieur"
+   ]
+  },
+  {
+   "organisme": "asp",
+   "doc": 8,
+   "page": 73,
+   "excerpt": "Établissement public national à caractère administratif placé sous la tutelle des ministres chargés de l’agriculture et de l’emploi, l’agence de services et de paiement (ASP)",
+   "tutelles": [
+    "ministres chargés de l’agriculture et de l’emploi"
+   ]
+  },
+  {
+   "organisme": "brgm",
+   "doc": 27,
+   "page": 227,
+   "excerpt": "Fondé en 1959, le BRGM est un établissement public à caractère industriel et commercial, statutairement placé sous la tutelle du ministre chargé de la recherche, du ministre chargé des mines, et du ministre chargé de l’environnement",
+   "tutelles": [
+    "ministre chargé de la recherche",
+    "ministre chargé des mines",
+    "ministre chargé de l’environnement"
+   ]
+  },
+  {
+   "organisme": "capa",
+   "doc": 14,
+   "page": 68,
+   "excerpt": "La Cité de l’architecture et du patr imoine (CAPA) a été créée par le décret n° 2004-683 du 9 juillet 2004 sous la forme d’un établissement public à caractère industriel et commercial placé sous la tutelle du ministre chargé de la culture.",
+   "tutelles": [
+    "ministre chargé de la culture"
+   ]
+  },
+  {
+   "organisme": "cea",
+   "doc": 27,
+   "page": 231,
+   "excerpt": "Créé par l’ordonnance constitutive du 18 octobre 1945, le Commissariat à l’énergie atomique et aux énergies alternatives (CEA) est un établissement de recherche à caractère scientifique te chnique et industriel (EPIC). Il est placé sous la tutelle des ministères chargés de la recherche, de l’énergie, de la défense et, depuis la révision de ses statuts dans le cadre du décret n° 2016-311 du 17 mars 2016 relatif à l’organisation et au fonctionnement du Commissariat à l’énergie atomique et aux énergies alternatives, de l’industrie.",
+   "tutelles": [
+    "ministères chargés de la recherche, de l’énergie, de la défense",
+    "de l’industrie"
+   ]
+  },
+  {
+   "organisme": "cereq",
+   "doc": 19,
+   "page": 308,
+   "excerpt": "Le CEREQ est placé sous la double tutelle du ministre chargé de l’éducation (action 07 « Établissements d’appui de la politique éducative », programme 214 « Soutien de la politique de l’éducation nationale ») et du ministre chargé de l’emploi (action 12 « Études, statistiques, évaluation et recherche », programme 155 « Conception, gestion et évaluation des politiques de l’emploi et du travail » de la mission « Travail et emploi »).",
+   "tutelles": [
+    "ministre chargé de l’éducation",
+    "ministre chargé de l’emploi"
+   ]
+  },
+  {
+   "organisme": "cirad",
+   "doc": 27,
+   "page": 235,
+   "excerpt": "Le CIRAD (Centre de coopération inte rnationale en recherche agronomiqu e pour le développement) est un établissement public à caractère industriel et commercial (EPIC), issu de la fusion d’ instituts techniques et de recherche agronomique tropicale sous la double tutelle du ministre chargé de la recherche et du ministre chargé du développement.",
+   "tutelles": [
+    "ministre chargé de la recherche",
+    "ministre chargé du développement"
+   ]
+  },
+  {
+   "organisme": "cnac",
+   "doc": 371,
+   "page": 7,
+   "excerpt": "Le CNAC est la seule école nationale supérieure d’art sous tutelle du ministère de la culture à être sous statut associatif.",
+   "tutelles": [
+    "ministère de la culture"
+   ]
+  },
+  {
+   "organisme": "cnap",
+   "doc": 372,
+   "page": 7,
+   "excerpt": "Établissement public national à caractère administratif sous tutelle du ministère de la culture, le CNAP, créé par le décret du 15 octobre 1982, est un petit opérateur du ministère de la culture au service de la création artistique contemporaine.",
+   "tutelles": [
+    "ministère de la culture"
+   ]
+  },
+  {
+   "organisme": "cnaps",
+   "doc": 7,
+   "page": 138,
+   "excerpt": "Le Conseil national des activités privées de sécurité (CNAPS), établissement public administratif placé sous la tutelle du ministère de l’Intérieur, est chargé de la régulation de l’ensemble des activités privées de sécurité dont l’exercice est régi par le livre VI du code de la sécurité intérieure (surveillance et gardiennage, transport de fonds, protection de l’intégrité physique des personnes, sûreté aéroportuaire, recherches privées, protection des navires).",
+   "tutelles": [
+    "ministère de l’Intérieur"
+   ]
+  },
+  {
+   "organisme": "cnc",
+   "doc": 24,
+   "page": 78,
+   "excerpt": "La gouvernance du CNC répond directement au dualisme de son statut, décidé par le législateur : en effet, le CNC est à la fois l’administration centrale de l’État en charge de la politique du cinéma, et un établissement public placé sous la tutelle des ministres chargés de la culture et du budget.",
+   "tutelles": [
+    "ministres chargés de la culture et du budget"
+   ]
+  },
+  {
+   "organisme": "cned",
+   "doc": 19,
+   "page": 310,
+   "excerpt": "L’établissement est placé sous la double tutelle des ministres chargés de l’éducation (action 7 « Établissements d’appui de la politique éducative » du programme 214 « Soutien de la politique de l’éducation nationale ») et de l’enseignement supérieur.",
+   "tutelles": [
+    "ministres chargés de l’éducation",
+    "de l’enseignement supérieur"
+   ]
+  },
+  {
+   "organisme": "cnes",
+   "doc": 27,
+   "page": 266,
+   "excerpt": "Le contrat d’objectifs et de performance arrivant à échéance, la préparation de son renouvellement est prévue pour la fin de l’année en co ordination avec les trois ministères de tutelle (Industrie, Enseignement supérieur et recherche, Armées) pour défini r les grandes orientations stratégiques de l’action du CNES.",
+   "tutelles": [
+    "Industrie",
+    "Enseignement supérieur et recherche",
+    "Armées"
+   ]
+  },
+  {
+   "organisme": "cnl",
+   "doc": 24,
+   "page": 79,
+   "excerpt": "Le CNL est un établissement public à caractère administratif, placé sous la tutelle du ministère de la Culture et régi par le décret du 19 mars 1993.",
+   "tutelles": [
+    "ministère de la Culture"
+   ]
+  },
+  {
+   "organisme": "cnpf",
+   "doc": 8,
+   "page": 76,
+   "excerpt": "Le CNPF est un établissement public de l’État à caractère administratif, placé sous la tutelle du ministre chargé des forêts.",
+   "tutelles": [
+    "ministre chargé des forêts"
+   ]
+  },
+  {
+   "organisme": "cnrs",
+   "doc": 27,
+   "page": 238,
+   "excerpt": "Fondé en 1939, le Centre national de la recherche scientifique (CNRS) est un établissement public scientifique et technologique placé sous la tutelle du ministre chargé de la recherche et régi par les articles R. 322-1 à R. 322-33 du code de la recherche.",
+   "tutelles": [
+    "ministre chargé de la recherche"
+   ]
+  },
+  {
+   "organisme": "enac",
+   "doc": 37,
+   "page": 43,
+   "excerpt": "Depuis le 1er mai 2018, l’ENAC est un Établissement Public à Caractère Scientifique, Culturel et Professionnel (EPSCP) – Grand Établissement - sous tutelle du ministère de l’Aménagement du Territoire et de la Décentralisation.",
+   "tutelles": [
+    "ministère de l’Aménagement du Territoire et de la Décentralisation"
+   ]
+  },
+  {
+   "organisme": "enm",
+   "doc": 23,
+   "page": 71,
+   "excerpt": "L’École nationale de la magistrature (ENM ) est un établissement public administ ratif de l’État, placé sous la tutelle du ministère de la Justice.",
+   "tutelles": [
+    "ministère de la Justice"
+   ]
+  },
+  {
+   "organisme": "ensci",
+   "doc": 27,
+   "page": 333,
+   "excerpt": "Placée sous la double tutelle des ministères chargés de la culture et de l’industrie, l’ENSCI - Les Ateliers est classée première école française en design par le Figaro étudiant (classement 2025).",
+   "tutelles": [
+    "ministères chargés de la culture et de l’industrie"
+   ]
+  },
+  {
+   "organisme": "ensm",
+   "doc": 16,
+   "page": 137,
+   "excerpt": "L’ENSM est placée sous la tutelle du Ministère chargé de la Mer auprès de la direction générale des affaires maritimes de la pêche et de l’aquaculture (DGAMPA) et a pour mission principale de dispenser des formations supérieures scientifiques, techniques et générales, d’officiers de la marine marchande et d’ingénieurs, dans les domaines des activités du secteur de l’économie maritime et portuaire, de la navigation maritime et fluviale, des transports, de l’industrie, des pêches maritimes et des cultures marines, de l’environnement et du développement durable.",
+   "tutelles": [
+    "Ministère chargé de la Mer"
+   ]
+  },
+  {
+   "organisme": "ensta",
+   "doc": 52,
+   "page": 66,
+   "excerpt": "L’ENSTA est un établissement public à caractère scientifique, culturel et professionnel, placé sous la tutelle du ministre des Armées, constitué sous la forme d’un grand établissement au sens de l’article L. 717-1 du code de l’éducation.",
+   "tutelles": [
+    "ministre des Armées"
+   ]
+  },
+  {
+   "organisme": "epaurif",
+   "doc": 27,
+   "page": 111,
+   "excerpt": "L’EPAURIF (Établissement Public d’Aménagement Univer sitaire de la Région Île-de-France) est un établissement public à caractère administratif, instauré par décret le 26 août 2010, et placé sous la tutelle du ministère en charge de l’enseignement supérieur.",
+   "tutelles": [
+    "ministère en charge de l’enseignement supérieur"
+   ]
+  },
+  {
+   "organisme": "epide",
+   "doc": 11,
+   "page": 202,
+   "excerpt": "Créé par l’ordonnance n° 2005-883 du 2 août 2005, l’Étab lissement pour l’insertion da ns l’emploi (EPIDE) est un établissement public administratif placé sous la tutelle des ministères chargés de l’emploi, des armées et de la ville.",
+   "tutelles": [
+    "ministères chargés de l’emploi, des armées et de la ville"
+   ]
+  },
+  {
+   "organisme": "epide",
+   "doc": 36,
+   "page": 76,
+   "excerpt": "L’opérateur est placé sous la triple tutelle du ministre char gé des armées, du ministre char gé de la ville et de celui chargé de l’emploi.",
+   "tutelles": [
+    "ministre char gé des armées",
+    "ministre char gé de la ville",
+    "celui chargé de l’emploi"
+   ]
+  },
+  {
+   "organisme": "epv",
+   "doc": 14,
+   "page": 84,
+   "excerpt": "Créé par le décret n° 2010-1367 du 11 novembre 2010, l’Ét ablissement public du château, du musée et du domaine national de Versailles (EPV), établissement public national à caractère administratif placé sous la tutelle du ministère de la culture,",
+   "tutelles": [
+    "ministère de la culture"
+   ]
+  },
+  {
+   "organisme": "etablissement-public-du-chateau-de-fontainebleau",
+   "doc": 14,
+   "page": 87,
+   "excerpt": "Placé sous la tutelle du ministre chargé de la Culture, l’Établissement public du Ch âteau de Fontainebleau (EPCF),",
+   "tutelles": [
+    "ministre chargé de la Culture"
+   ]
+  },
+  {
+   "organisme": "franceagrimer",
+   "doc": 8,
+   "page": 66,
+   "excerpt": "FranceAgriMer (FAM), établissement public administratif sous la tutelle du MASA,",
+   "tutelles": [
+    "MASA"
+   ]
+  },
+  {
+   "organisme": "franceagrimer",
+   "doc": 8,
+   "page": 78,
+   "excerpt": "Issu de la fusion en 2009 des principaux offices d’intervention agricoles ou maritimes, l’établissement national des produits de l’agriculture et de la mer (FranceAgriMer) est un établissement public national à caractère administratif, placé sous la tutelle du ministère chargé de l’agriculture,",
+   "tutelles": [
+    "ministère chargé de l’agriculture"
+   ]
+  },
+  {
+   "organisme": "ifce",
+   "doc": 8,
+   "page": 66,
+   "excerpt": "L’IFCE, établissement public administratif placé sous les tutelles des ministres chargés de l’agriculture et des sports,",
+   "tutelles": [
+    "ministres chargés de l’agriculture et des sports"
+   ]
+  },
+  {
+   "organisme": "ifremer",
+   "doc": 27,
+   "page": 244,
+   "excerpt": "l’Institut français de recherche pour l’exploitation de la mer (IFREMER) est un établissement public à caractèr e industriel et commercial placé sous la tutelle des ministères chargés de la recherche, de l’environnement et des pêches maritimes et des cultures marines.",
+   "tutelles": [
+    "ministères chargés de la recherche, de l’environnement et des pêches maritimes et des cultures marines"
+   ]
+  },
+  {
+   "organisme": "ign",
+   "doc": 16,
+   "page": 226,
+   "excerpt": "L’Institut national d’information géographique et forestière (IGN) est un établissement public à caractère administratif, placé sous la tutelle du ministère de la Transition écologique, de la biodiversité, de la forêt, de la mer et de la pêche (MTEBFMP).",
+   "tutelles": [
+    "ministère de la Transition écologique, de la biodiversité, de la forêt, de la mer et de la pêche"
+   ]
+  },
+  {
+   "organisme": "ihedn",
+   "doc": 15,
+   "page": 95,
+   "excerpt": "Établissement public administratif de dimension interministérielle placé sous la tutelle du Premier ministre, l’Institut des hautes études de défense nationale (IHEDN)",
+   "tutelles": [
+    "Premier ministre"
+   ]
+  },
+  {
+   "organisme": "inao",
+   "doc": 8,
+   "page": 86,
+   "excerpt": "L’institut national de l’origine et de la qualité (INAO) est un établissement public placé sous la tutelle du ministre chargé de l’agriculture.",
+   "tutelles": [
+    "ministre chargé de l’agriculture"
+   ]
+  },
+  {
+   "organisme": "inca",
+   "doc": 31,
+   "page": 43,
+   "excerpt": "L’INCa en coordonne sa mise en œuvre, sous la tutelle conjointe des ministères chargés de la santé et de la recherche.",
+   "tutelles": [
+    "ministères chargés de la santé et de la recherche"
+   ]
+  },
+  {
+   "organisme": "ined",
+   "doc": 27,
+   "page": 246,
+   "excerpt": "Fondé en 1945, l’Institut national d’études démographiques (INED) est un établissement public à caractère scientifique et technologique (EPST) régi par les articles R.327-1 et suivants du Code de la Recherche, placé sous la tutelle des ministères chargés de la re cherche et des affaires sociales.",
+   "tutelles": [
+    "ministères chargés de la re cherche et des affaires sociales"
+   ]
+  },
+  {
+   "organisme": "ineris",
+   "doc": 16,
+   "page": 276,
+   "excerpt": "Créé par le décret n° 90-1089 du 7 décembre 1990, l’Institut national de l’environnement industriel et des risques (INERIS) est un établissement public à caractère industriel et commercial placé sous la tutelle du ministre chargé de l’environnement.",
+   "tutelles": [
+    "ministre chargé de l’environnement"
+   ]
+  },
+  {
+   "organisme": "inria",
+   "doc": 27,
+   "page": 253,
+   "excerpt": "Régi par le code de la recherche (article R326-1 à -18), l’Institut national de reche rche en informatique et en automatique (INRIA), est un établissement public à caractère scientifique et technologique placé sous la tutelle des ministres chargés de la recherche et de l’industrie.",
+   "tutelles": [
+    "ministres chargés de la recherche et de l’industrie"
+   ]
+  },
+  {
+   "organisme": "mns",
+   "doc": 34,
+   "page": 72,
+   "excerpt": "Le MNS dispose d’un conseil d’administration qui se réunit en moyenne trois fois par an avec la présence des ministères de tutelles (ministère de la culture et chargé des sports).",
+   "tutelles": [
+    "ministère de la culture et chargé des sports"
+   ]
+  },
+  {
+   "organisme": "inserm",
+   "doc": 27,
+   "page": 255,
+   "excerpt": "Créé en 1964, l’INSERM est un établisseme nt public à caractère scientifique et technologique (EPST) placé sous la double tutelle des ministères chargés de la recherche et de la santé, et régi par les ar ticles R 324-1 à R 324-23 du code de la recherche.",
+   "tutelles": [
+    "ministères chargés de la recherche et de la santé"
+   ]
+  },
+  {
+   "organisme": "intefp",
+   "doc": 36,
+   "page": 240,
+   "excerpt": "L’INTEFP, créé en 1975, est un établissement public de l’État à caractère administratif placé sous la tutelle de la ministre du travail, de la santé, des solidarités et des familles.",
+   "tutelles": [
+    "ministre du travail, de la santé, des solidarités et des familles"
+   ]
+  },
+  {
+   "organisme": "ird",
+   "doc": 27,
+   "page": 262,
+   "excerpt": "L’Institut de recherche pour le dével oppement (IRD) est un établissement public à caractère scientifique et technologique (EPST) régi par les articl es R325-1 à 3 du Code la recherche. Il est placé sous la double tutelle des ministères de l’Enseignement supérieur et de la Recherche et de l’Europe et des Affaires étrangères.",
+   "tutelles": [
+    "ministères de l’Enseignement supérieur et de la Recherche et de l’Europe et des Affaires étrangères"
+   ]
+  },
+  {
+   "organisme": "isae",
+   "doc": 52,
+   "page": 72,
+   "excerpt": "L’ISAE-SUPAERO est un établissement public à caractère scientifique, culturel et professionnel, placé sous la tutelle du ministre des Armées,",
+   "tutelles": [
+    "ministre des Armées"
+   ]
+  },
+  {
+   "organisme": "inp",
+   "doc": 14,
+   "page": 241,
+   "excerpt": "Établissement d’enseignement supérieur sous tutelle du ministre de la Culture,",
+   "tutelles": [
+    "ministre de la Culture"
+   ]
+  },
+  {
+   "organisme": "inpi",
+   "doc": 196,
+   "page": 52,
+   "excerpt": "L’INPI est un établissement public dont la mission principale est d’instruire, délivrer, gérer et centraliser les droits de propriété industrielle relatifs aux brevets, marques, dessins et modèles s’exerçant sur le territoire français, sous la tutelle du ministère en charge de l’économie (DGE).",
+   "tutelles": [
+    "ministère en charge de l’économie"
+   ]
+  },
+  {
+   "organisme": "musee-de-l-air-et-de-l-espace",
+   "doc": 52,
+   "page": 283,
+   "excerpt": "Le musée de l’air et de l’espace est un établissement public à caractère administratif (EPA) placé sous la tutelle du ministère des armées",
+   "tutelles": [
+    "ministère des armées"
+   ]
+  },
+  {
+   "organisme": "musee-de-l-armee",
+   "doc": 52,
+   "page": 285,
+   "excerpt": "Issu de la fusion du musée de l’artillerie et du musée historique de l’armée en 1905, le musée de l’armée est un établissement public à caractère administratif placé sous la tutelle du ministère des armées",
+   "tutelles": [
+    "ministère des armées"
+   ]
+  },
+  {
+   "organisme": "musee-national-de-la-marine",
+   "doc": 52,
+   "page": 286,
+   "excerpt": "Le musée national de la marine est un établissement public à caractère administratif placé sous la tutelle du ministère des armées",
+   "tutelles": [
+    "ministère des armées"
+   ]
+  },
+  {
+   "organisme": "musee-du-louvre",
+   "doc": 374,
+   "page": 17,
+   "excerpt": "Érigé en établissement public administratif par le décret n°92-1338 du 22 décembre 1992, le musée du Louvre occupe une place à part parmi les opérateurs sous tutelle du ministère de la culture,",
+   "tutelles": [
+    "ministère de la culture"
+   ]
+  },
+  {
+   "organisme": "musee-du-louvre",
+   "doc": 374,
+   "page": 135,
+   "excerpt": "Le musée du Louvre a créé en 2009 un comité des investissements présidé par une personnalité qualifiée extérieure au musée et composé de représentants des ministères de tutelle (culture et comptes publics),",
+   "tutelles": [
+    "culture et comptes publics"
+   ]
+  },
+  {
+   "organisme": "odeadom",
+   "doc": 8,
+   "page": 66,
+   "excerpt": "L’ODEADOM, établissement public administratif, sous les tutelles des ministères chargés de l’agriculture et de l’alimentation, et de l’Outre-mer,",
+   "tutelles": [
+    "ministères chargés de l’agriculture et de l’alimentation, et de l’Outre-mer"
+   ]
+  },
+  {
+   "organisme": "ofii",
+   "doc": 20,
+   "page": 84,
+   "excerpt": "Il est placé sous la tutelle du ministre de l’Intérieur.",
+   "tutelles": [
+    "ministre de l’Intérieur"
+   ]
+  },
+  {
+   "organisme": "ofpra",
+   "doc": 20,
+   "page": 55,
+   "excerpt": "L’Office français de protection des réfugiés et apatrides (Ofpra) est un établissement public administratif de l’État placé, depuis 2010, sous la tutelle administrative du ministre de l’intérieur.",
+   "tutelles": [
+    "ministre de l’intérieur"
+   ]
+  },
+  {
+   "organisme": "onf",
+   "doc": 8,
+   "page": 90,
+   "excerpt": "L’Office national des forêts (ONF) est un établissement public à caractère industriel et commercial (EPIC) créé par la loi du 23 décembre 1964 pour assurer la gestion des forêts publiques. Placé sous la tutelle des ministres chargés de la forêt et de l’environnement,",
+   "tutelles": [
+    "ministres chargés de la forêt et de l’environnement"
+   ]
+  },
+  {
+   "organisme": "onisep",
+   "doc": 19,
+   "page": 313,
+   "excerpt": "L’établissement est placé sous les tutelles des ministres chargés de l’éducation (action 07 « Établissements d’appui de la politique éducative » du programme 214 « Soutien de la politique de l’éducation nationale ») et de l’enseignement supérieur.",
+   "tutelles": [
+    "ministres chargés de l’éducation",
+    "l’enseignement supérieur"
+   ]
+  },
+  {
+   "organisme": "oppic",
+   "doc": 14,
+   "page": 277,
+   "excerpt": "L’opérateur du patrimoine et des projets immobiliers de la Culture (OPPIC) est un étab lissement public national à caractère administratif (EPA), placé sous la tutelle du ministère de la Culture.",
+   "tutelles": [
+    "ministère de la Culture"
+   ]
+  }
+ ]
+}

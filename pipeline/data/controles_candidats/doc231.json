@@ -1,0 +1,143 @@
+{
+ "document_id": 231,
+ "titre": "Cour des comptes - Analyse de l'exécution budgétaire 2025 - Sport jeunesse vie associative",
+ "pages": [
+  {
+   "page_no": 3,
+   "organismes": [
+    {
+     "slug": "insep",
+     "nom": "INSEP - Institut national du sport, de l'expertise et de la performance"
+    }
+   ]
+  },
+  {
+   "page_no": 4,
+   "organismes": [
+    {
+     "slug": "ans",
+     "nom": "ANS - Agence nationale du sport"
+    }
+   ]
+  },
+  {
+   "page_no": 7,
+   "organismes": [
+    {
+     "slug": "ans",
+     "nom": "ANS - Agence nationale du sport"
+    }
+   ]
+  },
+  {
+   "page_no": 18,
+   "organismes": [
+    {
+     "slug": "ans",
+     "nom": "ANS - Agence nationale du sport"
+    }
+   ]
+  },
+  {
+   "page_no": 28,
+   "organismes": [
+    {
+     "slug": "ans",
+     "nom": "ANS - Agence nationale du sport"
+    }
+   ]
+  },
+  {
+   "page_no": 31,
+   "organismes": [
+    {
+     "slug": "asp",
+     "nom": "ASP - Agence de services et de paiement"
+    }
+   ]
+  },
+  {
+   "page_no": 40,
+   "organismes": [
+    {
+     "slug": "asc",
+     "nom": "ASC - Agence du service civique"
+    },
+    {
+     "slug": "asp",
+     "nom": "ASP - Agence de services et de paiement"
+    }
+   ]
+  },
+  {
+   "page_no": 45,
+   "organismes": [
+    {
+     "slug": "asp",
+     "nom": "ASP - Agence de services et de paiement"
+    }
+   ]
+  },
+  {
+   "page_no": 47,
+   "organismes": [
+    {
+     "slug": "ans",
+     "nom": "ANS - Agence nationale du sport"
+    }
+   ]
+  },
+  {
+   "page_no": 50,
+   "organismes": [
+    {
+     "slug": "insep",
+     "nom": "INSEP - Institut national du sport, de l'expertise et de la performance"
+    }
+   ]
+  },
+  {
+   "page_no": 63,
+   "organismes": [
+    {
+     "slug": "ans",
+     "nom": "ANS - Agence nationale du sport"
+    }
+   ]
+  },
+  {
+   "page_no": 64,
+   "organismes": [
+    {
+     "slug": "ans",
+     "nom": "ANS - Agence nationale du sport"
+    },
+    {
+     "slug": "ensm",
+     "nom": "ENSM - Ecole nationale supérieure maritime"
+    },
+    {
+     "slug": "ifce",
+     "nom": "IFCE - Institut français du cheval et de l'équitation"
+    },
+    {
+     "slug": "insep",
+     "nom": "INSEP - Institut national du sport, de l'expertise et de la performance"
+    },
+    {
+     "slug": "mns",
+     "nom": "MNS - Musée national du sport"
+    }
+   ]
+  },
+  {
+   "page_no": 68,
+   "organismes": [
+    {
+     "slug": "anct",
+     "nom": "ANCT - Agence nationale de la cohésion des territoires"
+    }
+   ]
+  }
+ ]
+}

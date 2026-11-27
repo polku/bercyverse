@@ -1,0 +1,42 @@
+{
+ "document_id": 188,
+ "titre": "Cour des comptes - Analyse de l'exécution budgétaire 2025 - Controle exploitation aeriens",
+ "pages": [
+  {
+   "page_no": 3,
+   "organismes": [
+    {
+     "slug": "enac",
+     "nom": "ENAC - Ecole nationale de l'aviation civile"
+    }
+   ]
+  },
+  {
+   "page_no": 9,
+   "organismes": [
+    {
+     "slug": "enac",
+     "nom": "ENAC - Ecole nationale de l'aviation civile"
+    }
+   ]
+  },
+  {
+   "page_no": 27,
+   "organismes": [
+    {
+     "slug": "afitf",
+     "nom": "AFITF - Agence de financement des infrastructures de transport de France"
+    }
+   ]
+  },
+  {
+   "page_no": 54,
+   "organismes": [
+    {
+     "slug": "enac",
+     "nom": "ENAC - Ecole nationale de l'aviation civile"
+    }
+   ]
+  }
+ ]
+}

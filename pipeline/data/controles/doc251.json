@@ -1,0 +1,13 @@
+{"document_id": 251,
+ "observations": [
+  {"page_no": 3, "organisme": "ini", "kind": "alerte",
+   "summary": "Le rapporteur alerte particulièrement sur la santé financière de l'INI, qui s'est significativement dégradée.",
+   "excerpt": "Le rapporteur alerte particulièrement sur la santé financière de l’ONaCVG et de l’INI qui s’est significativement dégradée."},
+  {"page_no": 4, "organisme": "ini", "kind": "constat",
+   "summary": "La sous-performance des ressources propres et un financement contraint ont entraîné des difficultés financières pour l'INI, qui a gelé des investissements et élaboré un plan de retour à l'équilibre.",
+   "excerpt": "Cette sous -performance et un financement généralement contraint ont entrainé des difficultés financières pour l’INI, qui a dû geler ses investissements hors schéma directeur immobilier sur la période 2023- 2024 et élaborer un plan de retour à l’équilibre financier."},
+  {"page_no": 4, "organisme": "ini", "kind": "constat",
+   "summary": "Les travaux de rénovation ont des conséquences directes sur l'activité de l'Institution, le déménagement du service d'appareillage ayant provoqué une cessation d'activité et une baisse de ses ressources propres.",
+   "excerpt": "Par ailleurs, la réalisation de ces travaux a des conséquences directes sur le niveau d’activité de l’Institution. Par exemple, le déménagement du service d’appareillage, en 2023, a provoqué une cessation d’activité sur une partie de l’année, et donc une baisse de ses ressources propres."}
+ ],
+ "notes": ["Conseil national des communes Compagnon de la Liberation : non evalue sur les pages candidates."]}

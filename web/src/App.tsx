@@ -1,0 +1,343 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import Sigma from 'sigma'
+import { sdfCircle, sdfDiamond, sdfSquare, layerFill, pathLine, pathCurved } from 'sigma/rendering'
+import type Graph from 'graphology'
+import { loadDataset, fmtM, type Dataset, type DNode, type Kind } from './dataset'
+import { buildGraph, pathFromRoot } from './graph'
+import Panel from './Panel'
+import Lexique, { LexiqueContext } from './Lexique'
+import Ministeres from './Ministeres'
+import Recherche from './Recherche'
+import Fps3D from './Fps3D'
+import './App.css'
+
+const STORAGE_KEY = 'bercyverse:revealed:v2'
+const FOG = '#46547a'
+/** Types de nœuds filtrables (la racine reste toujours affichée). */
+const TYPES: { kind: Kind; label: string }[] = [
+  { kind: 'mission', label: 'Missions' },
+  { kind: 'programme', label: 'Programmes' },
+  { kind: 'categorie', label: 'Catégories d’opérateurs' },
+  { kind: 'operateur', label: 'Opérateurs' },
+  { kind: 'ensemble', label: 'Sécu et collectivités' },
+  { kind: 'hors_liste_plf', label: 'Hors liste PLF' },
+]
+// nœuds : disque, losange ou carré selon le type, rempli de la couleur du territoire, pictogramme sombre par-dessus ;
+// liens : droits pour la hiérarchie, courbes pour les flux d'argent
+const PRIMITIVES = {
+  nodes: { shapes: [sdfCircle(), sdfDiamond(), sdfSquare()], layers: [layerFill()] },
+  edges: { paths: [pathLine(), pathCurved()] },
+}
+
+function loadRevealed(root: string): Set<string> {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (raw) return new Set(JSON.parse(raw) as string[])
+  } catch {
+    /* stockage indisponible */
+  }
+  return new Set([root])
+}
+
+/** Lien partagé : #/o/<id>?via=a,b,c  (via = chemin de découverte depuis la racine). */
+function parseHash(): { id: string | null; via: string[] } {
+  const m = location.hash.match(/^#\/o\/([\w-]+)(?:\?via=([\w,-]*))?/)
+  if (!m) return { id: null, via: [] }
+  return { id: m[1], via: m[2] ? m[2].split(',').filter(Boolean) : [] }
+}
+
+export default function App() {
+  const [ds, setDs] = useState<Dataset | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  useEffect(() => {
+    loadDataset().then(setDs, (e: Error) => setError(e.message))
+  }, [])
+  if (error) return <div className="app center">Erreur : {error}</div>
+  if (!ds) return <div className="app center">Chargement de l’administration…</div>
+  return <Explorer ds={ds} />
+}
+
+function Explorer({ ds }: { ds: Dataset }) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const sigmaRef = useRef<Sigma | null>(null)
+  const graph: Graph = useMemo(() => buildGraph(ds), [ds])
+  const byId = useMemo(() => new Map<string, DNode>(ds.nodes.map((n) => [n.id, n])), [ds])
+
+  const [revealed, setRevealed] = useState<Set<string>>(() => {
+    const base = loadRevealed(ds.root)
+    for (const id of [...base]) if (!byId.has(id)) base.delete(id) // identifiants obsolètes
+    if (base.size === 0) base.add(ds.root)
+    const { id, via } = parseHash()
+    if (id && byId.has(id)) {
+      for (const v of via) if (byId.has(v)) base.add(v)
+      base.add(id)
+    }
+    return base
+  })
+  const [selected, setSelected] = useState<string | null>(() => {
+    const { id } = parseHash()
+    return id && byId.has(id) ? id : null
+  })
+  const [toast, setToast] = useState<string | null>(null)
+  const [mode, setMode] = useState<'2d' | 'fps'>('2d')
+  const [min, setMin] = useState<{ focus?: string } | null>(null)
+  const [lexique, setLexique] = useState<{ focus?: string } | null>(null)
+  const ouvrirLexique = useCallback((id?: string) => {
+    if (document.pointerLockElement) document.exitPointerLock()
+    setLexique({ focus: id })
+  }, [])
+
+  const [masques, setMasques] = useState<Set<Kind>>(new Set())
+  const kindOf = useMemo(() => new Map(ds.nodes.map((n) => [n.id, n.kind])), [ds])
+  const masquesRef = useRef(masques)
+  masquesRef.current = masques
+  const estMasque = useCallback((id: string) => masquesRef.current.has(kindOf.get(id) as Kind), [kindOf])
+  const basculer = (k: Kind) =>
+    setMasques((prev) => {
+      const n = new Set(prev)
+      if (n.has(k)) n.delete(k)
+      else n.add(k)
+      return n
+    })
+  const nbParType = useMemo(() => {
+    const m = new Map<Kind, number>()
+    for (const n of ds.nodes) if (revealed.has(n.id)) m.set(n.kind, (m.get(n.kind) ?? 0) + 1)
+    return m
+  }, [ds, revealed])
+  const revealedRef = useRef(revealed)
+  const selectedRef = useRef(selected)
+  revealedRef.current = revealed
+  selectedRef.current = selected
+
+  const frontier = useMemo(() => {
+    const f = new Set<string>()
+    for (const id of revealed) for (const n of graph.neighbors(id)) if (!revealed.has(n)) f.add(n)
+    return f
+  }, [revealed, graph])
+  const frontierRef = useRef(frontier)
+  frontierRef.current = frontier
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...revealed]))
+    } catch {
+      /* ignoré */
+    }
+    sigmaRef.current?.refresh()
+  }, [revealed, selected, masques])
+
+  const reveal = useCallback((id: string) => {
+    setRevealed((prev) => (prev.has(id) ? prev : new Set(prev).add(id)))
+  }, [])
+
+  const focusNode = useCallback((id: string, ratio = 0.12) => {
+    const s = sigmaRef.current
+    if (!s) return
+    const d = s.getNodeDisplayData(id)
+    if (d) s.getCamera().animate({ x: d.x, y: d.y, ratio }, { duration: 600 })
+  }, [])
+
+  /** Cadre la caméra sur un ensemble de nœuds (par défaut : tout ce qui est découvert ou en brouillard). */
+  const fitView = useCallback((ids: Set<string>) => {
+    const s = sigmaRef.current
+    if (!s) return
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
+    for (const id of ids) {
+      const d = s.getNodeDisplayData(id)
+      if (!d) continue
+      x0 = Math.min(x0, d.x); x1 = Math.max(x1, d.x)
+      y0 = Math.min(y0, d.y); y1 = Math.max(y1, d.y)
+    }
+    if (!isFinite(x0)) return
+    const span = Math.max(x1 - x0, y1 - y0)
+    s.getCamera().animate(
+      { x: (x0 + x1) / 2, y: (y0 + y1) / 2, ratio: Math.min(1.2, Math.max(0.05, span * 1.3)) },
+      { duration: 500 },
+    )
+  }, [])
+
+  const select = useCallback(
+    (id: string | null) => {
+      setSelected(id)
+      if (id) {
+        reveal(id)
+        history.replaceState(null, '', `#/o/${id}`)
+      } else {
+        history.replaceState(null, '', location.pathname)
+      }
+    },
+    [reveal],
+  )
+
+  // Instance Sigma (vue carte)
+  useEffect(() => {
+    if (mode !== '2d' || !containerRef.current) return
+    const s = new Sigma(graph, containerRef.current, {
+      primitives: PRIMITIVES,
+      styles: {
+        nodes: { shape: { attribute: 'shape' }, color: { attribute: 'color' }, size: { attribute: 'size' }, label: { attribute: 'label' }, labelColor: '#e8ecf4' },
+        edges: { path: { attribute: 'path' }, color: { attribute: 'color' }, size: { attribute: 'size' } },
+      },
+      settings: { minCameraRatio: 0.02, maxCameraRatio: 4, labelRenderedSizeThreshold: 8, labelDensity: 0.35, labelGridCellSize: 200 },
+      nodeReducer: (id, data) => {
+        const rev = revealedRef.current.has(id)
+        const fr = frontierRef.current.has(id)
+        const res = { ...data }
+        res.labelColor = '#e8ecf4'
+        if (estMasque(id)) {
+          res.visibility = 'hidden'
+          return res
+        }
+        if (rev) {
+          res.zIndex = 2
+          if (id === ds.root || id === 'secu' || id === 'collectivites') res.labelVisibility = 'visible'
+          if (id === selectedRef.current) {
+            res.highlighted = true
+            res.labelVisibility = 'visible'
+            res.zIndex = 3
+          }
+        } else if (fr) {
+          res.color = FOG
+          res.label = '?'
+          res.size = Math.max(7.5, data.size * 0.7)
+          res.zIndex = 1
+        } else {
+          res.visibility = 'hidden'
+        }
+        return res
+      },
+      edgeReducer: (edge, data) => {
+        const [a, b] = graph.extremities(edge)
+        if (estMasque(a) || estMasque(b)) return { ...data, visibility: 'hidden' as const }
+        const ra = revealedRef.current.has(a)
+        const rb = revealedRef.current.has(b)
+        const res = { ...data }
+        if (ra && rb) return res
+        if (ra || rb) {
+          res.color = '#3a4458'
+          return res
+        }
+        res.visibility = 'hidden'
+        return res
+      },
+    })
+    sigmaRef.current = s
+    s.on('clickNode', ({ node }) => select(node))
+    s.on('clickStage', () => select(null))
+    const sel = selectedRef.current
+    const t = setTimeout(
+      () => (sel ? focusNode(sel) : fitView(new Set([...revealedRef.current, ...frontierRef.current]))),
+      150,
+    )
+    return () => {
+      clearTimeout(t)
+      s.kill()
+      sigmaRef.current = null
+    }
+  }, [graph, select, focusNode, fitView, mode, estMasque])
+
+  const node = selected ? byId.get(selected) : null
+
+  const share = async () => {
+    if (!selected) return
+    const path = pathFromRoot(graph, ds.root, selected).filter((p) => p !== selected)
+    const url = `${location.origin}${location.pathname}#/o/${selected}${path.length ? `?via=${path.join(',')}` : ''}`
+    try {
+      await navigator.clipboard.writeText(url)
+      setToast('Lien copié — la ramification sera révélée pour la personne qui l’ouvrira.')
+    } catch {
+      setToast(url)
+    }
+    setTimeout(() => setToast(null), 3500)
+  }
+
+  const resetFog = () => {
+    setRevealed(new Set([ds.root]))
+    select(null)
+    setTimeout(() => fitView(new Set([ds.root, ...graph.neighbors(ds.root)])), 50)
+  }
+  const revealAll = () => setRevealed(new Set(ds.nodes.map((n) => n.id)))
+  const jump = (id: string) => {
+    select(id)
+    setTimeout(() => focusNode(id), 50)
+  }
+  // Depuis la recherche : on révèle le chemin depuis la racine (comme un lien partagé), puis on y va.
+  const decouvrir = (id: string) => {
+    const chemin = pathFromRoot(graph, ds.root, id)
+    setRevealed((prev) => new Set([...prev, ...chemin]))
+    jump(id)
+  }
+
+  // Dépenses de l'État révélées : crédits de paiement 2026 des programmes découverts (les programmes sont disjoints :
+  // aucun montant n'est compté deux fois). Les opérateurs, flux et ensembles hors État ne s'y ajoutent pas.
+  const depensesRevelees = useMemo(
+    () => ds.nodes.filter((n) => n.kind === 'programme' && revealed.has(n.id)).reduce((a, n) => a + (n.budget ?? 0), 0),
+    [ds, revealed],
+  )
+  const depensesTotal = ds.nodes.find((n) => n.id === ds.root)?.budget ?? 0
+  const missionsSeen = ds.territories.filter((t) => revealed.has(t.id))
+
+  return (
+    <LexiqueContext.Provider value={ouvrirLexique}>
+    <div className="app">
+      {mode === '2d' ? (
+        <div ref={containerRef} className="canvas" />
+      ) : (
+        <Fps3D ds={ds} graph={graph} revealed={revealed} frontier={frontier} selected={selected} onSelect={select} masques={masques} />
+      )}
+
+      <Recherche ds={ds} revealed={revealed} onPickNode={decouvrir} onPickMinistere={(id) => setMin({ focus: id })} />
+
+      <header className="hud">
+        <h1>Bercyverse</h1>
+        <div className="progress">
+          <div className="bar">
+            <div style={{ width: `${(revealed.size / ds.nodes.length) * 100}%` }} />
+          </div>
+          <span>
+            {revealed.size} / {ds.nodes.length} nœuds découverts · {fmtM(depensesRevelees)} de dépenses de l’État révélées sur {fmtM(depensesTotal)}
+          </span>
+        </div>
+        <div className="legend">
+          {missionsSeen.slice(0, 12).map((t) => (
+            <span key={t.id}>
+              <i style={{ background: t.color }} />
+              {t.name}
+            </span>
+          ))}
+          {missionsSeen.length > 12 && <span>+{missionsSeen.length - 12} autres missions</span>}
+        </div>
+        <fieldset className="types">
+          <legend>Types affichés</legend>
+          {TYPES.map((t) => (
+            <label key={t.kind}>
+              <input type="checkbox" checked={!masques.has(t.kind)} onChange={() => basculer(t.kind)} />
+              {t.label} <small>{nbParType.get(t.kind) ?? 0}</small>
+            </label>
+          ))}
+        </fieldset>
+        <div className="actions">
+          <button onClick={() => setMode(mode === '2d' ? 'fps' : '2d')}>
+            {mode === '2d' ? 'Mode FPS (3D)' : 'Vue carte (2D)'}
+          </button>
+          <button onClick={resetFog}>Recommencer</button>
+          <button onClick={revealAll}>Tout révéler</button>
+          <button onClick={() => setMin({})}>Ministères</button>
+          <button onClick={() => ouvrirLexique()}>Lexique</button>
+        </div>
+        <p className="demo">
+          Données du PLF 2026 (PAP et liste des opérateurs). Extraction automatisée : en cas de doute, la
+          source de chaque montant est liée dans la fiche.
+        </p>
+      </header>
+
+      {node && (
+        <Panel ds={ds} node={node} byId={byId} onJump={jump} onMinistere={(id) => setMin({ focus: id })} onShare={share} onClose={() => select(null)} />
+      )}
+      {min && <Ministeres key={min.focus ?? 'liste'} ds={ds} byId={byId} revealed={revealed} focus={min.focus} onJump={jump} onClose={() => setMin(null)} />}
+      {lexique && <Lexique focus={lexique.focus} onClose={() => setLexique(null)} />}
+      {toast && <div className="toast">{toast}</div>}
+    </div>
+    </LexiqueContext.Provider>
+  )
+}

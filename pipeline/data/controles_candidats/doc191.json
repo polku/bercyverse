@@ -1,0 +1,94 @@
+{
+ "document_id": 191,
+ "titre": "Cour des comptes - Analyse de l'exécution budgétaire 2025 - Culture",
+ "pages": [
+  {
+   "page_no": 6,
+   "organismes": [
+    {
+     "slug": "opera-national-de-paris",
+     "nom": "Opéra national de Paris"
+    }
+   ]
+  },
+  {
+   "page_no": 14,
+   "organismes": [
+    {
+     "slug": "pass-culture",
+     "nom": "Pass Culture"
+    }
+   ]
+  },
+  {
+   "page_no": 22,
+   "organismes": [
+    {
+     "slug": "oppic",
+     "nom": "OPPIC - Opérateur du patrimoine et des projets immobiliers de la Culture"
+    },
+    {
+     "slug": "pass-culture",
+     "nom": "Pass Culture"
+    }
+   ]
+  },
+  {
+   "page_no": 25,
+   "organismes": [
+    {
+     "slug": "pass-culture",
+     "nom": "Pass Culture"
+    }
+   ]
+  },
+  {
+   "page_no": 26,
+   "organismes": [
+    {
+     "slug": "pass-culture",
+     "nom": "Pass Culture"
+    }
+   ]
+  },
+  {
+   "page_no": 31,
+   "organismes": [
+    {
+     "slug": "cnd",
+     "nom": "CND - Centre national de la danse"
+    },
+    {
+     "slug": "oppic",
+     "nom": "OPPIC - Opérateur du patrimoine et des projets immobiliers de la Culture"
+    }
+   ]
+  },
+  {
+   "page_no": 54,
+   "organismes": [
+    {
+     "slug": "cnac",
+     "nom": "CNAC - Centre national des arts du cirque"
+    },
+    {
+     "slug": "cnac-gp",
+     "nom": "CNAC-GP - Centre national d'art et de culture - Georges Pompidou"
+    },
+    {
+     "slug": "inp",
+     "nom": "INP - Institut national du patrimoine"
+    }
+   ]
+  },
+  {
+   "page_no": 62,
+   "organismes": [
+    {
+     "slug": "pass-culture",
+     "nom": "Pass Culture"
+    }
+   ]
+  }
+ ]
+}

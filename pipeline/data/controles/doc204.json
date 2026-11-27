@@ -1,0 +1,19 @@
+{"document_id": 204,
+ "observations": [
+  {"page_no": 6, "organisme": "ofpra", "kind": "alerte",
+   "summary": "La forte progression des condamnations de l'OFPRA aux frais irrépétibles constitue un enjeu croissant de soutenabilité et pèse davantage dans l'équilibre financier de l'opérateur.",
+   "excerpt": "Par ailleurs, la forte progression des condamnations de l’OFPRA au versement de frais irrépétibles prononcées par la CNDA constitue un enjeu croissant de soutenabilité : le montant total augmente fortement sur moyenne période et pèse davantage dans l’équilibre financier de l’opérateur."},
+  {"page_no": 6, "organisme": "ofpra", "kind": "constat",
+   "summary": "La réduction du stock de dossiers de l'OFPRA s'accompagne d'un allongement des délais, le traitement de dossiers anciens dégradant le délai moyen.",
+   "excerpt": "Ce déstockage s’accompagne néanmoins d’un allongement des délais, la réduction du stock ayant reposé en partie, selon l’Office, sur le traitement de dossiers anciens, ce qui dégrade le délai moyen."},
+  {"page_no": 39, "organisme": "ofpra", "kind": "dysfonctionnement",
+   "summary": "Les condamnations de l'OFPRA aux frais irrépétibles transfèrent des dépenses d'un programme à l'autre et créent une charge additionnelle pour l'État, le montant dépassant largement la part contributive de l'État à l'aide juridictionnelle.",
+   "excerpt": "Aussi, la progression des condamnations de l’OFPRA au versement de frais irrépétibles conduit non seulement à un transfert de dépenses du P101 vers le P303, mais également à une charge additionnelle pour l’Etat dans la mesure où le montant des condamnations dépasse largement la part contributive de l’Etat à l’aide juridictionnelle."},
+  {"page_no": 52, "organisme": "ofii", "kind": "alerte",
+   "summary": "L'atteinte du plafond d'emplois de l'OFII reste tributaire des difficultés de recrutement sur le numérique, et sa capacité à pourvoir ces postes est un point de vigilance au regard de la sécurité des systèmes d'information.",
+   "excerpt": "L’atteinte du plafond d’emplois demeure toutefois tributaire des difficultés de recrutement sur les métiers du numérique, sur lesquels de nombreux postes restent vacants. La capacité de l’établissement à pourvoir ces postes constitue un point de vigilance au regard des enjeux croissants liés à la sécurité des systèmes d’information."},
+  {"page_no": 44, "organisme": "ofii", "kind": "alerte",
+   "summary": "Une vigilance particulière sera nécessaire quant aux impacts de la réforme des modalités d'apprentissage du français mise en œuvre par l'OFII.",
+   "excerpt": "Une vigilance particulière sera nécessaire quant aux impacts de cette réforme des modalités d’apprentissage du français mise en œuvre par l’OFII."}
+ ],
+ "notes": ["Slug bpi : correspond a la Bibliotheque publique d'information, alors que le texte parle des beneficiaires de protection internationale (BPI) : aucune observation.", "Pages 2, 15, 24, 26, 34, 42, 50, 53, 57 : descriptif ou position rapportee, aucune observation."]}

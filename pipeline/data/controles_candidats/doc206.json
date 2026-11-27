@@ -1,0 +1,90 @@
+{
+ "document_id": 206,
+ "titre": "Cour des comptes - Analyse de l'exécution budgétaire 2025 - Justice",
+ "pages": [
+  {
+   "page_no": 3,
+   "organismes": [
+    {
+     "slug": "agrasc",
+     "nom": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués"
+    },
+    {
+     "slug": "apij",
+     "nom": "APIJ - Agence publique pour l'immobilier de la Justice"
+    }
+   ]
+  },
+  {
+   "page_no": 18,
+   "organismes": [
+    {
+     "slug": "agrasc",
+     "nom": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués"
+    }
+   ]
+  },
+  {
+   "page_no": 34,
+   "organismes": [
+    {
+     "slug": "apij",
+     "nom": "APIJ - Agence publique pour l'immobilier de la Justice"
+    }
+   ]
+  },
+  {
+   "page_no": 37,
+   "organismes": [
+    {
+     "slug": "apij",
+     "nom": "APIJ - Agence publique pour l'immobilier de la Justice"
+    }
+   ]
+  },
+  {
+   "page_no": 45,
+   "organismes": [
+    {
+     "slug": "agrasc",
+     "nom": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués"
+    }
+   ]
+  },
+  {
+   "page_no": 55,
+   "organismes": [
+    {
+     "slug": "agrasc",
+     "nom": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués"
+    },
+    {
+     "slug": "apij",
+     "nom": "APIJ - Agence publique pour l'immobilier de la Justice"
+    },
+    {
+     "slug": "ierdj",
+     "nom": "IERDJ - Institut des études et de la recherche sur le droit et la justice"
+    }
+   ]
+  },
+  {
+   "page_no": 57,
+   "organismes": [
+    {
+     "slug": "agrasc",
+     "nom": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués"
+    }
+   ]
+  },
+  {
+   "page_no": 62,
+   "organismes": [
+    {
+     "slug": "agrasc",
+     "nom": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués"
+    }
+   ]
+  }
+ ]
+}

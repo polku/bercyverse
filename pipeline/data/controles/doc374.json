@@ -1,0 +1,75 @@
+{
+ "document_id": 374,
+ "observations": [
+  {
+   "page_no": 10,
+   "organisme": "musee-du-louvre",
+   "kind": "constat",
+   "summary": "La Cour constate que le musée a mené une politique d'acquisitions ambitieuse, mais qu'une faible part des œuvres acquises est exposée.",
+   "excerpt": "Tout au long de la période sous revue, le musée du Louvre a poursuivi une politique ambitieuse d’enrichissement de ses collections, qui s’est traduite par l’acquisition de 2 754 œuvres en huit ans, dont moins d’une sur quatre sont exposées."
+  },
+  {
+   "page_no": 10,
+   "organisme": "musee-du-louvre",
+   "kind": "recommandation",
+   "summary": "La Cour estime que le musée, acteur solvable aux yeux du marché de l'art, doit renforcer sa veille sur les œuvres proposées en ventes publiques et prêter plus d'attention aux prix d'acquisition.",
+   "excerpt": "En outre, le musée, bien identifié comme un acteur solvable par le marché de l’art ancien, doit prêter une plus grande attention au niveau des prix des œuvres acquises, en renforçant notamment ses activités de veille sur les œuvres proposées en ventes publiques."
+  },
+  {
+   "page_no": 12,
+   "organisme": "musee-du-louvre",
+   "kind": "alerte",
+   "summary": "La Cour relève un paradoxe : les ressources propres du musée ont fortement augmenté, mais sa trajectoire financière à moyen terme est fragile.",
+   "excerpt": "Sur le plan budgétaire, l’établissement public du musée du Louvre est confronté à un paradoxe : alors que ses ressources propres ont considérablement augmenté au cours de la période sous revue, sa trajectoire financière à moyen terme s’avère fragile."
+  },
+  {
+   "page_no": 12,
+   "organisme": "musee-du-louvre",
+   "kind": "recommandation",
+   "summary": "La Cour préconise de reverser au fonds de dotation du musée les produits de licence de marque déjà reçus et à venir, afin d'en faire l'instrument privilégié des investissements de long terme.",
+   "excerpt": "À cette fin, tant les produits de licence de marque déjà reçus et conservés en trésorerie par l’établissement (130 M€) que les deux dernières échéances des produits de licence de marque attendues en 2027 et 2032 (environ 180 M€) devraient être reversées au fonds de dotation du musée du Louvre, afin de repositionner celui-ci comme l’instrument privilégié de financement des investissements de long terme du musée."
+  },
+  {
+   "page_no": 15,
+   "organisme": "musee-du-louvre",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de réinternaliser la gestion des formules d'abonnement confiées à la Société des amis du Louvre.",
+   "excerpt": "Réinternaliser avant la fin du premier semestre 2026 la gestion des formules d’abonnement confiées à la Société des amis du Louvre (établissement public du musée du Louvre, ministère de la culture, ministère de l’action et des comptes publics)."
+  },
+  {
+   "page_no": 15,
+   "organisme": "musee-du-louvre",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de mettre en œuvre sans délai le schéma directeur de rénovation et d'en sécuriser le financement en y affectant en priorité les ressources propres du musée.",
+   "excerpt": "Mettre en œuvre sans délai le schéma directeur de rénovation et sécuriser son financement sur la durée en y affectant de façon prioritaire les ressources propres de l’établissement, ainsi que les versements du fonds de dotation générés par la licence de marque du Louvre Abou Dhabi (établissement public du musée du Louvre, ministère de la culture, ministère de l’action et des comptes publics, fonds de dotation du musée du Louvre)."
+  },
+  {
+   "page_no": 15,
+   "organisme": "musee-du-louvre",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de redimensionner le budget consacré aux acquisitions d'œuvres en supprimant la règle d'affectation d'une part des recettes de billetterie et la possibilité d'y affecter la licence de marque et le fonds de dotation.",
+   "excerpt": "Redimensionner dès 2026 le budget consacré aux acquisitions d’œuvres en supprimant dans le décret statutaire de l’établissement la règle d'affectation des 20 % des recettes de billetterie et en supprimant la possibilité d’affecter les revenus de la licence de marque et du fonds de dotation à cette fin (établissement public du musée du Louvre, ministères de la culture et des comptes publics)."
+  },
+  {
+   "page_no": 29,
+   "organisme": "musee-du-louvre",
+   "kind": "constat",
+   "summary": "La Cour relève que, en confiant la gestion de ses cartes d'abonnés à la Société des Amis du Louvre, le musée se prive d'un levier pour une politique globale des publics et une action commerciale plus dynamique.",
+   "excerpt": "Comme le relevait la Cour dans son précédent rapport sur le musée du Louvre, « en confiant la gestion de ses cartes d’abonnés à la Société des Amis du Louvre, le musée se prive d’un levier indispensable pour mener une politique globale des publics et une action commerciale plus dynamique en matière d’abonnement »."
+  },
+  {
+   "page_no": 29,
+   "organisme": "musee-du-louvre",
+   "kind": "dysfonctionnement",
+   "summary": "La Cour constate que le conseil d'administration du musée voit lui échapper une partie de ses compétences en matière de politique tarifaire, les tarifs des principaux abonnements étant arrêtés par l'association.",
+   "excerpt": "En effet, il n’existe pas d’autre politique d’abonnement que celle qui passe par la SAL. Le conseil d’administration du musée voit ainsi une partie de ses compétences statutaires en matière de politique tarifaire lui échapper puisque les tarifs des principaux abonnements sont arrêtés par l’association."
+  },
+  {
+   "page_no": 130,
+   "organisme": "musee-du-louvre",
+   "kind": "dysfonctionnement",
+   "summary": "La Cour constate que le musée a accumulé un retard important en matière de systèmes d'information, malgré des avancées comme la mise en ligne des collections, révélant un sous-investissement chronique.",
+   "excerpt": "Comme pour les travaux de mise aux normes et de restauration, le musée du Louvre a accumulé un retard important dans le domaine des systèmes d’information au cours de la période sous revue."
+  }
+ ]
+}

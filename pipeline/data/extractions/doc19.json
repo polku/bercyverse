@@ -1,0 +1,573 @@
+{
+ "document_id": 19,
+ "facts": [
+  {
+   "page_no": 183,
+   "operateur": "Pass Culture",
+   "programme_code": 361,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 0 61 797 025 61 797 025"
+  },
+  {
+   "page_no": 183,
+   "operateur": "Pass Culture",
+   "programme_code": 361,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 0 61 797 025 61 797 025"
+  },
+  {
+   "page_no": 183,
+   "operateur": "Pass Culture",
+   "programme_code": 361,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 61797025,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 0 61 797 025 61 797 025"
+  },
+  {
+   "page_no": 183,
+   "operateur": "Pass Culture",
+   "programme_code": 361,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 61797025,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 0 61 797 025 61 797 025"
+  },
+  {
+   "page_no": 306,
+   "operateur": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications",
+   "programme_code": 214,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 7074346,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 074 346 7 074 346 6 083 492 6 083 492"
+  },
+  {
+   "page_no": 306,
+   "operateur": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications",
+   "programme_code": 214,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 7074346,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 074 346 7 074 346 6 083 492 6 083 492"
+  },
+  {
+   "page_no": 306,
+   "operateur": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications",
+   "programme_code": 214,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 6083492,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 074 346 7 074 346 6 083 492 6 083 492"
+  },
+  {
+   "page_no": 306,
+   "operateur": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications",
+   "programme_code": 214,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 6083492,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 074 346 7 074 346 6 083 492 6 083 492"
+  },
+  {
+   "page_no": 306,
+   "operateur": "FEI – France éducation international",
+   "programme_code": 214,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 4107870,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 4 107 870 4 107 870 1 390 000 1 390 000"
+  },
+  {
+   "page_no": 306,
+   "operateur": "FEI – France éducation international",
+   "programme_code": 214,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 4107870,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 4 107 870 4 107 870 1 390 000 1 390 000"
+  },
+  {
+   "page_no": 306,
+   "operateur": "FEI – France éducation international",
+   "programme_code": 214,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 1390000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 4 107 870 4 107 870 1 390 000 1 390 000"
+  },
+  {
+   "page_no": 306,
+   "operateur": "FEI – France éducation international",
+   "programme_code": 214,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 1390000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 4 107 870 4 107 870 1 390 000 1 390 000"
+  },
+  {
+   "page_no": 306,
+   "operateur": "CNED - Centre national d'enseignement à distance",
+   "programme_code": 214,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 30840529,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 30 840 529 30 840 529 28 893 960 28 893 960"
+  },
+  {
+   "page_no": 306,
+   "operateur": "CNED - Centre national d'enseignement à distance",
+   "programme_code": 214,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 30840529,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 30 840 529 30 840 529 28 893 960 28 893 960"
+  },
+  {
+   "page_no": 306,
+   "operateur": "CNED - Centre national d'enseignement à distance",
+   "programme_code": 214,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 28893960,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 30 840 529 30 840 529 28 893 960 28 893 960"
+  },
+  {
+   "page_no": 306,
+   "operateur": "CNED - Centre national d'enseignement à distance",
+   "programme_code": 214,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 28893960,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 30 840 529 30 840 529 28 893 960 28 893 960"
+  },
+  {
+   "page_no": 306,
+   "operateur": "EPPD - Etablissement public du palais de la porte Dorée",
+   "programme_code": 175,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 3348163,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 348 163 3 348 163 3 348 163 3 348 163"
+  },
+  {
+   "page_no": 306,
+   "operateur": "EPPD - Etablissement public du palais de la porte Dorée",
+   "programme_code": 175,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 3348163,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 348 163 3 348 163 3 348 163 3 348 163"
+  },
+  {
+   "page_no": 306,
+   "operateur": "EPPD - Etablissement public du palais de la porte Dorée",
+   "programme_code": 175,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 3348163,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 348 163 3 348 163 3 348 163 3 348 163"
+  },
+  {
+   "page_no": 306,
+   "operateur": "EPPD - Etablissement public du palais de la porte Dorée",
+   "programme_code": 175,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 3348163,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 348 163 3 348 163 3 348 163 3 348 163"
+  },
+  {
+   "page_no": 306,
+   "operateur": "ONISEP - Office national d'information sur les enseignements et les professions",
+   "programme_code": 214,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 17242953,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 17 242 953 17 242 953 20 100 000 20 100 000"
+  },
+  {
+   "page_no": 306,
+   "operateur": "ONISEP - Office national d'information sur les enseignements et les professions",
+   "programme_code": 214,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 17242953,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 17 242 953 17 242 953 20 100 000 20 100 000"
+  },
+  {
+   "page_no": 306,
+   "operateur": "ONISEP - Office national d'information sur les enseignements et les professions",
+   "programme_code": 214,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 20100000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 17 242 953 17 242 953 20 100 000 20 100 000"
+  },
+  {
+   "page_no": 306,
+   "operateur": "ONISEP - Office national d'information sur les enseignements et les professions",
+   "programme_code": 214,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 20100000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 17 242 953 17 242 953 20 100 000 20 100 000"
+  },
+  {
+   "page_no": 306,
+   "operateur": "Réseau Canopé",
+   "programme_code": 214,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 83036577,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 83 036 577 83 036 577 82 230 688 82 230 688"
+  },
+  {
+   "page_no": 306,
+   "operateur": "Réseau Canopé",
+   "programme_code": 214,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 83036577,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 83 036 577 83 036 577 82 230 688 82 230 688"
+  },
+  {
+   "page_no": 306,
+   "operateur": "Réseau Canopé",
+   "programme_code": 214,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 82230688,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 83 036 577 83 036 577 82 230 688 82 230 688"
+  },
+  {
+   "page_no": 306,
+   "operateur": "Réseau Canopé",
+   "programme_code": 214,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 82230688,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 83 036 577 83 036 577 82 230 688 82 230 688"
+  },
+  {
+   "page_no": 309,
+   "operateur": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 99,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 99 96"
+  },
+  {
+   "page_no": 309,
+   "operateur": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 96,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 99 96"
+  },
+  {
+   "page_no": 309,
+   "operateur": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 8,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 8 6"
+  },
+  {
+   "page_no": 309,
+   "operateur": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 6,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 8 6"
+  },
+  {
+   "page_no": 311,
+   "operateur": "CNED - Centre national d'enseignement à distance",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 927,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 927 927"
+  },
+  {
+   "page_no": 311,
+   "operateur": "CNED - Centre national d'enseignement à distance",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 927,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 927 927"
+  },
+  {
+   "page_no": 311,
+   "operateur": "CNED - Centre national d'enseignement à distance",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 30,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 30 30"
+  },
+  {
+   "page_no": 311,
+   "operateur": "CNED - Centre national d'enseignement à distance",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 30,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 30 30"
+  },
+  {
+   "page_no": 313,
+   "operateur": "FEI – France éducation international",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 251,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 251 251"
+  },
+  {
+   "page_no": 313,
+   "operateur": "FEI – France éducation international",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 251,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 251 251"
+  },
+  {
+   "page_no": 313,
+   "operateur": "FEI – France éducation international",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 26,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 26 30"
+  },
+  {
+   "page_no": 313,
+   "operateur": "FEI – France éducation international",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 30,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 26 30"
+  },
+  {
+   "page_no": 315,
+   "operateur": "ONISEP - Office national d'information sur les enseignements et les professions",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 316,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 316 296"
+  },
+  {
+   "page_no": 315,
+   "operateur": "ONISEP - Office national d'information sur les enseignements et les professions",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 296,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 316 296"
+  },
+  {
+   "page_no": 315,
+   "operateur": "ONISEP - Office national d'information sur les enseignements et les professions",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 32,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 32 30"
+  },
+  {
+   "page_no": 315,
+   "operateur": "ONISEP - Office national d'information sur les enseignements et les professions",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 30,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 32 30"
+  },
+  {
+   "page_no": 317,
+   "operateur": "Réseau Canopé",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 1237,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 1 237 1 137"
+  },
+  {
+   "page_no": 317,
+   "operateur": "Réseau Canopé",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 1137,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 1 237 1 137"
+  },
+  {
+   "page_no": 317,
+   "operateur": "Réseau Canopé",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 64,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 64 53"
+  },
+  {
+   "page_no": 317,
+   "operateur": "Réseau Canopé",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 53,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 64 53"
+  }
+ ],
+ "missions": [
+  {
+   "page_no": 308,
+   "operateur": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications",
+   "summary": "Établissement public national à caractère administratif dont l'action est centrée sur l'étude de la relation entre la formation et l'emploi ; il réalise notamment les enquêtes nationales « Génération » sur l'insertion des sortants du système éducatif afin d'évaluer et d'améliorer les politiques publiques de formation et d'insertion.",
+   "excerpt": "L’action du CEREQ est centrée sur l’étude de la relation entre la formation et l’emploi. L’établissement réalise"
+  },
+  {
+   "page_no": 310,
+   "operateur": "CNED - Centre national d'enseignement à distance",
+   "summary": "Établissement public national à caractère administratif qui dispense un enseignement à distance à tous les niveaux, de l'école primaire aux formations supérieures, contribue à la formation initiale (notamment des élèves « empêchés ») et à la formation tout au long de la vie, et participe au service public du numérique éducatif.",
+   "excerpt": "Le CNED dispense un enseignement à distance à tous les niveaux de formation, de l’école primaire jusqu’aux"
+  },
+  {
+   "page_no": 312,
+   "operateur": "FEI – France éducation international",
+   "summary": "Établissement public national à caractère administratif qui élabore et diffuse des diplômes et certifications en français langue étrangère (DELF/DILF/DALF-TCF), gère des programmes de mobilité, labellise des centres de langues et favorise la reconnaissance de diplômes étrangers ; il intervient aussi en coopération éducative internationale.",
+   "excerpt": "FEi élabore et diffuse des diplômes et certifications en français langue étrangère (DELF/DILF/DALF-TCF). Il gère des"
+  },
+  {
+   "page_no": 314,
+   "operateur": "ONISEP - Office national d'information sur les enseignements et les professions",
+   "summary": "Établissement public national à caractère administratif chargé de fournir les données sur les formations diplômantes, d'informer tous les publics sur les métiers, les formations et les qualifications, et d'accompagner les jeunes et leurs familles par des outils d'éducation à l'orientation.",
+   "excerpt": "• de fournir les données sur les formations diplômantes : collecter, produire et mettre à disposition les"
+  },
+  {
+   "page_no": 316,
+   "operateur": "Réseau Canopé",
+   "summary": "Établissement public national à caractère administratif dont les missions sont, depuis 2020, principalement centrées sur la formation de chaque enseignant tout au long de sa vie, notamment la formation au numérique et par le numérique.",
+   "excerpt": "Depuis 2020, les missions de Réseau Canopé sont principalement centrées sur la formation de chaque enseignant,"
+  }
+ ],
+ "notes": [
+  "Lignes de total (Total, Total des subventions pour charges de service public/d'investissement, Total des transferts) et lignes d'en-tête opérateur (montant global sans nature) non extraites.",
+  "Totaux vérifiés p306 (P214/P175) : SCSP 7 074 346 + 4 107 870 + 30 840 529 + 3 348 163 + 17 242 953 + 83 036 577 = 145 650 438 (LFI 2025) et 6 083 492 + 1 390 000 + 28 893 960 + 3 348 163 + 20 100 000 + 82 230 688 = 142 046 303 (PLF 2026) ; investissement EPPD 1 354 850 / 958 404 : conformes. p183 Pass Culture (P361) : transferts 61 797 025 en AE et CP PLF 2026, 0 en LFI 2025 (la page explique l'intégration de la SAS Pass culture dans les opérateurs du programme 361 à compter du PLF 2026) ; total conforme.",
+  "Emplois : bloc CONSOLIDATION DES EMPLOIS en haut des pages 309 (CEREQ), 311 (CNED), 313 (FEI), 315 (ONISEP), 317 (Réseau Canopé), rattaché à l'opérateur de la fiche précédente et recoupé avec le tableau consolidé p306 (CEREQ 99/96 et hors plafond 8/6 ; CNED 927/927 et 30/30 ; FEI 251/251 et 26/30 ; ONISEP 316/296 et 32/30 ; Canopé 1 237/1 137 et 64/53) : cohérent. Les blocs « OPÉRATEUR » en bas des pages 310, 312, 313 (ONISEP), 316 ouvrent la fiche suivante.",
+  "EPPD (P175) : crédits extraits p306 ; aucune fiche ni emploi dans ce document. Pass Culture : pas de fiche ni d'emplois dans ce document, donc pas de mission.",
+  "Réseau Canopé : la ligne p306 du tableau consolidé comporte un « 1 » d'ETPT rémunérés par d'autres programmes, non extrait (hors périmètre).",
+  "Faits retirés pour segmentation ambiguë : [('EPPD - Etablissement public du palais de la porte Dorée', \"Subvention pour charges d'investissement\")]"
+ ]
+}

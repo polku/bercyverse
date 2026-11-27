@@ -1,0 +1,33 @@
+{
+ "document_id": 228,
+ "titre": "Cour des comptes - Analyse de l'exécution budgétaire 2025 - Securites",
+ "pages": [
+  {
+   "page_no": 65,
+   "organismes": [
+    {
+     "slug": "acmoss",
+     "nom": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours"
+    }
+   ]
+  },
+  {
+   "page_no": 75,
+   "organismes": [
+    {
+     "slug": "ansc",
+     "nom": "ANSC - Agence nationale du numérique de la sécurité civile"
+    }
+   ]
+  },
+  {
+   "page_no": 76,
+   "organismes": [
+    {
+     "slug": "ansc",
+     "nom": "ANSC - Agence nationale du numérique de la sécurité civile"
+    }
+   ]
+  }
+ ]
+}

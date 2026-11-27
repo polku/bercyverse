@@ -1,0 +1,10 @@
+{"document_id": 231,
+ "observations": [
+  {"page_no": 7, "organisme": "ans", "kind": "alerte",
+   "summary": "La Cour estime qu'un pilotage fin de la trésorerie de l'ANS sera nécessaire pour qu'elle puisse faire face à ses engagements auprès des porteurs de projets.",
+   "excerpt": "Un pilotage fin de la trésorerie de l’opérateur sera nécessaire pour faire face à ses engagements auprès des porteurs de projets."},
+  {"page_no": 50, "organisme": "insep", "kind": "dysfonctionnement",
+   "summary": "La Cour souligne le nombre très important d'avenants au contrat de PPP de l'INSEP, les modifications demandées par l'État nécessitant des avenants systématiques, procédure particulièrement lourde.",
+   "excerpt": "Comme la Cour l’a souligné à de nombreuses reprises, un nombre très important d’avenants successifs ont été signés depuis la conclusion de PPP (29 avenants à fin 2025). Compte tenu de la rédaction initiale du contrat, les modifications ponctuelles demandées par l’État nécessitent d’avoir recours à des avenants systématiques, procédure particulièrement lourde"}
+ ],
+ "notes": ["Pages sans observation retenue : 3, 4, 18 (position du CBCM rapportee), 28, 31, 40 (ASC/ASP : chiffres de tresorerie), 45, 47, 63, 64, 68."]}

@@ -1,0 +1,458 @@
+{
+ "document_id": 11,
+ "facts": [
+  {
+   "page_no": 123,
+   "operateur": "ANAH - Agence nationale de l'habitat",
+   "programme_code": 135,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 2265270972,
+   "unit": "EUR",
+   "excerpt": "Transferts 2 265 270 972 2 035 325 022 1 298 281 782 1 327 625 022"
+  },
+  {
+   "page_no": 123,
+   "operateur": "ANAH - Agence nationale de l'habitat",
+   "programme_code": 135,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 2035325022,
+   "unit": "EUR",
+   "excerpt": "Transferts 2 265 270 972 2 035 325 022 1 298 281 782 1 327 625 022"
+  },
+  {
+   "page_no": 123,
+   "operateur": "ANAH - Agence nationale de l'habitat",
+   "programme_code": 135,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 1298281782,
+   "unit": "EUR",
+   "excerpt": "Transferts 2 265 270 972 2 035 325 022 1 298 281 782 1 327 625 022"
+  },
+  {
+   "page_no": 123,
+   "operateur": "ANAH - Agence nationale de l'habitat",
+   "programme_code": 135,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 1327625022,
+   "unit": "EUR",
+   "excerpt": "Transferts 2 265 270 972 2 035 325 022 1 298 281 782 1 327 625 022"
+  },
+  {
+   "page_no": 123,
+   "operateur": "ANAH - Agence nationale de l'habitat",
+   "programme_code": 135,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 0 0 38 200 000 37 800 000"
+  },
+  {
+   "page_no": 123,
+   "operateur": "ANAH - Agence nationale de l'habitat",
+   "programme_code": 135,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 0 0 38 200 000 37 800 000"
+  },
+  {
+   "page_no": 123,
+   "operateur": "ANAH - Agence nationale de l'habitat",
+   "programme_code": 135,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 38200000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 0 0 38 200 000 37 800 000"
+  },
+  {
+   "page_no": 123,
+   "operateur": "ANAH - Agence nationale de l'habitat",
+   "programme_code": 135,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 37800000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 0 0 38 200 000 37 800 000"
+  },
+  {
+   "page_no": 169,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": 112,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 64261442,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 64 261 442 64 261 442 63 646 442 63 646 442"
+  },
+  {
+   "page_no": 169,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": 112,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 64261442,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 64 261 442 64 261 442 63 646 442 63 646 442"
+  },
+  {
+   "page_no": 169,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": 112,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 63646442,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 64 261 442 64 261 442 63 646 442 63 646 442"
+  },
+  {
+   "page_no": 169,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": 112,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 63646442,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 64 261 442 64 261 442 63 646 442 63 646 442"
+  },
+  {
+   "page_no": 169,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": 112,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 3000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 3 000 000 3 000 000 3 000 000 3 000 000"
+  },
+  {
+   "page_no": 169,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": 112,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 3000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 3 000 000 3 000 000 3 000 000 3 000 000"
+  },
+  {
+   "page_no": 169,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": 112,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 3000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 3 000 000 3 000 000 3 000 000 3 000 000"
+  },
+  {
+   "page_no": 169,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": 112,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 3000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 3 000 000 3 000 000 3 000 000 3 000 000"
+  },
+  {
+   "page_no": 169,
+   "operateur": "Business France",
+   "programme_code": 134,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 3800000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 800 000 3 800 000 1 000 000 1 000 000"
+  },
+  {
+   "page_no": 169,
+   "operateur": "Business France",
+   "programme_code": 134,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 3800000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 800 000 3 800 000 1 000 000 1 000 000"
+  },
+  {
+   "page_no": 169,
+   "operateur": "Business France",
+   "programme_code": 134,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 1000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 800 000 3 800 000 1 000 000 1 000 000"
+  },
+  {
+   "page_no": 169,
+   "operateur": "Business France",
+   "programme_code": 134,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 1000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 800 000 3 800 000 1 000 000 1 000 000"
+  },
+  {
+   "page_no": 206,
+   "operateur": "EPIDE - Etablissement pour l'insertion dans l'emploi",
+   "programme_code": 102,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 35954993,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 35 954 993 35 954 993 0 0"
+  },
+  {
+   "page_no": 206,
+   "operateur": "EPIDE - Etablissement pour l'insertion dans l'emploi",
+   "programme_code": 102,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 35954993,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 35 954 993 35 954 993 0 0"
+  },
+  {
+   "page_no": 206,
+   "operateur": "EPIDE - Etablissement pour l'insertion dans l'emploi",
+   "programme_code": 102,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 35 954 993 35 954 993 0 0"
+  },
+  {
+   "page_no": 206,
+   "operateur": "EPIDE - Etablissement pour l'insertion dans l'emploi",
+   "programme_code": 102,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 35 954 993 35 954 993 0 0"
+  },
+  {
+   "page_no": 206,
+   "operateur": "EPIDE - Etablissement pour l'insertion dans l'emploi",
+   "programme_code": 102,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 4711497,
+   "unit": "EUR",
+   "excerpt": "Transferts 4 711 497 4 711 497 0 0"
+  },
+  {
+   "page_no": 206,
+   "operateur": "EPIDE - Etablissement pour l'insertion dans l'emploi",
+   "programme_code": 102,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 4711497,
+   "unit": "EUR",
+   "excerpt": "Transferts 4 711 497 4 711 497 0 0"
+  },
+  {
+   "page_no": 206,
+   "operateur": "EPIDE - Etablissement pour l'insertion dans l'emploi",
+   "programme_code": 102,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Transferts 4 711 497 4 711 497 0 0"
+  },
+  {
+   "page_no": 206,
+   "operateur": "EPIDE - Etablissement pour l'insertion dans l'emploi",
+   "programme_code": 102,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Transferts 4 711 497 4 711 497 0 0"
+  },
+  {
+   "page_no": 128,
+   "operateur": "ANAH - Agence nationale de l'habitat",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 285,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 285 287"
+  },
+  {
+   "page_no": 128,
+   "operateur": "ANAH - Agence nationale de l'habitat",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 287,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 285 287"
+  },
+  {
+   "page_no": 132,
+   "operateur": "ANCOLS - Agence nationale de contrôle du logement social",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 136,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 136 133"
+  },
+  {
+   "page_no": 132,
+   "operateur": "ANCOLS - Agence nationale de contrôle du logement social",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 133,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 136 133"
+  },
+  {
+   "page_no": 135,
+   "operateur": "CGLLS - Caisse de garantie du logement locatif social",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 29,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 29 29"
+  },
+  {
+   "page_no": 135,
+   "operateur": "CGLLS - Caisse de garantie du logement locatif social",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 29,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 29 29"
+  },
+  {
+   "page_no": 175,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 350,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 350 320"
+  },
+  {
+   "page_no": 175,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 320,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 350 320"
+  },
+  {
+   "page_no": 175,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 8,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 8 20"
+  },
+  {
+   "page_no": 175,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 20,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 8 20"
+  }
+ ],
+ "missions": [
+  {
+   "page_no": 125,
+   "operateur": "ANAH - Agence nationale de l'habitat",
+   "summary": "Établissement public administratif créé en 1971, opérateur du programme 135 pour le parc de logements privés ; ses missions liées à l'habitat privé ont été enrichies pour répondre à des préoccupations sociales, territoriales et environnementales, notamment la rénovation énergétique et le pilotage du réseau France Rénov'.",
+   "excerpt": "répondre à diverses préoccupations sociales, territoriales et environnementales. Aujourd’hui, l’action de l’Anah est"
+  },
+  {
+   "page_no": 129,
+   "operateur": "ANCOLS - Agence nationale de contrôle du logement social",
+   "summary": "Établissement public administratif chargé de contrôler et d'évaluer l'ensemble des acteurs du logement social et les organismes collecteurs de la participation des employeurs à l'effort de construction, de contrôler l'emploi conforme des aides publiques, d'établir un rapport public annuel et de proposer d'éventuelles sanctions au ministre.",
+   "excerpt": "L’article L.342-2 du code de la construction et de l’habitation (CCH) confère à l’ANCOLS la mission de contrôler et"
+  },
+  {
+   "page_no": 132,
+   "operateur": "CGLLS - Caisse de garantie du logement locatif social",
+   "summary": "Établissement public administratif doté du statut de société de financement, acteur du financement de la politique du logement social ; il contribue notamment à protéger le modèle de financement du logement social par la Caisse des dépôts via les prêts sur Fonds d'épargne, en accordant subsidiairement sa garantie.",
+   "excerpt": "Créée par la loi du 13 décembre 2000 relative à la solidarit é et au renouvellement urbain, la Caisse de garantie du"
+  },
+  {
+   "page_no": 171,
+   "operateur": "ANCT - Agence nationale de la cohésion des territoires",
+   "summary": "Agence créée par la loi de 2019 et mise en place le 1er janvier 2020, qui vise à renforcer la cohésion sociale et à réduire les inégalités territoriales en apportant des réponses adaptées aux projets des collectivités, en ciblant prioritairement les territoires les plus fragiles.",
+   "excerpt": "L’ANCT a pour objectifs de renforcer la cohésion sociale et  de réduire les inégalités territoriales en apportant des"
+  }
+ ],
+ "notes": [
+  "Lignes de total (Total, Total des subventions pour charges de service public/d'investissement, Total des transferts) et lignes d'en-tête opérateur (montant global sans nature) non extraites.",
+  "Totaux vérifiés : p123 ANAH seul opérateur (SCSP 169 900 000, transferts 1 298 281 782 / 1 327 625 022, investissement 38 200 000 / 37 800 000 ; LFI 2025 transferts 2 265 270 972 / 2 035 325 022) conformes. p169 : SCSP 64 261 442 + 3 800 000 = 68 061 442 (LFI 2025) et 63 646 442 + 1 000 000 = 64 646 442 (PLF 2026), investissement 3 000 000 : conformes. p206 EPIDE (P102) : 35 954 993 + 4 711 497 = 40 666 490, conforme ; EPIDE n'a aucun crédit en PLF 2026 (valeurs 0 0 extraites telles quelles).",
+  "Emplois : bloc CONSOLIDATION DES EMPLOIS en haut des pages 128 (ANAH), 132 (ANCOLS), 135 (CGLLS), 137 (FNAP), 175 (ANCT) rattaché à l'opérateur de la fiche précédente et recoupé avec les tableaux consolidés p123 (ANAH 285/287, ANCOLS 136/133, CGLLS 29/29, FNAP vide) et p169 (ANCT sous plafond 350/320, hors plafond 8/20) : cohérent, aucun doute d'attribution. Les blocs « OPÉRATEUR » en bas des pages 132 (CGLLS) et 135 (FNAP) ouvrent la fiche suivante.",
+  "FNAP (p137) : tableau d'emplois entièrement vide, rien extrait ; FNAP n'apparaît pas dans le tableau des crédits de P135 (seul ANAH y figure) : aucun fait pour cet opérateur.",
+  "Lignes « – hors plafond » vides (ANAH, ANCOLS, CGLLS) : non extraites. Business France (P134) : crédits extraits depuis P112 (p169) ; pas de fiche ni d'emplois dans ce document.",
+  "EPIDE (P102) : crédits extraits p206 ; la fiche EPIDE (pp. 202-203) ne comporte pas de rubrique « Missions » dans ce document, donc aucune entrée dans missions ; pas de tableau d'emplois EPIDE.",
+  "Faits retirés pour segmentation ambiguë : [('ANAH', 'Subvention pour charges de service public')]"
+ ]
+}

@@ -1,0 +1,779 @@
+import { useMemo, useState } from 'react'
+import type { Dataset, DNode, Detail } from './dataset'
+import { CONTROLE_LABEL, KIND_LABEL, TITRE_COLOR, CATEGORIE_COLOR, TITRE_LABEL, fmtM, sourceUrl } from './dataset'
+import { colorOf, coordLabel } from './graph'
+import { Gl } from './Lexique'
+
+interface Props {
+  ds: Dataset
+  node: DNode
+  byId: Map<string, DNode>
+  onJump: (id: string) => void
+  onMinistere: (id: string) => void
+  onShare: () => void
+  onClose: () => void
+}
+
+function Src({ ds, doc, page }: { ds: Dataset; doc: number; page: number }) {
+  return (
+    <a className="src" href={sourceUrl(ds, doc, page)} target="_blank" rel="noreferrer"
+       title={ds.documents[String(doc)]?.title}>
+      p.{page}
+    </a>
+  )
+}
+
+export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, onClose }: Props) {
+  const d = node.detail
+  const children = useMemo(() => ds.nodes.filter((n) => n.parent === node.id), [ds, node.id])
+  const parent = node.parent ? byId.get(node.parent) : undefined
+  const terr = ds.territories.find((t) => t.id === node.territory)
+  const isOrg = node.kind === 'operateur' || node.kind === 'categorie' || node.kind === 'hors_liste_plf'
+  const mission = typeof d.mission === 'object' && d.mission ? d.mission : null
+  const groupe =
+    isOrg && (d.financements?.length ?? 0) === 0 && parent?.kind === 'categorie' && (parent.detail.financements?.length ?? 0) > 0
+      ? parent.detail.financements!
+      : null
+  const groupeTotal = (groupe ?? []).reduce((a, f) => a + (f.cp26 ?? 0), 0)
+  const finTotal = (d.financements ?? []).reduce((a, f) => a + (f.cp26 ?? 0), 0)
+  const sources = new Map<string, { doc: number; page: number }>()
+  const track = (doc?: number, page?: number) => {
+    if (doc !== undefined && page !== undefined) sources.set(`${doc}:${page}`, { doc, page })
+  }
+  d.financements?.forEach((f) => track(f.doc, f.page))
+  d.beneficiaires?.forEach((f) => track(f.doc, f.page))
+  if (mission) track(mission.doc, mission.page)
+  if (d.credits) track(d.credits.doc, d.credits.page)
+  d.ventilation?.forEach((v) => track(v.doc, v.page))
+  d.ensemble?.transferts?.forEach((v) => track(v.doc, v.page))
+  d.ensemble?.niveaux?.forEach((v) => track(v.doc, v.page))
+  d.ensemble?.retraites_cor?.forEach((v) => track(v.doc, v.page))
+  d.ensemble?.fonctions?.forEach((v) => track(v.doc, v.page))
+  d.ensemble?.soldes_cn?.forEach((v) => track(v.doc, v.page))
+  for (const v of [d.ensemble?.total, d.ensemble?.recu_etat, d.ensemble?.depenses_apul]) if (v) track(v.doc, v.page)
+  d.tutelles?.forEach((t) => track(t.doc, t.page))
+  groupe?.forEach((f) => track(f.doc, f.page))
+  Object.values(d.personnel ?? {}).forEach((p) => track(p.doc, p.page))
+  if (d.source) track(d.source.doc, d.source.page)
+  d.controles?.forEach((c) => track(c.doc, c.page))
+  if (d.taxes_affectees) track(d.taxes_affectees.doc, d.taxes_affectees.page)
+  if (d.remuneration) Object.values(d.remuneration.annees).forEach((a) => track(d.remuneration!.doc, a.page))
+
+  return (
+    <aside className="panel">
+      <button className="close" onClick={onClose} aria-label="Fermer">×</button>
+      <span className="tag" style={{ background: colorOf(ds, node) }}>
+        {node.kind === 'root' ? 'Racine' : (terr?.name ?? '—')}
+      </span>
+      <h2>{node.name}</h2>
+      <p className="muted">
+        {node.kind === 'operateur' ? <Gl id="operateur">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'categorie' ? <Gl id="categorie">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'programme' ? <Gl id="programme">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'mission' ? <Gl id="mission">{KIND_LABEL[node.kind]}</Gl> : KIND_LABEL[node.kind]}
+        {d.statut ? ` · ${d.statut}` : ''}
+        {d.categorie ? ` · membre de « ${d.categorie} »` : ''}
+      </p>
+      {d.site && (
+        <p className="site">
+          🔗 <a href={d.site.url} target="_blank" rel="noopener noreferrer">{new URL(d.site.url).hostname.replace(/^www\./, '')} ↗</a>{' '}
+          <small className="muted">
+            {d.site.source.includes('wikidata') ? <>site officiel · d’après <a href={d.site.source} target="_blank" rel="noopener noreferrer">Wikidata</a></> : 'site officiel · ajouté à la main'}
+          </small>
+        </p>
+      )}
+      <p className="coord" title="Coordonnées stables de ce nœud">📍 {coordLabel(node.x, node.y)}</p>
+      <button className="share" onClick={onShare}>Inviter à explorer cette ramification</button>
+
+      {node.kind === 'root' && (
+        <p className="muted">
+          Nœud synthétique : il regroupe les missions du budget général, des budgets annexes et des comptes
+          spéciaux du PLF 2026. Il ne correspond à aucun organisme.
+        </p>
+      )}
+
+      {(mission || d.titre || (node.kind === 'programme' && !d.documente)) && <h3>Missions</h3>}
+      {mission && (
+        <p>{mission.texte} <Src ds={ds} doc={mission.doc} page={mission.page} /></p>
+      )}
+      {node.kind === 'programme' && (
+        <p>
+          {d.titre}
+          {d.source && <> <Src ds={ds} doc={d.source.doc} page={d.source.page} /></>}
+          {!d.documente && (
+            <span className="warn"> Programme cité par la liste des opérateurs mais absent des PAP collectés :
+            aucun flux n’est disponible.</span>
+          )}
+        </p>
+      )}
+
+      <h3>Finances 2026</h3>
+      {isOrg ? (
+        (d.financements?.length ?? 0) > 0 ? (
+          <>
+            <dl>
+              <dt><Gl id="cp">Crédits de paiement</Gl> reçus</dt>
+              <dd><b>{fmtM(finTotal)}</b></dd>
+            </dl>
+            <ul className="rel">
+              {d.financements!.map((f, i) => (
+                <li key={i}>
+                  ← <a onClick={() => onJump(`p${f.programme}`)}>
+                    {byId.get(`p${f.programme}`)?.name ?? `P${f.programme}`}
+                  </a>{' '}
+                  <b>{fmtM(f.cp26)}</b> <Src ds={ds} doc={f.doc} page={f.page} />
+                  <small>
+                    {f.nature} · <Gl id="ae">AE</Gl> {fmtM(f.ae26)} · <Gl id="lfi">LFI</Gl> 2025 : <Gl id="cp">CP</Gl> {fmtM(f.cp25)}
+                  </small>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : d.taxes_affectees ? null : groupe ? (
+          <>
+            <p className="muted">
+              Le PAP ne chiffre pas cet organisme seul : il finance la catégorie{' '}
+              <a onClick={() => onJump(parent!.id)}>{parent!.name}</a> en bloc ({parent!.detail.nb_membres} membres).
+              Le montant ci-dessous est celui du groupe, pas celui de cet organisme.
+            </p>
+            <dl>
+              <dt><Gl id="cp">Crédits de paiement</Gl> du groupe</dt>
+              <dd><b>{fmtM(groupeTotal)}</b></dd>
+            </dl>
+            <ul className="rel">
+              {groupe.map((f, i) => (
+                <li key={i}>
+                  ← {byId.get(`p${f.programme}`)?.name ?? `P${f.programme}`} <b>{fmtM(f.cp26)}</b>{' '}
+                  <Src ds={ds} doc={f.doc} page={f.page} />
+                  <small>{f.nature}</small>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p className="muted">Aucun financement documenté dans les PAP collectés.</p>
+        )
+      ) : node.kind === 'ensemble' && d.ensemble ? (
+        <Ensemble ds={ds} e={d.ensemble} />
+      ) : node.kind === 'programme' ? (
+        d.credits ? (
+          <>
+            <dl>
+              <dt><Gl id="cp">Crédits de paiement</Gl> 2026</dt>
+              <dd><b>{fmtM(d.credits.cp26)}</b> <Src ds={ds} doc={d.credits.doc} page={d.credits.page} /></dd>
+              <dt><Gl id="ae">Autorisations d’engagement</Gl> 2026</dt>
+              <dd>{fmtM(d.credits.ae26)}</dd>
+              <dt><Gl id="lfi">LFI</Gl> 2025 (CP)</dt>
+              <dd>{fmtM(d.credits.cp25)}</dd>
+              <dt>Versé aux opérateurs documentés</dt>
+              <dd>
+                <b>{fmtM(d.verse_operateurs)}</b>
+                {d.verse_operateurs && d.credits.cp26
+                  ? ` (${((100 * d.verse_operateurs) / d.credits.cp26).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} % du programme)`
+                  : ''}
+              </dd>
+            </dl>
+            {d.ventilation && d.ventilation.length > 0 && (
+              <>
+                <h4>Ventilation des crédits par <Gl id="titre">nature de dépense</Gl></h4>
+                <Ventilation ds={ds} lignes={d.ventilation} src={d.ventilation[0]} />
+                <p className="muted small">
+                  Les subventions aux opérateurs sont comprises dans ces titres (surtout fonctionnement et intervention) :
+                  elles ne s’y ajoutent pas.
+                </p>
+              </>
+            )}
+            {d.interventions && d.interventions.length > 0 && (
+              <>
+                <h4>À qui vont les <Gl id="titre_6">dépenses d’intervention</Gl></h4>
+                <Destinataires ds={ds} lignes={d.interventions} src={d.interventions[0]} />
+              </>
+            )}
+            <p className="muted small">
+              Total des crédits du programme avant fonds de concours et attributions de produits. Le reste ne passe
+              pas par un opérateur documenté (intervention, personnel de l’État, dépenses fiscales hors crédits…).
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="muted">Total du programme non extrait (format du tableau ambigu ou programme absent de la récapitulation).</p>
+            {d.verse_operateurs ? (
+              <dl><dt>Versé aux opérateurs documentés</dt><dd><b>{fmtM(d.verse_operateurs)}</b></dd></dl>
+            ) : null}
+          </>
+        )
+      ) : (
+        <>
+          <dl>
+            <dt>Somme des programmes chiffrés (CP)</dt>
+            <dd><b>{fmtM(node.budget)}</b></dd>
+          </dl>
+          {d.couverture && (
+            <p className="muted small">
+              {d.couverture.chiffres} programme{d.couverture.chiffres > 1 ? 's' : ''} sur {d.couverture.programmes}{' '}
+              chiffré{d.couverture.chiffres > 1 ? 's' : ''} : les autres ne sont pas comptés (jamais estimés). Ce
+              n’est donc pas le budget total.
+            </p>
+          )}
+          {d.ventilation_agregee && d.ventilation_agregee.length > 0 && (
+            <>
+              <h4>Ventilation par <Gl id="titre">nature de dépense</Gl></h4>
+              <Ventilation ds={ds} lignes={d.ventilation_agregee} />
+              {d.interventions_agregees && d.interventions_agregees.length > 0 && (
+                <>
+                  <h4>À qui vont les <Gl id="titre_6">dépenses d’intervention</Gl></h4>
+                  <Destinataires ds={ds} lignes={d.interventions_agregees} />
+                </>
+              )}
+              {d.couverture?.ventiles !== undefined && (
+                <p className="muted small">
+                  Somme des {d.couverture.ventiles} programme{d.couverture.ventiles > 1 ? 's' : ''} ventilé
+                  {d.couverture.ventiles > 1 ? 's' : ''} (crédits de paiement 2026).
+                </p>
+              )}
+            </>
+          )}
+        </>
+      )}
+
+      {isOrg && d.taxes_affectees && (
+        <>
+          <dl>
+            <dt><Gl id="taxe_affectee">Taxes affectées</Gl> 2026</dt>
+            <dd>
+              <b>{fmtM(d.taxes_affectees.ta26)}</b>{' '}
+              <Src ds={ds} doc={d.taxes_affectees.doc} page={d.taxes_affectees.page} />
+            </dd>
+            <dt>Prévision 2025</dt>
+            <dd>{fmtM(d.taxes_affectees.ta25)}</dd>
+          </dl>
+          <p className="muted small">
+            Recettes de taxes affectées directement à l’organisme (jaune « Opérateurs de l’État ») : elles ne
+            passent pas par un programme du budget et ne sont pas incluses dans les crédits de paiement ci-dessus.
+          </p>
+        </>
+      )}
+
+      {isOrg && (
+        <>
+          <h3>Personnel</h3>
+          {d.personnel && Object.keys(d.personnel).length > 0 ? (
+            <dl>
+              {(['sous_plafond', 'hors_plafond'] as const).map((k) => {
+                const p = d.personnel?.[k]
+                if (!p) return null
+                return (
+                  <FragmentRow key={k} label={k === 'sous_plafond' ? <Gl id="sous_plafond">ETPT sous plafond</Gl> : <Gl id="hors_plafond">ETPT hors plafond</Gl>}>
+                    {p.lfi25 ?? '—'} → <b>{p.plf26 ?? '—'}</b> <Src ds={ds} doc={p.doc} page={p.page} />
+                  </FragmentRow>
+                )
+              })}
+            </dl>
+          ) : (
+            <p className="muted">Effectifs non documentés.</p>
+          )}
+          {d.ratio && ds.stats_ratio && (() => {
+            const r = d.ratio!
+            const st = ds.stats_ratio!
+            const niveau =
+              r.percentile >= 90 ? ['très au-dessus', 'tres-haut'] :
+              r.percentile >= 75 ? ['au-dessus', 'haut'] :
+              r.percentile >= 25 ? ['dans la zone centrale', 'milieu'] : ['en dessous', 'bas']
+            const k = (v: number) => (v >= 1000 ? fmtM(v / 1000) : `${Math.round(v).toLocaleString('fr-FR')} k€`)
+            return (
+              <div className={`ratio niveau-${niveau[1]}`}>
+                <dl>
+                  <dt><Gl id="ratio">Financement public par ETPT</Gl></dt>
+                  <dd>
+                    <b>{k(r.keur_par_etpt)}</b> <small>{fmtM(r.budget)} ÷ {r.etpt.toLocaleString('fr-FR')} ETPT</small>
+                  </dd>
+                </dl>
+                <p className="niveau-ligne">
+                  <span className="badge">{niveau[0]} de la <Gl id="mediane">médiane</Gl></span>{' '}
+                  ×{r.x_mediane.toLocaleString('fr-FR')} la médiane ({k(st.mediane)}) · plus élevé que {r.percentile} % des{' '}
+                  {st.n} organismes comparables
+                </p>
+                <p className="muted small">
+                  Moyenne : {k(st.moyenne)}, tirée vers le haut par quelques cas extrêmes ; la médiane est plus
+                  représentative. Un montant élevé par agent peut être justifié (organisme qui redistribue des aides ou
+                  finance des projets, investissements, activité à forte intensité capitalistique…) : c’est un signal
+                  pour aller regarder, pas un jugement. Le calcul ne compte ni les ressources propres de l’organisme,
+                  ni les crédits non documentés ; il n’existe que lorsque budget et effectifs sont tous deux connus.
+                </p>
+              </div>
+            )
+          })()}
+          {d.remuneration ? (
+            <>
+              <dl>
+                {Object.entries(d.remuneration.annees).map(([an, v]) => (
+                  <FragmentRow key={an} label={<><Gl id="remuneration">Dix plus fortes rémunérations</Gl> {an}</>}>
+                    <b>{v.keur === 0 ? '0 k€ (?)' : `${v.keur.toLocaleString('fr-FR')} k€`}</b>{' '}
+                    <Src ds={ds} doc={d.remuneration!.doc} page={v.page} />
+                  </FragmentRow>
+                ))}
+              </dl>
+              <p className="muted small">
+                Somme des dix plus importantes rémunérations brutes totales (jaune budgétaire).
+                {Object.values(d.remuneration.annees).some((v) => v.keur === 0) &&
+                  ' (?) Le jaune indique 0 : valeur probablement non renseignée, à ne pas lire comme une absence de rémunération.'}
+              </p>
+            </>
+          ) : (
+            <p className="muted small">Rémunérations non documentées pour cet organisme.</p>
+          )}
+          <p className="muted small">Dirigeants : non collectés pour l’instant.</p>
+        </>
+      )}
+
+      <h3>Relations</h3>
+      <ul className="rel">
+        {isOrg && (d.tutelles?.length ?? 0) > 0 && (
+          <li>
+            <Gl id="tutelle">Tutelle</Gl> :{' '}
+            {[...new Set(d.tutelles!.map((t) => t.tutelle))].join(' · ')}{' '}
+            <Src ds={ds} doc={d.tutelles![0].doc} page={d.tutelles![0].page} />
+            <small>« {d.tutelles![0].excerpt} »</small>
+            <small>
+              Ministères (par domaine) :{' '}
+              {[...new Set(d.tutelles!.flatMap((t) => t.ministeres))].map((m, i) => (
+                <span key={m}>
+                  {i > 0 && ' · '}
+                  <a onClick={() => onMinistere(m)}>{ds.ministeres.find((x) => x.id === m)?.name ?? m}</a>
+                </span>
+              ))}
+            </small>
+          </li>
+        )}
+        {isOrg && !(d.tutelles?.length ?? 0) && (
+          <li className="muted">
+            <Gl id="tutelle">Tutelle</Gl> : non relevée dans les documents collectés.
+          </li>
+        )}
+        {parent && (
+          <li>
+            Rattachement : <a onClick={() => onJump(parent.id)}>{parent.name}</a>
+          </li>
+        )}
+        {node.kind === 'programme' &&
+          (d.beneficiaires ?? []).slice(0, 12).map((b, i) => (
+            <li key={i}>
+              → <a onClick={() => onJump(b.organisme)}>{byId.get(b.organisme)?.name ?? b.organisme}</a>{' '}
+              <b>{fmtM(b.cp26)}</b> <Src ds={ds} doc={b.doc} page={b.page} />
+              <small>{b.nature}</small>
+            </li>
+          ))}
+        {node.kind === 'programme' && (d.beneficiaires?.length ?? 0) > 12 && (
+          <li className="muted">… et {d.beneficiaires!.length - 12} autres flux</li>
+        )}
+        {node.kind !== 'programme' &&
+          children.slice(0, 25).map((c) => (
+            <li key={c.id}>
+              Contient : <a onClick={() => onJump(c.id)}>{c.name}</a>
+            </li>
+          ))}
+        {node.kind !== 'programme' && children.length > 25 && (
+          <li className="muted">… et {children.length - 25} autres</li>
+        )}
+      </ul>
+
+      {isOrg && (
+        <>
+          <h3>Contrôles</h3>
+          {d.controles && d.controles.length > 0 ? (
+            <>
+              <ul className="obs">
+                {d.controles.map((c, i) => (
+                  <li key={i}>
+                    <span className={`kind kind-${c.kind}`}><Gl id={`k_${c.kind}`}>{CONTROLE_LABEL[c.kind]}</Gl></span>{' '}
+                    <span className="origin">
+                      {ds.documents[String(c.doc)]?.title.startsWith('Cour') ? 'Cour des comptes' : 'Sénat'}
+                    </span>{' '}
+                    <Src ds={ds} doc={c.doc} page={c.page} />
+                    <p>{c.summary}</p>
+                    <blockquote>« {c.excerpt} »</blockquote>
+                  </li>
+                ))}
+              </ul>
+              <p className="muted small">
+                Les extraits entre guillemets sont recopiés mot pour mot des documents ; les résumés sont rédigés
+                automatiquement. Seules les affirmations des auteurs sont retenues, pas les positions qu’ils rapportent.
+              </p>
+            </>
+          ) : (
+            <p className="muted">
+              Aucune observation retenue dans les documents collectés (notes d’exécution 2025 de la Cour des comptes, rapports de la Cour consacrés à certains organismes,
+              synthèses des rapports spéciaux du Sénat sur le PLF 2026). Cela ne signifie pas l’absence de critique
+              ailleurs.
+            </p>
+          )}
+        </>
+      )}
+
+      <h3>Sources</h3>
+      {sources.size > 0 ? (
+        <ul className="rel">
+          {[...sources.values()].map((s) => (
+            <li key={`${s.doc}:${s.page}`}>
+              <a href={sourceUrl(ds, s.doc, s.page)} target="_blank" rel="noreferrer">
+                {ds.documents[String(s.doc)]?.title ?? `Document ${s.doc}`}, p. {s.page}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="muted">
+          {d.liste_plf === false
+            ? 'Organisme cité dans les PAP mais absent de la liste officielle des opérateurs PLF 2026.'
+            : 'Liste officielle des opérateurs de l’État (jaune budgétaire, PLF 2026, data.gouv.fr).'}
+        </p>
+      )}
+    </aside>
+  )
+}
+
+const GROUPES: Record<string, string> = {
+  concours: 'Concours financiers de l’État',
+  divers: 'Transferts divers',
+  transferee: 'Fiscalité transférée',
+  tva: 'Fractions de TVA (réformes de la fiscalité locale)',
+}
+
+function Ondam({ ds, lignes, eco }: { ds: Dataset; lignes: NonNullable<NonNullable<Detail['ensemble']>['ondam']>; eco?: NonNullable<Detail['ensemble']>['ondam_economies'] }) {
+  const total = lignes.find((l) => l.libelle === 'ONDAM total')
+  const parts = lignes.filter((l) => l.libelle !== 'ONDAM total').sort((a, b) => b.meur - a.meur)
+  if (!total) return null
+  const couleurs = ['#6aa3e8', '#7fd1a0', '#c58af0', '#e0b84c', '#e5645a', '#8fa0b8']
+  return (
+    <>
+      <h4>Dépenses de santé : l’<Gl id="ondam">ONDAM</Gl> 2026 · {fmtM(total.meur)} <Src ds={ds} doc={total.doc} page={total.page} /></h4>
+      <div className="ventil">
+        <div className="ventil-bar">
+          {parts.map((l, i) => (
+            <span key={l.libelle} style={{ width: `${(100 * l.meur) / total.meur}%`, background: couleurs[i % couleurs.length] }}
+                  title={`${l.libelle} : ${fmtM(l.meur)}`} />
+          ))}
+        </div>
+        <ul className="rel">
+          {parts.map((l, i) => (
+            <li key={l.libelle}>
+              <i style={{ background: couleurs[i % couleurs.length] }} />
+              {l.libelle} <b>{fmtM(l.meur)}</b>{' '}
+              <small className="pct">{((100 * l.meur) / total.meur).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</small>
+            </li>
+          ))}
+        </ul>
+        <p className="muted small">
+          L’ONDAM est un objectif de dépenses qui traverse les branches : il ne correspond pas exactement à la branche maladie
+          (267,5 Md€ de charges) et ne s’y ajoute pas. Il recouvre les soins de ville, les hôpitaux et les établissements médico-sociaux.
+        </p>
+        {eco && eco.length > 0 && <Economies ds={ds} eco={eco} />}
+      </div>
+    </>
+  )
+}
+
+function Retraites({ ds, lignes, aa, vieillesse }: { ds: Dataset; lignes: NonNullable<NonNullable<Detail['ensemble']>['retraites_cor']>; aa?: NonNullable<Detail['ensemble']>['agirc_arrco']; vieillesse?: number }) {
+  const brut = lignes.find((l) => l.libelle.startsWith('Dépenses brutes'))
+  if (!brut) return null
+  return (
+    <>
+      <h4>Repère : l’ensemble des retraites, {brut.annee} (Conseil d’orientation des retraites)</h4>
+      <ul className="rel">
+        {lignes.map((l) => (
+          <li key={l.libelle}>{l.libelle} <b>{fmtM(l.meur)}</b> <Src ds={ds} doc={l.doc} page={l.page} /></li>
+        ))}
+      </ul>
+      {aa && aa.length > 0 && (
+        <>
+          <p className="small"><b>Un régime complémentaire : l’Agirc-Arrco</b> (salariés du privé, communiqué officiel du 31 mars 2026)</p>
+          <ul className="rel">
+            {aa.map((l) => (
+              <li key={l.libelle}>{l.libelle} <b>{fmtM(l.meur)}</b> <Src ds={ds} doc={l.doc} page={l.page} /></li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p className="muted small">
+        Tous les régimes de retraite obligatoires, base et complémentaires, y compris ceux de l’État : un périmètre bien plus large que la
+        branche vieillesse ci-dessus{vieillesse ? ` (${fmtM(vieillesse)} de charges, régimes de base de la Sécurité sociale)` : ''}. Le document ne
+        détaille pas ces montants par régime. Montants constatés en {brut.annee}, hors du total de la racine : ne les additionnez pas aux
+        branches ni à la mission « Pensions ».
+      </p>
+    </>
+  )
+}
+
+function Economies({ ds, eco }: { ds: Dataset; eco: NonNullable<NonNullable<Detail['ensemble']>['ondam_economies']> }) {
+  const total = eco.find((x) => x.section === 'ondam_economies')
+  if (!total) return null
+  const groupes = [
+    { id: 'tarifaire', titre: 'Maîtrise tarifaire et régulation' },
+    { id: 'transferts', titre: 'Transferts de charges vers les complémentaires, les employeurs et les assurés' },
+  ]
+  return (
+    <>
+      <h5>Économies prévues dans l’ONDAM 2026 : {fmtM(total.meur)} <Src ds={ds} doc={total.doc} page={total.page} /></h5>
+      {groupes.map((g) => {
+        const tete = eco.find((x) => x.section === 'ondam_economies_groupe' && x.libelle === g.id)
+        const mesures = eco.filter((x) => x.section === `ondam_economies_${g.id}`).sort((a, b) => b.meur - a.meur)
+        if (!tete) return null
+        return (
+          <div key={g.id}>
+            <p className="small"><b>{g.titre}</b> · {fmtM(tete.meur)} <Src ds={ds} doc={tete.doc} page={tete.page} /></p>
+            <ul className="rel">
+              {mesures.map((m) => (
+                <li key={m.libelle}>{m.libelle} <b>{fmtM(m.meur)}</b> <Src ds={ds} doc={m.doc} page={m.page} /></li>
+              ))}
+            </ul>
+          </div>
+        )
+      })}
+      <p className="muted small">
+        Montants arrondis à 0,1 Md€ dans le document : les mesures d’un groupe peuvent différer de son total de 0,1 Md€. Ce sont des économies
+        annoncées dans le PLFSS, pas des dépenses constatées.
+      </p>
+    </>
+  )
+}
+
+function Ensemble({ ds, e }: { ds: Dataset; e: NonNullable<Detail['ensemble']> }) {
+  if (e.branches && e.total) {
+    const somme = e.branches.reduce((a, b) => a + b.charges, 0)
+    return (
+      <>
+        <dl>
+          <dt><Gl id="regimes_base">Charges nettes 2026 des régimes de base</Gl></dt>
+          <dd><b>{fmtM(e.total.charges)}</b> <Src ds={ds} doc={e.total.doc} page={e.total.page} /></dd>
+          <dt>Résultat net 2026</dt>
+          <dd>{fmtM(e.total.resultat)}</dd>
+          {e.recu_etat && (<><dt>Reçu de l’État (produits)</dt><dd>{fmtM(e.recu_etat.meur)} <Src ds={ds} doc={e.recu_etat.doc} page={e.recu_etat.page} /></dd></>)}
+        </dl>
+        <h4>Charges par <Gl id="branche">branche</Gl></h4>
+        <ul className="rel">
+          {[...e.branches].sort((a, b) => b.charges - a.charges).map((b) => (
+            <li key={b.nom}>
+              {b.nom} <b>{fmtM(b.charges)}</b>{' '}
+              <small className="pct">{((100 * b.charges) / somme).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</small>
+              <small>résultat {fmtM(b.resultat)}</small>
+            </li>
+          ))}
+        </ul>
+        {e.retraites_cor && e.retraites_cor.length > 0 && <Retraites ds={ds} lignes={e.retraites_cor} aa={e.agirc_arrco} vieillesse={e.branches.find((b) => b.nom === 'Vieillesse')?.charges} />}
+        {e.ondam && e.ondam.length > 0 && <Ondam ds={ds} lignes={e.ondam} eco={e.ondam_economies} />}
+        <p className="muted small">
+          La somme des branches ({fmtM(somme)}) dépasse le total des régimes de base ({fmtM(e.total.charges)}) : les transferts
+          entre branches sont neutralisés dans le total. Ce tableau ne couvre que les régimes obligatoires de base de la Sécurité sociale : ni les régimes complémentaires, ni
+          les pensions des fonctionnaires de l’État (mission « Pensions » du budget de l’État). Ces dépenses sont hors du budget de l’État : elles ne s’ajoutent pas aux 816 Md€ de la racine,
+          et une partie de leur financement (« reçu de l’État », TVA affectée) provient de l’État.
+        </p>
+      </>
+    )
+  }
+  const tr = e.transferts ?? []
+  const total = tr.reduce((a, t) => a + t.meur, 0)
+  const groupes = Object.keys(GROUPES).filter((g) => tr.some((t) => t.groupe === g))
+  const sub = (g: string) => tr.filter((t) => t.groupe === g).reduce((a, t) => a + t.meur, 0)
+  return (
+    <>
+      <dl>
+        <dt>Transferts financiers élargis de l’État, 2026</dt>
+        <dd><b>{fmtM(total)}</b> {tr[0] && <Src ds={ds} doc={tr[0].doc} page={tr[0].page} />}</dd>
+        {e.depenses_apul && (
+          <>
+            <dt>Dépenses des <Gl id="apul">administrations publiques locales</Gl> ({e.depenses_apul.annee})</dt>
+            <dd>{fmtM(e.depenses_apul.meur)} <Src ds={ds} doc={e.depenses_apul.doc} page={e.depenses_apul.page} /></dd>
+          </>
+        )}
+      </dl>
+      {groupes.map((g) => (
+        <div key={g}>
+          <h4>{GROUPES[g]} · {fmtM(sub(g))}</h4>
+          <ul className="rel">
+            {tr.filter((t) => t.groupe === g).sort((a, b) => b.meur - a.meur).map((t) => (
+              <li key={t.libelle}>
+                {t.libelle} <b>{fmtM(t.meur)}</b>{' '}
+                <small className="pct">{((100 * t.meur) / total).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {e.niveaux && e.niveaux.length > 0 && <Niveaux ds={ds} niveaux={e.niveaux} soldes={e.soldes_cn ?? []} />}
+      {e.fonctions && e.fonctions.length > 0 && <Fonctions ds={ds} niveaux={e.fonctions} />}
+      <p className="muted small">
+        Les montants de transferts sont ceux du PLF 2026. Les dépenses propres des collectivités sont des montants constatés
+        (2024 pour les administrations publiques locales, 2025 par niveau) : elles sont affichées à titre de repère, sans être comparées
+        aux montants 2026. Ces ensembles sont hors du budget de
+        l’État : ils ne s’ajoutent pas aux 816 Md€ de la racine, et une partie des transferts (ex. mission « Relations avec les
+        collectivités territoriales ») est déjà comptée dans les programmes de l’État.
+      </p>
+    </>
+  )
+}
+
+function Niveaux({ ds, niveaux, soldes }: {
+  ds: Dataset
+  niveaux: NonNullable<NonNullable<Detail['ensemble']>['niveaux']>
+  soldes: NonNullable<NonNullable<Detail['ensemble']>['soldes_cn']>
+}) {
+  const total = niveaux.reduce((a, n) => a + n.total, 0)
+  const couleurs = ['#e5a35a', '#5ab0e5', '#7fd1a0', '#c58af0']
+  return (
+    <>
+      <h4>Qui dépense ? Par niveau, {niveaux[0].annee} (constaté) · {fmtM(total)}</h4>
+      <div className="ventil">
+        <div className="ventil-bar">
+          {niveaux.map((n, i) => (
+            <span key={n.code} style={{ width: `${(100 * n.total) / total}%`, background: couleurs[i % couleurs.length] }} title={`${n.nom} : ${fmtM(n.total)}`} />
+          ))}
+        </div>
+        <ul className="rel">
+          {niveaux.map((n, i) => (
+            <li key={n.code}>
+              <i style={{ background: couleurs[i % couleurs.length] }} />
+              {n.nom} <b>{fmtM(n.total)}</b> <Src ds={ds} doc={n.doc} page={n.page} />
+              <div className="small muted">
+                fonctionnement {fmtM(n.fonctionnement)} (dont personnel {fmtM(n.personnel)}, interventions {fmtM(n.intervention)}) · investissement{' '}
+                {fmtM(n.investissement)} · concours de l’État reçus {fmtM(n.concours)}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="muted small">
+          Budgets principaux, hors remboursements de dette, hors syndicats et budgets annexes (OFGL, exercice {niveaux[0].annee}, valeurs
+          provisoires). Les flux entre niveaux (par exemple les subventions des régions au bloc communal) ne sont pas neutralisés :
+          cette somme n’est ni les {fmtM(329700)} des administrations publiques locales de 2024, ni les transferts de l’État ci-dessus.
+          Les quatre niveaux somment la fiche « ensemble des collectivités locales » du même document.
+        </p>
+      </div>
+      {soldes.length > 0 && (
+        <>
+          <h4>Solde 2025 en comptabilité nationale</h4>
+          <ul className="rel">
+            {soldes.map((x) => (
+              <li key={x.libelle}>{x.libelle === 'ODAL' ? <Gl id="odal">ODAL</Gl> : x.libelle} <b>{fmtM(x.meur)}</b> <Src ds={ds} doc={x.doc} page={x.page} /></li>
+            ))}
+          </ul>
+          <p className="muted small">
+            Le solde par niveau n’est pas celui des tableaux ci-dessus (capacité ou besoin de financement des budgets principaux) : le
+            document l’exprime en comptabilité nationale. Communes, départements et régions ne somment pas le solde des collectivités
+            locales, le texte ne détaillant pas les autres.
+          </p>
+        </>
+      )}
+    </>
+  )
+}
+
+const COULEURS_FONCTION = ['#8b95ad', '#e5645a', '#6aa3e8', '#c58af0', '#e5a35a', '#7fd1a0', '#4fb8a8', '#e0b84c', '#d98ab8']
+
+function Fonctions({ ds, niveaux }: { ds: Dataset; niveaux: NonNullable<NonNullable<Detail['ensemble']>['fonctions']> }) {
+  const [code, setCode] = useState(niveaux[niveaux.length > 2 ? 2 : 0].code)
+  const n = niveaux.find((x) => x.code === code) ?? niveaux[0]
+  const total = n.groupes.reduce((a, g) => a + g.meur, 0)
+  const noms = niveaux[0].groupes.map((g) => g.groupe)
+  return (
+    <>
+      <h4>Pour quoi dépensent-ils ? Par fonction, {n.annee} (constaté)</h4>
+      <div className="onglets">
+        {niveaux.map((x) => (
+          <button key={x.code} className={x.code === code ? 'on' : ''} onClick={() => setCode(x.code)}>
+            {x.code === 'gfp' ? 'Groupements' : x.code === 'regions' ? 'Régions' : x.code === 'departements' ? 'Départements' : 'Communes'}
+          </button>
+        ))}
+      </div>
+      <div className="ventil">
+        <p className="small"><b>{n.nom}</b> · {fmtM(total)} <Src ds={ds} doc={n.doc} page={n.page} /></p>
+        <div className="ventil-bar">
+          {n.groupes.map((g) => (
+            <span key={g.groupe} style={{ width: `${(100 * g.meur) / total}%`, background: COULEURS_FONCTION[noms.indexOf(g.groupe) % 9] }} title={`${g.groupe} : ${fmtM(g.meur)}`} />
+          ))}
+        </div>
+        <ul className="rel">
+          {[...n.groupes].sort((a, b) => b.meur - a.meur).map((g) => (
+            <li key={g.groupe}>
+              <i style={{ background: COULEURS_FONCTION[noms.indexOf(g.groupe) % 9] }} />
+              {g.groupe} <b>{fmtM(g.meur)}</b>{' '}
+              <small className="pct">{((100 * g.meur) / total).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</small>
+            </li>
+          ))}
+        </ul>
+        <p className="muted small">
+          Fonctionnement hors charges financières plus investissement hors remboursements de dette, budgets principaux, valeurs
+          provisoires (OFGL, annexe 2F). Seules les collectivités tenues de ventiler leurs dépenses par fonction sont comptées : pour le
+          bloc communal, les communes d’au moins 3 500 habitants et les groupements concernés. Les totaux diffèrent donc de ceux
+          du tableau par niveau ci-dessus. Les neuf groupes somment la ligne « total » de chaque fiche.
+        </p>
+      </div>
+    </>
+  )
+}
+
+function Destinataires({ ds, lignes, src }: {
+  ds: Dataset
+  lignes: { categorie: number; libelle: string; cp26: number | null }[]
+  src?: { doc: number; page: number }
+}) {
+  const total = lignes.reduce((a, l) => a + (l.cp26 ?? 0), 0)
+  if (total <= 0) return null
+  const ls = lignes.filter((l) => (l.cp26 ?? 0) > 0).sort((a, b) => (b.cp26 ?? 0) - (a.cp26 ?? 0))
+  return (
+    <div className="ventil">
+      <div className="ventil-bar">
+        {ls.map((l) => (
+          <span key={l.categorie} style={{ width: `${(100 * (l.cp26 ?? 0)) / total}%`, background: CATEGORIE_COLOR[l.categorie] ?? '#8fa0b8' }}
+                title={`${l.libelle} : ${fmtM(l.cp26)}`} />
+        ))}
+      </div>
+      <ul className="rel">
+        {ls.map((l) => (
+          <li key={l.categorie}>
+            <i style={{ background: CATEGORIE_COLOR[l.categorie] ?? '#8fa0b8' }} />
+            {l.libelle} <b>{fmtM(l.cp26)}</b>{' '}
+            <small className="pct">{((100 * (l.cp26 ?? 0)) / total).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</small>
+          </li>
+        ))}
+      </ul>
+      <p className="muted small">
+        Crédits de paiement 2026 du titre 6, par catégorie de bénéficiaires telle que classée dans le PAP (catégories 61 à 66).
+        {src ? <> Source : <Src ds={ds} doc={src.doc} page={src.page} />.</> : ' Somme des programmes détaillés.'}
+      </p>
+    </div>
+  )
+}
+
+function Ventilation({ ds, lignes, src }: {
+  ds: Dataset
+  lignes: { titre: number; cp26: number | null }[]
+  src?: { doc: number; page: number }
+}) {
+  const total = lignes.reduce((a, l) => a + (l.cp26 ?? 0), 0)
+  if (total <= 0) return null
+  return (
+    <div className="ventil">
+      <div className="ventil-bar">
+        {lignes.filter((l) => (l.cp26 ?? 0) > 0).map((l) => (
+          <span key={l.titre} style={{ width: `${(100 * (l.cp26 ?? 0)) / total}%`, background: TITRE_COLOR[l.titre] }}
+                title={`${TITRE_LABEL[l.titre]} : ${fmtM(l.cp26)}`} />
+        ))}
+      </div>
+      <ul className="rel">
+        {lignes.filter((l) => (l.cp26 ?? 0) > 0).sort((a, b) => (b.cp26 ?? 0) - (a.cp26 ?? 0)).map((l) => (
+          <li key={l.titre}>
+            <i style={{ background: TITRE_COLOR[l.titre] }} />
+            <Gl id={`titre_${l.titre}`}>{TITRE_LABEL[l.titre]}</Gl> <b>{fmtM(l.cp26)}</b>{' '}
+            <small className="pct">{((100 * (l.cp26 ?? 0)) / total).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</small>
+          </li>
+        ))}
+      </ul>
+      {src && <p className="muted small">Source : <Src ds={ds} doc={src.doc} page={src.page} /></p>}
+    </div>
+  )
+}
+
+function FragmentRow({ label, children }: { label: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <>
+      <dt>{label}</dt>
+      <dd>{children}</dd>
+    </>
+  )
+}

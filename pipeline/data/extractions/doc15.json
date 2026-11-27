@@ -1,0 +1,456 @@
+{
+ "document_id": 15,
+ "facts": [
+  {
+   "page_no": 91,
+   "operateur": "Grande Chancellerie de la Légion d'Honneur",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 28506693,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 28 506 693 28 506 693 28 167 024 28 167 024"
+  },
+  {
+   "page_no": 91,
+   "operateur": "Grande Chancellerie de la Légion d'Honneur",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 28506693,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 28 506 693 28 506 693 28 167 024 28 167 024"
+  },
+  {
+   "page_no": 91,
+   "operateur": "Grande Chancellerie de la Légion d'Honneur",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 28167024,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 28 506 693 28 506 693 28 167 024 28 167 024"
+  },
+  {
+   "page_no": 91,
+   "operateur": "Grande Chancellerie de la Légion d'Honneur",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 28167024,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 28 506 693 28 506 693 28 167 024 28 167 024"
+  },
+  {
+   "page_no": 91,
+   "operateur": "Grande Chancellerie de la Légion d'Honneur",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 2792292,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 2 792 292 2 792 292 2 792 292 2 792 292"
+  },
+  {
+   "page_no": 91,
+   "operateur": "Grande Chancellerie de la Légion d'Honneur",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 2792292,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 2 792 292 2 792 292 2 792 292 2 792 292"
+  },
+  {
+   "page_no": 91,
+   "operateur": "Grande Chancellerie de la Légion d'Honneur",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 2792292,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 2 792 292 2 792 292 2 792 292 2 792 292"
+  },
+  {
+   "page_no": 91,
+   "operateur": "Grande Chancellerie de la Légion d'Honneur",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 2792292,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 2 792 292 2 792 292 2 792 292 2 792 292"
+  },
+  {
+   "page_no": 91,
+   "operateur": "IHEDN - Institut des hautes études de Défense nationale",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 7200000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 200 000 7 200 000 6 700 000 6 700 000"
+  },
+  {
+   "page_no": 91,
+   "operateur": "IHEDN - Institut des hautes études de Défense nationale",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 7200000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 200 000 7 200 000 6 700 000 6 700 000"
+  },
+  {
+   "page_no": 91,
+   "operateur": "IHEDN - Institut des hautes études de Défense nationale",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 6700000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 200 000 7 200 000 6 700 000 6 700 000"
+  },
+  {
+   "page_no": 91,
+   "operateur": "IHEDN - Institut des hautes études de Défense nationale",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 6700000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 200 000 7 200 000 6 700 000 6 700 000"
+  },
+  {
+   "page_no": 91,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 2811141,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 2 811 141 2 811 141 2 781 198 2 781 198"
+  },
+  {
+   "page_no": 91,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 2811141,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 2 811 141 2 811 141 2 781 198 2 781 198"
+  },
+  {
+   "page_no": 91,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 2781198,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 2 811 141 2 811 141 2 781 198 2 781 198"
+  },
+  {
+   "page_no": 91,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 2781198,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 2 811 141 2 811 141 2 781 198 2 781 198"
+  },
+  {
+   "page_no": 91,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 0 100 000 100 000"
+  },
+  {
+   "page_no": 91,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 0 100 000 100 000"
+  },
+  {
+   "page_no": 91,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 100000,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 0 100 000 100 000"
+  },
+  {
+   "page_no": 91,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 100000,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 0 100 000 100 000"
+  },
+  {
+   "page_no": 91,
+   "operateur": "INSP - Institut national du service public",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 39822346,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 39 822 346 39 822 346 39 770 392 39 770 392"
+  },
+  {
+   "page_no": 91,
+   "operateur": "INSP - Institut national du service public",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 39822346,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 39 822 346 39 822 346 39 770 392 39 770 392"
+  },
+  {
+   "page_no": 91,
+   "operateur": "INSP - Institut national du service public",
+   "programme_code": 129,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 39770392,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 39 822 346 39 822 346 39 770 392 39 770 392"
+  },
+  {
+   "page_no": 91,
+   "operateur": "INSP - Institut national du service public",
+   "programme_code": 129,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 39770392,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 39 822 346 39 822 346 39 770 392 39 770 392"
+  },
+  {
+   "page_no": 95,
+   "operateur": "Grande Chancellerie de la Légion d'Honneur",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 361,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 361 360"
+  },
+  {
+   "page_no": 95,
+   "operateur": "Grande Chancellerie de la Légion d'Honneur",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 360,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 361 360"
+  },
+  {
+   "page_no": 97,
+   "operateur": "IHEDN - Institut des hautes études de Défense nationale",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 66,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 66 66"
+  },
+  {
+   "page_no": 97,
+   "operateur": "IHEDN - Institut des hautes études de Défense nationale",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 66,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 66 66"
+  },
+  {
+   "page_no": 97,
+   "operateur": "IHEDN - Institut des hautes études de Défense nationale",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 2,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 2 8"
+  },
+  {
+   "page_no": 97,
+   "operateur": "IHEDN - Institut des hautes études de Défense nationale",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 8,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 2 8"
+  },
+  {
+   "page_no": 98,
+   "operateur": "INSP - Institut national du service public",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 454,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 454 442"
+  },
+  {
+   "page_no": 98,
+   "operateur": "INSP - Institut national du service public",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 442,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 454 442"
+  },
+  {
+   "page_no": 98,
+   "operateur": "INSP - Institut national du service public",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 15,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 15 15"
+  },
+  {
+   "page_no": 98,
+   "operateur": "INSP - Institut national du service public",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 15,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 15 15"
+  },
+  {
+   "page_no": 100,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 30,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 30 30"
+  },
+  {
+   "page_no": 100,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 30,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 30 30"
+  },
+  {
+   "page_no": 100,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 5,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 5 5"
+  },
+  {
+   "page_no": 100,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 5,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 5 5"
+  }
+ ],
+ "missions": [
+  {
+   "page_no": 93,
+   "operateur": "Grande Chancellerie de la Légion d'Honneur",
+   "summary": "L'ordre de la Légion d'honneur, personne morale de droit public sui generis, est opérateur de l'État depuis 2008 et rattaché au programme 129.",
+   "excerpt": "L’ordre de la Légion d’honneur, personne morale de droit public sui generis, bénéficie de la qualité d’opérateur de"
+  },
+  {
+   "page_no": 95,
+   "operateur": "IHEDN - Institut des hautes études de Défense nationale",
+   "summary": "Établissement public administratif placé sous la tutelle du Premier ministre, qui forme des auditeurs civils et militaires aux questions de défense et de sécurité nationale.",
+   "excerpt": "Établissement public administratif de dimension interministérielle placé sous la tutelle du Premier ministre, l’Institut"
+  },
+  {
+   "page_no": 97,
+   "operateur": "INSP - Institut national du service public",
+   "summary": "Diversifier le recrutement des futurs hauts cadres de la fonction publique d'État, repenser leur formation, refonder la formation continue, renforcer les liens avec la recherche et accroître le rayonnement international.",
+   "excerpt": "Les missions de l’Institut National du Service Public (INSP) s’articulent autour des axes suivants : :"
+  },
+  {
+   "page_no": 99,
+   "operateur": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "summary": "Groupement d'intérêt public réunissant dix ministères, la FNORS et la MILDECA, qui éclaire ses membres fondateurs, les pouvoirs publics et les professionnels sur les drogues et les conduites addictives.",
+   "excerpt": "Créé en 1993, l’Observatoire français des drogues et des toxicomanies (OFDT) est un groupement d’intérêt public"
+  }
+ ],
+ "notes": [
+  "Attribution des emplois recoupée avec le tableau consolidé p.91 : Grande Chancellerie 361/360, IHEDN 66/66 (hors plafond 2/8), INSP 454/442 (15/15), OFDT 30/30 (5/5) ; le bloc CONSOLIDATION en haut de la p.95 est celui de la Grande Chancellerie (fiche précédente, IHEDN s'ouvre plus bas), celui de la p.97 est celui de l'IHEDN, celui de la p.98 celui de l'INSP, celui de la p.100 celui de l'OFDT.",
+  "Grande Chancellerie : ligne « – hors plafond » vide, rien à extraire.",
+  "Totaux vérifiés : somme des natures = Total p.91 sur les 4 colonnes, sans écart.",
+  "OFDT : nom d'opérateur réparti sur deux lignes dans le tableau, recomposé en une ligne.",
+  "p.95 Grande Chancellerie de la Légion d'Honneur: '– hors plafond' : moins de 2 nombres ou ambigu, non extrait"
+ ]
+}

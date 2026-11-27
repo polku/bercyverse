@@ -1,0 +1,200 @@
+// Données réelles exportées par le pipeline (`uv run bercyverse export-graph`).
+// Hiérarchie de la loi de finances : État -> mission -> programme -> [catégorie ->] organisme.
+// Montants en M€, exercice 2026 (PLF) ; LFI 2025 conservée en comparaison. Un montant absent = non documenté.
+
+export type Kind = 'root' | 'mission' | 'programme' | 'categorie' | 'operateur' | 'ensemble' | 'hors_liste_plf'
+
+export interface Financement {
+  programme: number
+  nature: string
+  ae26: number | null
+  cp26: number | null
+  ae25: number | null
+  cp25: number | null
+  doc: number
+  page: number
+}
+
+export interface Beneficiaire {
+  organisme: string
+  nature: string
+  cp26: number | null
+  doc: number
+  page: number
+}
+
+export interface Controle {
+  kind: 'dysfonctionnement' | 'redondance' | 'recommandation' | 'alerte' | 'constat'
+  summary: string
+  excerpt: string
+  doc: number
+  page: number
+}
+
+export interface Personnel {
+  [metric: string]: { doc: number; page: number; lfi25?: number; plf26?: number }
+}
+
+export interface Detail {
+  statut?: string | null
+  /** Site officiel d'un organisme, d'après Wikidata (source collaborative, appariement strict par nom). */
+  site?: { url: string; label: string; qid: string; source: string } | null
+  sigle?: string | null
+  programme?: number | null
+  categorie?: string | null
+  nb_membres?: number
+  liste_plf?: boolean
+  mission?: { texte: string; doc: number; page: number } | string | null
+  personnel?: Personnel | null
+  remuneration?: { doc: number; annees: Record<string, { keur: number; page: number }> } | null
+  controles?: Controle[] | null
+  /** Financement public (CP + taxes affectées 2026) par ETPT 2026, avec position parmi les organismes comparables. */
+  ratio?: { keur_par_etpt: number; etpt: number; budget: number; percentile: number; x_mediane: number } | null
+  /** Tutelle(s) telle(s) qu'écrite(s) dans un document du corpus (jamais déduite). */
+  tutelles?: { tutelle: string; excerpt: string; doc: number; page: number; ministeres: string[] }[] | null
+  /** Taxes affectées (M€) : prévision 2025 et PLF 2026, hors programmes budgétaires. */
+  taxes_affectees?: { ta25?: number | null; ta26?: number | null; doc: number; page: number } | null
+  financements?: Financement[]
+  beneficiaires?: Beneficiaire[]
+  code?: number
+  titre?: string
+  documente?: boolean
+  source?: { doc: number; page: number } | null
+  synthetique?: boolean
+  /** Sécurité sociale / collectivités : lignes sourcées (PLFSS 2026, rapport sur les finances locales), en M€. */
+  ensemble?: {
+    branches?: { nom: string; charges: number; prestations: number; produits: number; resultat: number }[]
+    total?: { charges: number; resultat: number; doc: number; page: number; extrait: string }
+    recu_etat?: { meur: number; doc: number; page: number; extrait: string }
+    transferts?: { groupe: string; libelle: string; meur: number; doc: number; page: number; extrait: string }[]
+    ondam?: { libelle: string; meur: number; doc: number; page: number; extrait: string }[] | null
+    retraites_cor?: { libelle: string; meur: number; annee: number; doc: number; page: number; extrait: string }[] | null
+    agirc_arrco?: { libelle: string; meur: number; annee: number; doc: number; page: number; extrait: string }[] | null
+    ondam_economies?: { section: string; libelle: string; meur: number; doc: number; page: number; extrait: string }[] | null
+    niveaux?: { code: string; nom: string; annee: number; doc: number; page: number; extrait: string; fonctionnement: number; personnel: number; intervention: number; concours: number; investissement: number; total: number }[] | null
+    fonctions?: { code: string; nom: string; annee: number; doc: number; page: number; groupes: { groupe: string; meur: number; extrait: string }[] }[] | null
+    soldes_cn?: { libelle: string; meur: number; doc: number; page: number; extrait: string }[] | null
+    depenses_apul?: { meur: number; annee: number; doc: number; page: number; extrait: string }
+  } | null
+  /** Programme : crédits totaux (récapitulation du PAP), en M€. Absent = non extrait. */
+  credits?: { ae26: number | null; cp26: number | null; ae25: number | null; cp25: number | null; doc: number; page: number } | null
+  /** Programme : part versée aux opérateurs documentés (somme des flux), en M€. */
+  verse_operateurs?: number | null
+  /** Programme : crédits de paiement 2026 par titre (nature de dépense), en M€. */
+  ventilation?: { titre: number; libelle: string; cp25: number | null; cp26: number | null; doc: number; page: number }[] | null
+  /** Mission / racine : somme des ventilations des programmes ventilés. */
+  ventilation_agregee?: { titre: number; cp26: number }[] | null
+  /** Programme : destination des dépenses d'intervention (titre 6) par catégorie de bénéficiaires, en M€. */
+  interventions?: { categorie: number; libelle: string; cp26: number | null; doc: number; page: number }[] | null
+  /** Mission / racine : somme des destinations des programmes concernés. */
+  interventions_agregees?: { categorie: number; libelle: string; cp26: number }[] | null
+  /** Mission / racine : programmes dont le total est chiffré, sur le nombre de programmes. */
+  couverture?: { programmes: number; chiffres: number; ventiles?: number }
+}
+
+export interface DNode {
+  id: string
+  name: string
+  kind: Kind
+  territory: string
+  parent: string | null
+  depth: number
+  x: number
+  y: number
+  size: number
+  budget?: number | null
+  detail: Detail
+}
+
+export interface DEdge {
+  s: string
+  t: string
+  kind: 'hier' | 'flux'
+  amount?: number
+  natures?: string[]
+}
+
+export interface Territory {
+  id: string
+  name: string
+  color: string
+}
+
+/** Ministère « par domaine » : liste annexe, hors graphe (les libellés des documents sont conservés dans `tutelle`). */
+export interface Ministere {
+  id: string
+  name: string
+  organismes: { organisme: string; tutelle: string; doc: number; page: number }[]
+}
+
+export interface StatsRatio {
+  n: number
+  mediane: number
+  moyenne: number
+  p25: number
+  p75: number
+  p90: number
+}
+
+export interface Dataset {
+  ministeres: Ministere[]
+  stats_ratio?: StatsRatio | null
+  root: string
+  territories: Territory[]
+  documents: Record<string, { title: string; url: string }>
+  nodes: DNode[]
+  edges: DEdge[]
+}
+
+export const KIND_LABEL: Record<Kind, string> = {
+  root: 'Racine (synthétique)',
+  mission: 'Mission budgétaire',
+  programme: 'Programme budgétaire',
+  categorie: 'Catégorie d’opérateurs',
+  operateur: 'Opérateur de l’État',
+  hors_liste_plf: 'Hors liste des opérateurs PLF 2026',
+  ensemble: 'Ensemble hors budget de l’État',
+}
+
+export async function loadDataset(): Promise<Dataset> {
+  const res = await fetch(`${import.meta.env.BASE_URL}data/graph.json`)
+  if (!res.ok) throw new Error(`graph.json introuvable (${res.status}). Lancez : cd pipeline && uv run bercyverse export-graph`)
+  return (await res.json()) as Dataset
+}
+
+export const CONTROLE_LABEL: Record<Controle['kind'], string> = {
+  dysfonctionnement: 'Dysfonctionnement',
+  redondance: 'Redondance',
+  recommandation: 'Recommandation',
+  alerte: 'Alerte',
+  constat: 'Constat',
+}
+
+export const TITRE_LABEL: Record<number, string> = {
+  1: 'Dotations des pouvoirs publics',
+  2: 'Dépenses de personnel',
+  3: 'Dépenses de fonctionnement',
+  4: 'Charge de la dette',
+  5: 'Dépenses d’investissement',
+  6: 'Dépenses d’intervention',
+  7: 'Opérations financières',
+}
+
+export const TITRE_COLOR: Record<number, string> = {
+  1: '#8b95ad', 2: '#6aa3e8', 3: '#e0b84c', 4: '#e5645a', 5: '#7fd1a0', 6: '#c58af0', 7: '#8fa0b8',
+}
+
+export const CATEGORIE_COLOR: Record<number, string> = {
+  61: '#e5a35a', 62: '#5ab0e5', 63: '#7fd1a0', 64: '#c58af0', 65: '#e5645a', 66: '#8fa0b8',
+}
+
+export const fmtM = (m?: number | null): string =>
+  m === undefined || m === null
+    ? 'non documenté'
+    : Math.abs(m) >= 1000
+      ? `${(m / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 2 })} Md€`
+      : `${m.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} M€`
+
+/** Lien vers la page exacte du document source (visionneuse PDF du navigateur). */
+export const sourceUrl = (ds: Dataset, doc: number, page: number): string =>
+  `${ds.documents[String(doc)]?.url ?? '#'}#page=${page}`

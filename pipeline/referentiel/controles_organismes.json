@@ -1,0 +1,86 @@
+[
+ {
+  "organisme": "ecole-nationale-des-sports-de-montagne",
+  "page": "https://www.ccomptes.fr/fr/publications/ecole-nationale-des-sports-de-montagne",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2025-12/20251208-S2025-1603-Ecole-nationale-des-sports-de-montagne.pdf",
+  "date": "2025-12-08",
+  "titre": "École nationale des sports de montagne"
+ },
+ {
+  "organisme": "cglls",
+  "page": "https://www.ccomptes.fr/fr/publications/la-caisse-de-garantie-du-logement-locatif-social",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2023-10/20190306-caisse-garantie-logement-locatif-social.pdf",
+  "date": "2019-03-06",
+  "titre": "La Caisse de garantie du logement locatif social"
+ },
+ {
+  "organisme": "cinematheque-francaise",
+  "page": "https://www.ccomptes.fr/fr/publications/la-cinematheque-francaise",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2025-02/20250204-S2024-1569-Cinematheque-francaise.pdf",
+  "date": "2025-02-04",
+  "titre": "La Cinémathèque française"
+ },
+ {
+  "organisme": "sgp",
+  "page": "https://www.ccomptes.fr/fr/publications/la-societe-du-grand-paris-0",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2024-04/20240425-S2024-0234-Societe-Grand-Paris_0.pdf",
+  "date": "2024-04-25",
+  "titre": "La Société du Grand Paris"
+ },
+ {
+  "organisme": "brgm",
+  "page": "https://www.ccomptes.fr/fr/publications/le-bureau-de-recherches-geologiques-et-minieres-brgm",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2025-07/20250718-S2025-0750-Bureau-recherches-geologiques-minieres-BRGM.pdf",
+  "date": "2025-07-18",
+  "titre": "Le Bureau de recherches géologiques et minières (BRGM)"
+ },
+ {
+  "organisme": "cnm",
+  "page": "https://www.ccomptes.fr/fr/publications/le-centre-national-de-la-musique",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2025-01/20250117-S2024-1429-Centre-national-de-la-musique.pdf",
+  "date": "2025-01-17",
+  "titre": "Le Centre national de la musique"
+ },
+ {
+  "organisme": "cnac",
+  "page": "https://www.ccomptes.fr/fr/publications/le-centre-national-des-arts-du-cirque",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2024-05/20240522-S2024-0639-Centre-national-des-arts-du-cirque.pdf",
+  "date": "2024-05-22",
+  "titre": "Le Centre national des arts du cirque"
+ },
+ {
+  "organisme": "cnap",
+  "page": "https://www.ccomptes.fr/fr/publications/le-centre-national-des-arts-plastiques-cnap",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2025-11/20251120-S2025-1256-CNAP.pdf",
+  "date": "2025-11-20",
+  "titre": "Le Centre national des arts plastiques (CNAP)"
+ },
+ {
+  "organisme": "ifpen",
+  "page": "https://www.ccomptes.fr/fr/publications/les-comptes-et-la-gestion-de-letablissement-public-ifp-energies-nouvelles",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2023-10/20231020-S2023-0983_IFPEN.pdf",
+  "date": "2023-10-20",
+  "titre": "Les comptes et la gestion de l’établissement public IFP Énergies Nouvelles"
+ },
+ {
+  "organisme": "musee-du-louvre",
+  "page": "https://www.ccomptes.fr/fr/publications/letablissement-public-du-musee-du-louvre-et-son-fonds-de-dotation",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2025-11/20251106-Etablissement-public-musee-du-Louvre.pdf",
+  "date": "2025-11-06",
+  "titre": "L’établissement public du musée du Louvre et son fonds de dotation"
+ },
+ {
+  "organisme": "pass-culture",
+  "page": "https://www.ccomptes.fr/fr/publications/premier-bilan-du-pass-culture",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2024-12/20241217-Premier-bilan-pass-Culture_0.pdf",
+  "date": "2024-12-17",
+  "titre": "Premier bilan du pass Culture"
+ },
+ {
+  "organisme": "franceagrimer",
+  "page": "https://www.ccomptes.fr/fr/publications/etablissement-national-des-produits-de-lagriculture-et-de-la-mer-franceagrimer-0",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2026-03/20260316-S2025-1919-FranceAgriMer.pdf",
+  "date": "2026-03-16",
+  "titre": "Établissement national des produits de l’agriculture et de la mer (FranceAgriMer)"
+ }
+]

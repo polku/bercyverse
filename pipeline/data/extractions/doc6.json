@@ -1,0 +1,341 @@
+{
+ "document_id": 6,
+ "facts": [
+  {
+   "page_no": 109,
+   "operateur": "AEFE - Agence pour l'enseignement français à l'étranger",
+   "programme_code": 185,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 3950000,
+   "unit": "EUR",
+   "excerpt": "Transferts 3 950 000 3 950 000 4 450 000 4 450 000"
+  },
+  {
+   "page_no": 109,
+   "operateur": "AEFE - Agence pour l'enseignement français à l'étranger",
+   "programme_code": 185,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 3950000,
+   "unit": "EUR",
+   "excerpt": "Transferts 3 950 000 3 950 000 4 450 000 4 450 000"
+  },
+  {
+   "page_no": 109,
+   "operateur": "AEFE - Agence pour l'enseignement français à l'étranger",
+   "programme_code": 185,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 4450000,
+   "unit": "EUR",
+   "excerpt": "Transferts 3 950 000 3 950 000 4 450 000 4 450 000"
+  },
+  {
+   "page_no": 109,
+   "operateur": "AEFE - Agence pour l'enseignement français à l'étranger",
+   "programme_code": 185,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 4450000,
+   "unit": "EUR",
+   "excerpt": "Transferts 3 950 000 3 950 000 4 450 000 4 450 000"
+  },
+  {
+   "page_no": 109,
+   "operateur": "CAMPUS France",
+   "programme_code": 185,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 3383132,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 383 132 3 383 132 3 383 132 3 383 132"
+  },
+  {
+   "page_no": 109,
+   "operateur": "CAMPUS France",
+   "programme_code": 185,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 3383132,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 383 132 3 383 132 3 383 132 3 383 132"
+  },
+  {
+   "page_no": 109,
+   "operateur": "CAMPUS France",
+   "programme_code": 185,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 3383132,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 383 132 3 383 132 3 383 132 3 383 132"
+  },
+  {
+   "page_no": 109,
+   "operateur": "CAMPUS France",
+   "programme_code": 185,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 3383132,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 3 383 132 3 383 132 3 383 132 3 383 132"
+  },
+  {
+   "page_no": 109,
+   "operateur": "CAMPUS France",
+   "programme_code": 185,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 70500000,
+   "unit": "EUR",
+   "excerpt": "Transferts 70 500 000 70 500 000 55 100 000 55 100 000"
+  },
+  {
+   "page_no": 109,
+   "operateur": "CAMPUS France",
+   "programme_code": 185,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 70500000,
+   "unit": "EUR",
+   "excerpt": "Transferts 70 500 000 70 500 000 55 100 000 55 100 000"
+  },
+  {
+   "page_no": 109,
+   "operateur": "CAMPUS France",
+   "programme_code": 185,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 55100000,
+   "unit": "EUR",
+   "excerpt": "Transferts 70 500 000 70 500 000 55 100 000 55 100 000"
+  },
+  {
+   "page_no": 109,
+   "operateur": "CAMPUS France",
+   "programme_code": 185,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 55100000,
+   "unit": "EUR",
+   "excerpt": "Transferts 70 500 000 70 500 000 55 100 000 55 100 000"
+  },
+  {
+   "page_no": 109,
+   "operateur": "Institut Français",
+   "programme_code": 185,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 26521625,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 521 625 26 521 625 25 521 625 25 521 625"
+  },
+  {
+   "page_no": 109,
+   "operateur": "Institut Français",
+   "programme_code": 185,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 26521625,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 521 625 26 521 625 25 521 625 25 521 625"
+  },
+  {
+   "page_no": 109,
+   "operateur": "Institut Français",
+   "programme_code": 185,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 25521625,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 521 625 26 521 625 25 521 625 25 521 625"
+  },
+  {
+   "page_no": 109,
+   "operateur": "Institut Français",
+   "programme_code": 185,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 25521625,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 521 625 26 521 625 25 521 625 25 521 625"
+  },
+  {
+   "page_no": 115,
+   "operateur": "AEFE - Agence pour l'enseignement français à l'étranger",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 5579,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 5 579 5 561"
+  },
+  {
+   "page_no": 115,
+   "operateur": "AEFE - Agence pour l'enseignement français à l'étranger",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 5561,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 5 579 5 561"
+  },
+  {
+   "page_no": 115,
+   "operateur": "AEFE - Agence pour l'enseignement français à l'étranger",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 5161,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 5 161 5 161"
+  },
+  {
+   "page_no": 115,
+   "operateur": "AEFE - Agence pour l'enseignement français à l'étranger",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 5161,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 5 161 5 161"
+  },
+  {
+   "page_no": 118,
+   "operateur": "CAMPUS France",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 233,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 233 233"
+  },
+  {
+   "page_no": 118,
+   "operateur": "CAMPUS France",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 233,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 233 233"
+  },
+  {
+   "page_no": 118,
+   "operateur": "CAMPUS France",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 25,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 25 25"
+  },
+  {
+   "page_no": 118,
+   "operateur": "CAMPUS France",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 25,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 25 25"
+  },
+  {
+   "page_no": 121,
+   "operateur": "Institut Français",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 153,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 153 153"
+  },
+  {
+   "page_no": 121,
+   "operateur": "Institut Français",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 153,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 153 153"
+  },
+  {
+   "page_no": 121,
+   "operateur": "Institut Français",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 19,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 19 19"
+  },
+  {
+   "page_no": 121,
+   "operateur": "Institut Français",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 19,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 19 19"
+  }
+ ],
+ "missions": [
+  {
+   "page_no": 111,
+   "operateur": "AEFE - Agence pour l'enseignement français à l'étranger",
+   "summary": "Établissement public administratif sous tutelle du MEAE, chargé des missions de service public d'éducation pour les enfants français résidant à l'étranger, du rayonnement de la langue et de la culture françaises et de l'aide aux familles (bourses, frais de scolarité).",
+   "excerpt": "Créée par la loi n° 90-588 du 6 juillet 1990, l’Agence pour l’enseignement français à l’étranger (AEFE) est un"
+  },
+  {
+   "page_no": 115,
+   "operateur": "CAMPUS France",
+   "summary": "EPIC issu de la fusion en 2011 du GIP Campus France et de l'association Égide, opérateur unique chargé de promouvoir les formations supérieures françaises à l'étranger et de fournir des prestations aux bénéficiaires de programmes de mobilité internationale.",
+   "excerpt": "L’établissement public à caractère industriel et commercial (EPIC) Campus France a été institué par le décret"
+  },
+  {
+   "page_no": 118,
+   "operateur": "Institut Français",
+   "summary": "EPIC opérateur « pivot » de l'action culturelle extérieure de la France : promotion de la culture française à l'étranger, échanges avec les cultures étrangères, soutien aux secteurs culturels locaux et diffusion du patrimoine cinématographique et audiovisuel.",
+   "excerpt": "Créé par la loi du 27 juillet 2010 et constitué par le décret n° 2010-1695 du 30 décembre 2010, l’Institut français Paris"
+  }
+ ],
+ "notes": [
+  "Attribution des emplois recoupée avec le tableau consolidé p.109 : AEFE 5579/5561 (hors plafond 5161/5161), CAMPUS France 233/233 (25/25), Institut Français 153/153 (19/19) ; le bloc CONSOLIDATION en haut de la p.115 est celui de l'AEFE (fiche précédente), celui de la p.118 celui de CAMPUS France, celui de la p.121 celui de l'Institut Français. Aucun doute.",
+  "AEFE : ligne « Subvention pour charges de service public » p.109 (tous nombres à 3 chiffres) et ligne « Transferts » p.148 (« 111 500 000 111 500 000 107 024 743 107 024 743 ») non extraites car découpage ambigu ; somme non comparable au Total p.109.",
+  "Le code programme est celui indiqué entre parenthèses (P185, programme chef de file), y compris sur la p.148 qui concerne un autre programme financeur (récapitulatif d'un autre programme de la mission) ; à interpréter avec prudence.",
+  "Mission de l'AEFE : la fiche n'a pas d'intertitre « Missions » ; texte pris sous l'en-tête OPÉRATEUR (p.111).",
+  "p.109 AEFE - Agence pour l'enseignement français à l'étranger (P185) 'Subvention pour charges de service public': ligne ambiguë (découpage des 4 nombres non unique), non extraite : Subvention pour charges de service public 416 637 965 416 637 965 391 637 965 391 637 965",
+  "p.148 AEFE - Agence pour l'enseignement français à l'étranger (P185) 'Transferts': ligne ambiguë (découpage des 4 nombres non unique), non extraite : Transferts 111 500 000 111 500 000 107 024 743 107 024 743"
+ ]
+}

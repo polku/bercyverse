@@ -1,0 +1,19 @@
+{"document_id": 187,
+ "observations": [
+  {"page_no": 6, "organisme": "antai", "kind": "recommandation",
+   "summary": "La Cour estime que l'ANTAI, en sous-exécution de ses dépenses, doit démontrer sa capacité à absorber ses nouvelles charges et qu'un prélèvement sur sa trésorerie devrait pouvoir être envisagé.",
+   "excerpt": "L’opérateur, en sous-exécution de ses dépenses de l’ordre de 25 M€ pour la deuxième année de suite, doit démontrer sa capacité à absorber ce nouveau rythme de charges. Dans l’attente, un prélèvement sur sa trésorerie (équivalente à près de 7 mois d’activité, soit 82,2 M€ fin 2025) devrait pouvoir être envisagé."},
+  {"page_no": 6, "organisme": "afitf", "kind": "alerte",
+   "summary": "La Cour juge préjudiciable pour l'AFITF et pour les recettes de l'État la sous-exécution des recettes d'amendes radars.",
+   "excerpt": "Cette situation est préjudiciable pour l’AFITF et pour les recettes de l’État d’un point de vue général."},
+  {"page_no": 18, "organisme": "antai", "kind": "dysfonctionnement",
+   "summary": "La Cour relève que, faute de début de déploiement des radars « 3DS », l'abondement prévu a conduit en partie à alimenter la trésorerie de l'ANTAI.",
+   "excerpt": "Or, en l’absence de début de déploiement des radars « 3DS », cet abondement a conduit, en partie, à alimenter la trésorerie de l’ANTAI."},
+  {"page_no": 18, "organisme": "afitf", "kind": "dysfonctionnement",
+   "summary": "Les règles de répartition des recettes du CAS entraînent de fortes variations annuelles des crédits affectés à l'AFITF, sans lien avec ses besoins pluriannuels d'investissement.",
+   "excerpt": "Enfin, les règles de répartition des recettes alimentant le CAS, combinées à la volatilité desdites recettes, conduisent à de fortes variations - à la hausse comme à la baisse - des crédits affectés à l’AFITF, et aux collectivités via le programme 754, d’une année sur l’autre, sans corrélation avec leurs besoins pluriannuels d’investissements."},
+  {"page_no": 52, "organisme": "antai", "kind": "recommandation",
+   "summary": "La Cour considère que le niveau de la trésorerie de l'ANTAI a vocation à être réduit, par une baisse de la subvention ou par un prélèvement au profit du budget général.",
+   "excerpt": "Sans préjuger de la capacité de l’ANTAI à atteindre un tel volume de dépenses en 2026, le niveau de la trésorerie a en tout état de cause vocation à être réduit, soit par une réduction de la subvention pour charge de service public figurant aux programmes 751 et 753, soit par un prélèvement direct sur la trésorerie au profit du budget général."}
+ ],
+ "notes": ["Pages sans observation retenue : 3, 5, 7, 11, 19, 21, 23, 28, 32, 38, 44, 49, 57, 58 (descriptions, chiffres, positions rapportees ou propos sur le CAS plutot que sur l'organisme)."]}

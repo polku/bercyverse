@@ -1,0 +1,19 @@
+{"document_id": 35,
+ "facts": [
+{"page_no": 73, "operateur": "IRA - Instituts régionaux d'administration", "programme_code": 148, "metric": "credits_ae", "nature": "Subvention pour charges de service public", "period": "LFI 2025", "value": 51374368, "unit": "EUR", "excerpt": "Subvention pour charges de service public 51 374 368 51 374 368 50 315 304 50 315 304"},
+{"page_no": 73, "operateur": "IRA - Instituts régionaux d'administration", "programme_code": 148, "metric": "credits_cp", "nature": "Subvention pour charges de service public", "period": "LFI 2025", "value": 51374368, "unit": "EUR", "excerpt": "Subvention pour charges de service public 51 374 368 51 374 368 50 315 304 50 315 304"},
+{"page_no": 73, "operateur": "IRA - Instituts régionaux d'administration", "programme_code": 148, "metric": "credits_ae", "nature": "Subvention pour charges de service public", "period": "PLF 2026", "value": 50315304, "unit": "EUR", "excerpt": "Subvention pour charges de service public 51 374 368 51 374 368 50 315 304 50 315 304"},
+{"page_no": 73, "operateur": "IRA - Instituts régionaux d'administration", "programme_code": 148, "metric": "credits_cp", "nature": "Subvention pour charges de service public", "period": "PLF 2026", "value": 50315304, "unit": "EUR", "excerpt": "Subvention pour charges de service public 51 374 368 51 374 368 50 315 304 50 315 304"},
+{"page_no": 75, "operateur": "IRA - Instituts régionaux d'administration", "programme_code": null, "metric": "etpt_sous_plafond", "nature": null, "period": "LFI 2025", "value": 743, "unit": "ETPT", "excerpt": "– sous plafond 743 749"},
+{"page_no": 75, "operateur": "IRA - Instituts régionaux d'administration", "programme_code": null, "metric": "etpt_sous_plafond", "nature": null, "period": "PLF 2026", "value": 749, "unit": "ETPT", "excerpt": "– sous plafond 743 749"},
+{"page_no": 75, "operateur": "IRA - Instituts régionaux d'administration", "programme_code": null, "metric": "etpt_hors_plafond", "nature": null, "period": "LFI 2025", "value": 2, "unit": "ETPT", "excerpt": "– hors plafond 2 3"},
+{"page_no": 75, "operateur": "IRA - Instituts régionaux d'administration", "programme_code": null, "metric": "etpt_hors_plafond", "nature": null, "period": "PLF 2026", "value": 3, "unit": "ETPT", "excerpt": "– hors plafond 2 3"}
+ ],
+ "missions": [
+{"page_no": 74, "operateur": "IRA - Instituts régionaux d'administration", "summary": "Les cinq IRA (Bastia, Lille, Lyon, Metz, Nantes) forment le dispositif interministériel et mutualisé de recrutement et de formation initiale de l'encadrement intermédiaire de la filière administrative de l'État, sous la tutelle de la DGAFP.", "excerpt": "l’administration et de la fonction publique (DGAFP). Le réseau des IRA représente le dispositif interministériel et"}
+ ],
+ "notes": [
+  "Un seul operateur (IRA, P148). SCSP seule nature de depense ; somme coherente avec Total (51 374 368 LFI 2025 ; 50 315 304 PLF 2026).",
+  "Emplois p.75 (sous plafond 743/749, hors plafond 2/3) recoupes avec le tableau consolide p.73 ; attribution sans doute (p.75 = fiche IRA, financement et consolidation de la meme fiche).",
+  "Ligne d'operateur et lignes Total ignorees ; p.75 (en milliers d'euros, arrondis) non utilisee pour les credits."
+ ]}

@@ -1,0 +1,104 @@
+{
+ "document_id": 178,
+ "titre": "Cour des comptes - Analyse de l'exécution budgétaire 2025 - Agriculture alimentation foret affaires rurales",
+ "pages": [
+  {
+   "page_no": 7,
+   "organismes": [
+    {
+     "slug": "franceagrimer",
+     "nom": "FranceAgriMer"
+    }
+   ]
+  },
+  {
+   "page_no": 9,
+   "organismes": [
+    {
+     "slug": "franceagrimer",
+     "nom": "FranceAgriMer"
+    },
+    {
+     "slug": "onf",
+     "nom": "ONF - Office national des forêts"
+    }
+   ]
+  },
+  {
+   "page_no": 15,
+   "organismes": [
+    {
+     "slug": "onf",
+     "nom": "ONF - Office national des forêts"
+    }
+   ]
+  },
+  {
+   "page_no": 52,
+   "organismes": [
+    {
+     "slug": "asp",
+     "nom": "ASP - Agence de services et de paiement"
+    },
+    {
+     "slug": "cnpf",
+     "nom": "CNPF - Centre national de la propriété forestière"
+    },
+    {
+     "slug": "ifce",
+     "nom": "IFCE - Institut français du cheval et de l'équitation"
+    },
+    {
+     "slug": "inao",
+     "nom": "INAO - Institut national de l'origine et de la qualité"
+    },
+    {
+     "slug": "odeadom",
+     "nom": "ODEADOM - Office de développement de l'économie agricole d'Outre-mer"
+    }
+   ]
+  },
+  {
+   "page_no": 54,
+   "organismes": [
+    {
+     "slug": "asp",
+     "nom": "ASP - Agence de services et de paiement"
+    },
+    {
+     "slug": "cnpf",
+     "nom": "CNPF - Centre national de la propriété forestière"
+    },
+    {
+     "slug": "franceagrimer",
+     "nom": "FranceAgriMer"
+    },
+    {
+     "slug": "ifce",
+     "nom": "IFCE - Institut français du cheval et de l'équitation"
+    },
+    {
+     "slug": "inao",
+     "nom": "INAO - Institut national de l'origine et de la qualité"
+    },
+    {
+     "slug": "infoma",
+     "nom": "INFOMA - Institut national de formation des personnels du ministère de l'agriculture"
+    },
+    {
+     "slug": "onf",
+     "nom": "ONF - Office national des forêts"
+    }
+   ]
+  },
+  {
+   "page_no": 60,
+   "organismes": [
+    {
+     "slug": "asp",
+     "nom": "ASP - Agence de services et de paiement"
+    }
+   ]
+  }
+ ]
+}

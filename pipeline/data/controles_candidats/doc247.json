@@ -1,0 +1,28 @@
+{
+ "document_id": 247,
+ "titre": "Sénat - Rapport spécial PLF 2026 (synthèse) - Immigration, asile et intégration",
+ "pages": [
+  {
+   "page_no": 3,
+   "organismes": [
+    {
+     "slug": "ofpra",
+     "nom": "OFPRA - Office français de protection des réfugiés et apatrides"
+    }
+   ]
+  },
+  {
+   "page_no": 4,
+   "organismes": [
+    {
+     "slug": "ofii",
+     "nom": "OFII - Office français de l'immigration et de l'intégration"
+    },
+    {
+     "slug": "ofpra",
+     "nom": "OFPRA - Office français de protection des réfugiés et apatrides"
+    }
+   ]
+  }
+ ]
+}

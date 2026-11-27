@@ -1,0 +1,3352 @@
+{
+"academie-des-sciences-d-outre-mer": {
+"qid": "Q337512",
+"label": "Académie des sciences d'outre-mer",
+"url": "https://www.academieoutremer.fr",
+"source": "https://www.wikidata.org/wiki/Q337512",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.academieoutremer.fr"
+}
+},
+"acmoss": {
+"qid": "Q126415984",
+"label": "Agence des communications mobiles opérationnelles de sécurité et de secours",
+"url": "https://www.acmoss.fr/",
+"source": "https://www.wikidata.org/wiki/Q126415984",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.acmoss.fr/"
+}
+},
+"ademe": {
+"qid": "Q2826599",
+"label": "Agence de l'environnement et de la maîtrise de l'énergie",
+"url": "https://www.ademe.fr/",
+"source": "https://www.wikidata.org/wiki/Q2826599",
+"verif": {
+"ok": true,
+"status": 403,
+"final": "https://www.ademe.fr/"
+}
+},
+"aefe": {
+"qid": "Q2070805",
+"label": "Agence pour l'enseignement français à l'étranger",
+"url": "http://www.aefe.fr",
+"source": "https://www.wikidata.org/wiki/Q2070805",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.aefe.fr/"
+}
+},
+"afitf": {
+"qid": "Q2826592",
+"label": "Agence de financement des infrastructures de transport de France",
+"url": "https://www.afit-france.fr/",
+"source": "https://www.wikidata.org/wiki/Q2826592",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.afit-france.fr/"
+}
+},
+"afpa": {
+"qid": "Q2867963",
+"label": "Agence nationale pour la formation professionnelle des adultes",
+"url": "http://www.afpa.fr",
+"source": "https://www.wikidata.org/wiki/Q2867963",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.afpa.fr/"
+}
+},
+"afr": {
+"qid": "Q337494",
+"label": "Académie de France à Rome",
+"url": "http://www.villamedici.it",
+"source": "https://www.wikidata.org/wiki/Q337494",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://villamedici.it//"
+}
+},
+"agence-bibliographique-de-l-enseignement-superieur": {
+"qid": "Q2826570",
+"label": "Agence bibliographique de l'enseignement supérieur",
+"url": "https://abes.fr/",
+"source": "https://www.wikidata.org/wiki/Q2826570",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://abes.fr/"
+}
+},
+"agence-de-l-eau-artois-picardie": {
+"qid": "Q24938811",
+"label": "Agence de l'eau Artois-Picardie",
+"url": "http://www.eau-artois-picardie.fr/",
+"source": "https://www.wikidata.org/wiki/Q24938811",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.eau-artois-picardie.fr/"
+}
+},
+"agence-de-l-eau-adour-garonne": {
+"qid": "Q20724243",
+"label": "Agence de l'eau Adour-Garonne",
+"url": "http://www.eau-grandsudouest.fr",
+"source": "https://www.wikidata.org/wiki/Q20724243",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"agence-de-l-eau-loire-bretagne": {
+"qid": "Q48756806",
+"label": "Agence de l'eau Loire-Bretagne",
+"url": "https://agence.eau-loire-bretagne.fr/",
+"source": "https://www.wikidata.org/wiki/Q48756806",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://agence.eau-loire-bretagne.fr/home.html"
+}
+},
+"agence-de-l-eau-rhin-meuse": {
+"qid": "Q28495060",
+"label": "Agence de l'eau Rhin-Meuse",
+"url": "http://www.eau-rhin-meuse.fr/",
+"source": "https://www.wikidata.org/wiki/Q28495060",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.eau-rhin-meuse.fr/"
+}
+},
+"agence-de-l-eau-rhone-mediterranee-et-corse": null,
+"agence-de-l-eau-seine-normandie": {
+"qid": "Q30270862",
+"label": "Agence de l'Eau Seine-Normandie",
+"url": "http://www.eau-seine-normandie.fr/",
+"source": "https://www.wikidata.org/wiki/Q30270862",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.eau-seine-normandie.fr/"
+}
+},
+"agence-de-mutualisation-des-universites-et-des-etablissement": null,
+"agence-de-sante-de-guadeloupe-saint-martin-et-saint-barthele": null,
+"agence-erasmus-france-education-formation": null,
+"agence-regionale-de-sante-auvergne-rhone-alpes": {
+"qid": "Q56236344",
+"label": "Agence régionale de santé d'Auvergne-Rhône-Alpes",
+"url": "http://www.auvergne-rhone-alpes.ars.sante.fr",
+"source": "https://www.wikidata.org/wiki/Q56236344",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.auvergne-rhone-alpes.ars.sante.fr/"
+}
+},
+"agence-regionale-de-sante-bourgogne-franche-comte": null,
+"agence-regionale-de-sante-de-bretagne": {
+"qid": "Q56236347",
+"label": "Agence régionale de santé de Bretagne",
+"url": "http://www.bretagne.ars.sante.fr",
+"source": "https://www.wikidata.org/wiki/Q56236347",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.bretagne.ars.sante.fr/"
+}
+},
+"agence-regionale-de-sante-de-corse": {
+"qid": "Q56236349",
+"label": "Agence régionale de santé de Corse",
+"url": "http://www.corse.ars.sante.fr/",
+"source": "https://www.wikidata.org/wiki/Q56236349",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.corse.ars.sante.fr/"
+}
+},
+"agence-regionale-de-sante-de-guyane": {
+"qid": "Q56236352",
+"label": "Agence régionale de santé de Guyane",
+"url": "http://www.guyane.ars.sante.fr",
+"source": "https://www.wikidata.org/wiki/Q56236352",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.guyane.ars.sante.fr/"
+}
+},
+"agence-regionale-de-sante-de-la-reunion": {
+"qid": "Q86074072",
+"label": "Agence régionale de santé de la Réunion",
+"url": "https://www.lareunion.ars.sante.fr/",
+"source": "https://www.wikidata.org/wiki/Q86074072",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.lareunion.ars.sante.fr/"
+}
+},
+"agence-regionale-de-sante-de-martinique": {
+"qid": "Q56236355",
+"label": "Agence régionale de santé de Martinique",
+"url": "http://www.martinique.ars.sante.fr",
+"source": "https://www.wikidata.org/wiki/Q56236355",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.martinique.ars.sante.fr/"
+}
+},
+"agence-regionale-de-sante-de-mayotte": {
+"qid": "Q86074192",
+"label": "Agence régionale de santé de Mayotte",
+"url": "http://www.lmayotte.ars.sante.fr/",
+"source": "https://www.wikidata.org/wiki/Q86074192",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"agence-regionale-de-sante-de-provence-alpes-cote-d-azur": {
+"qid": "Q56236363",
+"label": "Agence régionale de santé de Provence-Alpes-Côte d'Azur",
+"url": "http://www.paca.ars.sante.fr",
+"source": "https://www.wikidata.org/wiki/Q56236363",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.paca.ars.sante.fr/"
+}
+},
+"agence-regionale-de-sante-du-centre-val-de-loire": {
+"qid": "Q56236348",
+"label": "Agence régionale de santé du Centre-Val de Loire",
+"url": "http://www.centre-val-de-loire.ars.sante.fr",
+"source": "https://www.wikidata.org/wiki/Q56236348",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.centre-val-de-loire.ars.sante.fr/"
+}
+},
+"agence-regionale-de-sante-grand-est": null,
+"agence-regionale-de-sante-hauts-de-france": null,
+"agence-regionale-de-sante-ile-de-france": {
+"qid": "Q56236354",
+"label": "Agence régionale de santé d'Île-de-France",
+"url": "https://www.iledefrance.ars.sante.fr/",
+"source": "https://www.wikidata.org/wiki/Q56236354",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.iledefrance.ars.sante.fr/"
+}
+},
+"agence-regionale-de-sante-normandie": null,
+"agence-regionale-de-sante-nouvelle-aquitaine": null,
+"agence-regionale-de-sante-occitanie": null,
+"agence-regionale-de-sante-pays-de-loire": null,
+"agrasc": {
+"qid": "Q2826617",
+"label": "Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+"url": "https://agrasc.gouv.fr/",
+"source": "https://www.wikidata.org/wiki/Q2826617",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"anact": {
+"qid": "Q2826682",
+"label": "Agence nationale pour l'amélioration des conditions de travail",
+"url": "http://www.anact.fr",
+"source": "https://www.wikidata.org/wiki/Q2826682",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "http://www.anact.fr"
+}
+},
+"anah": {
+"qid": "Q2826664",
+"label": "Agence nationale de l'habitat",
+"url": "https://www.anah.gouv.fr",
+"source": "https://www.wikidata.org/wiki/Q2826664",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.anah.gouv.fr"
+}
+},
+"ancols": {
+"qid": "Q19406823",
+"label": "Agence nationale de contrôle du logement social",
+"url": "http://www.ancols.fr",
+"source": "https://www.wikidata.org/wiki/Q19406823",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"anct": {
+"qid": "Q65927507",
+"label": "Agence nationale de la cohésion des territoires",
+"url": "https://anct.gouv.fr",
+"source": "https://www.wikidata.org/wiki/Q65927507",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://anct.gouv.fr"
+}
+},
+"andra": {
+"qid": "Q295662",
+"label": "Agence nationale pour la gestion des déchets radioactifs",
+"url": "http://www.andra.fr/",
+"source": "https://www.wikidata.org/wiki/Q295662",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.andra.fr/"
+}
+},
+"anfr": null,
+"angdm": {
+"qid": "Q54813144",
+"label": "Agence nationale pour la garantie des droits des mineurs",
+"url": "https://www.angdm.fr/",
+"source": "https://www.wikidata.org/wiki/Q54813144",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"anr": {
+"qid": "Q392500",
+"label": "Agence nationale de la recherche",
+"url": "https://anr.fr/",
+"source": "https://www.wikidata.org/wiki/Q392500",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://anr.fr/"
+}
+},
+"ans": {
+"qid": "Q64051480",
+"label": "Agence nationale du sport",
+"url": "https://www.agencedusport.fr/",
+"source": "https://www.wikidata.org/wiki/Q64051480",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.agencedusport.fr/"
+}
+},
+"ansc": null,
+"anses": null,
+"antai": null,
+"ants": {
+"qid": "Q2826680",
+"label": "Agence nationale des titres sécurisés",
+"url": "https://ants.gouv.fr/",
+"source": "https://www.wikidata.org/wiki/Q2826680",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://ants.gouv.fr/"
+}
+},
+"apij": {
+"qid": "Q16010153",
+"label": "Agence publique pour l'immobilier de la justice",
+"url": "http://www.apij.justice.fr/",
+"source": "https://www.wikidata.org/wiki/Q16010153",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"asc": {
+"qid": "Q2826632",
+"label": "Agence du service civique",
+"url": "http://www.service-civique.gouv.fr",
+"source": "https://www.wikidata.org/wiki/Q2826632",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.service-civique.gouv.fr/"
+}
+},
+"asp": {
+"qid": "Q2826621",
+"label": "Agence de services et de paiement",
+"url": "http://www.asp-public.fr/",
+"source": "https://www.wikidata.org/wiki/Q2826621",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.asp.gouv.fr/"
+}
+},
+"association-de-coordination-technique-agricole": {
+"qid": "Q29336767",
+"label": "Association de coordination technique agricole",
+"url": "http://www.acta.asso.fr/",
+"source": "https://www.wikidata.org/wiki/Q29336767",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.acta.asso.fr/"
+}
+},
+"association-de-coordination-technique-pour-l-industrie-agro": {
+"qid": "Q16010011",
+"label": "Association de coordination technique pour l'industrie agro-alimentaire",
+"url": "http://www.actia-asso.eu",
+"source": "https://www.wikidata.org/wiki/Q16010011",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.actia-asso.eu/"
+}
+},
+"academie-des-technologies": {
+"qid": "Q2822399",
+"label": "Académie des technologies",
+"url": "http://www.academie-technologies.fr",
+"source": "https://www.wikidata.org/wiki/Q2822399",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.academie-technologies.fr/"
+}
+},
+"atout-france": {
+"qid": "Q1885901",
+"label": "Atout France",
+"url": "https://www.atout-france.fr/",
+"source": "https://www.wikidata.org/wiki/Q1885901",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.atout-france.fr/"
+}
+},
+"bibliotheque-nationale-et-universitaire-de-strasbourg": {
+"qid": "Q630461",
+"label": "Bibliothèque nationale et universitaire de Strasbourg",
+"url": "http://www.bnu.fr",
+"source": "https://www.wikidata.org/wiki/Q630461",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.bnu.fr/fr"
+}
+},
+"bibliotheque-universitaire-des-langues-et-civilisations": {
+"qid": "Q2901548",
+"label": "bibliothèque universitaire des langues et civilisations",
+"url": "https://www.bulac.fr/",
+"source": "https://www.wikidata.org/wiki/Q2901548",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.bulac.fr/"
+}
+},
+"bpi": {
+"qid": "Q2901506",
+"label": "bibliothèque publique d'information",
+"url": "https://www.bpi.fr/",
+"source": "https://www.wikidata.org/wiki/Q2901506",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.bpi.fr/"
+}
+},
+"brgm": {
+"qid": "Q138691",
+"label": "Bureau de recherches géologiques et minières",
+"url": "http://www.brgm.fr",
+"source": "https://www.wikidata.org/wiki/Q138691",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"bnf": null,
+"business-france": {
+"qid": "Q19951924",
+"label": "Business France",
+"url": "https://www.businessfrance.fr/",
+"source": "https://www.wikidata.org/wiki/Q19951924",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.businessfrance.fr/"
+}
+},
+"campus-france": {
+"qid": "Q2935609",
+"label": "Campus France",
+"url": "https://www.chine.campusfrance.org/zh-hans",
+"source": "https://www.wikidata.org/wiki/Q2935609",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"capa": {
+"qid": "Q537515",
+"label": "Cité de l'architecture et du patrimoine",
+"url": "https://www.citedelarchitecture.fr",
+"source": "https://www.wikidata.org/wiki/Q537515",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.citedelarchitecture.fr/fr"
+}
+},
+"casa-de-velasquez-a-madrid": null,
+"cea": {
+"qid": "Q868550",
+"label": "Commissariat à l'énergie atomique et aux énergies alternatives",
+"url": "http://www.cea.fr",
+"source": "https://www.wikidata.org/wiki/Q868550",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cea.fr/"
+}
+},
+"celrl": {
+"qid": "Q2994506",
+"label": "Conservatoire du littoral",
+"url": "http://www.conservatoire-du-littoral.fr/",
+"source": "https://www.wikidata.org/wiki/Q2994506",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.conservatoire-du-littoral.fr/"
+}
+},
+"centrale-lille-institut": {
+"qid": "Q273461",
+"label": "École centrale de Lille",
+"url": "https://centralelille.fr/",
+"source": "https://www.wikidata.org/wiki/Q273461",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://centralelille.fr/"
+}
+},
+"centralesupelec": {
+"qid": "Q19203245",
+"label": "CentraleSupélec",
+"url": "https://www.centralesupelec.fr/",
+"source": "https://www.wikidata.org/wiki/Q19203245",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.centralesupelec.fr/"
+}
+},
+"centre-informatique-national-de-l-enseignement-superieur": {
+"qid": "Q2945791",
+"label": "Centre informatique national de l'enseignement supérieur",
+"url": "https://www.cines.fr",
+"source": "https://www.wikidata.org/wiki/Q2945791",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cines.fr"
+}
+},
+"centre-national-des-oeuvres-universitaires-et-scolaires-cnou": null,
+"centre-regional-oeuvres-univ-scolaires-aix-marseille": null,
+"centre-regional-oeuvres-univ-scolaires-amiens": null,
+"centre-regional-oeuvres-univ-scolaires-antilles-guyane": null,
+"centre-regional-oeuvres-univ-scolaires-bordeaux": null,
+"centre-regional-oeuvres-univ-scolaires-bourgogne-franche-com": null,
+"centre-regional-oeuvres-univ-scolaires-clermont-ferrand": null,
+"centre-regional-oeuvres-univ-scolaires-corte": null,
+"centre-regional-oeuvres-univ-scolaires-creteil": null,
+"centre-regional-oeuvres-univ-scolaires-grenoble": null,
+"centre-regional-oeuvres-univ-scolaires-lille": null,
+"centre-regional-oeuvres-univ-scolaires-limoges": null,
+"centre-regional-oeuvres-univ-scolaires-lyon": null,
+"centre-regional-oeuvres-univ-scolaires-montpellier": null,
+"centre-regional-oeuvres-univ-scolaires-nancy-metz": null,
+"centre-regional-oeuvres-univ-scolaires-nantes": null,
+"centre-regional-oeuvres-univ-scolaires-nice": null,
+"centre-regional-oeuvres-univ-scolaires-normandie": null,
+"centre-regional-oeuvres-univ-scolaires-orleans-tours": null,
+"centre-regional-oeuvres-univ-scolaires-paris": null,
+"centre-regional-oeuvres-univ-scolaires-poitiers": null,
+"centre-regional-oeuvres-univ-scolaires-reims": null,
+"centre-regional-oeuvres-univ-scolaires-rennes": null,
+"centre-regional-oeuvres-univ-scolaires-reunion": null,
+"centre-regional-oeuvres-univ-scolaires-strasbourg": null,
+"centre-regional-oeuvres-univ-scolaires-toulouse": null,
+"centre-regional-oeuvres-univ-scolaires-versailles": null,
+"centre-technique-du-livre-de-l-enseignement-superieur-ctles": null,
+"cerema": {
+"qid": "Q16536956",
+"label": "centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement",
+"url": "https://www.cerema.fr/",
+"source": "https://www.wikidata.org/wiki/Q16536956",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cerema.fr/fr"
+}
+},
+"cereq": {
+"qid": "Q2945205",
+"label": "Centre d'études et de recherches sur les qualifications",
+"url": "http://www.cereq.fr",
+"source": "https://www.wikidata.org/wiki/Q2945205",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cereq.fr/"
+}
+},
+"cglls": {
+"qid": "Q2933286",
+"label": "Caisse de garantie du logement locatif social",
+"url": "https://cglls.fr/",
+"source": "https://www.wikidata.org/wiki/Q2933286",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://cglls.fr/"
+}
+},
+"chancellerie-des-universites-de-paris": {
+"qid": "Q214654",
+"label": "Sorbonne",
+"url": "https://www.sorbonne.fr/",
+"source": "https://www.wikidata.org/wiki/Q214654",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.sorbonne.fr/"
+}
+},
+"cirad": {
+"qid": "Q2945274",
+"label": "Centre de coopération internationale en recherche agronomique pour le développement",
+"url": "https://www.cirad.fr/",
+"source": "https://www.wikidata.org/wiki/Q2945274",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cirad.fr/"
+}
+},
+"clermont-auvergne-inp": {
+"qid": "Q105809850",
+"label": "Institut national polytechnique Clermont Auvergne",
+"url": "https://www.clermont-auvergne-inp.fr/",
+"source": "https://www.wikidata.org/wiki/Q105809850",
+"verif": {
+"ok": true,
+"status": 403,
+"final": "https://www.clermont-auvergne-inp.fr/"
+}
+},
+"cmn": {
+"qid": "Q2945551",
+"label": "Les Monuments Nationaux",
+"url": "http://www.monuments-nationaux.fr",
+"source": "https://www.wikidata.org/wiki/Q2945551",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.monuments-nationaux.fr/"
+}
+},
+"cnac": {
+"qid": "Q2945947",
+"label": "centre national des arts du cirque",
+"url": "http://www.cnac.fr/",
+"source": "https://www.wikidata.org/wiki/Q2945947",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://cnac.fr/fr"
+}
+},
+"cnac-gp": null,
+"cnap": {
+"qid": "Q2072647",
+"label": "Centre national des arts plastiques",
+"url": "https://www.cnap.fr/",
+"source": "https://www.wikidata.org/wiki/Q2072647",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cnap.fr/"
+}
+},
+"cnaps": {
+"qid": "Q2994168",
+"label": "Conseil national des activités privées de sécurité",
+"url": "http://www.cnaps-securite.fr/",
+"source": "https://www.wikidata.org/wiki/Q2994168",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"cnc": {
+"qid": "Q1054221",
+"label": "Centre national du cinéma et de l'image animée",
+"url": "http://www.cnc.fr/",
+"source": "https://www.wikidata.org/wiki/Q1054221",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cnc.fr/"
+}
+},
+"cnd": {
+"qid": "Q2945926",
+"label": "centre national de la danse",
+"url": "https://www.cnd.fr/fr/",
+"source": "https://www.wikidata.org/wiki/Q2945926",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cnd.fr/fr"
+}
+},
+"cned": {
+"qid": "Q2350714",
+"label": "Centre national d'enseignement à distance",
+"url": "https://www.cned.fr/",
+"source": "https://www.wikidata.org/wiki/Q2350714",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cned.fr/"
+}
+},
+"cnes": {
+"qid": "Q48756",
+"label": "Centre national d'études spatiales",
+"url": "https://cnes.fr/",
+"source": "https://www.wikidata.org/wiki/Q48756",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://cnes.fr/"
+}
+},
+"cnl": {
+"qid": "Q2945955",
+"label": "Centre national du livre",
+"url": "http://www.centrenationaldulivre.fr",
+"source": "https://www.wikidata.org/wiki/Q2945955",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://centrenationaldulivre.fr/"
+}
+},
+"cnm": {
+"qid": "Q2945922",
+"label": "Centre national de la musique",
+"url": "http://www.cnm.fr",
+"source": "https://www.wikidata.org/wiki/Q2945922",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://cnm.fr/"
+}
+},
+"cnpf": {
+"qid": "Q30257012",
+"label": "Centre national de la propriété forestière",
+"url": "https://www.cnpf.fr/",
+"source": "https://www.wikidata.org/wiki/Q30257012",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cnpf.fr/"
+}
+},
+"cnrs": {
+"qid": "Q280413",
+"label": "Centre national de la recherche scientifique",
+"url": "https://www.cnrs.fr/",
+"source": "https://www.wikidata.org/wiki/Q280413",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cnrs.fr/fr"
+}
+},
+"cnsad": {
+"qid": "Q1127387",
+"label": "Conservatoire national supérieur d'art dramatique",
+"url": "https://cnsad.psl.eu",
+"source": "https://www.wikidata.org/wiki/Q1127387",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://cnsad.psl.eu"
+}
+},
+"cnsmd-lyon-conservatoire-national-superieur-de-musique-et-de": null,
+"cnsmd-paris-conservatoire-national-superieur-de-musique-et-d": null,
+"college-de-france": {
+"qid": "Q202660",
+"label": "Collège de France",
+"url": "https://www.college-de-france.fr/",
+"source": "https://www.wikidata.org/wiki/Q202660",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.college-de-france.fr/fr"
+}
+},
+"communaute-d-universites-et-d-etablissements-universite-fede": null,
+"communaute-d-universites-et-etablissements-normandie-univers": null,
+"communaute-d-universites-et-etablissements-universite-angers": null,
+"communaute-d-universites-et-etablissements-universite-de-lyo": null,
+"communaute-d-universites-et-etablissements-universite-paris": null,
+"conservatoire-national-des-arts-et-metiers": {
+"qid": "Q524289",
+"label": "Conservatoire national des arts et métiers",
+"url": "https://www.cnam.fr/",
+"source": "https://www.wikidata.org/wiki/Q524289",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cnam.fr/"
+}
+},
+"cy-cergy-paris-universite-etablissement-public-experimental": null,
+"chaillot-theatre-national-de-la-danse": null,
+"cinematheque-francaise": {
+"qid": "Q174274",
+"label": "Cinémathèque française",
+"url": "http://www.cinematheque.fr/",
+"source": "https://www.wikidata.org/wiki/Q174274",
+"verif": {
+"ok": true,
+"status": 503,
+"final": "https://www.cinematheque.fr/"
+}
+},
+"comedie-francaise": {
+"qid": "Q61460498",
+"label": "Comédie-Française",
+"url": "https://www.comedie-francaise.fr",
+"source": "https://www.wikidata.org/wiki/Q61460498",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.comedie-francaise.fr"
+}
+},
+"conseil-national-des-communes-compagnon-de-la-liberation": {
+"qid": "Q2994176",
+"label": "Conseil national des communes « Compagnon de la Libération »",
+"url": "https://www.ordredelaliberation.fr",
+"source": "https://www.wikidata.org/wiki/Q2994176",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ordredelaliberation.fr/fr"
+}
+},
+"ecole-centrale-de-lyon": {
+"qid": "Q10177",
+"label": "École centrale de Lyon",
+"url": "https://www.ec-lyon.fr/",
+"source": "https://www.wikidata.org/wiki/Q10177",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ec-lyon.fr/"
+}
+},
+"ecole-centrale-de-marseille": {
+"qid": "Q273454",
+"label": "École centrale de Marseille",
+"url": "https://www.centrale-mediterranee.fr",
+"source": "https://www.wikidata.org/wiki/Q273454",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.centrale-mediterranee.fr/fr"
+}
+},
+"ecole-centrale-de-nantes": {
+"qid": "Q273458",
+"label": "École centrale de Nantes",
+"url": "https://www.ec-nantes.fr/english-version",
+"source": "https://www.wikidata.org/wiki/Q273458",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ec-nantes.fr/english-version"
+}
+},
+"ecole-des-hautes-etudes-en-sciences-sociales": {
+"qid": "Q273518",
+"label": "École des hautes études en sciences sociales",
+"url": "https://www.ehess.fr/",
+"source": "https://www.wikidata.org/wiki/Q273518",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectTimeout"
+}
+},
+"ecole-francaise-d-athenes": {
+"qid": "Q273548",
+"label": "École française d'Athènes",
+"url": "https://www.efa.gr/",
+"source": "https://www.wikidata.org/wiki/Q273548",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.efa.gr/"
+}
+},
+"ecole-francaise-d-extreme-orient": {
+"qid": "Q273559",
+"label": "École française d'Extrême-Orient",
+"url": "http://www.efeo.fr",
+"source": "https://www.wikidata.org/wiki/Q273559",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectTimeout"
+}
+},
+"ecole-francaise-de-rome": {
+"qid": "Q273542",
+"label": "École française de Rome",
+"url": "https://www.efrome.it/",
+"source": "https://www.wikidata.org/wiki/Q273542",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.efrome.it/"
+}
+},
+"ecole-nationale-d-ingenieurs-tarbes": null,
+"ecole-nationale-d-ingenieurs-de-brest": {
+"qid": "Q273564",
+"label": "École nationale d'ingénieurs de Brest",
+"url": "http://www.enib.fr/",
+"source": "https://www.wikidata.org/wiki/Q273564",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.enib.fr/"
+}
+},
+"ecole-nationale-de-voile-et-des-sports-nautiques": {
+"qid": "Q51681544",
+"label": "École nationale de voile et des sports nautiques",
+"url": "https://www.envsn.sports.gouv.fr/",
+"source": "https://www.wikidata.org/wiki/Q51681544",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.envsn.sports.gouv.fr/"
+}
+},
+"ecole-nationale-des-chartes": {
+"qid": "Q273570",
+"label": "École nationale des chartes",
+"url": "https://www.chartes.psl.eu/",
+"source": "https://www.wikidata.org/wiki/Q273570",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.chartes.psl.eu/"
+}
+},
+"ecole-nationale-des-sports-de-montagne": {
+"qid": "Q3020567",
+"label": "École nationale des sports de montagne",
+"url": "http://www.ensm.sports.gouv.fr",
+"source": "https://www.wikidata.org/wiki/Q3020567",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ensm.sports.gouv.fr/"
+}
+},
+"ecole-nationale-du-genie-de-l-eau-et-de-l-environnement-de-s": {
+"qid": "Q3578160",
+"label": "École nationale du génie de l'eau et de l'environnement de Strasbourg",
+"url": "https://engees.unistra.fr",
+"source": "https://www.wikidata.org/wiki/Q3578160",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://engees.unistra.fr"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-bretagne": {
+"qid": "Q3578175",
+"label": "École nationale supérieure d'architecture de Bretagne",
+"url": "https://www.rennes.archi.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578175",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.rennes.archi.fr/"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-clermont-ferran": {
+"qid": "Q3578176",
+"label": "École nationale supérieure d'architecture de Clermont-Ferrand",
+"url": "https://www.clermont-fd.archi.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578176",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.clermont-fd.archi.fr/"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-grenoble": {
+"qid": "Q3578178",
+"label": "École nationale supérieure d'architecture de Grenoble",
+"url": "http://www.grenoble.archi.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578178",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.grenoble.archi.fr/"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-lyon": {
+"qid": "Q3578179",
+"label": "École nationale supérieure d'architecture de Lyon",
+"url": "http://www.lyon.archi.fr",
+"source": "https://www.wikidata.org/wiki/Q3578179",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.lyon.archi.fr/"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-marne-vallee": null,
+"ecole-nationale-superieure-d-architecture-de-marseille": {
+"qid": "Q3578180",
+"label": "École nationale supérieure d'architecture de Marseille",
+"url": "http://www.marseille.archi.fr",
+"source": "https://www.wikidata.org/wiki/Q3578180",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.marseille.archi.fr/"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-montpellier": {
+"qid": "Q3578259",
+"label": "École nationale supérieure d'architecture de Montpellier",
+"url": "https://www.montpellier.archi.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578259",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.montpellier.archi.fr/"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-nancy": {
+"qid": "Q3578183",
+"label": "École nationale supérieure d'architecture de Nancy",
+"url": "http://www.nancy.archi.fr",
+"source": "https://www.wikidata.org/wiki/Q3578183",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.nancy.archi.fr/fr/"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-nantes": {
+"qid": "Q3578181",
+"label": "École nationale supérieure d'architecture de Nantes",
+"url": "http://www.nantes.archi.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578181",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.nantes.archi.fr/"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-normandie": {
+"qid": "Q3578182",
+"label": "École nationale supérieure d'architecture de Normandie",
+"url": "http://www.rouen.archi.fr",
+"source": "https://www.wikidata.org/wiki/Q3578182",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://ensa-normandie.fr"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-paris-bellevill": {
+"qid": "Q3578187",
+"label": "École nationale supérieure d'architecture de Paris-Belleville",
+"url": "http://www.paris-belleville.archi.fr",
+"source": "https://www.wikidata.org/wiki/Q3578187",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.paris-belleville.archi.fr/"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-paris-la-villet": {
+"qid": "Q3578185",
+"label": "École nationale supérieure d'architecture de Paris-La Villette",
+"url": "http://www.paris-lavillette.archi.fr",
+"source": "https://www.wikidata.org/wiki/Q3578185",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://paris-lavillette.archi.fr//"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-paris-malaquais": {
+"qid": "Q3578184",
+"label": "École nationale supérieure d'architecture de Paris-Malaquais",
+"url": "http://www.paris-malaquais.archi.fr/index.php?module=home",
+"source": "https://www.wikidata.org/wiki/Q3578184",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://paris-malaquais.archi.fr/?module=home?module=home"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-paris-val-de-se": {
+"qid": "Q3578186",
+"label": "École nationale supérieure d'architecture de Paris-Val de Seine",
+"url": "http://www.paris-valdeseine.archi.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578186",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.paris-valdeseine.archi.fr/accueil.html"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-st-etienne": null,
+"ecole-nationale-superieure-d-architecture-de-strasbourg": {
+"qid": "Q3578190",
+"label": "École nationale supérieure d'architecture de Strasbourg",
+"url": "http://www.strasbourg.archi.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578190",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.strasbourg.archi.fr/"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-toulouse": {
+"qid": "Q3578191",
+"label": "école nationale supérieure d'architecture de Toulouse",
+"url": "http://www.toulouse.archi.fr",
+"source": "https://www.wikidata.org/wiki/Q3578191",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.toulouse.archi.fr/fr"
+}
+},
+"ecole-nationale-superieure-d-architecture-de-versailles": {
+"qid": "Q1050988",
+"label": "École nationale supérieure d'architecture de Versailles",
+"url": "http://www.versailles.archi.fr",
+"source": "https://www.wikidata.org/wiki/Q1050988",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.versailles.archi.fr/fr"
+}
+},
+"ecole-nationale-superieure-d-architecture-et-de-paysage-de-b": {
+"qid": "Q3578192",
+"label": "École nationale supérieure d'architecture et de paysage de Bordeaux",
+"url": "http://www.bordeaux.archi.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578192",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.bordeaux.archi.fr/"
+}
+},
+"ecole-nationale-superieure-d-informatique-pour-l-industrie-e": {
+"qid": "Q3578204",
+"label": "École nationale supérieure d'informatique pour l'industrie et l'entreprise",
+"url": "http://www.ensiie.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578204",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ensiie.fr/"
+}
+},
+"ecole-nationale-superieure-d-art-de-bourges": {
+"qid": "Q3578194",
+"label": "École nationale supérieure d'art de Bourges",
+"url": "https://www.ensa-bourges.fr/index.php/fr/",
+"source": "https://www.wikidata.org/wiki/Q3578194",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://ensa-bourges.fr/2023/10/06/fragilite-concert/"
+}
+},
+"ecole-nationale-superieure-d-art-de-cergy": null,
+"ecole-nationale-superieure-d-art-de-dijon": {
+"qid": "Q15940576",
+"label": "École nationale supérieure d'art de Dijon",
+"url": "http://www.ensa-dijon.fr",
+"source": "https://www.wikidata.org/wiki/Q15940576",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectTimeout"
+}
+},
+"ecole-nationale-superieure-d-art-de-limoges-aubusson": {
+"qid": "Q3578195",
+"label": "École nationale supérieure d'art de Limoges",
+"url": "http://www.ensa-limoges.fr//",
+"source": "https://www.wikidata.org/wiki/Q3578195",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ensad-limoges.fr/"
+}
+},
+"ecole-nationale-superieure-d-art-de-nancy": {
+"qid": "Q273587",
+"label": "École nationale supérieure d'art de Nancy",
+"url": "http://www.ensa-nancy.fr",
+"source": "https://www.wikidata.org/wiki/Q273587",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectTimeout"
+}
+},
+"ecole-nationale-superieure-de-chimie-de-montpellier": {
+"qid": "Q948420",
+"label": "École nationale supérieure de chimie de Montpellier",
+"url": "https://www.enscm.fr/",
+"source": "https://www.wikidata.org/wiki/Q948420",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.enscm.fr/fr/"
+}
+},
+"ecole-nationale-superieure-de-chimie-de-paris": {
+"qid": "Q2963665",
+"label": "École nationale supérieure de chimie de Paris",
+"url": "https://www.chimieparistech.psl.eu/",
+"source": "https://www.wikidata.org/wiki/Q2963665",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.chimieparistech.psl.eu/"
+}
+},
+"ecole-nationale-superieure-de-chimie-de-rennes": {
+"qid": "Q3578223",
+"label": "École nationale supérieure de chimie de Rennes",
+"url": "https://www.ensc-rennes.fr",
+"source": "https://www.wikidata.org/wiki/Q3578223",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ensc-rennes.fr"
+}
+},
+"ecole-nationale-superieure-de-formation-de-l-enseignement-ag": {
+"qid": "Q3578119",
+"label": "École nationale supérieure de formation de l’enseignement agricole",
+"url": "http://www.ensfea.fr",
+"source": "https://www.wikidata.org/wiki/Q3578119",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "http://www.ensfea.fr"
+}
+},
+"ecole-nationale-superieure-de-l-electronique-et-de-ses-appli": {
+"qid": "Q2707341",
+"label": "École nationale supérieure de l'électronique et de ses applications",
+"url": "https://www.ensea.fr",
+"source": "https://www.wikidata.org/wiki/Q2707341",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ensea.fr"
+}
+},
+"ecole-nationale-superieure-de-la-photographie": {
+"qid": "Q3578229",
+"label": "École nationale supérieure de la photographie",
+"url": "https://www.ensp-arles.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578229",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://ensp-arles.com/"
+}
+},
+"ecole-nationale-superieure-de-mecanique-et-des-microtechniqu": {
+"qid": "Q3578235",
+"label": "École nationale supérieure de mécanique et des microtechniques",
+"url": "https://www.supmicrotech.fr",
+"source": "https://www.wikidata.org/wiki/Q3578235",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.supmicrotech.fr"
+}
+},
+"ecole-nationale-superieure-des-arts-et-industries-textiles": {
+"qid": "Q273582",
+"label": "École nationale supérieure des arts et industries textiles",
+"url": "http://www.ensait.fr/",
+"source": "https://www.wikidata.org/wiki/Q273582",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ensait.fr/"
+}
+},
+"ecole-nationale-superieure-des-arts-et-metiers-ensam": null,
+"ecole-nationale-superieure-des-arts-et-techniques-du-theatre": {
+"qid": "Q3578242",
+"label": "École nationale supérieure des arts et techniques du théâtre",
+"url": "https://www.ensatt.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578242",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ensatt.fr/"
+}
+},
+"ecole-nationale-superieure-des-sciences-agronomiques-de-bord": {
+"qid": "Q3578255",
+"label": "École nationale supérieure des sciences agronomiques de Bordeaux Aquitaine",
+"url": "https://www.agro-bordeaux.fr",
+"source": "https://www.wikidata.org/wiki/Q3578255",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.agro-bordeaux.fr"
+}
+},
+"ecole-nationale-superieure-des-sciences-de-l-information-et": {
+"qid": "Q2791269",
+"label": "École nationale supérieure des sciences de l'information et des bibliothèques",
+"url": "http://www.enssib.fr",
+"source": "https://www.wikidata.org/wiki/Q2791269",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.enssib.fr/"
+}
+},
+"ecole-nationale-superieure-du-paysage": {
+"qid": "Q3578260",
+"label": "École nationale supérieure du paysage",
+"url": "http://www.ecole-paysage.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578260",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ecole-paysage.fr/fr"
+}
+},
+"ecole-nationale-superieure-ingenieurs-de-caen": null,
+"ecole-nationale-superieure-louis-lumiere": {
+"qid": "Q273466",
+"label": "École nationale supérieure Louis-Lumière",
+"url": "https://www.ens-louis-lumiere.fr",
+"source": "https://www.wikidata.org/wiki/Q273466",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ens-louis-lumiere.fr"
+}
+},
+"ecole-nationale-superieure-mecanique-et-aerotechnique": null,
+"ecole-nationale-veterinaire-agroalimentaire-et-de-l-alimenta": {
+"qid": "Q3578268",
+"label": "École nationale vétérinaire, agroalimentaire et de l'alimentation de Nantes-Atlantique",
+"url": "https://www.oniris-nantes.fr",
+"source": "https://www.wikidata.org/wiki/Q3578268",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.oniris-nantes.fr"
+}
+},
+"ecole-nationale-veterinaire-d-alfort": {
+"qid": "Q273600",
+"label": "École nationale vétérinaire d'Alfort",
+"url": "http://www.vet-alfort.fr",
+"source": "https://www.wikidata.org/wiki/Q273600",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.vet-alfort.fr/"
+}
+},
+"ecole-nationale-veterinaire-de-toulouse": {
+"qid": "Q3578275",
+"label": "École nationale vétérinaire de Toulouse",
+"url": "https://envt.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578275",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://envt.fr/"
+}
+},
+"ecole-normale-superieure": {
+"qid": "Q83259",
+"label": "École normale supérieure",
+"url": "https://www.ens.psl.eu/",
+"source": "https://www.wikidata.org/wiki/Q83259",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ens.psl.eu/"
+}
+},
+"ecole-normale-superieure-de-lyon": {
+"qid": "Q10159",
+"label": "École normale supérieure de Lyon",
+"url": "http://www.ens-lyon.fr/",
+"source": "https://www.wikidata.org/wiki/Q10159",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ens-lyon.fr/"
+}
+},
+"ecole-normale-superieure-de-rennes": {
+"qid": "Q2852691",
+"label": "École normale supérieure de Rennes",
+"url": "https://www.ens-rennes.fr/",
+"source": "https://www.wikidata.org/wiki/Q2852691",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ens-rennes.fr/"
+}
+},
+"ecole-normale-superieure-paris-saclay": {
+"qid": "Q273604",
+"label": "École normale supérieure Paris-Saclay",
+"url": "https://ens-paris-saclay.fr/",
+"source": "https://www.wikidata.org/wiki/Q273604",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://ens-paris-saclay.fr/"
+}
+},
+"ecole-pratique-des-hautes-etudes": {
+"qid": "Q273631",
+"label": "École pratique des hautes études",
+"url": "https://www.ephe.psl.eu/",
+"source": "https://www.wikidata.org/wiki/Q273631",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ephe.psl.eu/"
+}
+},
+"ecpad": {
+"qid": "Q2399994",
+"label": "Établissement de communication et de production audiovisuelle de la Défense",
+"url": "https://www.ecpad.fr",
+"source": "https://www.wikidata.org/wiki/Q2399994",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ecpad.fr"
+}
+},
+"enac": {
+"qid": "Q174335",
+"label": "École nationale de l'aviation civile",
+"url": "https://www.enac.fr",
+"source": "https://www.wikidata.org/wiki/Q174335",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.enac.fr/fr"
+}
+},
+"enap": null,
+"enim": {
+"qid": "Q3591548",
+"label": "Établissement national des invalides de la marine",
+"url": "https://www.enim.eu/",
+"source": "https://www.wikidata.org/wiki/Q3591548",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.enim.eu/"
+}
+},
+"enm": {
+"qid": "Q273560",
+"label": "École nationale de la magistrature",
+"url": "http://www.enm.justice.fr/",
+"source": "https://www.wikidata.org/wiki/Q273560",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.enm.justice.fr/"
+}
+},
+"enpc": {
+"qid": "Q273523",
+"label": "École nationale des ponts et chaussées",
+"url": "https://ecoledesponts.fr",
+"source": "https://www.wikidata.org/wiki/Q273523",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://ecoledesponts.fr"
+}
+},
+"ensad": {
+"qid": "Q1135990",
+"label": "École nationale supérieure des arts décoratifs",
+"url": "http://www.ensad.fr",
+"source": "https://www.wikidata.org/wiki/Q1135990",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ensad.fr/fr"
+}
+},
+"ensba": {
+"qid": "Q273593",
+"label": "École nationale supérieure des beaux-arts",
+"url": "https://www.beauxartsparis.fr/en",
+"source": "https://www.wikidata.org/wiki/Q273593",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://beauxartsparis.fr/en"
+}
+},
+"ensci": {
+"qid": "Q870925",
+"label": "École nationale supérieure de création industrielle",
+"url": "https://www.ensci.com/",
+"source": "https://www.wikidata.org/wiki/Q870925",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ensci.com/"
+}
+},
+"ensm": {
+"qid": "Q3578264",
+"label": "École nationale supérieure maritime",
+"url": "https://www.supmaritime.fr/",
+"source": "https://www.wikidata.org/wiki/Q3578264",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.supmaritime.fr/"
+}
+},
+"ensmis": null,
+"enspolice": null,
+"ensta": {
+"qid": "Q838454",
+"label": "École nationale supérieure de techniques avancées",
+"url": "https://www.ensta.fr/",
+"source": "https://www.wikidata.org/wiki/Q838454",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ensta.fr/"
+}
+},
+"entpe": {
+"qid": "Q3578157",
+"label": "École nationale des travaux publics de l'État",
+"url": "https://www.entpe.fr",
+"source": "https://www.wikidata.org/wiki/Q3578157",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.entpe.fr"
+}
+},
+"epa-villa-arson": {
+"qid": "Q1107189",
+"label": "villa Arson",
+"url": "https://villa-arson.fr",
+"source": "https://www.wikidata.org/wiki/Q1107189",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://villa-arson.fr"
+}
+},
+"epaurif": null,
+"epcmpp": null,
+"epide": null,
+"epmqb": null,
+"epmsm": null,
+"eppd": {
+"qid": "Q92763642",
+"label": "établissement public du Palais de la Porte Dorée",
+"url": "http://www.palais-portedoree.fr/",
+"source": "https://www.wikidata.org/wiki/Q92763642",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.palais-portedoree.fr/"
+}
+},
+"eppghv": null,
+"eprndp": {
+"qid": "Q89498436",
+"label": "Établissement public chargé de la conservation et de la restauration de la cathédrale Notre-Dame de Paris",
+"url": "https://rebatirnotredamedeparis.fr/",
+"source": "https://www.wikidata.org/wiki/Q89498436",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://rebatirnotredamedeparis.fr/"
+}
+},
+"epsf": {
+"qid": "Q3591569",
+"label": "Établissement public de sécurité ferroviaire",
+"url": "http://www.securite-ferroviaire.fr",
+"source": "https://www.wikidata.org/wiki/Q3591569",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.securite-ferroviaire.fr/"
+}
+},
+"epv": null,
+"etablissement-public-campus-condorcet": {
+"qid": "Q124323993",
+"label": "établissement public Campus Condorcet",
+"url": "http://www.campus-condorcet.fr",
+"source": "https://www.wikidata.org/wiki/Q124323993",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.campus-condorcet.fr/"
+}
+},
+"ecole-d-economie-et-de-sciences-quantitatives": null,
+"ecole-de-l-air-et-de-l-espace": {
+"qid": "Q3577870",
+"label": "école de l'air et de l’espace",
+"url": "https://www.ecole-air-espace.fr/",
+"source": "https://www.wikidata.org/wiki/Q3577870",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ecole-air-espace.fr/"
+}
+},
+"ecole-du-louvre": {
+"qid": "Q273534",
+"label": "École du Louvre",
+"url": "https://www.ecoledulouvre.fr/",
+"source": "https://www.wikidata.org/wiki/Q273534",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ecoledulouvre.fr/fr"
+}
+},
+"ecole-navale": {
+"qid": "Q974394",
+"label": "École navale",
+"url": "http://www.ecole-navale.fr/",
+"source": "https://www.wikidata.org/wiki/Q974394",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ecole-navale.fr/"
+}
+},
+"ensemble-intercontemporain": {
+"qid": "Q125921",
+"label": "Ensemble intercontemporain",
+"url": "https://www.ensembleinter.com",
+"source": "https://www.wikidata.org/wiki/Q125921",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ensembleinter.com"
+}
+},
+"etablissement-public-du-marais-poitevin": null,
+"etablissement-public-du-chateau-de-fontainebleau": null,
+"fei-france-education-international": null,
+"fnap": null,
+"fondation-maison-des-sciences-de-l-homme": {
+"qid": "Q3075494",
+"label": "Fondation Maison des sciences de l'homme",
+"url": "https://www.fmsh.fr/",
+"source": "https://www.wikidata.org/wiki/Q3075494",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.fmsh.fr/"
+}
+},
+"fondation-nationale-sciences-politiques": {
+"qid": "Q3075695",
+"label": "Fondation nationale des sciences politiques",
+"url": "http://www.sciencespo.fr",
+"source": "https://www.wikidata.org/wiki/Q3075695",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.sciencespo.fr/"
+}
+},
+"fun-mooc": {
+"qid": "Q16636890",
+"label": "France université numérique",
+"url": "https://www.fun-mooc.fr",
+"source": "https://www.wikidata.org/wiki/Q16636890",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.fun-mooc.fr/fr/"
+}
+},
+"france-competences": {
+"qid": "Q59945581",
+"label": "France compétences",
+"url": "https://www.francecompetences.fr/",
+"source": "https://www.wikidata.org/wiki/Q59945581",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.francecompetences.fr/"
+}
+},
+"franceagrimer": {
+"qid": "Q3080555",
+"label": "FranceAgriMer",
+"url": "http://www.franceagrimer.fr/",
+"source": "https://www.wikidata.org/wiki/Q3080555",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.franceagrimer.fr/"
+}
+},
+"genes": {
+"qid": "Q3117819",
+"label": "Groupe des écoles nationales d'économie et statistique",
+"url": "http://www.groupe-genes.fr",
+"source": "https://www.wikidata.org/wiki/Q3117819",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ReadError"
+}
+},
+"geoderis": null,
+"gip": {
+"qid": "Q2826646",
+"label": "Agence française pour le développement et la promotion de l'agriculture biologique",
+"url": "http://www.agencebio.org",
+"source": "https://www.wikidata.org/wiki/Q2826646",
+"verif": {
+"ok": true,
+"status": 403,
+"final": "https://www.agencebio.org/"
+}
+},
+"gip-les-entreprises-sengagent": null,
+"gip-plateforme-de-linclusion": null,
+"grande-chancellerie-de-la-legion-d-honneur": null,
+"genopole": {
+"qid": "Q3123008",
+"label": "Génopole",
+"url": "http://www.genopole.fr/",
+"source": "https://www.wikidata.org/wiki/Q3123008",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.genopole.fr/"
+}
+},
+"ierdj": {
+"qid": "Q125688081",
+"label": "Institut des études et de la recherche sur le droit et la justice",
+"url": "https://gip-ierdj.fr/fr/",
+"source": "https://www.wikidata.org/wiki/Q125688081",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://institutrobertbadinter.fr/fr/"
+}
+},
+"ifce": {
+"qid": "Q3152303",
+"label": "Institut français du cheval et de l'équitation",
+"url": "https://www.ifce.fr/",
+"source": "https://www.wikidata.org/wiki/Q3152303",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ifce.fr/"
+}
+},
+"ifpen": {
+"qid": "Q84026",
+"label": "IFP Énergies nouvelles",
+"url": "http://www.ifpenergiesnouvelles.com/",
+"source": "https://www.wikidata.org/wiki/Q84026",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ifpenergiesnouvelles.com/"
+}
+},
+"ifremer": {
+"qid": "Q1657069",
+"label": "Institut français de recherche pour l'exploitation de la mer",
+"url": "https://www.ifremer.fr/",
+"source": "https://www.wikidata.org/wiki/Q1657069",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ifremer.fr/fr"
+}
+},
+"ign": {
+"qid": "Q1665102",
+"label": "Institut national de l'information géographique et forestière",
+"url": "https://www.ign.fr/",
+"source": "https://www.wikidata.org/wiki/Q1665102",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ign.fr/"
+}
+},
+"ihedn": {
+"qid": "Q3152161",
+"label": "Institut des hautes études de défense nationale",
+"url": "https://ihedn.fr",
+"source": "https://www.wikidata.org/wiki/Q3152161",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://ihedn.fr"
+}
+},
+"inao": {
+"qid": "Q2418402",
+"label": "Institut national de l'origine et de la qualité",
+"url": "https://www.inao.gouv.fr/",
+"source": "https://www.wikidata.org/wiki/Q2418402",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.inao.gouv.fr/"
+}
+},
+"inca": null,
+"ined": {
+"qid": "Q3152388",
+"label": "Institut national d'études démographiques",
+"url": "https://www.ined.fr/",
+"source": "https://www.wikidata.org/wiki/Q3152388",
+"verif": {
+"ok": true,
+"status": 503,
+"final": "https://www.ined.fr/"
+}
+},
+"ineris": {
+"qid": "Q3152390",
+"label": "Institut national de l'environnement industriel et des risques",
+"url": "http://www.ineris.fr/",
+"source": "https://www.wikidata.org/wiki/Q3152390",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ineris.fr/fr"
+}
+},
+"infoma": {
+"qid": "Q3152387",
+"label": "Institut national de formation des personnels du ministère de l'Agriculture",
+"url": "http://www.infoma.agriculture.gouv.fr",
+"source": "https://www.wikidata.org/wiki/Q3152387",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectTimeout"
+}
+},
+"ini": {
+"qid": "Q30273708",
+"label": "Institution nationale des Invalides",
+"url": "http://cerahtec.invalides.fr/",
+"source": "https://www.wikidata.org/wiki/Q30273708",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://mobile.cerahtec.fr/fr/"
+}
+},
+"inp": {
+"qid": "Q3152445",
+"label": "Institut national du patrimoine",
+"url": "https://www.inp.fr/",
+"source": "https://www.wikidata.org/wiki/Q3152445",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.inp.fr/"
+}
+},
+"inpi": {
+"qid": "Q3152401",
+"label": "Institut national de la propriété industrielle",
+"url": "https://www.inpi.fr/",
+"source": "https://www.wikidata.org/wiki/Q3152401",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.inpi.fr/"
+}
+},
+"inrae": null,
+"inrap": {
+"qid": "Q377191",
+"label": "Institut national de recherches archéologiques préventives",
+"url": "http://www.inrap.fr",
+"source": "https://www.wikidata.org/wiki/Q377191",
+"verif": {
+"ok": true,
+"status": 403,
+"final": "https://www.inrap.fr/"
+}
+},
+"inria": {
+"qid": "Q1146208",
+"label": "Inria",
+"url": "https://www.inria.fr/",
+"source": "https://www.wikidata.org/wiki/Q1146208",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.inria.fr/"
+}
+},
+"insep": {
+"qid": "Q3152447",
+"label": "Institut national du sport, de l'expertise et de la performance",
+"url": "https://www.insep.fr/fr",
+"source": "https://www.wikidata.org/wiki/Q3152447",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.insep.fr/fr"
+}
+},
+"inserm": {
+"qid": "Q1474517",
+"label": "Institut national de la santé et de la recherche médicale",
+"url": "https://www.inserm.fr/",
+"source": "https://www.wikidata.org/wiki/Q1474517",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.inserm.fr/"
+}
+},
+"insp": {
+"qid": "Q109039648",
+"label": "Institut national du service public",
+"url": "https://insp.gouv.fr/",
+"source": "https://www.wikidata.org/wiki/Q109039648",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.insp.gouv.fr/"
+}
+},
+"institut-d-etudes-politiques-lille": null,
+"institut-d-optique-theorique-appliquee": null,
+"institut-d-administration-des-entreprises-de-paris": null,
+"institut-d-etudes-politiques-aix-en-provence": null,
+"institut-d-etudes-politiques-bordeaux": null,
+"institut-d-etudes-politiques-grenoble": null,
+"institut-d-etudes-politiques-rennes": null,
+"institut-d-etudes-politiques-toulouse": null,
+"institut-d-etudes-politiques-de-lyon": {
+"qid": "Q2253344",
+"label": "Institut d'études politiques de Lyon",
+"url": "https://sciencespo-lyon.fr",
+"source": "https://www.wikidata.org/wiki/Q2253344",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"institut-d-etudes-politiques-de-paris-sciences-po": null,
+"institut-de-physique-du-globe-de-paris": {
+"qid": "Q3152060",
+"label": "Institut de physique du globe de Paris",
+"url": "https://www.ipgp.fr",
+"source": "https://www.wikidata.org/wiki/Q3152060",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ipgp.fr"
+}
+},
+"institut-des-sciences-et-industries-du-vivant-et-de-l-enviro": null,
+"institut-denseignement-superieur-et-de-recherche-en-alimenta": {
+"qid": "Q3151920",
+"label": "Institut d'enseignement supérieur et de recherche en alimentation, santé animale, sciences agronomiques et de l'environnement",
+"url": "https://www.vetagro-sup.fr",
+"source": "https://www.wikidata.org/wiki/Q3151920",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.vetagro-sup.fr"
+}
+},
+"institut-francais-d-archeologie-orientale": {
+"qid": "Q1472454",
+"label": "Institut français d'archéologie orientale",
+"url": "https://www.ifao.egnet.net/",
+"source": "https://www.wikidata.org/wiki/Q1472454",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ifao.egnet.net/"
+}
+},
+"institut-mines-telecom": {
+"qid": "Q7885718",
+"label": "Institut Mines-Télécom",
+"url": "https://www.imt.fr",
+"source": "https://www.wikidata.org/wiki/Q7885718",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.imt.fr"
+}
+},
+"institut-national-d-histoire-de-l-art": {
+"qid": "Q3152376",
+"label": "Institut national d'histoire de l'art",
+"url": "http://www.inha.fr",
+"source": "https://www.wikidata.org/wiki/Q3152376",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.inha.fr/"
+}
+},
+"institut-national-d-enseignement-superieur-pour-l-agricultur": {
+"qid": "Q3152599",
+"label": "Institut agro Rennes-Angers",
+"url": "https://www.institut-agro-rennes-angers.fr",
+"source": "https://www.wikidata.org/wiki/Q3152599",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.institut-agro-rennes-angers.fr"
+}
+},
+"institut-national-des-langues-et-civilisations-orientales": {
+"qid": "Q1430113",
+"label": "Institut national des langues et civilisations orientales",
+"url": "http://www.inalco.fr/",
+"source": "https://www.wikidata.org/wiki/Q1430113",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectTimeout"
+}
+},
+"institut-national-des-sciences-appliquees-centre-val-de-loir": {
+"qid": "Q15651478",
+"label": "Institut national des sciences appliquées Centre Val de Loire",
+"url": "https://www.insa-centrevaldeloire.fr/",
+"source": "https://www.wikidata.org/wiki/Q15651478",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.insa-centrevaldeloire.fr/"
+}
+},
+"institut-national-des-sciences-appliquees-hauts-de-france": {
+"qid": "Q67212715",
+"label": "Institut national des sciences appliquées Hauts-de-France",
+"url": "https://www.insa-hautsdefrance.fr/",
+"source": "https://www.wikidata.org/wiki/Q67212715",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.insa-hautsdefrance.fr/"
+}
+},
+"institut-national-des-sciences-appliquees-lyon": null,
+"institut-national-des-sciences-appliquees-rennes": null,
+"institut-national-des-sciences-appliquees-rouen": null,
+"institut-national-des-sciences-appliquees-strasbourg": null,
+"institut-national-des-sciences-appliquees-toulouse": null,
+"institut-national-polytechnique-de-toulouse": {
+"qid": "Q3152453",
+"label": "Institut national polytechnique de Toulouse",
+"url": "http://www.inp-toulouse.fr",
+"source": "https://www.wikidata.org/wiki/Q3152453",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.inp-toulouse.fr/fr/index.html"
+}
+},
+"institut-national-superieur-de-formation-et-de-recherche-pou": {
+"qid": "Q3152454",
+"label": "Institut national supérieur de formation et de recherche pour l'éducation inclusive",
+"url": "https://www.insei.fr/",
+"source": "https://www.wikidata.org/wiki/Q3152454",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.insei.fr/"
+}
+},
+"institut-national-universitaire-jean-francois-champollion": {
+"qid": "Q929515",
+"label": "Institut national universitaire Jean-François-Champollion",
+"url": "http://www.univ-jfc.fr/",
+"source": "https://www.wikidata.org/wiki/Q929515",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-jfc.fr/"
+}
+},
+"institut-polytechnique-de-bordeaux": {
+"qid": "Q3152470",
+"label": "institut polytechnique de Bordeaux",
+"url": "https://www.bordeaux-inp.fr/",
+"source": "https://www.wikidata.org/wiki/Q3152470",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.bordeaux-inp.fr/fr"
+}
+},
+"institut-polytechnique-de-grenoble": {
+"qid": "Q1665121",
+"label": "Institut polytechnique de Grenoble",
+"url": "https://www.grenoble-inp.fr",
+"source": "https://www.wikidata.org/wiki/Q1665121",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.grenoble-inp.fr"
+}
+},
+"institut-regional-d-administration-bastia": null,
+"institut-regional-d-administration-lille": null,
+"institut-regional-d-administration-lyon": null,
+"institut-regional-d-administration-metz": null,
+"institut-regional-d-administration-nantes": null,
+"institut-superieur-de-mecanique-de-paris": {
+"qid": "Q1267711",
+"label": "Institut supérieur de mécanique de Paris",
+"url": "https://www.isae-supmeca.fr/",
+"source": "https://www.wikidata.org/wiki/Q1267711",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.isae-supmeca.fr/"
+}
+},
+"intefp": {
+"qid": "Q54804789",
+"label": "Institut national du travail, de l'emploi et de la formation professionnelle",
+"url": "http://www.intefp.travail-emploi.gouv.fr/",
+"source": "https://www.wikidata.org/wiki/Q54804789",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.intefp.travail-emploi.gouv.fr/fr"
+}
+},
+"ipev": {
+"qid": "Q962531",
+"label": "Institut polaire français Paul-Émile-Victor",
+"url": "http://www.institut-polaire.fr/",
+"source": "https://www.wikidata.org/wiki/Q962531",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://institut-polaire.fr/fr/"
+}
+},
+"ipp": {
+"qid": "Q48759778",
+"label": "Institut polytechnique de Paris",
+"url": "https://www.ip-paris.fr/",
+"source": "https://www.wikidata.org/wiki/Q48759778",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ip-paris.fr/"
+}
+},
+"ird": {
+"qid": "Q2910510",
+"label": "Institut de recherche pour le développement",
+"url": "https://www.ird.fr/",
+"source": "https://www.wikidata.org/wiki/Q2910510",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ird.fr/"
+}
+},
+"isae": {
+"qid": "Q155446",
+"label": "Institut supérieur de l'aéronautique et de l'espace",
+"url": "https://www.isae-supaero.fr/",
+"source": "https://www.wikidata.org/wiki/Q155446",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.isae-supaero.fr/"
+}
+},
+"institut-francais": {
+"qid": "Q440622",
+"label": "Institut français",
+"url": "http://www.institutfrancais.com",
+"source": "https://www.wikidata.org/wiki/Q440622",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.institutfrancais.com/fr"
+}
+},
+"ladom": null,
+"lne": {
+"qid": "Q3214502",
+"label": "Laboratoire national de métrologie et d'essais",
+"url": "https://www.lne.fr/",
+"source": "https://www.wikidata.org/wiki/Q3214502",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.lne.fr/fr"
+}
+},
+"mines-paris-tech": null,
+"mns": {
+"qid": "Q3330734",
+"label": "musée national du Sport",
+"url": "http://www.museedusport.fr",
+"source": "https://www.wikidata.org/wiki/Q3330734",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.museedusport.fr/"
+}
+},
+"museum-national-d-histoire-naturelle": {
+"qid": "Q838691",
+"label": "Muséum national d'histoire naturelle",
+"url": "https://www.mnhn.fr/",
+"source": "https://www.wikidata.org/wiki/Q838691",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.mnhn.fr/fr"
+}
+},
+"manufactures-nationales-mobilier-sevres": null,
+"mucem": null,
+"musee-guimet": {
+"qid": "Q860994",
+"label": "musée national des Arts asiatiques - Guimet",
+"url": "http://www.guimet.fr/",
+"source": "https://www.wikidata.org/wiki/Q860994",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.guimet.fr/fr"
+}
+},
+"musee-henner-moreau": null,
+"musee-picasso": {
+"qid": "Q743206",
+"label": "musée Picasso",
+"url": "https://www.museepicassoparis.fr",
+"source": "https://www.wikidata.org/wiki/Q743206",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.museepicassoparis.fr/fr/"
+}
+},
+"musee-d-orsay-et-musee-de-l-orangerie": null,
+"musee-de-l-air-et-de-l-espace": {
+"qid": "Q1189955",
+"label": "musée de l'Air et de l'Espace",
+"url": "http://www.museeairespace.fr/",
+"source": "https://www.wikidata.org/wiki/Q1189955",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.museeairespace.fr/"
+}
+},
+"musee-de-l-armee": {
+"qid": "Q1996069",
+"label": "musée de l'Armée",
+"url": "http://www.musee-armee.fr/en/",
+"source": "https://www.wikidata.org/wiki/Q1996069",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.musee-armee.fr/en/home.html"
+}
+},
+"musee-des-arts-decoratifs": {
+"qid": "Q1319378",
+"label": "musée des Arts décoratifs",
+"url": "https://madparis.fr",
+"source": "https://www.wikidata.org/wiki/Q1319378",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://madparis.fr"
+}
+},
+"musee-du-louvre": {
+"qid": "Q19675",
+"label": "Musée du Louvre",
+"url": "https://www.louvre.fr/",
+"source": "https://www.wikidata.org/wiki/Q19675",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.louvre.fr/"
+}
+},
+"musee-national-de-la-marine": {
+"qid": "Q106204798",
+"label": "Musée national de la Marine",
+"url": "https://mnm.webmuseo.com/ws/musee-national-marine/app/collection",
+"source": "https://www.wikidata.org/wiki/Q106204798",
+"verif": {
+"ok": true,
+"status": 403,
+"final": "https://mnm.webmuseo.com/ws/musee-national-marine/app/collection"
+}
+},
+"meteo-france": {
+"qid": "Q1810406",
+"label": "Météo-France",
+"url": "https://meteofrance.com/",
+"source": "https://www.wikidata.org/wiki/Q1810406",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://meteofrance.com/"
+}
+},
+"nantes-universite": {
+"qid": "Q259388",
+"label": "université de Nantes",
+"url": "https://www.univ-nantes.fr/",
+"source": "https://www.wikidata.org/wiki/Q259388",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-nantes.fr/"
+}
+},
+"nimes-universite": {
+"qid": "Q2496121",
+"label": "université de Nîmes",
+"url": "http://www.unimes.fr/en/",
+"source": "https://www.wikidata.org/wiki/Q2496121",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.unimes.fr/en/index.html"
+}
+},
+"observatoire-de-la-cote-d-azur": {
+"qid": "Q2991466",
+"label": "observatoire de la Côte d'Azur",
+"url": "https://www.oca.eu/fr/",
+"source": "https://www.wikidata.org/wiki/Q2991466",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.oca.eu/fr/"
+}
+},
+"observatoire-de-paris": {
+"qid": "Q461340",
+"label": "observatoire de Paris",
+"url": "https://www.observatoiredeparis.psl.eu/",
+"source": "https://www.wikidata.org/wiki/Q461340",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://observatoiredeparis.psl.eu/"
+}
+},
+"odeadom": {
+"qid": "Q54438248",
+"label": "Office de développement de l'économie agricole des départements d'outre-mer",
+"url": "http://www.odeadom.fr/",
+"source": "https://www.wikidata.org/wiki/Q54438248",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.odeadom.fr/"
+}
+},
+"ofb": {
+"qid": "Q96378553",
+"label": "Office français de la biodiversité",
+"url": "https://ofb.gouv.fr/",
+"source": "https://www.wikidata.org/wiki/Q96378553",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://ofb.gouv.fr/"
+}
+},
+"ofdt": {
+"qid": "Q3348443",
+"label": "Observatoire français des drogues et des tendances addictives",
+"url": "http://www.ofdt.fr",
+"source": "https://www.wikidata.org/wiki/Q3348443",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "http://www.ofdt.fr"
+}
+},
+"ofii": {
+"qid": "Q3349614",
+"label": "Office français de l'immigration et de l'intégration",
+"url": "http://www.ofii.fr",
+"source": "https://www.wikidata.org/wiki/Q3349614",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ofii.fr/"
+}
+},
+"ofpra": {
+"qid": "Q3349625",
+"label": "Office français de protection des réfugiés et apatrides",
+"url": "http://www.ofpra.gouv.fr",
+"source": "https://www.wikidata.org/wiki/Q3349625",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ofpra.gouv.fr/"
+}
+},
+"onac-vg": {
+"qid": "Q3349656",
+"label": "Office national des anciens combattants et victimes de guerre",
+"url": "https://www.onac-vg.fr/",
+"source": "https://www.wikidata.org/wiki/Q3349656",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.onac-vg.fr/"
+}
+},
+"onera": {
+"qid": "Q2007769",
+"label": "Office national d'études et de recherches aérospatiales",
+"url": "https://www.onera.fr",
+"source": "https://www.wikidata.org/wiki/Q2007769",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.onera.fr/fr"
+}
+},
+"onf": {
+"qid": "Q3260938",
+"label": "Office national des forêts",
+"url": "https://www.onf.fr/",
+"source": "https://www.wikidata.org/wiki/Q3260938",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.onf.fr/"
+}
+},
+"onisep": {
+"qid": "Q3349642",
+"label": "Office national d'information sur les enseignements et les professions",
+"url": "https://www.onisep.fr/",
+"source": "https://www.wikidata.org/wiki/Q3349642",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.onisep.fr/"
+}
+},
+"oppic": {
+"qid": "Q3354607",
+"label": "Opérateur du patrimoine et des projets immobiliers de la culture",
+"url": "http://www.oppic.fr/",
+"source": "https://www.wikidata.org/wiki/Q3354607",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.oppic.fr/"
+}
+},
+"opera-comique": {
+"qid": "Q872222",
+"label": "théâtre national de l'Opéra-Comique",
+"url": "http://www.opera-comique.com",
+"source": "https://www.wikidata.org/wiki/Q872222",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.opera-comique.com/fr"
+}
+},
+"opera-national-de-paris": {
+"qid": "Q283339",
+"label": "Opéra de Paris",
+"url": "http://www.operadeparis.fr",
+"source": "https://www.wikidata.org/wiki/Q283339",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.operadeparis.fr/"
+}
+},
+"parc-amazonien-de-guyane": {
+"qid": "Q665459",
+"label": "parc amazonien de Guyane",
+"url": "http://www.parc-amazonien-guyane.fr/",
+"source": "https://www.wikidata.org/wiki/Q665459",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://parc-amazonien-guyane.fr/"
+}
+},
+"parc-national-de-forets": {
+"qid": "Q3364499",
+"label": "parc national de forêts",
+"url": "http://www.forets-parcnational.fr/fr",
+"source": "https://www.wikidata.org/wiki/Q3364499",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://forets-parcnational.fr/"
+}
+},
+"parc-national-de-la-guadeloupe": {
+"qid": "Q1028479",
+"label": "parc national de la Guadeloupe",
+"url": "http://www.guadeloupe-parcnational.fr/",
+"source": "https://www.wikidata.org/wiki/Q1028479",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.guadeloupe-parcnational.fr/"
+}
+},
+"parc-national-de-la-reunion": {
+"qid": "Q550389",
+"label": "parc national de La Réunion",
+"url": "http://www.reunion-parcnational.fr",
+"source": "https://www.wikidata.org/wiki/Q550389",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://reunion-parcnational.fr/"
+}
+},
+"parc-national-de-port-cros": {
+"qid": "Q388279",
+"label": "parc national de Port-Cros",
+"url": "http://www.portcros-parcnational.fr/",
+"source": "https://www.wikidata.org/wiki/Q388279",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://portcros-parcnational.fr/"
+}
+},
+"parc-national-des-cevennes": {
+"qid": "Q1368807",
+"label": "parc national des Cévennes",
+"url": "https://www.cevennes-parcnational.fr/",
+"source": "https://www.wikidata.org/wiki/Q1368807",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.cevennes-parcnational.fr/"
+}
+},
+"parc-national-des-ecrins": {
+"qid": "Q476446",
+"label": "parc national des Écrins",
+"url": "http://www.ecrins-parcnational.fr/",
+"source": "https://www.wikidata.org/wiki/Q476446",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ecrins-parcnational.fr/"
+}
+},
+"parc-national-des-pyrenees": {
+"qid": "Q738435",
+"label": "parc national des Pyrénées",
+"url": "https://www.pyrenees-parcnational.fr/fr",
+"source": "https://www.wikidata.org/wiki/Q738435",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://pyrenees-parcnational.fr/"
+}
+},
+"parc-national-du-mercantour": {
+"qid": "Q1535042",
+"label": "parc national du Mercantour",
+"url": "http://www.mercantour-parcnational.fr/",
+"source": "https://www.wikidata.org/wiki/Q1535042",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://mercantour-parcnational.fr/"
+}
+},
+"parc-national-la-vanoise": null,
+"parc-national-les-calanques": null,
+"pass-culture": {
+"qid": "Q86681378",
+"label": "pass Culture",
+"url": "https://pass.culture.fr/",
+"source": "https://www.wikidata.org/wiki/Q86681378",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://pass.culture.fr/"
+}
+},
+"pole-emploi": {
+"qid": "Q8901192",
+"label": "France Travail",
+"url": "https://www.francetravail.fr",
+"source": "https://www.wikidata.org/wiki/Q8901192",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.francetravail.fr/accueil/"
+}
+},
+"reseau-national-de-telecommunication-pour-la-technologie-d-e": null,
+"rmn-gp": null,
+"reseau-des-uvres-universitaires-et-scolaires": null,
+"sgp": {
+"qid": "Q3488224",
+"label": "Société des Grands Projets",
+"url": "https://www.societedesgrandsprojets.fr/",
+"source": "https://www.wikidata.org/wiki/Q3488224",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.societedesgrandsprojets.fr/"
+}
+},
+"shom": {
+"qid": "Q3480442",
+"label": "Service hydrographique et océanographique de la Marine",
+"url": "https://www.shom.fr/fr",
+"source": "https://www.wikidata.org/wiki/Q3480442",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.shom.fr/fr"
+}
+},
+"solideo-alpes-2030-societe-de-livraison-des-equipements-olym": null,
+"sorbonne-universite": {
+"qid": "Q41497113",
+"label": "Sorbonne Université",
+"url": "https://www.sorbonne-universite.fr/",
+"source": "https://www.wikidata.org/wiki/Q41497113",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.sorbonne-universite.fr/"
+}
+},
+"tnc": {
+"qid": "Q3527889",
+"label": "théâtre national de la Colline",
+"url": "http://www.colline.fr",
+"source": "https://www.wikidata.org/wiki/Q3527889",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.colline.fr/"
+}
+},
+"tno": {
+"qid": "Q1133501",
+"label": "théâtre de l'Odéon",
+"url": "https://www.theatre-odeon.eu",
+"source": "https://www.wikidata.org/wiki/Q1133501",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.theatre-odeon.eu"
+}
+},
+"tns": {
+"qid": "Q2430656",
+"label": "théâtre national de Strasbourg",
+"url": "https://www.tns.fr/",
+"source": "https://www.wikidata.org/wiki/Q2430656",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://tns.fr/"
+}
+},
+"universite-amiens-picardie-jules-verne": null,
+"universite-avignon-et-des-pays-de-vaucluse": null,
+"universite-bordeaux-montaigne-bordeaux-iii": null,
+"universite-bourgogne-franche-comte": {
+"qid": "Q3359833",
+"label": "université Bourgogne - Franche-Comté",
+"url": "http://www.ubfc.fr/",
+"source": "https://www.wikidata.org/wiki/Q3359833",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ubfc.fr/"
+}
+},
+"universite-claude-bernard-lyon-1": {
+"qid": "Q4032",
+"label": "université Claude-Bernard-Lyon-I",
+"url": "https://www.univ-lyon1.fr/",
+"source": "https://www.wikidata.org/wiki/Q4032",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-lyon1.fr/"
+}
+},
+"universite-clermont-auvergne": {
+"qid": "Q1319786",
+"label": "université Clermont-Auvergne",
+"url": "https://www.uca.fr",
+"source": "https://www.wikidata.org/wiki/Q1319786",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.uca.fr"
+}
+},
+"universite-cote-azur-etablissement-experimental": null,
+"universite-d-artois": {
+"qid": "Q475504",
+"label": "université d'Artois",
+"url": "https://www.univ-artois.fr/",
+"source": "https://www.wikidata.org/wiki/Q475504",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-artois.fr/"
+}
+},
+"universite-d-aix-marseille": {
+"qid": "Q2302586",
+"label": "université d'Aix-Marseille",
+"url": "https://www.univ-amu.fr/",
+"source": "https://www.wikidata.org/wiki/Q2302586",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-amu.fr/"
+}
+},
+"universite-d-angers": {
+"qid": "Q1538727",
+"label": "université d'Angers",
+"url": "https://www.univ-angers.fr/",
+"source": "https://www.wikidata.org/wiki/Q1538727",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-angers.fr/fr/index.html"
+}
+},
+"universite-d-evry-val-d-essonne": {
+"qid": "Q1531014",
+"label": "université Évry Paris-Saclay",
+"url": "https://www.univ-evry.fr",
+"source": "https://www.wikidata.org/wiki/Q1531014",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-evry.fr/accueil.html"
+}
+},
+"universite-d-orleans": {
+"qid": "Q13334",
+"label": "université d'Orléans",
+"url": "https://www.univ-orleans.fr/",
+"source": "https://www.wikidata.org/wiki/Q13334",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-orleans.fr/"
+}
+},
+"universite-de-bordeaux": {
+"qid": "Q13344",
+"label": "université de Bordeaux",
+"url": "https://www.u-bordeaux.fr/",
+"source": "https://www.wikidata.org/wiki/Q13344",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.u-bordeaux.fr/"
+}
+},
+"universite-de-bretagne-sud": {
+"qid": "Q1125958",
+"label": "université de Bretagne-Sud",
+"url": "https://www.univ-ubs.fr/",
+"source": "https://www.wikidata.org/wiki/Q1125958",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-ubs.fr/fr/index.html"
+}
+},
+"universite-de-caen": {
+"qid": "Q568554",
+"label": "université de Caen-Normandie",
+"url": "https://www.unicaen.fr/",
+"source": "https://www.wikidata.org/wiki/Q568554",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.unicaen.fr/"
+}
+},
+"universite-de-chambery": {
+"qid": "Q2496158",
+"label": "université Savoie-Mont-Blanc",
+"url": "https://www.univ-smb.fr/",
+"source": "https://www.wikidata.org/wiki/Q2496158",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-smb.fr/"
+}
+},
+"universite-de-corse-p-paoli": {
+"qid": "Q335841",
+"label": "université de Corse-Pascal-Paoli",
+"url": "https://www.universita.corsica",
+"source": "https://www.wikidata.org/wiki/Q335841",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.universita.corsica/fr/"
+}
+},
+"universite-de-la-guyane": {
+"qid": "Q16682067",
+"label": "université de Guyane",
+"url": "https://www.univ-guyane.fr/",
+"source": "https://www.wikidata.org/wiki/Q16682067",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-guyane.fr/"
+}
+},
+"universite-de-la-polynesie-francaise": {
+"qid": "Q1695245",
+"label": "université de la Polynésie française",
+"url": "https://www.upf.pf/fr",
+"source": "https://www.wikidata.org/wiki/Q1695245",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.upf.pf/fr"
+}
+},
+"universite-de-la-reunion": {
+"qid": "Q834819",
+"label": "université de La Réunion",
+"url": "https://www.univ-reunion.fr/",
+"source": "https://www.wikidata.org/wiki/Q834819",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"universite-de-la-rochelle": {
+"qid": "Q1500822",
+"label": "université de La Rochelle",
+"url": "http://www.univ-larochelle.fr/",
+"source": "https://www.wikidata.org/wiki/Q1500822",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-larochelle.fr/"
+}
+},
+"universite-de-lille": {
+"qid": "Q3551621",
+"label": "université de Lille",
+"url": "https://www.univ-lille.fr/",
+"source": "https://www.wikidata.org/wiki/Q3551621",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-lille.fr/"
+}
+},
+"universite-de-limoges": {
+"qid": "Q2661290",
+"label": "université de Limoges",
+"url": "https://unilim.fr",
+"source": "https://www.wikidata.org/wiki/Q2661290",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.unilim.fr/"
+}
+},
+"universite-de-lorraine": {
+"qid": "Q4173330",
+"label": "Université de Lorraine",
+"url": "https://www.univ-lorraine.fr/",
+"source": "https://www.wikidata.org/wiki/Q4173330",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-lorraine.fr/"
+}
+},
+"universite-de-montpellier": {
+"qid": "Q776223",
+"label": "université de Montpellier",
+"url": "http://www.umontpellier.fr/",
+"source": "https://www.wikidata.org/wiki/Q776223",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.umontpellier.fr/"
+}
+},
+"universite-de-mulhouse": {
+"qid": "Q280183",
+"label": "université de Haute-Alsace",
+"url": "https://www.uha.fr/fr",
+"source": "https://www.wikidata.org/wiki/Q280183",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"universite-de-nouvelle-caledonie": {
+"qid": "Q734332",
+"label": "université de la Nouvelle-Calédonie",
+"url": "https://unc.nc/",
+"source": "https://www.wikidata.org/wiki/Q734332",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.unc.nc/"
+}
+},
+"universite-de-paris-etablissement-experimental": null,
+"universite-de-paris-viii-paris-vincennes": null,
+"universite-de-pau-et-du-pays-de-l-adour": null,
+"universite-de-perpignan": {
+"qid": "Q304872",
+"label": "université de Perpignan Via Domitia",
+"url": "https://www.univ-perp.fr/",
+"source": "https://www.wikidata.org/wiki/Q304872",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-perp.fr/"
+}
+},
+"universite-de-poitiers": {
+"qid": "Q661056",
+"label": "université de Poitiers",
+"url": "https://www.univ-poitiers.fr/",
+"source": "https://www.wikidata.org/wiki/Q661056",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-poitiers.fr/"
+}
+},
+"universite-de-reims-champagne-ardenne": {
+"qid": "Q2496149",
+"label": "université de Reims-Champagne-Ardenne",
+"url": "https://www.univ-reims.fr/",
+"source": "https://www.wikidata.org/wiki/Q2496149",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"universite-de-rouen-normandie": {
+"qid": "Q494247",
+"label": "université de Rouen-Normandie",
+"url": "https://www.univ-rouen.fr",
+"source": "https://www.wikidata.org/wiki/Q494247",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-rouen.fr"
+}
+},
+"universite-de-saint-etienne": {
+"qid": "Q623154",
+"label": "université Jean-Monnet-Saint-Étienne",
+"url": "https://www.univ-st-etienne.fr",
+"source": "https://www.wikidata.org/wiki/Q623154",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-st-etienne.fr/fr/index.html"
+}
+},
+"universite-de-strasbourg": {
+"qid": "Q157575",
+"label": "université de Strasbourg",
+"url": "https://www.unistra.fr/",
+"source": "https://www.wikidata.org/wiki/Q157575",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.unistra.fr/fr"
+}
+},
+"universite-de-technologie-de-compiegne": {
+"qid": "Q622906",
+"label": "université de technologie de Compiègne",
+"url": "http://www.utc.fr/",
+"source": "https://www.wikidata.org/wiki/Q622906",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.utc.fr/"
+}
+},
+"universite-de-technologie-de-troyes": {
+"qid": "Q1037208",
+"label": "université de technologie de Troyes",
+"url": "http://www.utt.fr/",
+"source": "https://www.wikidata.org/wiki/Q1037208",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.utt.fr/"
+}
+},
+"universite-de-toulon": {
+"qid": "Q1816857",
+"label": "université de Toulon",
+"url": "http://www.univ-tln.fr/",
+"source": "https://www.wikidata.org/wiki/Q1816857",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-tln.fr/"
+}
+},
+"universite-de-tours-francois-rabelais": null,
+"universite-des-antilles": {
+"qid": "Q16682075",
+"label": "université des Antilles",
+"url": "https://www.univ-antilles.fr/",
+"source": "https://www.wikidata.org/wiki/Q16682075",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-antilles.fr/"
+}
+},
+"universite-du-havre": {
+"qid": "Q1784954",
+"label": "université du Havre",
+"url": "https://www.univ-lehavre.fr/",
+"source": "https://www.wikidata.org/wiki/Q1784954",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-lehavre.fr/fr/"
+}
+},
+"universite-du-littoral": {
+"qid": "Q1378123",
+"label": "Université du Littoral",
+"url": "http://www.upr.si",
+"source": "https://www.wikidata.org/wiki/Q1378123",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.upr.si/"
+}
+},
+"universite-grenoble-alpes": {
+"qid": "Q945876",
+"label": "université Grenoble-Alpes",
+"url": "https://www.univ-grenoble-alpes.fr/",
+"source": "https://www.wikidata.org/wiki/Q945876",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-grenoble-alpes.fr/"
+}
+},
+"universite-gustave-eiffel-etablissement-experimental": null,
+"universite-le-mans": null,
+"universite-lyon-3-jean-moulin": null,
+"universite-lyon-ii-lumiere": null,
+"universite-paris-1-pantheon-sorbonne": null,
+"universite-paris-dauphine": {
+"qid": "Q1546437",
+"label": "université Paris-Dauphine",
+"url": "https://dauphine.psl.eu/",
+"source": "https://www.wikidata.org/wiki/Q1546437",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://dauphine.psl.eu/"
+}
+},
+"universite-paris-est-creteil-val-de-marne": {
+"qid": "Q980688",
+"label": "université Paris-Est-Créteil-Val-de-Marne",
+"url": "https://www.u-pec.fr/",
+"source": "https://www.wikidata.org/wiki/Q980688",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.u-pec.fr/"
+}
+},
+"universite-paris-iii-sorbonne-nouvelle": null,
+"universite-paris-sciences-et-lettres-psl-etablissement-exper": null,
+"universite-paris-x": {
+"qid": "Q1394262",
+"label": "université Paris-Nanterre",
+"url": "https://www.parisnanterre.fr/",
+"source": "https://www.wikidata.org/wiki/Q1394262",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.parisnanterre.fr/"
+}
+},
+"universite-paris-xiii-paris-nord-villetaneuse": null,
+"universite-paris-pantheon-assas": {
+"qid": "Q662976",
+"label": "université Paris-Panthéon-Assas",
+"url": "https://www.assas-universite.fr",
+"source": "https://www.wikidata.org/wiki/Q662976",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.assas-universite.fr/fr/accueil"
+}
+},
+"universite-paris-saclay-etablissement-exeprimental": null,
+"universite-polytechnique-hauts-de-france-etablissement-exper": null,
+"universite-rennes-ii-haute-bretagne": {
+"qid": "Q459026",
+"label": "université Rennes-II",
+"url": "https://www.univ-rennes2.fr/",
+"source": "https://www.wikidata.org/wiki/Q459026",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-rennes2.fr/"
+}
+},
+"universite-technologie-belfort-montbeliard": null,
+"universite-toulouse-ii": {
+"qid": "Q1933558",
+"label": "université Toulouse-Jean-Jaurès",
+"url": "http://www.univ-tlse2.fr/",
+"source": "https://www.wikidata.org/wiki/Q1933558",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-tlse2.fr/"
+}
+},
+"universite-versailles-st-quentin-yveline": null,
+"universcience": {
+"qid": "Q3551303",
+"label": "Universcience",
+"url": "http://www.universcience.fr/",
+"source": "https://www.wikidata.org/wiki/Q3551303",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.universcience.fr/fr/accueil"
+}
+},
+"universite-brest": null,
+"universite-marie-et-louis-pasteur": {
+"qid": "Q829449",
+"label": "université Marie-et-Louis-Pasteur",
+"url": "https://umlp.fr/",
+"source": "https://www.wikidata.org/wiki/Q829449",
+"verif": {
+"ok": false,
+"status": null,
+"erreur": "ConnectError"
+}
+},
+"universite-toulouse-capitole": {
+"qid": "Q590201",
+"label": "université Toulouse-Capitole",
+"url": "https://www.ut-capitole.fr/",
+"source": "https://www.wikidata.org/wiki/Q590201",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.ut-capitole.fr/"
+}
+},
+"universite-de-mayotte": {
+"qid": "Q2946102",
+"label": "centre universitaire de formation et de recherche de Mayotte",
+"url": "http://www.univ-mayotte.fr/",
+"source": "https://www.wikidata.org/wiki/Q2946102",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-mayotte.fr/fr/index.html"
+}
+},
+"universite-de-montpellier-paul-valery": {
+"qid": "Q2912244",
+"label": "université Paul-Valéry",
+"url": "https://www.univ-montp3.fr/",
+"source": "https://www.wikidata.org/wiki/Q2912244",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.umpv.fr/en"
+}
+},
+"universite-de-rennes": {
+"qid": "Q126050081",
+"label": "université de Rennes",
+"url": "https://www.univ-rennes.fr/",
+"source": "https://www.wikidata.org/wiki/Q126050081",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.univ-rennes.fr/"
+}
+},
+"universite-de-toulouse": null,
+"vnf": {
+"qid": "Q1240124",
+"label": "Voies navigables de France",
+"url": "http://www.vnf.fr",
+"source": "https://www.wikidata.org/wiki/Q1240124",
+"verif": {
+"ok": true,
+"status": 200,
+"final": "https://www.vnf.fr/vnf/"
+}
+},
+"x": null
+}

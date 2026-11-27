@@ -1,0 +1,103 @@
+{
+ "document_id": 22,
+ "facts": [
+  {
+   "page_no": 56,
+   "operateur": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie",
+   "programme_code": 181,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 15 000 000 0 7 296 089"
+  },
+  {
+   "page_no": 56,
+   "operateur": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie",
+   "programme_code": 181,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 15000000,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 15 000 000 0 7 296 089"
+  },
+  {
+   "page_no": 56,
+   "operateur": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie",
+   "programme_code": 181,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 15 000 000 0 7 296 089"
+  },
+  {
+   "page_no": 56,
+   "operateur": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie",
+   "programme_code": 181,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 7296089,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 15 000 000 0 7 296 089"
+  },
+  {
+   "page_no": 56,
+   "operateur": "ANR - Agence nationale de la recherche",
+   "programme_code": 172,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 23 200 000 0 24 865 511"
+  },
+  {
+   "page_no": 56,
+   "operateur": "ANR - Agence nationale de la recherche",
+   "programme_code": 172,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 23200000,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 23 200 000 0 24 865 511"
+  },
+  {
+   "page_no": 56,
+   "operateur": "ANR - Agence nationale de la recherche",
+   "programme_code": 172,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 0,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 23 200 000 0 24 865 511"
+  },
+  {
+   "page_no": 56,
+   "operateur": "ANR - Agence nationale de la recherche",
+   "programme_code": 172,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 24865511,
+   "unit": "EUR",
+   "excerpt": "Transferts 0 23 200 000 0 24 865 511"
+  }
+ ],
+ "missions": [],
+ "notes": [
+  "Document sans fiches d'opérateurs : aucune consolidation d'emplois ni mission extraites.",
+  "Récapitulatifs p.36, p.56, p.98, p.115 : les lignes « Transferts » p.36, p.98 (ADEME et ANR) et p.115 (ANR) contiennent des 0 et des nombres à groupes de 3 chiffres, découpage des 4 colonnes ambigu : non extraites. Seule la p.56 (ADEME et ANR) est extraite ; sommes = Total p.56 sans écart.",
+  "Le code programme est celui entre parenthèses (P181 ADEME, P172 ANR = programme chef de file), les pages appartenant à des programmes financeurs différents de la mission ; les transferts distincts sont conservés par page.",
+  "p.36 ANR - Agence nationale de la recherche (P172) 'Transferts': ligne ambiguë (découpage des 4 nombres non unique), non extraite : Transferts 0 206 000 000 0 177 993 126",
+  "p.98 ADEME - Agence de l'environnement et de la maîtrise de l'énergie (P181) 'Transferts': ligne ambiguë (découpage des 4 nombres non unique), non extraite : Transferts 0 1 315 000 000 0 330 000 000",
+  "p.98 ANR - Agence nationale de la recherche (P172) 'Transferts': ligne ambiguë (découpage des 4 nombres non unique), non extraite : Transferts 0 150 000 000 0 532 240 000",
+  "p.115 ANR - Agence nationale de la recherche (P172) 'Transferts': ligne ambiguë (découpage des 4 nombres non unique), non extraite : Transferts 0 100 000 000 0 611 300 000"
+ ]
+}

@@ -1,0 +1,333 @@
+{
+ "document_id": 32,
+ "facts": [
+  {
+   "page_no": 75,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": 176,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 30500000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 30 500 000 30 500 000 32 400 000 32 400 000"
+  },
+  {
+   "page_no": 75,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": 176,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 30500000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 30 500 000 30 500 000 32 400 000 32 400 000"
+  },
+  {
+   "page_no": 75,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": 176,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 32400000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 30 500 000 30 500 000 32 400 000 32 400 000"
+  },
+  {
+   "page_no": 75,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": 176,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 32400000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 30 500 000 30 500 000 32 400 000 32 400 000"
+  },
+  {
+   "page_no": 75,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": 176,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 2300000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 2 300 000 2 300 000 3 000 000 3 000 000"
+  },
+  {
+   "page_no": 75,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": 176,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 2300000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 2 300 000 2 300 000 3 000 000 3 000 000"
+  },
+  {
+   "page_no": 75,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": 176,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 3000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 2 300 000 2 300 000 3 000 000 3 000 000"
+  },
+  {
+   "page_no": 75,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": 176,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 3000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 2 300 000 2 300 000 3 000 000 3 000 000"
+  },
+  {
+   "page_no": 157,
+   "operateur": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement",
+   "programme_code": 159,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 800000,
+   "unit": "EUR",
+   "excerpt": "Transferts 800 000 800 000 600 000 600 000"
+  },
+  {
+   "page_no": 157,
+   "operateur": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement",
+   "programme_code": 159,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 800000,
+   "unit": "EUR",
+   "excerpt": "Transferts 800 000 800 000 600 000 600 000"
+  },
+  {
+   "page_no": 157,
+   "operateur": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement",
+   "programme_code": 159,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 600000,
+   "unit": "EUR",
+   "excerpt": "Transferts 800 000 800 000 600 000 600 000"
+  },
+  {
+   "page_no": 157,
+   "operateur": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement",
+   "programme_code": 159,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 600000,
+   "unit": "EUR",
+   "excerpt": "Transferts 800 000 800 000 600 000 600 000"
+  },
+  {
+   "page_no": 157,
+   "operateur": "Universités et assimilés",
+   "programme_code": 150,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 1000000,
+   "unit": "EUR",
+   "excerpt": "Transferts 1 000 000 1 000 000 1 200 000 1 200 000"
+  },
+  {
+   "page_no": 157,
+   "operateur": "Universités et assimilés",
+   "programme_code": 150,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "LFI 2025",
+   "value": 1000000,
+   "unit": "EUR",
+   "excerpt": "Transferts 1 000 000 1 000 000 1 200 000 1 200 000"
+  },
+  {
+   "page_no": 157,
+   "operateur": "Universités et assimilés",
+   "programme_code": 150,
+   "metric": "credits_ae",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 1200000,
+   "unit": "EUR",
+   "excerpt": "Transferts 1 000 000 1 000 000 1 200 000 1 200 000"
+  },
+  {
+   "page_no": 157,
+   "operateur": "Universités et assimilés",
+   "programme_code": 150,
+   "metric": "credits_cp",
+   "nature": "Transferts",
+   "period": "PLF 2026",
+   "value": 1200000,
+   "unit": "EUR",
+   "excerpt": "Transferts 1 000 000 1 000 000 1 200 000 1 200 000"
+  },
+  {
+   "page_no": 202,
+   "operateur": "ANSC - Agence nationale du numérique de la sécurité civile",
+   "programme_code": 161,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 9494300,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 9 494 300 9 494 300 11 072 500 11 072 500"
+  },
+  {
+   "page_no": 202,
+   "operateur": "ANSC - Agence nationale du numérique de la sécurité civile",
+   "programme_code": 161,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 9494300,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 9 494 300 9 494 300 11 072 500 11 072 500"
+  },
+  {
+   "page_no": 202,
+   "operateur": "ANSC - Agence nationale du numérique de la sécurité civile",
+   "programme_code": 161,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 11072500,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 9 494 300 9 494 300 11 072 500 11 072 500"
+  },
+  {
+   "page_no": 202,
+   "operateur": "ANSC - Agence nationale du numérique de la sécurité civile",
+   "programme_code": 161,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 11072500,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 9 494 300 9 494 300 11 072 500 11 072 500"
+  },
+  {
+   "page_no": 79,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 290,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 290 290"
+  },
+  {
+   "page_no": 79,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 290,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 290 290"
+  },
+  {
+   "page_no": 79,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 8,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 8 8"
+  },
+  {
+   "page_no": 79,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 8,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 8 8"
+  },
+  {
+   "page_no": 207,
+   "operateur": "ANSC - Agence nationale du numérique de la sécurité civile",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 23,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 23 23"
+  },
+  {
+   "page_no": 207,
+   "operateur": "ANSC - Agence nationale du numérique de la sécurité civile",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 23,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 23 23"
+  },
+  {
+   "page_no": 207,
+   "operateur": "ANSC - Agence nationale du numérique de la sécurité civile",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 4,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 4 5"
+  },
+  {
+   "page_no": 207,
+   "operateur": "ANSC - Agence nationale du numérique de la sécurité civile",
+   "programme_code": null,
+   "metric": "etpt_hors_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 5,
+   "unit": "ETPT",
+   "excerpt": "– hors plafond 4 5"
+  }
+ ],
+ "missions": [
+  {
+   "page_no": 77,
+   "operateur": "ENSPolice - Ecole nationale supérieure de la police",
+   "summary": "Établissement public national à caractère administratif, chargé d'une mission d'enseignement supérieur et de recherche, placé sous la tutelle du ministre de l'intérieur ; il assure la formation initiale des fonctionnaires des corps de conception et de direction et de commandement de la police nationale et la préparation aux concours de commissaire et de lieutenant de police.",
+   "excerpt": "L’École nationale supérieure de la police (ENSP) a pour missions (article R413-2 du code de la sécurité intérieure) :"
+  },
+  {
+   "page_no": 204,
+   "operateur": "ANSC - Agence nationale du numérique de la sécurité civile",
+   "summary": "Agence sous tutelle du ministère de l'intérieur, prestataire des services de l'État, chargée de la transformation numérique des outils de traitement des communications d'urgence et de gestion des opérations des services d'incendie et de secours et de la sécurité civile, dans un cadre de mutualisation des dépenses ; elle porte le système NexSIS 18-112.",
+   "excerpt": "L’agence du numérique de la sécurité civile, sous tutelle du ministère de l’intérieur et agissant en qualité de"
+  }
+ ],
+ "notes": [
+  "Lignes de total (Total, Total des subventions pour charges de service public/d'investissement, Total des transferts) et lignes d'en-tête opérateur (montant global sans nature) non extraites.",
+  "Totaux vérifiés : p75 ENSPolice seul opérateur (SCSP 30 500 000 / 32 400 000 ; investissement 2 300 000 / 3 000 000) conforme ; p157 transferts 800 000 + 1 000 000 = 1 800 000 (LFI 2025) et 600 000 + 1 200 000 = 1 800 000 (PLF 2026) conformes ; p202 ANSC SCSP 9 494 300 / 11 072 500 conforme.",
+  "Emplois : bloc CONSOLIDATION DES EMPLOIS en haut des pages 79 (ENSPolice) et 207 (ANSC) rattaché à l'opérateur de la fiche précédente et recoupé avec les tableaux consolidés p75 (ENSPolice 290/8 en LFI 2025 et PLF 2026) et p203 (ANSC 23/4 en LFI 2025, 23/5 en PLF 2026) : cohérent. Les blocs « OPÉRATEUR » plus bas (p77, p204) ouvrent les fiches ENSPolice et ANSC.",
+  "CEREMA (P159) et Universités et assimilés (P150), p157 : crédits (transferts) extraits ; aucun emploi (p157 sans ligne d'opérateur dans le tableau consolidé) ni fiche dans ce document, donc ni emplois ni mission. Le nom CEREMA est reconstitué à partir des deux lignes du nom (retour à la ligne dans la source)."
+ ]
+}

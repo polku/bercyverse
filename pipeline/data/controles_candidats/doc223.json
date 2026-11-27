@@ -1,0 +1,339 @@
+{
+ "document_id": 223,
+ "titre": "Cour des comptes - Analyse de l'exécution budgétaire 2025 - Recherche enseignement superieur",
+ "pages": [
+  {
+   "page_no": 3,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 4,
+   "organismes": [
+    {
+     "slug": "cea",
+     "nom": "CEA - Commissariat à l'énergie atomique et aux énergies alternatives"
+    }
+   ]
+  },
+  {
+   "page_no": 9,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 16,
+   "organismes": [
+    {
+     "slug": "cea",
+     "nom": "CEA - Commissariat à l'énergie atomique et aux énergies alternatives"
+    },
+    {
+     "slug": "cnes",
+     "nom": "CNES - Centre national d'études spatiales"
+    }
+   ]
+  },
+  {
+   "page_no": 23,
+   "organismes": [
+    {
+     "slug": "cea",
+     "nom": "CEA - Commissariat à l'énergie atomique et aux énergies alternatives"
+    }
+   ]
+  },
+  {
+   "page_no": 27,
+   "organismes": [
+    {
+     "slug": "cnes",
+     "nom": "CNES - Centre national d'études spatiales"
+    }
+   ]
+  },
+  {
+   "page_no": 30,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    }
+   ]
+  },
+  {
+   "page_no": 35,
+   "organismes": [
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    },
+    {
+     "slug": "inrae",
+     "nom": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement"
+    },
+    {
+     "slug": "inserm",
+     "nom": "INSERM - Institut national de la santé et de la recherche médicale"
+    }
+   ]
+  },
+  {
+   "page_no": 42,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 43,
+   "organismes": [
+    {
+     "slug": "cea",
+     "nom": "CEA - Commissariat à l'énergie atomique et aux énergies alternatives"
+    },
+    {
+     "slug": "ifpen",
+     "nom": "IFPEN - IFP Energies Nouvelles"
+    }
+   ]
+  },
+  {
+   "page_no": 44,
+   "organismes": [
+    {
+     "slug": "cea",
+     "nom": "CEA - Commissariat à l'énergie atomique et aux énergies alternatives"
+    }
+   ]
+  },
+  {
+   "page_no": 45,
+   "organismes": [
+    {
+     "slug": "inrae",
+     "nom": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement"
+    }
+   ]
+  },
+  {
+   "page_no": 51,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 53,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 56,
+   "organismes": [
+    {
+     "slug": "ineris",
+     "nom": "INERIS - Institut national de l'environnement industriel et des risques"
+    }
+   ]
+  },
+  {
+   "page_no": 58,
+   "organismes": [
+    {
+     "slug": "cnes",
+     "nom": "CNES - Centre national d'études spatiales"
+    }
+   ]
+  },
+  {
+   "page_no": 59,
+   "organismes": [
+    {
+     "slug": "cnes",
+     "nom": "CNES - Centre national d'études spatiales"
+    }
+   ]
+  },
+  {
+   "page_no": 60,
+   "organismes": [
+    {
+     "slug": "lne",
+     "nom": "LNE - Laboratoire national de métrologie et d'essais"
+    }
+   ]
+  },
+  {
+   "page_no": 62,
+   "organismes": [
+    {
+     "slug": "genes",
+     "nom": "GENES - Groupe des écoles nationales d'économie et statistique"
+    }
+   ]
+  },
+  {
+   "page_no": 63,
+   "organismes": [
+    {
+     "slug": "genes",
+     "nom": "GENES - Groupe des écoles nationales d'économie et statistique"
+    }
+   ]
+  },
+  {
+   "page_no": 64,
+   "organismes": [
+    {
+     "slug": "genes",
+     "nom": "GENES - Groupe des écoles nationales d'économie et statistique"
+    }
+   ]
+  },
+  {
+   "page_no": 65,
+   "organismes": [
+    {
+     "slug": "lne",
+     "nom": "LNE - Laboratoire national de métrologie et d'essais"
+    }
+   ]
+  },
+  {
+   "page_no": 66,
+   "organismes": [
+    {
+     "slug": "cnes",
+     "nom": "CNES - Centre national d'études spatiales"
+    }
+   ]
+  },
+  {
+   "page_no": 67,
+   "organismes": [
+    {
+     "slug": "cnes",
+     "nom": "CNES - Centre national d'études spatiales"
+    }
+   ]
+  },
+  {
+   "page_no": 74,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "cea",
+     "nom": "CEA - Commissariat à l'énergie atomique et aux énergies alternatives"
+    }
+   ]
+  },
+  {
+   "page_no": 75,
+   "organismes": [
+    {
+     "slug": "cnes",
+     "nom": "CNES - Centre national d'études spatiales"
+    }
+   ]
+  },
+  {
+   "page_no": 86,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "association-de-coordination-technique-agricole",
+     "nom": "ASSOCIATION DE COORDINATION TECHNIQUE AGRICOLE"
+    }
+   ]
+  },
+  {
+   "page_no": 90,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 92,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 93,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 94,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 97,
+   "organismes": [
+    {
+     "slug": "genes",
+     "nom": "GENES - Groupe des écoles nationales d'économie et statistique"
+    },
+    {
+     "slug": "ifpen",
+     "nom": "IFPEN - IFP Energies Nouvelles"
+    },
+    {
+     "slug": "lne",
+     "nom": "LNE - Laboratoire national de métrologie et d'essais"
+    }
+   ]
+  },
+  {
+   "page_no": 100,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  }
+ ]
+}

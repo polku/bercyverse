@@ -1,0 +1,409 @@
+{
+ "document_id": 24,
+ "facts": [
+  {
+   "page_no": 70,
+   "operateur": "BnF - Bibliothèque nationale de France",
+   "programme_code": 334,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 31335066,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 31 335 066 35 335 066 61 335 066 35 335 066"
+  },
+  {
+   "page_no": 70,
+   "operateur": "BnF - Bibliothèque nationale de France",
+   "programme_code": 334,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 35335066,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 31 335 066 35 335 066 61 335 066 35 335 066"
+  },
+  {
+   "page_no": 70,
+   "operateur": "BnF - Bibliothèque nationale de France",
+   "programme_code": 334,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 61335066,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 31 335 066 35 335 066 61 335 066 35 335 066"
+  },
+  {
+   "page_no": 70,
+   "operateur": "BnF - Bibliothèque nationale de France",
+   "programme_code": 334,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 35335066,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 31 335 066 35 335 066 61 335 066 35 335 066"
+  },
+  {
+   "page_no": 70,
+   "operateur": "BPI - Bibliothèque publique d'information",
+   "programme_code": 334,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 7666220,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 666 220 7 666 220 7 666 220 7 666 220"
+  },
+  {
+   "page_no": 70,
+   "operateur": "BPI - Bibliothèque publique d'information",
+   "programme_code": 334,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 7666220,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 666 220 7 666 220 7 666 220 7 666 220"
+  },
+  {
+   "page_no": 70,
+   "operateur": "BPI - Bibliothèque publique d'information",
+   "programme_code": 334,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 7666220,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 666 220 7 666 220 7 666 220 7 666 220"
+  },
+  {
+   "page_no": 70,
+   "operateur": "BPI - Bibliothèque publique d'information",
+   "programme_code": 334,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 7666220,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 7 666 220 7 666 220 7 666 220 7 666 220"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNM - Centre national de la musique",
+   "programme_code": 334,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 26950083,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 950 083 26 950 083 20 000 000 20 000 000"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNM - Centre national de la musique",
+   "programme_code": 334,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 26950083,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 950 083 26 950 083 20 000 000 20 000 000"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNM - Centre national de la musique",
+   "programme_code": 334,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 20000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 950 083 26 950 083 20 000 000 20 000 000"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNM - Centre national de la musique",
+   "programme_code": 334,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 20000000,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 950 083 26 950 083 20 000 000 20 000 000"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNL - Centre national du livre",
+   "programme_code": 334,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 26570426,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 570 426 26 570 426 22 293 436 22 293 436"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNL - Centre national du livre",
+   "programme_code": 334,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "LFI 2025",
+   "value": 26570426,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 570 426 26 570 426 22 293 436 22 293 436"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNL - Centre national du livre",
+   "programme_code": 334,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 22293436,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 570 426 26 570 426 22 293 436 22 293 436"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNL - Centre national du livre",
+   "programme_code": 334,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges de service public",
+   "period": "PLF 2026",
+   "value": 22293436,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges de service public 26 570 426 26 570 426 22 293 436 22 293 436"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNL - Centre national du livre",
+   "programme_code": 334,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 82180,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 82 180 82 180 82 180 82 180"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNL - Centre national du livre",
+   "programme_code": 334,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "LFI 2025",
+   "value": 82180,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 82 180 82 180 82 180 82 180"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNL - Centre national du livre",
+   "programme_code": 334,
+   "metric": "credits_ae",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 82180,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 82 180 82 180 82 180 82 180"
+  },
+  {
+   "page_no": 70,
+   "operateur": "CNL - Centre national du livre",
+   "programme_code": 334,
+   "metric": "credits_cp",
+   "nature": "Subvention pour charges d'investissement",
+   "period": "PLF 2026",
+   "value": 82180,
+   "unit": "EUR",
+   "excerpt": "Subvention pour charges d'investissement 82 180 82 180 82 180 82 180"
+  },
+  {
+   "page_no": 73,
+   "operateur": "BnF - Bibliothèque nationale de France",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 2202,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 2 202 2 195"
+  },
+  {
+   "page_no": 73,
+   "operateur": "BnF - Bibliothèque nationale de France",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 2195,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 2 202 2 195"
+  },
+  {
+   "page_no": 75,
+   "operateur": "BPI - Bibliothèque publique d'information",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 60,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 60 60"
+  },
+  {
+   "page_no": 75,
+   "operateur": "BPI - Bibliothèque publique d'information",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 60,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 60 60"
+  },
+  {
+   "page_no": 77,
+   "operateur": "Cinémathèque française",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 213,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 213 212"
+  },
+  {
+   "page_no": 77,
+   "operateur": "Cinémathèque française",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 212,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 213 212"
+  },
+  {
+   "page_no": 79,
+   "operateur": "CNC - Centre national du cinéma et de l'image animée",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 450,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 450 458"
+  },
+  {
+   "page_no": 79,
+   "operateur": "CNC - Centre national du cinéma et de l'image animée",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 458,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 450 458"
+  },
+  {
+   "page_no": 80,
+   "operateur": "CNL - Centre national du livre",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 63,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 63 63"
+  },
+  {
+   "page_no": 80,
+   "operateur": "CNL - Centre national du livre",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 63,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 63 63"
+  },
+  {
+   "page_no": 82,
+   "operateur": "CNM - Centre national de la musique",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "LFI 2025",
+   "value": 121,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 121 121"
+  },
+  {
+   "page_no": 82,
+   "operateur": "CNM - Centre national de la musique",
+   "programme_code": null,
+   "metric": "etpt_sous_plafond",
+   "nature": null,
+   "period": "PLF 2026",
+   "value": 121,
+   "unit": "ETPT",
+   "excerpt": "– sous plafond 121 121"
+  }
+ ],
+ "missions": [
+  {
+   "page_no": 72,
+   "operateur": "BnF - Bibliothèque nationale de France",
+   "summary": "Établissement public administratif chargé de collecter (notamment par le dépôt légal), cataloguer, valoriser, conserver et enrichir le patrimoine national (imprimé, graphique, audiovisuel, multimédia, numérique), en conciliant accès aux collections et conservation.",
+   "excerpt": "La Bibliothèque nationale de France (BnF), établissement public national à caractère administratif, a pour missions statutaires  de collecter,"
+  },
+  {
+   "page_no": 74,
+   "operateur": "BPI - Bibliothèque publique d'information",
+   "summary": "Établissement public administratif qui offre en libre accès des collections d'information générale et d'actualité, constitue un centre de ressources pour les bibliothèques territoriales et participe aux activités culturelles du Centre Georges Pompidou.",
+   "excerpt": "Conformément aux articles R 342-1 et suivants du code du patrimoine, les missions de la Bpi, établissement public national à caractère administratif,"
+  },
+  {
+   "page_no": 76,
+   "operateur": "Cinémathèque française",
+   "summary": "Association loi 1901 qui collecte des films anciens, les sauvegarde et les montre au public pour contribuer au développement de la culture cinématographique, et recueille aussi objets et documents liés à l'histoire du cinéma.",
+   "excerpt": "La Cinémathèque française est une association loi 1901 créée en 1936 par Henri Langlois, Georges Franju, Jean Mitry et Paul Auguste Harlé. Elle a pour"
+  },
+  {
+   "page_no": 77,
+   "operateur": "CNC - Centre national du cinéma et de l'image animée",
+   "summary": "Institué par la loi, le CNC développe et soutient tous les secteurs de l'image animée, avec une mission économique, culturelle et stratégique/réglementaire.",
+   "excerpt": "Institué par la loi, le Centre national du cinéma et de l’image animée (CNC) a pour mission de développer et de soutenir tous les secteurs de l’image"
+  },
+  {
+   "page_no": 79,
+   "operateur": "CNL - Centre national du livre",
+   "summary": "Établissement public administratif qui favorise la création, l'édition, la diffusion et la promotion des œuvres littéraires et scientifiques par des subventions et prêts aux professionnels de la chaîne du livre.",
+   "excerpt": "Le CNL est un établissement public à caractère administratif, placé sous la tutelle du ministère de la Culture et régi par le décret du 19 mars 1993."
+  },
+  {
+   "page_no": 81,
+   "operateur": "CNM - Centre national de la musique",
+   "summary": "Établissement public industriel et commercial créé en 2020 par la loi du 30 octobre 2019, chargé de soutenir l'ensemble du secteur professionnel de la musique et des variétés, de la création à la diffusion.",
+   "excerpt": "Le Centre national de la musique (CNM) est un établissement public à caractère industriel et commercial créé au 1er janvier 2020. La loi n° 2019-1100"
+  }
+ ],
+ "notes": [
+  "Attribution des emplois vérifiée par recoupement avec le tableau consolidé de la p.70 (sous plafond LFI 2025 / PLF 2026) : BnF 2202/2195, BPI 60/60, Cinémathèque 213/212, CNC 450/458, CNL 63/63, CNM 121/121 ; aucun doute d'attribution (le bloc CONSOLIDATION de chaque page est celui de la fiche qui précède l'en-tête OPÉRATEUR suivant).",
+  "Lignes « hors plafond » à un seul nombre (BnF 13, BPI 1, CNL 3, CNM 10) : attribution LFI/PLF ambiguë, non extraites ; lignes « hors plafond » vides (Cinémathèque, CNC) : rien à extraire.",
+  "Lignes de crédits dont les 4 nombres ne se découpent pas de façon unique (nombres à 3 chiffres seulement) : non extraites ; sommes des natures non comparables au Total p.70 pour cette raison (les lignes ambiguës BnF SCSP et BPI SCI manquent).",
+  "Cinémathèque française : aucun financement de l'État (absente du récapitulatif de crédits) ; CNC : pas de ligne de crédits dans le récapitulatif de la p.70.",
+  "p.70 BnF - Bibliothèque nationale de France (P334) 'Subvention pour charges de service public': ligne ambiguë (découpage des 4 nombres non unique), non extraite : Subvention pour charges de service public 214 469 903 214 469 903 212 845 401 212 845 401",
+  "p.70 BPI - Bibliothèque publique d'information (P334) 'Subvention pour charges d'investissement': ligne ambiguë (découpage des 4 nombres non unique), non extraite : Subvention pour charges d'investissement 811 789 811 789 811 789 5 125 709",
+  "p.73 BnF - Bibliothèque nationale de France: '– hors plafond 13' : moins de 2 nombres ou ambigu, non extrait",
+  "p.75 BPI - Bibliothèque publique d'information: '– hors plafond 1' : moins de 2 nombres ou ambigu, non extrait",
+  "p.77 Cinémathèque française: '– hors plafond' : moins de 2 nombres ou ambigu, non extrait",
+  "p.79 CNC - Centre national du cinéma et de l'image animée: '– hors plafond' : moins de 2 nombres ou ambigu, non extrait",
+  "p.80 CNL - Centre national du livre: '– hors plafond 3' : moins de 2 nombres ou ambigu, non extrait",
+  "p.82 CNM - Centre national de la musique: '– hors plafond 10' : moins de 2 nombres ou ambigu, non extrait"
+ ]
+}
