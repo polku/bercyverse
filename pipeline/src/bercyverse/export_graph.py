@@ -269,8 +269,12 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
     sites_wd = {k: dict(v, url=v["verif"]["final"]) for k, v in sites_wd.items() if v and v.get("verif", {}).get("ok")}
     if _sites.MANUEL.exists():  # saisies manuelles : prioritaires sur Wikidata
         sites_wd.update({k: dict(v, qid="") for k, v in json.loads(_sites.MANUEL.read_text(encoding="utf-8")).items()})
+    from . import missions_sites as _ms
+
+    miss_sites = json.loads(_ms.SORTIE.read_text(encoding="utf-8")) if _ms.SORTIE.exists() else {}
     for o in orgs.values():
-        d = dict(site=sites_wd.get(o["slug"]), statut=o["statut"], sigle=o["sigle"], programme=o["pcode"],
+        d = dict(site=sites_wd.get(o["slug"]),
+                 mission_site=None if mission_txt.get(o["id"]) else miss_sites.get(o["slug"]), statut=o["statut"], sigle=o["sigle"], programme=o["pcode"],
                  categorie=orgs[o["parent"]]["name"] if o["parent"] else None,
                  nb_membres=len(members.get(o["id"], [])), liste_plf=o["kind"] != "hors_liste_plf",
                  mission=mission_txt.get(o["id"]), personnel=etpt.get(o["id"]),

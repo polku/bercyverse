@@ -434,3 +434,12 @@ def stats() -> None:
 
 if __name__ == "__main__":
     app()
+
+
+@app.command("import-missions")
+def import_missions() -> None:
+    """Contrôle (mot pour mot dans la page) puis enregistre les descriptions de mission issues des sites."""
+    from . import missions_sites as m
+
+    brut = m.DATA_DIR / "raw"
+    m.importer(brut / "passe1_retenues.json", sorted(brut.glob("sortie_lecture_*.json")))

@@ -89,9 +89,15 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         </p>
       )}
 
-      {(mission || d.titre || (node.kind === 'programme' && !d.documente)) && <h3>Missions</h3>}
+      {(mission || d.mission_site || d.titre || (node.kind === 'programme' && !d.documente)) && <h3>Missions</h3>}
       {mission && (
         <p>{mission.texte} <Src ds={ds} doc={mission.doc} page={mission.page} /></p>
+      )}
+      {!mission && d.mission_site && (
+        <p>
+          « {d.mission_site.texte} »{' '}
+          <a href={d.mission_site.page} target="_blank" rel="noopener noreferrer"><small>site de l’organisme ↗</small></a>
+        </p>
       )}
       {node.kind === 'programme' && (
         <p>

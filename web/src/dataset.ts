@@ -39,6 +39,8 @@ export interface Detail {
   statut?: string | null
   /** Site officiel d'un organisme, d'après Wikidata (source collaborative, appariement strict par nom). */
   site?: { url: string; label: string; qid: string; source: string } | null
+  /** Description de mission recopiée mot pour mot d'une page du site de l'organisme (absente des documents budgétaires). */
+  mission_site?: { texte: string; page: string; origine: string } | null
   sigle?: string | null
   programme?: number | null
   categorie?: string | null
