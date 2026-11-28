@@ -75,7 +75,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         <p className="site">
           🔗 <a href={d.site.url} target="_blank" rel="noopener noreferrer">{new URL(d.site.url).hostname.replace(/^www\./, '')} ↗</a>{' '}
           <small className="muted">
-            {d.site.source.includes('wikidata') ? <>site officiel · d’après <a href={d.site.source} target="_blank" rel="noopener noreferrer">Wikidata</a></> : 'site officiel · ajouté à la main'}
+            {d.site.source.includes('wikidata') ? <>site officiel · d’après <a href={d.site.source} target="_blank" rel="noopener noreferrer">Wikidata</a></> : 'site officiel'}
           </small>
         </p>
       )}
