@@ -87,6 +87,7 @@ function Explorer({ ds }: { ds: Dataset }) {
     setLexique({ focus: id })
   }, [])
 
+  const [menu, setMenu] = useState(false)
   const [masques, setMasques] = useState<Set<Kind>>(new Set())
   const kindOf = useMemo(() => new Map(ds.nodes.map((n) => [n.id, n.kind])), [ds])
   const masquesRef = useRef(masques)
@@ -279,7 +280,7 @@ function Explorer({ ds }: { ds: Dataset }) {
 
   return (
     <LexiqueContext.Provider value={ouvrirLexique}>
-    <div className="app">
+    <div className={`app${node ? ' avec-fiche' : ''}${menu ? ' menu-ouvert' : ''}`}>
       {mode === '2d' ? (
         <div ref={containerRef} className="canvas" />
       ) : (
@@ -298,6 +299,10 @@ function Explorer({ ds }: { ds: Dataset }) {
             {revealed.size} / {ds.nodes.length} nœuds découverts · {fmtM(depensesRevelees)} de dépenses de l’État révélées sur {fmtM(depensesTotal)}
           </span>
         </div>
+        <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu}>
+          {menu ? 'Fermer le menu' : 'Menu et filtres'}
+        </button>
+        <div className="hud-corps">
         <div className="legend">
           {missionsSeen.slice(0, 12).map((t) => (
             <span key={t.id}>
@@ -329,6 +334,7 @@ function Explorer({ ds }: { ds: Dataset }) {
           Données du PLF 2026 (PAP et liste des opérateurs). Extraction automatisée : en cas de doute, la
           source de chaque montant est liée dans la fiche.
         </p>
+        </div>
       </header>
 
       {node && (

@@ -40,9 +40,15 @@ a:hover { text-decoration: underline; }
 
 .toast { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #0b0e16; padding: 8px 14px; border-radius: 8px; font-size: 13px; max-width: 80vw; word-break: break-all; }
 
+.menu-toggle { display: none; }
 @media (max-width: 700px) {
-  .panel { top: auto; width: auto; left: 12px; height: 55vh; }
-  .hud { right: 12px; max-width: none; }
+  .panel { top: auto; width: auto; left: 8px; right: 8px; bottom: 8px; height: 46vh; z-index: 5; }
+  .hud { right: 12px; max-width: none; padding: 8px 12px; }
+  .hud h1 { font-size: 15px; margin-bottom: 4px; }
+  .menu-toggle { display: block; margin-top: 6px; width: 100%; }
+  .hud-corps { display: none; max-height: 60vh; overflow-y: auto; }
+  .menu-ouvert .hud-corps { display: block; }
+  .avec-fiche .hud, .avec-fiche .recherche { display: none; }
 }
 
 .fps, .fps-canvas { position: absolute; inset: 0; }
