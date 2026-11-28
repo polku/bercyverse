@@ -280,7 +280,7 @@ function Explorer({ ds }: { ds: Dataset }) {
 
   return (
     <LexiqueContext.Provider value={ouvrirLexique}>
-    <div className={`app${node ? ' avec-fiche' : ''}${menu ? ' menu-ouvert' : ''}`}>
+    <div className={`app${node ? ' avec-fiche' : ''}${menu ? ' menu-ouvert' : ''}${mode === 'fps' ? ' mode-fps' : ''}`}>
       {mode === '2d' ? (
         <div ref={containerRef} className="canvas" />
       ) : (
@@ -322,7 +322,10 @@ function Explorer({ ds }: { ds: Dataset }) {
           ))}
         </fieldset>
         <div className="actions">
-          <button onClick={() => setMode(mode === '2d' ? 'fps' : '2d')}>
+          <button onClick={() => {
+            setMode(mode === '2d' ? 'fps' : '2d')
+            setMenu(false)
+          }}>
             {mode === '2d' ? 'Mode FPS (3D)' : 'Vue carte (2D)'}
           </button>
           <button onClick={resetFog}>Recommencer</button>

@@ -45,6 +45,10 @@ export default function Fps3D({ ds, graph, revealed, frontier, selected, onSelec
   const mountRef = useRef<HTMLDivElement>(null)
   const aimRef = useRef<HTMLDivElement>(null)
   const hintRef = useRef<HTMLDivElement>(null)
+  const joyRef = useRef({ x: 0, y: 0 })
+  const vertRef = useRef(0)
+  const knobRef = useRef<HTMLDivElement>(null)
+  const tactile = useRef(typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches).current
 
   const propsRef = useRef({ revealed, frontier, selected, onSelect, masques })
   propsRef.current = { revealed, frontier, selected, onSelect, masques }
@@ -213,16 +217,54 @@ export default function Fps3D({ ds, graph, revealed, frontier, selected, onSelec
     controls.addEventListener('unlock', onUnlock)
 
     let aimed: string | null = null
+    const choisir = (id: string | null) => {
+      clickedRef.current = id
+      propsRef.current.onSelect(id)
+    }
+    // --- Tactile : un doigt qui glisse regarde autour, un appui bref sélectionne
+    const cv = renderer.domElement
+    const eul = new THREE.Euler(0, 0, 0, 'YXZ')
+    let doigt: { id: number; x: number; y: number; x0: number; y0: number; t0: number } | null = null
+    const tDown = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' || doigt) return
+      doigt = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now() }
+      cv.setPointerCapture(e.pointerId)
+      if (hintRef.current) hintRef.current.style.display = 'none'
+    }
+    const tMove = (e: PointerEvent) => {
+      if (!doigt || e.pointerId !== doigt.id) return
+      eul.setFromQuaternion(camera.quaternion, 'YXZ')
+      eul.y -= (e.clientX - doigt.x) * 0.005
+      eul.x = Math.max(-1.5, Math.min(1.5, eul.x - (e.clientY - doigt.y) * 0.005))
+      camera.quaternion.setFromEuler(eul)
+      flyTarget.pos = null
+      doigt.x = e.clientX
+      doigt.y = e.clientY
+    }
+    const tUp = (e: PointerEvent) => {
+      if (!doigt || e.pointerId !== doigt.id) return
+      const bref = Math.hypot(e.clientX - doigt.x0, e.clientY - doigt.y0) < 10 && performance.now() - doigt.t0 < 350
+      doigt = null
+      if (!bref) return
+      const r = cv.getBoundingClientRect()
+      const rc = new THREE.Raycaster()
+      rc.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera)
+      const cibles: THREE.Object3D[] = []
+      for (const m of nodeMeshes.values()) if (m.visible) cibles.push(m)
+      const h = rc.intersectObjects(cibles, false)[0]
+      choisir(h ? (h.object.userData.id as string) : null)
+    }
+    if (tactile) {
+      cv.addEventListener('pointerdown', tDown)
+      cv.addEventListener('pointermove', tMove)
+      cv.addEventListener('pointerup', tUp)
+      cv.addEventListener('pointercancel', tUp)
+    }
     renderer.domElement.addEventListener('click', () => {
+      if (tactile) return
       if (!controls.isLocked) {
         controls.lock()
-      } else if (aimed) {
-        clickedRef.current = aimed
-        propsRef.current.onSelect(aimed)
-      } else {
-        clickedRef.current = null
-        propsRef.current.onSelect(null)
-      }
+      } else choisir(aimed)
     })
 
     const onResize = () => {
@@ -257,7 +299,14 @@ export default function Fps3D({ ds, graph, revealed, frontier, selected, onSelec
       if (keys.has('KeyA') || keys.has('ArrowLeft')) want.sub(right)
       if (keys.has('Space')) want.y += 1
       if (keys.has('KeyC')) want.y -= 1
-      if (want.lengthSq() > 0) want.normalize().multiplyScalar(keys.has('ShiftLeft') ? SPRINT : SPEED)
+      if (tactile) {
+        const j = joyRef.current
+        want.addScaledVector(fwd, -j.y).addScaledVector(right, j.x)
+        want.y += vertRef.current
+        if (want.lengthSq() > 0) flyTarget.pos = null
+      }
+      const mag = Math.min(1, want.length())
+      if (mag > 0) want.normalize().multiplyScalar(mag * (keys.has('ShiftLeft') ? SPRINT : SPEED))
       vel.lerp(want, 1 - Math.exp(-dt * 8))
       camera.position.addScaledVector(vel, dt)
 
@@ -268,10 +317,10 @@ export default function Fps3D({ ds, graph, revealed, frontier, selected, onSelec
         if (camera.position.distanceTo(flyTarget.pos) < 0.5) flyTarget.pos = null
       }
 
-      raycaster.setFromCamera(center, camera)
+      if (!tactile) raycaster.setFromCamera(center, camera)
       const targets: THREE.Object3D[] = []
       for (const m of nodeMeshes.values()) if (m.visible) targets.push(m)
-      const hit = raycaster.intersectObjects(targets, false)[0]
+      const hit = tactile ? undefined : raycaster.intersectObjects(targets, false)[0]
       aimed = hit ? (hit.object.userData.id as string) : null
       if (aimRef.current) {
         if (aimed) {
@@ -298,6 +347,10 @@ export default function Fps3D({ ds, graph, revealed, frontier, selected, onSelec
       window.removeEventListener('keydown', down)
       window.removeEventListener('keyup', up)
       window.removeEventListener('resize', onResize)
+      cv.removeEventListener('pointerdown', tDown)
+      cv.removeEventListener('pointermove', tMove)
+      cv.removeEventListener('pointerup', tUp)
+      cv.removeEventListener('pointercancel', tUp)
       controls.removeEventListener('lock', onLock)
       controls.removeEventListener('unlock', onUnlock)
       if (controls.isLocked) controls.unlock()
@@ -324,17 +377,72 @@ export default function Fps3D({ ds, graph, revealed, frontier, selected, onSelec
     clickedRef.current = null
   }, [selected])
 
+  const joyBouger = (e: React.PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    const R = r.width / 2
+    let dx = (e.clientX - (r.left + R)) / R
+    let dy = (e.clientY - (r.top + R)) / R
+    const m = Math.hypot(dx, dy)
+    if (m > 1) { dx /= m; dy /= m }
+    joyRef.current = { x: dx, y: dy }
+    if (knobRef.current) knobRef.current.style.transform = `translate(${dx * R * 0.6}px, ${dy * R * 0.6}px)`
+  }
+  const joyRelacher = () => {
+    joyRef.current = { x: 0, y: 0 }
+    if (knobRef.current) knobRef.current.style.transform = 'translate(0, 0)'
+  }
+
   return (
     <div className="fps">
       <div ref={mountRef} className="fps-canvas" />
-      <div className="crosshair" />
+      {!tactile && <div className="crosshair" />}
       <div ref={aimRef} className="aim" />
-      <div ref={hintRef} className="fps-hint">
+      {tactile && (
+        <>
+          <div
+            className="joy"
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId)
+              joyBouger(e)
+            }}
+            onPointerMove={(e) => e.buttons || e.pointerType === 'touch' ? joyBouger(e) : undefined}
+            onPointerUp={joyRelacher}
+            onPointerCancel={joyRelacher}
+          >
+            <div ref={knobRef} className="joy-knob" />
+          </div>
+          <div className="vert">
+            {([['▲', 1], ['▼', -1]] as const).map(([t, v]) => (
+              <button
+                key={t}
+                aria-label={v > 0 ? 'Monter' : 'Descendre'}
+                onPointerDown={(e) => {
+                  e.currentTarget.setPointerCapture(e.pointerId)
+                  vertRef.current = v
+                }}
+                onPointerUp={() => (vertRef.current = 0)}
+                onPointerCancel={() => (vertRef.current = 0)}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      {tactile && (
+        <div ref={hintRef} className="fps-hint">
+          <b>Mode exploration FPS</b>
+          <span>Joystick à gauche : se déplacer · glisser le doigt : regarder autour</span>
+          <span>▲ ▼ : monter / descendre · toucher une sphère : révéler et ouvrir la fiche</span>
+          <span>Touchez l’écran pour commencer</span>
+        </div>
+      )}
+      {!tactile && <div ref={hintRef} className="fps-hint">
         <b>Mode exploration FPS</b>
         <span>Cliquez pour prendre le contrôle · souris : regarder</span>
         <span>Z Q S D : avancer · Espace / C : monter / descendre · Maj : courir</span>
         <span>Clic sur une sphère : révéler et ouvrir la fiche · Échap : libérer la souris</span>
-      </div>
+      </div>}
     </div>
   )
 }

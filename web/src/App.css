@@ -158,3 +158,15 @@ a:hover { text-decoration: underline; }
 .aDecouvrir { font-size: 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 1px 7px; flex: none; }
 .recherche .aucun, .recherche .pied { padding: 8px 12px; margin: 0; }
 @media (max-width: 760px) { .recherche { top: auto; bottom: 12px; } .recherche-liste { position: absolute; bottom: 52px; left: 0; right: 0; margin: 0; } }
+
+/* FPS tactile */
+.fps-canvas canvas { touch-action: none; }
+.joy { position: absolute; left: 22px; bottom: 28px; width: 130px; height: 130px; border-radius: 50%; background: #131827aa; border: 1px solid var(--line); touch-action: none; display: flex; align-items: center; justify-content: center; }
+.joy-knob { width: 54px; height: 54px; border-radius: 50%; background: #e0b84c99; border: 1px solid var(--gold); pointer-events: none; }
+.vert { position: absolute; right: 22px; bottom: 28px; display: flex; flex-direction: column; gap: 14px; }
+.vert button { width: 56px; height: 56px; border-radius: 50%; font-size: 20px; touch-action: none; background: #131827cc; }
+@media (max-width: 700px) {
+  .mode-fps .recherche { display: none; }
+  .fps-hint { bottom: 190px; max-width: 86vw; padding: 10px 12px; font-size: 12px; }
+  .fps-hint b { font-size: 15px; }
+}
