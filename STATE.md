@@ -5,7 +5,7 @@ Site interactif pour la présidentielle 2027 : explorer l'appareil public franç
 ## Environnement et consignes
 
 - Dossier : `/home/jmaurice/ai_projects/bercyverse/`. Dépôt public `polku/bercyverse`, site https://polku.github.io/bercyverse/ (GitHub Pages par Actions : un push sur `main` redéploie).
-- **Git** : l'utilisateur veut que je commite et pousse sans demander, un commit propre par sujet, trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` conservé, **jamais** de ligne `Claude-Session`.
+- **Git** : l'utilisateur veut que je commite sans demander, un commit propre par sujet ; **je ne pousse que sur demande explicite** (le push publie et redéploie le site) ; trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` conservé, **jamais** de ligne `Claude-Session`.
 - **Téléchargements** : permission explicite à chaque fois (nom, source, taille), SAUF autorisation permanente pour `ccomptes.fr` et `senat.fr` uniquement (compte rendu après coup ; ne pas étendre à IGF, IGAS, Assemblée sans nouvel accord).
 - Pas d'écriture inclusive ; glossaire de l'interface complété au fil de l'eau.
 - Réponses en français. **Plugin `superpowers` désactivé ici** (`.claude/settings.json`), à la demande de l'utilisateur : ne pas invoquer ses skills.
@@ -192,4 +192,4 @@ Bouton « Contrôles » (`web/src/Dysfonctionnements.tsx`) : onglet Constats (fi
 - Corrigé : `--simulation` n'écrit plus `veille_vus.json`.
 
 ## Reste à faire (au 2026-11-29)
-Décalage de caméra mobile ; 95 organismes sans description de mission ; page d'accueil ; détail par régime de retraite ; APA/RSA des départements ; 16 programmes sans montant et tableau P123 ; courbure des flux non visible ; autres sources de contrôle (IGF, IGAS, Assemblée) : nouvel accord nécessaire ; ajouter deux lignes à `MEMORY.md` (le classifieur a refusé l'écriture) : autorisation de téléchargement et commit sans demander.
+Décalage de caméra mobile ; 95 organismes sans description de mission ; page d'accueil ; détail par régime de retraite ; APA/RSA des départements ; 16 programmes sans montant et tableau P123 ; courbure des flux non visible ; autres sources de contrôle (IGF, IGAS, Assemblée) : nouvel accord nécessaire ; ajouter deux lignes à `MEMORY.md` (le classifieur a refusé l'écriture) : autorisation de téléchargement et commit sans demander (sans push).
