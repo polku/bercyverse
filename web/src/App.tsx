@@ -99,7 +99,7 @@ function Explorer({ ds }: { ds: Dataset }) {
   const [menu, setMenu] = useState(false)
   const carteRef = useRef(carte)
   carteRef.current = carte
-  const svgRef = useRef<SVGSVGElement>(null)
+  const carteHote = useRef<HTMLDivElement>(null)
   const coucheRef = useRef<CarteCouche | null>(null)
   const [dysf, setDysf] = useState(false)
   const [surligne, setSurligne] = useState(false)
@@ -263,8 +263,8 @@ function Explorer({ ds }: { ds: Dataset }) {
       },
     })
     sigmaRef.current = s
-    if (carteRef.current && svgRef.current) {
-      coucheRef.current = new CarteCouche(s, dsVue, svgRef.current)
+    if (carteRef.current && carteHote.current) {
+      coucheRef.current = new CarteCouche(s, dsVue, carteHote.current)
       coucheRef.current.maj(revealedRef.current, frontierRef.current, selectedRef.current, estMasque)
     }
     s.on('clickNode', ({ node }) => select(node))
@@ -327,7 +327,7 @@ function Explorer({ ds }: { ds: Dataset }) {
   return (
     <LexiqueContext.Provider value={ouvrirLexique}>
     <div className={`app${node ? ' avec-fiche' : ''}${menu ? ' menu-ouvert' : ''}`}>
-      {carte && <svg ref={svgRef} className="carte-couche" />}
+      {carte && <div ref={carteHote} className="carte-couche" />}
       <div ref={containerRef} className="canvas" />
 
       <Recherche ds={ds} revealed={revealed} onPickNode={decouvrir} onPickMinistere={(id) => setMin({ focus: id })} />

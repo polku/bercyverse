@@ -125,11 +125,17 @@ function couleur(h: number, r: number, vu: number, dx: number, dy: number, cols:
   return vu < 1 ? mix(BRUME, rgb, vu) : rgb
 }
 
-/** Image ombrée : mer, terres teintées par île et par altitude, brouillard gris sans relief hors des zones explorées. */
-export function image(c: Champ, couleurs: string[], masque: Float32Array): string {
-  const { res, pas } = c
-  const cv = document.createElement('canvas')
-  cv.width = cv.height = res
+/** Ce qu'il faut du champ pour peindre l'image d'ensemble (transmis au worker). */
+export interface ChampImage { res: number; borne: number; pas: number; H: Float32Array; dom: Int16Array }
+
+/**
+ * Image ombrée de toute la carte : mer, terres teintées par île et par altitude, brouillard gris hors des zones
+ * explorées ; côtes et courbes de niveau sont dessinées dans l'image (bien plus léger que des chemins SVG).
+ * Sans DOM : fonctionne dans un worker (OffscreenCanvas).
+ */
+export function peindreEnsemble(c: ChampImage, couleurs: string[], masque: Float32Array): OffscreenCanvas {
+  const { res, pas, borne } = c
+  const cv = new OffscreenCanvas(res, res)
   const ctx = cv.getContext('2d')!
   const img = ctx.createImageData(res, res)
   const cols = couleurs.map(hex)
@@ -142,26 +148,22 @@ export function image(c: Champ, couleurs: string[], masque: Float32Array): strin
     img.data[k * 4] = rgb[0]; img.data[k * 4 + 1] = rgb[1]; img.data[k * 4 + 2] = rgb[2]; img.data[k * 4 + 3] = 255
   }
   ctx.putImageData(img, 0, 0)
-  return cv.toDataURL()
-}
-
-/** Masque en niveaux de gris (blanc = exploré), pour estomper rivières et routes dans le brouillard. */
-export function imageMasque(c: Champ, m: Float32Array): string {
-  const cv = document.createElement('canvas')
-  cv.width = cv.height = c.res
-  const ctx = cv.getContext('2d')!
-  const img = ctx.createImageData(c.res, c.res)
-  for (let k = 0; k < m.length; k++) {
-    const v = Math.round(255 * Math.min(1, m[k]))
-    img.data[k * 4] = img.data[k * 4 + 1] = img.data[k * 4 + 2] = v
-    img.data[k * 4 + 3] = 255
-  }
-  ctx.putImageData(img, 0, 0)
-  return cv.toDataURL()
+  const big = new OffscreenCanvas(res * 2, res * 2)
+  const g = big.getContext('2d')!
+  g.imageSmoothingEnabled = true
+  g.drawImage(cv, 0, 0, res * 2, res * 2)
+  const k = 2 / pas
+  g.setTransform(k, 0, 0, k, borne * k, borne * k)
+  const traits = courbes(c, masque)
+  g.lineJoin = 'round'
+  g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 0.7 / k; g.stroke(new Path2D(traits.niveaux))
+  g.strokeStyle = 'rgba(216,230,242,0.6)'; g.lineWidth = 1.3 / k; g.stroke(new Path2D(traits.cote))
+  g.setLineDash([5 / k, 5 / k]); g.strokeStyle = '#56627f'; g.lineWidth = 1.2 / k; g.stroke(new Path2D(traits.coteBrouillard))
+  return big
 }
 
 /** Courbes de niveau (marching squares) : côte explorée, côte dans le brouillard, niveaux intérieurs. */
-export function courbes(c: Champ, masque: Float32Array) {
+export function courbes(c: ChampImage, masque: Float32Array) {
   const { res, borne, pas, H } = c
   const out = { cote: '', coteBrouillard: '', niveaux: '' }
   const niveaux = [COTE, ...Array.from({ length: 7 }, (_, k) => COTE + 0.08 + 0.1 * (k + 1))]
@@ -241,14 +243,16 @@ function iso(H: Float32Array, w: number, h: number, x0: number, y0: number, px: 
   return out.join('')
 }
 
+/** Données transmises une fois au worker du rendu détaillé. */
+export interface DonneesZone { sources: Source[]; grilleSrc: Map<string, number[]>; couleurs: string[] }
+
 /**
  * Rendu détaillé d'une zone (coordonnées du graphe), calculé directement à partir des sources : net à tout zoom.
- * Renvoie l'image et les courbes (côte explorée, côte dans le brouillard, niveaux).
+ * Calcul pur (sans DOM) : renvoie les pixels et les courbes (côte explorée, côte dans le brouillard, niveaux).
  */
-export function rendreZone(c: Champ, couleurs: string[], tampons: Tampon[], x0: number, y0: number, x1: number, y1: number, w: number, h: number) {
+export function calculerZone(dz: DonneesZone, tampons: Tampon[], x0: number, y0: number, x1: number, y1: number, w: number, h: number) {
   const px = (x1 - x0) / (w - 1), py = (y1 - y0) / (h - 1)
   const H = new Float32Array(w * h), D = new Int16Array(w * h), V = new Float32Array(w * h)
-  // index des tampons de brouillard
   const gT = new Map<string, Tampon[]>()
   for (const t of tampons) for (let i = Math.floor((t.x - t.r) / PAS_SRC); i <= Math.floor((t.x + t.r) / PAS_SRC); i++)
     for (let j = Math.floor((t.y - t.r) / PAS_SRC); j <= Math.floor((t.y + t.r) / PAS_SRC); j++) {
@@ -262,8 +266,8 @@ export function rendreZone(c: Champ, couleurs: string[], tampons: Tampon[], x0: 
       const x = x0 + i * px
       const k = cle(Math.floor(x / PAS_SRC), Math.floor(y / PAS_SRC))
       let B = 0, M = 0, best = 0, dom = -1
-      for (const q of c.grilleSrc.get(k) ?? []) {
-        const s = c.sources[q]
+      for (const q of dz.grilleSrc.get(k) ?? []) {
+        const s = dz.sources[q]
         const d2 = (x - s.x) ** 2 + (y - s.y) ** 2
         const b = s.base * Math.exp(-d2 / (2 * s.sb * s.sb))
         B += b
@@ -281,24 +285,20 @@ export function rendreZone(c: Champ, couleurs: string[], tampons: Tampon[], x0: 
       V[o] = v
     }
   }
-  const cv = document.createElement('canvas')
-  cv.width = w; cv.height = h
-  const ctx = cv.getContext('2d')!
-  const img = ctx.createImageData(w, h)
-  const cols = couleurs.map(hex), or = hex('#e0b84c')
+  const pixels = new Uint8ClampedArray(w * h * 4)
+  const cols = dz.couleurs.map(hex), or = hex('#e0b84c')
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const o = j * w + i
     const i0 = Math.max(0, i - 1), i1 = Math.min(w - 1, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(h - 1, j + 1)
     const dx = (H[j * w + i1] - H[j * w + i0]) / ((i1 - i0) * px), dy = (H[j1 * w + i] - H[j0 * w + i]) / ((j1 - j0) * py)
     const rgb = couleur(H[o], D[o], V[o], dx, dy, cols, or)
-    img.data[o * 4] = rgb[0]; img.data[o * 4 + 1] = rgb[1]; img.data[o * 4 + 2] = rgb[2]; img.data[o * 4 + 3] = 255
+    pixels[o * 4] = rgb[0]; pixels[o * 4 + 1] = rgb[1]; pixels[o * 4 + 2] = rgb[2]; pixels[o * 4 + 3] = 255
   }
-  ctx.putImageData(img, 0, 0)
   const vu = (i: number, j: number) => V[j * w + i] > 0.5
   const cache = (i: number, j: number) => V[j * w + i] <= 0.5
   const niveaux = Array.from({ length: 7 }, (_, k) => COTE + 0.08 + 0.1 * (k + 1))
   return {
-    image: cv.toDataURL(),
+    pixels,
     cote: iso(H, w, h, x0, y0, px, py, COTE, vu),
     coteBrouillard: iso(H, w, h, x0, y0, px, py, COTE, cache),
     niveaux: niveaux.map((l) => iso(H, w, h, x0, y0, px, py, l, vu)).join(''),
