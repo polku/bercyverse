@@ -455,3 +455,15 @@ def import_redondances() -> None:
     typer.echo(f"{n} redondances validées.")
     for r in refus:
         typer.echo(f"  refusée : {r}")
+
+
+@app.command("veille-controles")
+def veille_controles(simulation: bool = typer.Option(False, help="Lister sans télécharger")) -> None:
+    """Repère et ingère les nouveaux rapports de contrôle (ccomptes.fr, senat.fr), puis liste ceux à extraire."""
+    from . import veille
+
+    with db.connect() as conn:
+        res = veille.veille(conn, simulation=simulation, log=typer.echo)
+    if res["ingeres"]:
+        typer.echo(f"À extraire (documents {res['ingeres']}) : uv run bercyverse prepare-controles, puis lecture par sous-agents, "
+                   "validate-controles --load, export-graph.")
