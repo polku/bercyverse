@@ -478,8 +478,14 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             used_docs.add(c.get("doc"))
     used_docs.discard(None)
 
+    from . import redondances as _red
+
+    reds = json.loads(_red.SORTIE.read_text(encoding="utf-8")) if _red.SORTIE.exists() else []
+    reds = [r for r in reds if all(o in nodes for o in r["organismes"])]
+    used_docs.update(r["doc"] for r in reds)
     data = dict(
         root=ROOT_ID,
+        redondances=reds,
         territories=[dict(id=mid[m], name=m or "Hors mission", color=colors[m or "Hors mission"])
                      for m in mission_names + [None] if mid[m] in nodes] + ens_terr,
         ministeres=ministeres,

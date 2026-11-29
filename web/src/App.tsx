@@ -7,6 +7,7 @@ import { buildGraph, pathFromRoot } from './graph'
 import Panel from './Panel'
 import Lexique, { LexiqueContext } from './Lexique'
 import Ministeres from './Ministeres'
+import Dysfonctionnements from './Dysfonctionnements'
 import Recherche from './Recherche'
 import Fps3D from './Fps3D'
 import './App.css'
@@ -88,6 +89,11 @@ function Explorer({ ds }: { ds: Dataset }) {
   }, [])
 
   const [menu, setMenu] = useState(false)
+  const [dysf, setDysf] = useState(false)
+  const [surligne, setSurligne] = useState(false)
+  const controles = useMemo(() => new Set(ds.nodes.filter((n) => (n.detail.controles?.length ?? 0) > 0).map((n) => n.id)), [ds])
+  const surligneRef = useRef(false)
+  surligneRef.current = surligne
   const [masques, setMasques] = useState<Set<Kind>>(new Set())
   const kindOf = useMemo(() => new Map(ds.nodes.map((n) => [n.id, n.kind])), [ds])
   const masquesRef = useRef(masques)
@@ -125,7 +131,7 @@ function Explorer({ ds }: { ds: Dataset }) {
       /* ignoré */
     }
     sigmaRef.current?.refresh()
-  }, [revealed, selected, masques])
+  }, [revealed, selected, masques, surligne])
 
   const reveal = useCallback((id: string) => {
     setRevealed((prev) => (prev.has(id) ? prev : new Set(prev).add(id)))
@@ -191,6 +197,14 @@ function Explorer({ ds }: { ds: Dataset }) {
         }
         if (rev) {
           res.zIndex = 2
+          if (surligneRef.current) {
+            if (controles.has(id)) {
+              res.color = '#ff5a4d'
+              res.size = data.size * 1.5
+              res.labelVisibility = 'visible'
+              res.zIndex = 4
+            } else res.color = '#2a3148'
+          }
           if (id === ds.root || id === 'secu' || id === 'collectivites') res.labelVisibility = 'visible'
           if (id === selectedRef.current) {
             res.highlighted = true
@@ -235,7 +249,7 @@ function Explorer({ ds }: { ds: Dataset }) {
       s.kill()
       sigmaRef.current = null
     }
-  }, [graph, select, focusNode, fitView, mode, estMasque])
+  }, [graph, select, focusNode, fitView, mode, estMasque, controles])
 
   const node = selected ? byId.get(selected) : null
 
@@ -331,6 +345,7 @@ function Explorer({ ds }: { ds: Dataset }) {
           <button onClick={resetFog}>Recommencer</button>
           <button onClick={revealAll}>Tout révéler</button>
           <button onClick={() => setMin({})}>Ministères</button>
+          <button onClick={() => setDysf(true)}>Contrôles</button>
           <button onClick={() => ouvrirLexique()}>Lexique</button>
         </div>
         <p className="demo">
@@ -344,6 +359,7 @@ function Explorer({ ds }: { ds: Dataset }) {
         <Panel ds={ds} node={node} byId={byId} onJump={jump} onMinistere={(id) => setMin({ focus: id })} onShare={share} onClose={() => select(null)} />
       )}
       {min && <Ministeres key={min.focus ?? 'liste'} ds={ds} byId={byId} revealed={revealed} focus={min.focus} onJump={jump} onClose={() => setMin(null)} />}
+      {dysf && <Dysfonctionnements ds={ds} byId={byId} revealed={revealed} surligne={surligne} onSurligne={setSurligne} onJump={decouvrir} onClose={() => setDysf(false)} />}
       {lexique && <Lexique focus={lexique.focus} onClose={() => setLexique(null)} />}
       {toast && <div className="toast">{toast}</div>}
     </div>

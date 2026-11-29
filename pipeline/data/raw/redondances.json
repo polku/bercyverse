@@ -1,0 +1,36 @@
+[
+ {
+  "organismes": [
+   "cnc",
+   "cinematheque-francaise"
+  ],
+  "summary": "Le CNC et la Cinémathèque française exercent la même mission de conservation, chacun sur son propre site.",
+  "excerpt": "Au fort de Bois d’Arcy, le CNC poursuit, depuis 1969, la même mission que la CF au fort Saint-Cyr.",
+  "doc": 367,
+  "page": 39
+ },
+ {
+  "organismes": [
+   "cnc",
+   "cinematheque-francaise"
+  ],
+  "summary": "La mutualisation entre la Cinémathèque française et le CNC n'a pas réduit les coûts de stockage, faute d'avoir supprimé les doublons entre leurs collections.",
+  "excerpt": "Les efforts de mutualisation entre la CF et le CNC (cf. supra) n’ont cependant eu aucun effet \nsur les coûts de stockage, sans doute parce qu’ils n’ont pas conduit au rapprochement des \ncollections et à une réduction d’ampleur de doublons.",
+  "doc": 367,
+  "page": 41
+ },
+ {
+  "organismes": [
+   "ifpen",
+   "cea",
+   "cnrs",
+   "inria",
+   "inrae",
+   "brgm"
+  ],
+  "summary": "Dans la biomasse, la mobilité électrique et l'hydrogène, l'activité de l'IFPEN recoupe les compétences d'autres établissements publics de recherche comme le CEA, le CNRS, l'INRIA, l'INRAE et le BRGM.",
+  "excerpt": "Dans ces domaines, l’activité de \nl’IFPEN recoupe les compétences d’autres établissements publics de recherche qui eux-mêmes \nsont appelés, soit à élargir leur compétence : le Commissariat à l’énergie atomique (CEA) en \npremier lieu, soit à l’employer à des fins de décarbonation de l’énergie : le Centre national de \nla recherche scientifique (CNRS), l’Institut national de recherche en informatique et en \nautomatique (INRIA), l’Institut national de recherche pour l'agriculture, l'alimentation et \nl'environnement (INRAE), le Bureau de recherches géologiques et minières (BRGM) \nnotamment.",
+  "doc": 373,
+  "page": 16
+ }
+]

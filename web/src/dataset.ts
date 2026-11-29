@@ -138,7 +138,17 @@ export interface StatsRatio {
   p90: number
 }
 
+/** Passage d'un rapport indiquant que plusieurs organismes se recoupent (extrait mot pour mot). */
+export interface Redondance {
+  organismes: string[]
+  summary: string
+  excerpt: string
+  doc: number
+  page: number
+}
+
 export interface Dataset {
+  redondances?: Redondance[]
   ministeres: Ministere[]
   stats_ratio?: StatsRatio | null
   root: string

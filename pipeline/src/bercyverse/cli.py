@@ -443,3 +443,15 @@ def import_missions() -> None:
 
     brut = m.DATA_DIR / "raw"
     m.importer(brut / "passe1_retenues.json", sorted(brut.glob("sortie_lecture_*.json")))
+
+
+@app.command("import-redondances")
+def import_redondances() -> None:
+    """Contrôle puis enregistre les redondances entre organismes lues dans les rapports."""
+    from . import db, redondances
+
+    with db.connect() as conn:
+        n, refus = redondances.importer(conn, sorted((redondances.DATA_DIR / "raw").glob("sortie_redondances_*.json")))
+    typer.echo(f"{n} redondances validées.")
+    for r in refus:
+        typer.echo(f"  refusée : {r}")

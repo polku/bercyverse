@@ -170,3 +170,14 @@ a:hover { text-decoration: underline; }
   .fps-hint { bottom: 190px; max-width: 86vw; padding: 10px 12px; font-size: 12px; }
   .fps-hint b { font-size: 15px; }
 }
+
+.dysf { width: 460px; }
+.dysf .surligne { display: block; margin: 8px 0; font-size: 12px; }
+.dysf .onglets, .dysf .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.dysf .onglets .actif, .dysf .chips .actif { border-color: var(--gold); color: var(--gold); }
+.dysf select, .dysf .filtre { width: 100%; margin: 4px 0; background: #1d2438; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; box-sizing: border-box; }
+.constats li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.constats blockquote { margin: 6px 0; padding-left: 10px; border-left: 2px solid var(--line); color: var(--muted); font-size: 12px; }
+.kind { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 10px; font-weight: 700; color: #0b0e16; background: #8b95ad; }
+.k-dysfonctionnement { background: #e5645a; } .k-redondance { background: #c58af0; } .k-recommandation { background: #5ab0e5; } .k-alerte { background: #e0b84c; }
+@media (max-width: 700px) { .dysf { width: auto; right: 8px; left: 8px; } }
