@@ -1,10 +1,13 @@
-# Bercyverse — état du projet (2026-11-25)
+# Bercyverse — état du projet (2026-11-29)
 
 Site interactif pour la présidentielle 2027 : explorer l'appareil public français (organismes, tutelles, flux financiers) sous forme de graphe, avec brouillard de guerre, fiches sourcées et partage. Orientation éditoriale critique, mais **chaque donnée est traçable (document + page), jamais inventée, jamais comptée deux fois**.
 
 ## Environnement et consignes
 
-- Dossier : `/home/jmaurice/ai_projects/bercyverse/` (pas de dépôt git ; `pipeline/data/` à ignorer si on en crée un).
+- Dossier : `/home/jmaurice/ai_projects/bercyverse/`. Dépôt public `polku/bercyverse`, site https://polku.github.io/bercyverse/ (GitHub Pages par Actions : un push sur `main` redéploie).
+- **Git** : l'utilisateur veut que je commite et pousse sans demander, un commit propre par sujet, trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` conservé, **jamais** de ligne `Claude-Session`.
+- **Téléchargements** : permission explicite à chaque fois (nom, source, taille), SAUF autorisation permanente pour `ccomptes.fr` et `senat.fr` uniquement (compte rendu après coup ; ne pas étendre à IGF, IGAS, Assemblée sans nouvel accord).
+- Pas d'écriture inclusive ; glossaire de l'interface complété au fil de l'eau.
 - Réponses en français. **Plugin `superpowers` désactivé ici** (`.claude/settings.json`), à la demande de l'utilisateur : ne pas invoquer ses skills.
 - PostgreSQL local, **cluster 17, port 5433**, base `bercyverse`, pgvector 0.8.7, rôle `jmaurice`. Base créée depuis `template0` (collation `C.UTF-8`) : `template1` a un décalage de collation.
 - Un hook bloque `curl`/`wget` : utiliser Python (`httpx`) via `uv run`.
@@ -24,7 +27,7 @@ bercyverse/
     ├── src/bercyverse/  cli.py + modules (voir commandes)
     ├── referentiel/     alias_manuels.csv, controles_revue.json (relectures manuelles versionnées)
     ├── data/raw/        PDF/CSV sources ; data/extractions/ ; data/controles/ ; data/controles_candidats/
-    └── tests/           35 tests (`uv run pytest`)
+    └── tests/           65 tests (`uv run pytest`)
 ```
 
 ## Ce qui est fait
@@ -41,7 +44,7 @@ bercyverse/
 
 **6. Rémunérations** : somme des 10 plus fortes (2022-2024, k€) depuis le jaune : 1 173 valeurs, 393 organismes (`remunerations_operateurs`).
 
-**7. Contrôles** : 211 observations (`observations_controle`) sur 41 organismes (dont 12 rapports Cour des comptes dédiés : docs 365-376), affichées dans la fiche avec extrait recopié, résumé, type, origine et lien page. 11 observations écartées à la relecture manuelle + 1 corrigée (`referentiel/controles_revue.json`).
+**7. Contrôles** : 232 observations (`observations_controle`) sur 43 organismes (dont 14 rapports Cour des comptes dédiés : docs 365-376, 673 CNAP, 674 Versailles), affichées dans la fiche avec extrait recopié, résumé, type, origine et lien page. 11 observations écartées à la relecture manuelle + 1 corrigée (`referentiel/controles_revue.json`).
 
 **Fiche** (`Panel.tsx`) : identité, missions, finances 2026 (par programme, avec pages), personnel (ETPT + rémunérations), relations cliquables, contrôles, sources (liens `#page=N`). Tout ce qui manque est dit (« non documenté », « non collecté »).
 
@@ -66,6 +69,9 @@ bercyverse/
 | `prepare-tutelles`, `validate-tutelles [--path f] [--load]` | tutelle lue dans les phrases du corpus (« placé sous la tutelle du… ») : fenêtres candidates → agents → validation mécanique (extrait verbatim, organisme nommé, chaque tutelle = sous-chaîne de l'extrait) ; 76 tutelles sur 60 organismes |
 | `build-ministeres` | ramène les libellés de tutelle à 21 ministères « par domaine » (`referentiel/ministeres.csv`, table versionnée ; un libellé absent = erreur) → `tutelles_ministeres` |
 | `load-ventilation` | ventilation des CP 2026 par titre (personnel, fonctionnement, investissement, intervention, dette, opérations financières) depuis le tableau « Présentation des crédits par titre » de chaque programme : colonnes sommées au total, total = celui du tableau par action ; 154 programmes ventilés ; complète aussi les totaux manquants (méthode `titres`) → 155/171 programmes chiffrés |
+| `import-missions` | descriptions de mission lues sur les sites des organismes (`missions_sites.py`) : citation ≤ 600 caractères revérifiée mot pour mot dans la page re-téléchargée ; 175 organismes ; `data/raw/missions_sites.json` |
+| `import-redondances` | passages de rapports indiquant que plusieurs organismes se recoupent (`redondances.py`, extrait ≥ 2 organismes connus, aucun chiffre nouveau) ; 3 paires validées ; `data/raw/redondances.json` |
+| `veille-controles [--simulation]` | veille automatique (`veille.py`) : plan du site Cour des comptes (38 536 pages, sans date) + annexes du PLF au Sénat ; rapports 2022 ou après, organisme apparié strictement sur l'URL ; `--simulation` liste sans télécharger ni écrire. Si ingestion : `prepare-controles` → sous-agents → `validate-controles --load` → `export-graph`. Mémoire des pages vues : `data/raw/veille_vus.json` |
 | `export-graph` | écrit `web/public/data/graph.json` |
 
 Ordre de reconstruction complet : `init-db` → `build-referentiel` → `build-relations` → `load-credits-programmes` → `load-ventilation` → `load-interventions` → `load-ensembles` → `load-taxes-affectees` → `validate-tutelles --load` → `build-ministeres` → `load-remunerations` → `load-controles` → `export-graph` → `cd ../web && npm run build`.
@@ -101,7 +107,7 @@ Calculé à l'export (`export_graph.py`, `detail.ratio` + `stats_ratio`) : (CP d
 - **Jaune, sections inexploitées** : emplois 2025/2026 (p. 67), taxes affectées (p. 66), masse salariale, trésorerie, dettes, immobilier, budgets initiaux 2025 (p. 219+).
 - Tableaux « financement apporté à l'opérateur » (k€) des PAP non extraits ; pas de flux opérateur → opérateur.
 - 5 noms de rémunérations non rapprochés (Toulouse, Bretagne, Tarbes, ENSAP Lille, Cité de la céramique) ; rémunérations des 18 ARS non agrégées au niveau de la catégorie.
-- Mode FPS : contrôles clavier/souris **non testés** en situation réelle (rendu vérifié seulement) ; pas de collisions, pas de tactile ; sphères individuelles (passer en `InstancedMesh` pour plus de nœuds).
+- Mode FPS : clavier/souris non testés en situation réelle (rendu vérifié seulement) ; pas de collisions ; tactile ajouté (voir plus bas) ; sphères individuelles (passer en `InstancedMesh` pour plus de nœuds).
 - Étape 7 (partage) : le point de vue exact de la caméra n'est pas encodé dans l'URL.
 
 ## Piste écartée du graphe principal : subventions aux associations
@@ -161,7 +167,29 @@ Recherche côté navigateur, sans dépendance ni appel réseau, sur les 664 nœu
 
 ## Sites web des organismes (Wikidata)
 `pipeline/src/bercyverse/sites.py`, commandes `fetch-sites` (appariement strict du nom français ou d'un alias français avec une entité Wikidata portant P856, cache `data/raw/sites_wikidata.json`) puis `check-sites` (GET de chaque site, redirections suivies, écarte les sites qui ne répondent pas). 430 organismes : 292 sites trouvés, 262 vérifiés et publiés, 30 écartés (erreur de connexion, 403, 503). Les 138 sans correspondance exacte n'ont pas de lien : aucun appariement approximatif. Source collaborative, signalée comme telle dans la fiche. Les descriptions de mission (161 sur 430) viennent du PAP et sont inchangées. À refaire de temps en temps : `fetch-sites` (reprend le cache), supprimer `verif`, `check-sites`, `export-graph`.
-- Liens manquants : `sites_a_completer.csv` (159 organismes : 138 sans correspondance Wikidata, 21 liens qui ne répondent pas) à compléter à la main dans la colonne `site_officiel_a_completer`, puis `uv run bercyverse import-sites ../sites_a_completer.csv` et `export-graph`. Les saisies sont dans `data/raw/sites_manuels.json`, prioritaires sur Wikidata, affichées « ajouté à la main ».
+- Liens manquants : `sites_a_completer.csv` (159 organismes : 138 sans correspondance Wikidata, 21 liens qui ne répondent pas) à compléter à la main dans la colonne `site_officiel_a_completer`, puis `uv run bercyverse import-sites ../sites_a_completer.csv` et `export-graph`. Les saisies sont dans `data/raw/sites_manuels.json` (156 liens importés), prioritaires sur Wikidata, affichées « site officiel » (sans mention « ajouté à la main », demande de l'utilisateur). 427 organismes sur 431 ont un site ; ehess.fr ne répond pas.
 
 ## Hébergement GitHub Pages
-Préparé, non publié (le dossier n'est pas un dépôt git). `web/vite.config.ts` : `base: './'`. `.github/workflows/pages.yml` (npm ci, build, déploiement par Actions). `.gitignore` racine (PDF bruts, .venv, node_modules, dist, .claude). `README.md` racine. Testé : le build servi sous `/bercyverse/` charge les données et ouvre un lien partagé `#/o/p235` sans erreur. Piège : `pipeline/.git` est un dépôt vide imbriqué ; le supprimer avant `git init` à la racine.
+Publié (voir en tête). `web/vite.config.ts` : `base: './'`. `.github/workflows/pages.yml` (npm ci, build, déploiement par Actions). `.gitignore` racine (PDF bruts, .venv, node_modules, dist, .claude). `README.md` racine. Testé : le build servi sous `/bercyverse/` charge les données et ouvre un lien partagé `#/o/p235` sans erreur. 
+
+## Mobile et FPS tactile (2026-11-28)
+- Carte 2D mobile : HUD replié derrière un bouton menu (`.menu-toggle`, `.hud-corps`), fiche en feuille basse (46 vh), barre de recherche masquée quand une fiche ou le FPS est ouvert. Media query dans `App.css`.
+- FPS tactile : `matchMedia('(pointer: coarse)')` choisit le mode ; glisser = regard, tap bref = sélection (raycast), joystick virtuel à vitesse proportionnelle, boutons ▲▼ pour monter/descendre (`Fps3D.tsx`). Non testé sur un vrai téléphone.
+- Défaut connu : un nœud sélectionné peut se cacher derrière la feuille basse (décalage de caméra non fait).
+
+## Descriptions de mission issues des sites (2026-11-28)
+Quand aucune description officielle budgétaire n'existe, la fiche affiche une citation du site de l'organisme (`detail.mission_site`, bloc « site de l'organisme ↗ »). Passe 1 : méta-description filtrée (≥ 70 caractères, verbe, ni marketing ni emoji ni tronquée) ; passe 2 : sous-agents (lots ≤ 30) citant ≤ 300 caractères de l'accueil ou d'une page « à propos » ; contrôle mécanique à l'import. 175 organismes couverts ; il en reste 95 sans description. Données intermédiaires versionnées dans `pipeline/data/raw/` (`passe1_*`, `sortie_lecture_1..7`).
+
+## Vue « Contrôles » (2026-11-28)
+Bouton « Contrôles » (`web/src/Dysfonctionnements.tsx`) : onglet Constats (filtres par type, ministère, texte ; extrait, source, lien vers l'organisme, « à découvrir » si non révélé) et onglet Redondances (paires d'organismes avec passage cité). Case « surligner sur la carte » : organismes concernés en rouge agrandis, les autres atténués (respecte le brouillard). Avertissement : le nombre de constats n'est pas un état de santé de l'administration. Chip « Redondance 6 » (constats par organisme) ≠ 3 paires de l'onglet : peut prêter à confusion.
+
+## Veille automatique des rapports (2026-11-29)
+- Option B de l'utilisateur : Cour des comptes et Sénat seulement. `veille.py` n'ouvre que `www.ccomptes.fr` et `www.senat.fr`, refuse toute URL avec `?` (robots.txt interdit la recherche), pause ≥ 1 s entre pages.
+- Appariement strict : tous les mots d'un organisme (≥ 2 mots) dans le nom de la page, ratio ≥ 0,75, années ignorées ; date de publication ≥ 2022 (sinon `ancien_ou_sans_date`). A évité les faux positifs (rapports 2017-2019, universités fusionnées).
+- Première exécution réelle : CNAP (référé 2025, 322 Ko, 11 constats) et Établissement public de Versailles (2023, 2,9 Mo, 10 constats). Aucun nouveau document Sénat.
+- Le dossier du PLF 2027 au Sénat est publié mais hors périmètre 2026 : non ingéré.
+- Limite : l'appariement par l'URL rate sans doute des rapports. ccomptes.fr a une fois expiré en connexion après une rafale de requêtes (cause non établie) : garder le rythme lent.
+- Corrigé : `--simulation` n'écrit plus `veille_vus.json`.
+
+## Reste à faire (au 2026-11-29)
+Décalage de caméra mobile ; 95 organismes sans description de mission ; page d'accueil ; détail par régime de retraite ; APA/RSA des départements ; 16 programmes sans montant et tableau P123 ; courbure des flux non visible ; autres sources de contrôle (IGF, IGAS, Assemblée) : nouvel accord nécessaire ; ajouter deux lignes à `MEMORY.md` (le classifieur a refusé l'écriture) : autorisation de téléchargement et commit sans demander.
