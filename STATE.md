@@ -107,7 +107,7 @@ Calculé à l'export (`export_graph.py`, `detail.ratio` + `stats_ratio`) : (CP d
 - **Jaune, sections inexploitées** : emplois 2025/2026 (p. 67), taxes affectées (p. 66), masse salariale, trésorerie, dettes, immobilier, budgets initiaux 2025 (p. 219+).
 - Tableaux « financement apporté à l'opérateur » (k€) des PAP non extraits ; pas de flux opérateur → opérateur.
 - 5 noms de rémunérations non rapprochés (Toulouse, Bretagne, Tarbes, ENSAP Lille, Cité de la céramique) ; rémunérations des 18 ARS non agrégées au niveau de la catégorie.
-- Mode FPS : clavier/souris non testés en situation réelle (rendu vérifié seulement) ; pas de collisions ; tactile ajouté (voir plus bas) ; sphères individuelles (passer en `InstancedMesh` pour plus de nœuds).
+- Mode FPS : supprimé le 2026-11-30 ; sphères individuelles (passer en `InstancedMesh` pour plus de nœuds).
 - Étape 7 (partage) : le point de vue exact de la caméra n'est pas encodé dans l'URL.
 
 ## Piste écartée du graphe principal : subventions aux associations
@@ -193,3 +193,11 @@ Bouton « Contrôles » (`web/src/Dysfonctionnements.tsx`) : onglet Constats (fi
 
 ## Reste à faire (au 2026-11-29)
 Décalage de caméra mobile ; 95 organismes sans description de mission ; page d'accueil ; détail par régime de retraite ; APA/RSA des départements ; 16 programmes sans montant et tableau P123 ; courbure des flux non visible ; autres sources de contrôle (IGF, IGAS, Assemblée) : nouvel accord nécessaire ; ajouter deux lignes à `MEMORY.md` (le classifieur a refusé l'écriture) : autorisation de téléchargement et commit sans demander (sans push).
+
+## Vue carte et vue graphe (2026-11-30)
+- Deux vues, bouton « Vue carte » / « Vue graphe » (choix mémorisé, `bercyverse:carte`). **Le mode FPS est supprimé** (décision de l'utilisateur), three.js retiré.
+- `export-graph` calcule deux dispositions : `x, y` = disques imbriqués d'origine (vue graphe, coordonnées stables), `cx, cy` = îles (`pipeline/src/bercyverse/carte.py`) : Bercy au centre, une île par enfant de la racine, plus gros budgets au plus près ; organismes groupés par programme et catégorie (Poisson, graine fixe).
+- Couche carte (`web/src/carte/`, SVG sous Sigma) : relief selon l'argent reçu (log), côtes, brouillard levé autour des nœuds découverts (plus large pour les gros montants ; un programme éclaire ses grands fleuves), rivières = subventions pour charges de service public, routes = transferts (arbres depuis chaque programme), routes maritimes cumulées par paire d'îles, liaisons Bercy → îles non abordées, noms des îles selon le zoom. Les arêtes Sigma sont masquées en vue carte.
+- Bercy : disque doré + nom ; l'essai d'illustration SVG (citadelle) a été jugé raté par l'utilisateur : attendre une vraie illustration fournie par lui.
+- Prototype d'exploration non commité : `web/proto.html`, `web/src/proto/` (données fictives).
+- Limites : relief flou au zoom fort (image raster), quelques routes maritimes passent par le centre, mobile non testé en vue carte.
