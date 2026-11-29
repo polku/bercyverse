@@ -143,7 +143,7 @@ function Explorer({ ds }: { ds: Dataset }) {
       /* ignoré */
     }
     sigmaRef.current?.refresh()
-    coucheRef.current?.maj(revealed, frontier, selected)
+    coucheRef.current?.maj(revealed, frontier, selected, estMasque)
   }, [revealed, selected, masques, surligne, frontier])
 
   const reveal = useCallback((id: string) => {
@@ -195,7 +195,7 @@ function Explorer({ ds }: { ds: Dataset }) {
     const s = new Sigma(graph, containerRef.current, {
       primitives: PRIMITIVES,
       styles: {
-        nodes: { shape: { attribute: 'shape' }, color: { attribute: 'color' }, size: { attribute: 'size' }, label: { attribute: 'label' }, labelColor: '#e8ecf4' },
+        nodes: { shape: { attribute: 'shape' }, color: { attribute: 'color' }, size: { attribute: 'size' }, label: { attribute: 'label' }, labelColor: '#e8ecf4', ...(carteRef.current ? { labelFont: "Georgia, 'Times New Roman', serif" } : {}) },
         edges: { path: { attribute: 'path' }, color: { attribute: 'color' }, size: { attribute: 'size' } },
       },
       settings: { minCameraRatio: 0.02, maxCameraRatio: 4, labelRenderedSizeThreshold: 8, labelDensity: 0.35, labelGridCellSize: 200 },
@@ -239,6 +239,11 @@ function Explorer({ ds }: { ds: Dataset }) {
         } else {
           res.visibility = 'hidden'
         }
+        if (carteRef.current) {
+          // la carte dessine ses propres symboles ; le nœud Sigma reste pour le clic et l'étiquette
+          res.color = '#00000000'
+          if (!revealedRef.current.has(id)) res.label = ''
+        }
         return res
       },
       edgeReducer: (edge, data) => {
@@ -260,7 +265,7 @@ function Explorer({ ds }: { ds: Dataset }) {
     sigmaRef.current = s
     if (carteRef.current && svgRef.current) {
       coucheRef.current = new CarteCouche(s, dsVue, svgRef.current)
-      coucheRef.current.maj(revealedRef.current, frontierRef.current, selectedRef.current)
+      coucheRef.current.maj(revealedRef.current, frontierRef.current, selectedRef.current, estMasque)
     }
     s.on('clickNode', ({ node }) => select(node))
     s.on('clickStage', () => select(null))

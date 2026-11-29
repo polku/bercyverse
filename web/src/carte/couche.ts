@@ -5,7 +5,7 @@
 import type Sigma from 'sigma'
 import type { Dataset, DNode } from '../dataset'
 import { fmtM } from '../dataset'
-import { champ, courbes, image, imageMasque, masqueVide, R_BERCY, tamponner, type Champ } from './relief'
+import { champ, courbes, image, imageMasque, masqueVide, R_BERCY, rendreZone, tamponner, type Champ, type Tampon } from './relief'
 import { arbre, type Nature, type Pt, type Segment } from './reseau'
 
 const SVGNS = 'http://www.w3.org/2000/svg'
@@ -18,7 +18,8 @@ function el(tag: string, parent: Element, attrs: Record<string, string> = {}): S
   return e
 }
 const ptsD = (p: Pt[]) => 'M' + p.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')
-const largeur = (m: number) => Math.min(6, 0.25 + Math.sqrt(m) / 34)
+/** Épaisseur à l'écran (px) d'un cours d'eau ou d'une route, selon le montant. */
+const largeur = (m: number) => Math.min(7, 0.7 + Math.sqrt(m) / 14)
 
 export class CarteCouche {
   private c: Champ
@@ -32,7 +33,8 @@ export class CarteCouche {
   private coteB: SVGElement
   private niv: SVGElement
   private gTxt: SVGElement
-  private segs: { sg: Segment; bord: SVGElement; trait: SVGElement; anim: SVGElement }[] = []
+  private segs: { sg: Segment; w: number; riv: boolean; bord: SVGElement; trait: SVGElement; anim: SVGElement }[] = []
+  private dernierZoom = -1
   private routes: { a: DNode; b: DNode; p: SVGElement }[] = []
   private liaisons: { a: string; b: string; meur: number; n: number; p: SVGElement; txt: SVGElement }[] = []
   private croises: { s: DNode; t: DNode; meur: number; p: SVGElement }[] = []
@@ -46,6 +48,17 @@ export class CarteCouche {
   private enAttente = false
   private mort = false
   private imp: (m: number) => number
+  private tampons: Tampon[] = []
+  private masqueType: (id: string) => boolean = () => false
+  // rendu détaillé de la zone visible (zoom fort)
+  private detail!: { img: SVGElement; cote: SVGElement; coteB: SVGElement; niv: SVGElement }
+  private minuterie = 0
+  private derniereVue = ''
+  private versionMasque = 0
+  // symboles cartographiques des nœuds (dessinés ici ; les nœuds Sigma sont transparents en vue carte)
+  private gSym!: SVGElement
+  private symboles: { n: DNode; g: SVGElement; inconnu: SVGElement; anneau: SVGElement }[] = []
+  private voisins = new Map<string, Set<string>>()
 
   private s: Sigma
   private ds: Dataset
@@ -68,12 +81,20 @@ export class CarteCouche {
     this.niv = el('path', this.monde, { fill: 'none', stroke: '#ffffff', 'stroke-opacity': '0.1', 'stroke-width': '0.6', 'vector-effect': 'non-scaling-stroke' })
     this.cote = el('path', this.monde, { fill: 'none', stroke: '#d8e6f2', 'stroke-opacity': '0.5', 'stroke-width': '1.2', 'vector-effect': 'non-scaling-stroke' })
     this.coteB = el('path', this.monde, { fill: 'none', stroke: '#56627f', 'stroke-width': '1.1', 'stroke-dasharray': '5 5', 'vector-effect': 'non-scaling-stroke' })
+    const ns = { fill: 'none', 'vector-effect': 'non-scaling-stroke' }
+    this.detail = {
+      img: el('image', this.monde, { preserveAspectRatio: 'none', visibility: 'hidden' }),
+      niv: el('path', this.monde, { ...ns, stroke: '#ffffff', 'stroke-opacity': '0.1', 'stroke-width': '0.6' }),
+      cote: el('path', this.monde, { ...ns, stroke: '#d8e6f2', 'stroke-opacity': '0.55', 'stroke-width': '1.2' }),
+      coteB: el('path', this.monde, { ...ns, stroke: '#56627f', 'stroke-width': '1.1', 'stroke-dasharray': '5 5' }),
+    }
     const gMer = el('g', this.monde)
     const defs = el('defs', svg)
     const mk = el('mask', defs, { id: 'carte-brume', maskUnits: 'userSpaceOnUse', ...cadre })
     this.mkImg = el('image', mk, { ...cadre, preserveAspectRatio: 'none' })
     const gTerre = el('g', this.monde, { mask: 'url(#carte-brume)' })
     const gRoutes = el('g', gTerre), gRiv = el('g', gTerre), gAnim = el('g', gTerre)
+    this.gSym = el('g', svg)
     this.gTxt = el('g', svg)
 
     const ile = this.c.ileDe
@@ -83,7 +104,7 @@ export class CarteCouche {
     // routes terrestres : mission -> programmes
     for (const n of ds.nodes) if (n.kind === 'programme' && n.parent && this.byId.get(n.parent)?.kind === 'mission') {
       const a = this.byId.get(n.parent)!
-      this.routes.push({ a, b: n, p: el('path', gRoutes, { d: `M${a.x},${a.y}L${n.x},${n.y}`, fill: 'none', stroke: '#e6d6ac', 'stroke-opacity': '0.5', 'stroke-width': '0.8', 'stroke-linecap': 'round' }) })
+      this.routes.push({ a, b: n, p: el('path', gRoutes, { d: `M${a.x},${a.y}L${n.x},${n.y}`, fill: 'none', stroke: '#e6d6ac', 'stroke-opacity': '0.55', 'stroke-width': '1.3', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' }) })
     }
     // réseau en arbre : un par (programme, nature), pour les flux qui restent dans l'île
     for (const p of ds.nodes.filter((n) => n.kind === 'programme')) {
@@ -95,10 +116,10 @@ export class CarteCouche {
         for (const sg of arbre(p.id, [p.x, p.y], cibles, nat, [centre.x, centre.y])) {
           const d = ptsD(sg.pts), w = largeur(sg.meur), riv = nat === 'scsp'
           this.segs.push({
-            sg,
-            bord: el('path', riv ? gRiv : gRoutes, { d, fill: 'none', stroke: riv ? '#0c1c30' : '#2a2216', 'stroke-width': String(w + (riv ? 0.5 : 0.7)), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
-            trait: el('path', riv ? gRiv : gRoutes, { d, fill: 'none', stroke: riv ? '#6fb4dc' : '#e9d9ae', 'stroke-width': String(riv ? w : w * 0.75), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
-            anim: el('path', gAnim, { d, fill: 'none', class: 'flux-anim', 'stroke-width': String(Math.max(0.5, w * 0.5)), 'stroke-linecap': 'round' }),
+            sg, w, riv,
+            bord: el('path', riv ? gRiv : gRoutes, { d, fill: 'none', stroke: riv ? '#0c1c30' : '#2a2216', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }),
+            trait: el('path', riv ? gRiv : gRoutes, { d, fill: 'none', stroke: riv ? '#6fb4dc' : '#e9d9ae', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }),
+            anim: el('path', gAnim, { d, fill: 'none', class: 'flux-anim', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' }),
           })
         }
       }
@@ -129,6 +150,39 @@ export class CarteCouche {
     }
     this.bercy = el('text', this.gTxt, { class: 'carte-bercy', 'text-anchor': 'middle' })
     this.bercySous = el('text', this.gTxt, { class: 'carte-bercy-sous', 'text-anchor': 'middle' })
+    for (const n of ds.nodes) this.voisins.set(n.id, new Set())
+    for (const e of ds.edges) { this.voisins.get(e.s)?.add(e.t); this.voisins.get(e.t)?.add(e.s) }
+    for (const n of ds.nodes) {
+      if (n.kind === 'root') continue
+      const g = el('g', this.gSym, { visibility: 'hidden' })
+      const encre = '#1b160f', papier = '#f1e8cf'
+      switch (n.kind) {
+        case 'mission': // capitale : cercle pointé
+          el('circle', g, { r: '7', fill: papier, stroke: encre, 'stroke-width': '1.6' })
+          el('circle', g, { r: '3', fill: encre })
+          break
+        case 'ensemble':
+          el('circle', g, { r: '10', fill: papier, stroke: encre, 'stroke-width': '1.8' })
+          el('circle', g, { r: '6.5', fill: 'none', stroke: encre, 'stroke-width': '1.2' })
+          el('circle', g, { r: '2.6', fill: encre })
+          break
+        case 'programme': // bourg : carré cerclé
+          el('circle', g, { r: '5.2', fill: papier, stroke: encre, 'stroke-width': '1.3' })
+          el('rect', g, { x: '-2.2', y: '-2.2', width: '4.4', height: '4.4', fill: encre })
+          break
+        default: { // hameau : point cerclé, taille selon l'argent reçu
+          const r = 2 + 3.2 * this.imp(this.c.recu.get(n.id) ?? 0)
+          el('circle', g, { r: String(r), fill: n.kind === 'categorie' ? '#d9cba4' : papier, stroke: encre, 'stroke-width': '1.1' })
+          if (n.kind === 'categorie') el('circle', g, { r: String(r * 0.45), fill: encre })
+        }
+      }
+      const anneau = el('circle', g, { r: '11', fill: 'none', stroke: '#ffd77a', 'stroke-width': '2', visibility: 'hidden' })
+      const inconnu = el('g', this.gSym, { visibility: 'hidden' })
+      el('circle', inconnu, { r: '7', fill: '#1d2333cc', stroke: '#c9bfa3', 'stroke-width': '1.3', 'stroke-dasharray': '2.5 2' })
+      const q = el('text', inconnu, { 'text-anchor': 'middle', y: '4', class: 'carte-inconnu' })
+      q.textContent = '?'
+      this.symboles.push({ n, g, inconnu, anneau })
+    }
     this.dessiner = this.dessiner.bind(this)
     s.on('afterRender', this.dessiner)
   }
@@ -143,7 +197,7 @@ export class CarteCouche {
     const n = this.byId.get(id)
     if (!n || this.eclaires.has(id)) return
     this.eclaires.add(id)
-    const t = (x: number, y: number, r: number) => tamponner(this.c, this.masque, x, y, r)
+    const t = (x: number, y: number, r: number) => { tamponner(this.c, this.masque, x, y, r); this.tampons.push({ x, y, r }) }
     switch (n.kind) {
       case 'root': t(n.x, n.y, R_BERCY * 1.5); break
       case 'ensemble': t(n.x, n.y, 75); break
@@ -162,14 +216,16 @@ export class CarteCouche {
   }
 
   /** À appeler quand l'exploration change. Recalcule images et courbes au prochain rendu. */
-  maj(revealed: Set<string>, frontier: Set<string>, selection: string | null) {
+  maj(revealed: Set<string>, frontier: Set<string>, selection: string | null, masqueType?: (id: string) => boolean) {
+    if (masqueType) this.masqueType = masqueType
     this.revealed = revealed
     this.frontier = frontier
     this.selection = selection
     // réinitialisation (« Recommencer ») : on repart d'un masque vide
-    if ([...this.eclaires].some((id) => !revealed.has(id))) { this.masque = masqueVide(this.c); this.eclaires.clear() }
+    if ([...this.eclaires].some((id) => !revealed.has(id))) { this.masque = masqueVide(this.c); this.eclaires.clear(); this.tampons = [] }
     let change = false
     for (const id of revealed) if (!this.eclaires.has(id)) { this.eclairer(id); change = true }
+    if (change) this.versionMasque++
     if (change || !this.fond.getAttribute('href')) {
       if (!this.enAttente) {
         this.enAttente = true
@@ -187,6 +243,33 @@ export class CarteCouche {
     if (!this.mort) this.s.refresh()
   }
 
+  /** Au zoom fort, recalcule relief, côte et courbes pour la zone visible (après l'arrêt de la caméra). */
+  private planifierDetail() {
+    const cam = this.s.getCamera().getState()
+    const d = this.detail
+    if (cam.ratio > 0.4) { d.img.setAttribute('visibility', 'hidden'); for (const p of [d.cote, d.coteB, d.niv]) p.setAttribute('d', ''); this.derniereVue = ''; return }
+    const vue = `${cam.x.toFixed(4)},${cam.y.toFixed(4)},${cam.ratio.toFixed(4)},${this.versionMasque}`
+    if (vue === this.derniereVue) return
+    this.derniereVue = vue
+    clearTimeout(this.minuterie)
+    this.minuterie = window.setTimeout(() => this.rendreDetail(), 160)
+  }
+
+  private rendreDetail() {
+    if (this.mort) return
+    const { width: W, height: H } = this.s.getDimensions()
+    const a = this.s.viewportToGraph({ x: -W * 0.2, y: -H * 0.2 }), b = this.s.viewportToGraph({ x: W * 1.2, y: H * 1.2 })
+    const x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y)
+    const f = Math.min(1, 1100 / (W * 1.4))
+    const w = Math.round(W * 1.4 * f), h = Math.round(H * 1.4 * f)
+    const z = rendreZone(this.c, this.couleurs(), this.tampons, x0, y0, x1, y1, w, h)
+    const d = this.detail
+    d.img.setAttribute('href', z.image)
+    for (const [k, v] of Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 })) d.img.setAttribute(k, String(v))
+    d.img.setAttribute('visibility', 'visible')
+    d.cote.setAttribute('d', z.cote); d.coteB.setAttribute('d', z.coteBrouillard); d.niv.setAttribute('d', z.niveaux)
+  }
+
   private couleurs(): string[] {
     const tc = new Map(this.ds.territories.map((t) => [t.id, t.color]))
     return this.c.iles.map((id) => tc.get(this.byId.get(id)!.territory) ?? '#8b95ad')
@@ -199,6 +282,36 @@ export class CarteCouche {
     this.monde.setAttribute('transform', `matrix(${(bx - ax) / 100},0,0,${(by - ay) / 100},${ax},${ay})`)
     const r = s.getCamera().ratio
     const vu = (id: string) => this.revealed.has(id)
+    this.planifierDetail()
+    if (Math.abs(r - this.dernierZoom) > 1e-4) {
+      // les cours d'eau s'élargissent un peu en zoomant, sans devenir énormes
+      this.dernierZoom = r
+      const z = Math.max(0.7, Math.min(2.6, 0.8 / Math.sqrt(r)))
+      for (const x of this.segs) {
+        const w = x.w * z * (x.riv ? 1 : 0.8)
+        x.trait.setAttribute('stroke-width', w.toFixed(2))
+        x.bord.setAttribute('stroke-width', (w + (x.riv ? 1.4 : 1.8)).toFixed(2))
+        x.anim.setAttribute('stroke-width', Math.max(1, w * 0.5).toFixed(2))
+      }
+    }
+    // symboles des nœuds
+    const k = Math.max(0.65, Math.min(1.7, 0.75 / Math.sqrt(r)))
+    const lies = this.selection ? this.voisins.get(this.selection) : null
+    for (const sy of this.symboles) {
+      const id = sy.n.id
+      const cache = this.masqueType(id)
+      const connu = vu(id) && !cache, rumeur = !vu(id) && this.frontier.has(id) && !cache
+      sy.g.setAttribute('visibility', connu ? 'visible' : 'hidden')
+      sy.inconnu.setAttribute('visibility', rumeur ? 'visible' : 'hidden')
+      if (!connu && !rumeur) continue
+      const [x, y] = proj(sy.n.x, sy.n.y)
+      const tr = `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${k.toFixed(2)})`
+      if (connu) {
+        sy.g.setAttribute('transform', tr)
+        sy.g.setAttribute('opacity', this.selection && id !== this.selection && !lies?.has(id) ? '0.35' : '1')
+        sy.anneau.setAttribute('visibility', id === this.selection ? 'visible' : 'hidden')
+      } else sy.inconnu.setAttribute('transform', tr)
+    }
     const a = this.selection
     const seuil = 1500 * r * r // M€ : de loin, seuls les gros flux
     for (const ro of this.routes) ro.p.setAttribute('visibility', vu(ro.a.id) && (vu(ro.b.id) || this.frontier.has(ro.b.id)) ? 'visible' : 'hidden')
@@ -243,6 +356,7 @@ export class CarteCouche {
 
   detruire() {
     this.mort = true
+    clearTimeout(this.minuterie)
     this.s.off('afterRender', this.dessiner)
     while (this.svg.firstChild) this.svg.removeChild(this.svg.firstChild)
   }
