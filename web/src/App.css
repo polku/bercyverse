@@ -181,3 +181,13 @@ a:hover { text-decoration: underline; }
 .kind { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 10px; font-weight: 700; color: #0b0e16; background: #8b95ad; }
 .k-dysfonctionnement { background: #e5645a; } .k-redondance { background: #c58af0; } .k-recommandation { background: #5ab0e5; } .k-alerte { background: #e0b84c; }
 @media (max-width: 700px) { .dysf { width: auto; right: 8px; left: 8px; } }
+
+/* --- vue carte --- */
+.carte-couche { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.app:has(.carte-couche) { background: #070b16; }
+.carte-couche .flux-anim { stroke: #ffe9a8; stroke-dasharray: 0.5 5; animation: carte-couler 0.9s linear infinite; }
+@keyframes carte-couler { to { stroke-dashoffset: -5.5; } }
+.carte-ile { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; letter-spacing: .06em; fill: #e8ecf4; paint-order: stroke; stroke: #070b16; stroke-width: 4px; }
+.carte-bercy { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: .22em; fill: #f3e3b0; paint-order: stroke; stroke: #070b16; stroke-width: 6px; }
+.carte-bercy-sous { font-family: Georgia, serif; font-style: italic; font-size: 13px; fill: #d9c99c; paint-order: stroke; stroke: #070b16; stroke-width: 4px; }
+.carte-liaison { font-size: 10.5px; fill: #f0dca3; font-style: italic; paint-order: stroke; stroke: #070b16; stroke-width: 3px; }

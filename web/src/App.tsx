@@ -10,6 +10,7 @@ import Ministeres from './Ministeres'
 import Dysfonctionnements from './Dysfonctionnements'
 import Recherche from './Recherche'
 import Fps3D from './Fps3D'
+import { CarteCouche } from './carte/couche'
 import './App.css'
 
 const STORAGE_KEY = 'bercyverse:revealed:v2'
@@ -89,6 +90,14 @@ function Explorer({ ds }: { ds: Dataset }) {
   }, [])
 
   const [menu, setMenu] = useState(false)
+  // vue « carte » (îles en relief, rivières, brouillard) ou vue « graphe » (nœuds et liens)
+  const [carte, setCarte] = useState<boolean>(() => {
+    try { return localStorage.getItem('bercyverse:carte') !== '0' } catch { return true }
+  })
+  const carteRef = useRef(carte)
+  carteRef.current = carte
+  const svgRef = useRef<SVGSVGElement>(null)
+  const coucheRef = useRef<CarteCouche | null>(null)
   const [dysf, setDysf] = useState(false)
   const [surligne, setSurligne] = useState(false)
   const controles = useMemo(() => new Set(ds.nodes.filter((n) => (n.detail.controles?.length ?? 0) > 0).map((n) => n.id)), [ds])
@@ -131,7 +140,8 @@ function Explorer({ ds }: { ds: Dataset }) {
       /* ignoré */
     }
     sigmaRef.current?.refresh()
-  }, [revealed, selected, masques, surligne])
+    coucheRef.current?.maj(revealed, frontier, selected)
+  }, [revealed, selected, masques, surligne, frontier])
 
   const reveal = useCallback((id: string) => {
     setRevealed((prev) => (prev.has(id) ? prev : new Set(prev).add(id)))
@@ -195,6 +205,12 @@ function Explorer({ ds }: { ds: Dataset }) {
           res.visibility = 'hidden'
           return res
         }
+        if (carteRef.current) {
+          // sur la carte, des marqueurs discrets : le relief et les rivières portent l'information
+          const k = kindOf.get(id)
+          res.size = Math.min(data.size, k === 'root' ? 10 : k === 'ensemble' ? 12 : k === 'mission' ? 8 : k === 'programme' ? 5.5 : 4)
+          if (k === 'root') res.labelVisibility = 'hidden'
+        }
         if (rev) {
           res.zIndex = 2
           if (surligneRef.current) {
@@ -206,6 +222,7 @@ function Explorer({ ds }: { ds: Dataset }) {
             } else res.color = '#2a3148'
           }
           if (id === ds.root || id === 'secu' || id === 'collectivites') res.labelVisibility = 'visible'
+          if (carteRef.current && id === ds.root) res.labelVisibility = 'hidden' // « BERCY » est écrit par la carte
           if (id === selectedRef.current) {
             res.highlighted = true
             res.labelVisibility = 'visible'
@@ -222,6 +239,7 @@ function Explorer({ ds }: { ds: Dataset }) {
         return res
       },
       edgeReducer: (edge, data) => {
+        if (carteRef.current) return { ...data, visibility: 'hidden' as const } // rivières, routes et liaisons dessinées par la carte
         const [a, b] = graph.extremities(edge)
         if (estMasque(a) || estMasque(b)) return { ...data, visibility: 'hidden' as const }
         const ra = revealedRef.current.has(a)
@@ -237,6 +255,10 @@ function Explorer({ ds }: { ds: Dataset }) {
       },
     })
     sigmaRef.current = s
+    if (carteRef.current && svgRef.current) {
+      coucheRef.current = new CarteCouche(s, ds, svgRef.current)
+      coucheRef.current.maj(revealedRef.current, frontierRef.current, selectedRef.current)
+    }
     s.on('clickNode', ({ node }) => select(node))
     s.on('clickStage', () => select(null))
     const sel = selectedRef.current
@@ -246,10 +268,12 @@ function Explorer({ ds }: { ds: Dataset }) {
     )
     return () => {
       clearTimeout(t)
+      coucheRef.current?.detruire()
+      coucheRef.current = null
       s.kill()
       sigmaRef.current = null
     }
-  }, [graph, select, focusNode, fitView, mode, estMasque, controles])
+  }, [graph, select, focusNode, fitView, mode, estMasque, controles, carte, ds, kindOf])
 
   const node = selected ? byId.get(selected) : null
 
@@ -296,7 +320,10 @@ function Explorer({ ds }: { ds: Dataset }) {
     <LexiqueContext.Provider value={ouvrirLexique}>
     <div className={`app${node ? ' avec-fiche' : ''}${menu ? ' menu-ouvert' : ''}${mode === 'fps' ? ' mode-fps' : ''}`}>
       {mode === '2d' ? (
-        <div ref={containerRef} className="canvas" />
+        <>
+          {carte && <svg ref={svgRef} className="carte-couche" />}
+          <div ref={containerRef} className="canvas" />
+        </>
       ) : (
         <Fps3D ds={ds} graph={graph} revealed={revealed} frontier={frontier} selected={selected} onSelect={select} masques={masques} />
       )}
@@ -342,6 +369,15 @@ function Explorer({ ds }: { ds: Dataset }) {
           }}>
             {mode === '2d' ? 'Mode FPS (3D)' : 'Vue carte (2D)'}
           </button>
+          {mode === '2d' && (
+            <button onClick={() => {
+              const v = !carte
+              setCarte(v)
+              try { localStorage.setItem('bercyverse:carte', v ? '1' : '0') } catch { /* ignoré */ }
+            }}>
+              {carte ? 'Vue graphe' : 'Vue carte'}
+            </button>
+          )}
           <button onClick={resetFog}>Recommencer</button>
           <button onClick={revealAll}>Tout révéler</button>
           <button onClick={() => setMin({})}>Ministères</button>

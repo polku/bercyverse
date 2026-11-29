@@ -420,7 +420,9 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
 
     # coordonnées stables
     sizes = {i: node_size(n.get("budget"), n["kind"]) for i, n in nodes.items()}
-    xy = layout(children, sizes, ROOT_ID)
+    from .carte import disposer
+
+    xy = disposer(children, {i: n["kind"] for i, n in nodes.items()}, {i: n.get("budget") for i, n in nodes.items()}, ROOT_ID)
     for i, n in nodes.items():
         n["x"], n["y"] = round(xy[i][0], 2), round(xy[i][1], 2)
         n["size"] = round(sizes[i], 2)
