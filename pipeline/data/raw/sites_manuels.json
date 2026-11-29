@@ -1,0 +1,782 @@
+{
+"agence-de-sante-de-guadeloupe-saint-martin-et-saint-barthele": {
+"url": "https://www.guadeloupe.ars.sante.fr/",
+"label": "AGENCE DE SANTE DE GUADELOUPE, SAINT-MARTIN ET SAINT-BARTHELEMY",
+"source": "saisie manuelle"
+},
+"agence-regionale-de-sante-bourgogne-franche-comte": {
+"url": "https://www.bourgogne-franche-comte.ars.sante.fr/",
+"label": "AGENCE REGIONALE DE SANTE BOURGOGNE-FRANCHE-COMTE",
+"source": "saisie manuelle"
+},
+"agence-regionale-de-sante-de-mayotte": {
+"url": "https://www.mayotte.ars.sante.fr/",
+"label": "AGENCE REGIONALE DE SANTE DE MAYOTTE",
+"source": "saisie manuelle"
+},
+"agence-regionale-de-sante-grand-est": {
+"url": "https://www.grand-est.ars.sante.fr/",
+"label": "AGENCE REGIONALE DE SANTE GRAND EST",
+"source": "saisie manuelle"
+},
+"agence-regionale-de-sante-hauts-de-france": {
+"url": "https://www.hauts-de-france.ars.sante.fr/",
+"label": "AGENCE REGIONALE DE SANTE HAUTS-DE-FRANCE",
+"source": "saisie manuelle"
+},
+"agence-regionale-de-sante-normandie": {
+"url": "https://www.normandie.ars.sante.fr/",
+"label": "AGENCE REGIONALE DE SANTE NORMANDIE",
+"source": "saisie manuelle"
+},
+"agence-regionale-de-sante-nouvelle-aquitaine": {
+"url": "https://www.nouvelle-aquitaine.ars.sante.fr/",
+"label": "AGENCE REGIONALE DE SANTE NOUVELLE-AQUITAINE",
+"source": "saisie manuelle"
+},
+"agence-regionale-de-sante-occitanie": {
+"url": "https://www.occitanie.ars.sante.fr/",
+"label": "AGENCE REGIONALE DE SANTE OCCITANIE",
+"source": "saisie manuelle"
+},
+"agence-regionale-de-sante-pays-de-loire": {
+"url": "https://www.pays-de-la-loire.ars.sante.fr/",
+"label": "AGENCE REGIONALE DE SANTE PAYS DE LOIRE",
+"source": "saisie manuelle"
+},
+"agence-de-l-eau-adour-garonne": {
+"url": "https://eau-grandsudouest.fr/",
+"label": "AGENCE DE L'EAU ADOUR GARONNE",
+"source": "saisie manuelle"
+},
+"agence-de-l-eau-rhone-mediterranee-et-corse": {
+"url": "https://www.eaurmc.fr/",
+"label": "AGENCE DE L'EAU RHONE MEDITERRANEE ET CORSE",
+"source": "saisie manuelle"
+},
+"casa-de-velasquez-a-madrid": {
+"url": "https://www.casadevelazquez.org/",
+"label": "CASA DE VELASQUEZ A MADRID",
+"source": "saisie manuelle"
+},
+"ecole-des-hautes-etudes-en-sciences-sociales": {
+"url": "https://www.ehess.fr/fr",
+"label": "ECOLE DES HAUTES ETUDES EN SCIENCES SOCIALES",
+"source": "saisie manuelle"
+},
+"ecole-francaise-d-extreme-orient": {
+"url": "https://www.efeo.fr/",
+"label": "ECOLE FRANCAISE D'EXTREME ORIENT",
+"source": "saisie manuelle"
+},
+"institut-d-etudes-politiques-lille": {
+"url": "https://sciencespo-lille.eu/",
+"label": "INSTITUT D ETUDES POLITIQUES - LILLE",
+"source": "saisie manuelle"
+},
+"institut-d-administration-des-entreprises-de-paris": {
+"url": "https://www.iae-paris.com/fr",
+"label": "INSTITUT D'ADMINISTRATION DES ENTREPRISES DE PARIS",
+"source": "saisie manuelle"
+},
+"institut-d-etudes-politiques-aix-en-provence": {
+"url": "https://www.sciencespo-aix.fr/",
+"label": "INSTITUT D'ETUDES POLITIQUES - AIX EN PROVENCE",
+"source": "saisie manuelle"
+},
+"institut-d-etudes-politiques-bordeaux": {
+"url": "https://www.sciencespobordeaux.fr/fr/index.html",
+"label": "INSTITUT D'ETUDES POLITIQUES - BORDEAUX",
+"source": "saisie manuelle"
+},
+"institut-d-etudes-politiques-grenoble": {
+"url": "https://www.sciencespo-grenoble.fr/",
+"label": "INSTITUT D'ETUDES POLITIQUES - GRENOBLE",
+"source": "saisie manuelle"
+},
+"institut-d-etudes-politiques-rennes": {
+"url": "https://www.sciencespo-rennes.fr/",
+"label": "INSTITUT D'ETUDES POLITIQUES - RENNES",
+"source": "saisie manuelle"
+},
+"institut-d-etudes-politiques-toulouse": {
+"url": "https://www.sciencespo-toulouse.fr/",
+"label": "INSTITUT D'ETUDES POLITIQUES - TOULOUSE",
+"source": "saisie manuelle"
+},
+"institut-d-etudes-politiques-de-lyon": {
+"url": "https://www.sciencespo-lyon.fr/",
+"label": "INSTITUT D'ETUDES POLITIQUES DE LYON",
+"source": "saisie manuelle"
+},
+"institut-d-etudes-politiques-de-paris-sciences-po": {
+"url": "https://www.sciencespo.fr/fr/",
+"label": "INSTITUT D'ETUDES POLITIQUES DE PARIS-SCIENCES PO",
+"source": "saisie manuelle"
+},
+"institut-national-des-langues-et-civilisations-orientales": {
+"url": "https://www.inalco.fr/",
+"label": "INSTITUT NATIONAL DES LANGUES ET CIVILISATIONS ORIENTALES",
+"source": "saisie manuelle"
+},
+"communaute-d-universites-et-d-etablissements-universite-fede": {
+"url": "https://www.univ-toulouse.fr/",
+"label": "COMMUNAUTE D'UNIVERSITES ET D'ETABLISSEMENTS UNIVERSITE FEDERALE DE TOULOUSE MIDI- PYRENEES",
+"source": "saisie manuelle"
+},
+"communaute-d-universites-et-etablissements-normandie-univers": {
+"url": "https://www.normandie-univ.fr/",
+"label": "COMMUNAUTE D'UNIVERSITES ET ETABLISSEMENTS NORMANDIE UNIVERSITE - établissement expérimental",
+"source": "saisie manuelle"
+},
+"communaute-d-universites-et-etablissements-universite-de-lyo": {
+"url": "https://www.universite-lyon.fr/",
+"label": "COMMUNAUTE D'UNIVERSITES ET ETABLISSEMENTS UNIVERSITE DE LYON",
+"source": "saisie manuelle"
+},
+"ecole-nationale-superieure-d-architecture-de-marne-vallee": {
+"url": "https://paris-est.archi.fr/",
+"label": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE MARNE-VALLEE",
+"source": "saisie manuelle"
+},
+"ecole-nationale-superieure-d-architecture-de-st-etienne": {
+"url": "https://www.st-etienne.archi.fr/",
+"label": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE ST-ETIENNE",
+"source": "saisie manuelle"
+},
+"ecole-nationale-superieure-d-art-de-cergy": {
+"url": "https://www.ensapc.fr/fr/",
+"label": "ECOLE NATIONALE SUPERIEURE D'ART DE CERGY",
+"source": "saisie manuelle"
+},
+"ecole-nationale-superieure-d-art-de-dijon": {
+"url": "https://ensa-dijon.fr/",
+"label": "ECOLE NATIONALE SUPERIEURE D'ART DE DIJON",
+"source": "saisie manuelle"
+},
+"ecole-nationale-superieure-d-art-de-nancy": {
+"url": "https://ensad-nancy.eu/",
+"label": "ECOLE NATIONALE SUPERIEURE D'ART DE NANCY",
+"source": "saisie manuelle"
+},
+"institut-des-sciences-et-industries-du-vivant-et-de-l-enviro": {
+"url": "https://www.agroparistech.fr/",
+"label": "INSTITUT DES SCIENCES ET INDUSTRIES DU VIVANT ET DE L'ENVIRONNEMENT AGRO PARIS TECH",
+"source": "saisie manuelle"
+},
+"ecole-nationale-d-ingenieurs-tarbes": {
+"url": "https://www.enit.fr/",
+"label": "ECOLE NATIONALE D INGENIEURS TARBES",
+"source": "saisie manuelle"
+},
+"ecole-nationale-superieure-des-arts-et-metiers-ensam": {
+"url": "https://artsetmetiers.fr/",
+"label": "ECOLE NATIONALE SUPERIEURE DES ARTS ET METIERS (ENSAM)",
+"source": "saisie manuelle"
+},
+"ecole-nationale-superieure-ingenieurs-de-caen": {
+"url": "https://www.ensicaen.fr/",
+"label": "ECOLE NATIONALE SUPERIEURE INGENIEURS DE CAEN",
+"source": "saisie manuelle"
+},
+"ecole-nationale-superieure-mecanique-et-aerotechnique": {
+"url": "https://www.ensma.fr/",
+"label": "ECOLE NATIONALE SUPERIEURE MECANIQUE ET AEROTECHNIQUE",
+"source": "saisie manuelle"
+},
+"institut-d-optique-theorique-appliquee": {
+"url": "https://www.institutoptique.fr/",
+"label": "INSTITUT D OPTIQUE THEORIQUE APPLIQUEE",
+"source": "saisie manuelle"
+},
+"institut-national-des-sciences-appliquees-lyon": {
+"url": "https://www.insa-lyon.fr/",
+"label": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES LYON",
+"source": "saisie manuelle"
+},
+"institut-national-des-sciences-appliquees-rennes": {
+"url": "https://www.insa-rennes.fr/",
+"label": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES RENNES",
+"source": "saisie manuelle"
+},
+"institut-national-des-sciences-appliquees-rouen": {
+"url": "https://www.insa-rouen.fr/",
+"label": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES ROUEN",
+"source": "saisie manuelle"
+},
+"institut-national-des-sciences-appliquees-strasbourg": {
+"url": "https://www.insa-strasbourg.fr/fr/",
+"label": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES STRASBOURG",
+"source": "saisie manuelle"
+},
+"institut-national-des-sciences-appliquees-toulouse": {
+"url": "https://www.insa-toulouse.fr/",
+"label": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES TOULOUSE",
+"source": "saisie manuelle"
+},
+"universite-technologie-belfort-montbeliard": {
+"url": "https://www.utbm.fr/",
+"label": "UNIVERSITE TECHNOLOGIE BELFORT MONTBELIARD",
+"source": "saisie manuelle"
+},
+"mines-paris-tech": {
+"url": "https://www.minesparis.psl.eu/",
+"label": "MINES PARIS TECH",
+"source": "saisie manuelle"
+},
+"institut-regional-d-administration-bastia": {
+"url": "https://ira-bastia.gouv.fr/",
+"label": "INSTITUT REGIONAL D'ADMINISTRATION - BASTIA",
+"source": "saisie manuelle"
+},
+"institut-regional-d-administration-lille": {
+"url": "https://www.ira-lille.gouv.fr/",
+"label": "INSTITUT REGIONAL D'ADMINISTRATION - LILLE",
+"source": "saisie manuelle"
+},
+"institut-regional-d-administration-lyon": {
+"url": "https://www.ira-lyon.gouv.fr/",
+"label": "INSTITUT REGIONAL D'ADMINISTRATION - LYON",
+"source": "saisie manuelle"
+},
+"institut-regional-d-administration-metz": {
+"url": "https://www.ira-metz.gouv.fr/",
+"label": "INSTITUT REGIONAL D'ADMINISTRATION - METZ",
+"source": "saisie manuelle"
+},
+"institut-regional-d-administration-nantes": {
+"url": "https://ira-nantes.gouv.fr/",
+"label": "INSTITUT REGIONAL D'ADMINISTRATION - NANTES",
+"source": "saisie manuelle"
+},
+"agence-de-mutualisation-des-universites-et-des-etablissement": {
+"url": "https://www.amue.fr/",
+"label": "AGENCE DE MUTUALISATION DES UNIVERSITES ET DES ETABLISSEMENTS (AMUE)",
+"source": "saisie manuelle"
+},
+"agence-erasmus-france-education-formation": {
+"url": "https://agence.erasmusplus.fr/",
+"label": "AGENCE ERASMUS+FRANCE/EDUCATION FORMATION",
+"source": "saisie manuelle"
+},
+"centre-technique-du-livre-de-l-enseignement-superieur-ctles": {
+"url": "https://www.ctles.fr/",
+"label": "CENTRE TECHNIQUE DU LIVRE DE L'ENSEIGNEMENT SUPERIEUR (CTLES)",
+"source": "saisie manuelle"
+},
+"reseau-national-de-telecommunication-pour-la-technologie-d-e": {
+"url": "https://www.renater.fr/",
+"label": "RESEAU NATIONAL DE TELECOMMUNICATION POUR LA TECHNOLOGIE D'ENSEIGNEMENT ET LA RECHERCHE",
+"source": "saisie manuelle"
+},
+"parc-national-la-vanoise": {
+"url": "https://vanoise-parcnational.fr/",
+"label": "PARC NATIONAL LA VANOISE",
+"source": "saisie manuelle"
+},
+"parc-national-les-calanques": {
+"url": "https://calanques-parcnational.fr/fr",
+"label": "PARC NATIONAL LES CALANQUES",
+"source": "saisie manuelle"
+},
+"centre-national-des-oeuvres-universitaires-et-scolaires-cnou": {
+"url": "https://www.lescrous.fr/",
+"label": "CENTRE NATIONAL DES OEUVRES UNIVERSITAIRES ET SCOLAIRES - CNOUS",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-aix-marseille": {
+"url": "https://www.crous-aix-marseille.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - AIX - MARSEILLE",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-amiens": {
+"url": "https://www.crous-amiens.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - AMIENS",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-antilles-guyane": {
+"url": "https://www.crous-antillesguyane.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - ANTILLES GUYANE",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-bordeaux": {
+"url": "https://www.crous-bordeaux.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - BORDEAUX",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-bourgogne-franche-com": {
+"url": "https://www.crous-bfc.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - BOURGOGNE FRANCHE-COMTE",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-clermont-ferrand": {
+"url": "https://www.crous-clermont.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - CLERMONT FERRAND",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-corte": {
+"url": "https://www.crous-corse.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - CORTE",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-creteil": {
+"url": "https://www.crous-creteil.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - CRETEIL",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-grenoble": {
+"url": "https://www.crous-grenoble.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - GRENOBLE",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-lille": {
+"url": "https://www.crous-lille.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - LILLE",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-limoges": {
+"url": "https://www.crous-limoges.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - LIMOGES",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-lyon": {
+"url": "https://www.crous-lyon.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - LYON",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-montpellier": {
+"url": "https://www.crous-montpellier.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - MONTPELLIER",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-nancy-metz": {
+"url": "https://www.crous-lorraine.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NANCY - METZ",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-nantes": {
+"url": "https://www.crous-nantes.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NANTES",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-nice": {
+"url": "https://www.crous-nice.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NICE",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-normandie": {
+"url": "https://www.crous-normandie.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NORMANDIE",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-orleans-tours": {
+"url": "https://www.crous-orleans-tours.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - ORLEANS - TOURS",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-paris": {
+"url": "https://www.crous-paris.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - PARIS",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-poitiers": {
+"url": "https://www.crous-poitiers.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - POITIERS",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-reims": {
+"url": "https://www.crous-reims.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - REIMS",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-rennes": {
+"url": "https://www.crous-rennes.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - RENNES",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-reunion": {
+"url": "https://www.crous-reunionmayotte.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - REUNION",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-strasbourg": {
+"url": "https://www.crous-strasbourg.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - STRASBOURG",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-toulouse": {
+"url": "https://www.crous-toulouse.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - TOULOUSE",
+"source": "saisie manuelle"
+},
+"centre-regional-oeuvres-univ-scolaires-versailles": {
+"url": "https://www.crous-versailles.fr/",
+"label": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - VERSAILLES",
+"source": "saisie manuelle"
+},
+"cy-cergy-paris-universite-etablissement-public-experimental": {
+"url": "https://www.cyu.fr/",
+"label": "CY CERGY PARIS UNIVERSITE - établissement public expérimental",
+"source": "saisie manuelle"
+},
+"ecole-d-economie-et-de-sciences-quantitatives": {
+"url": "https://www.tse-fr.eu/",
+"label": "Ecole d'économie et de sciences quantitatives",
+"source": "saisie manuelle"
+},
+"universite-amiens-picardie-jules-verne": {
+"url": "https://www.u-picardie.fr/",
+"label": "UNIVERSITE AMIENS PICARDIE JULES VERNE",
+"source": "saisie manuelle"
+},
+"universite-avignon-et-des-pays-de-vaucluse": {
+"url": "https://univ-avignon.fr/",
+"label": "UNIVERSITE AVIGNON ET DES PAYS DE VAUCLUSE",
+"source": "saisie manuelle"
+},
+"universite-bordeaux-montaigne-bordeaux-iii": {
+"url": "https://www.u-bordeaux-montaigne.fr/",
+"label": "UNIVERSITE BORDEAUX MONTAIGNE BORDEAUX III",
+"source": "saisie manuelle"
+},
+"universite-cote-azur-etablissement-experimental": {
+"url": "https://univ-cotedazur.fr/",
+"label": "UNIVERSITE COTE AZUR - établissement expérimental",
+"source": "saisie manuelle"
+},
+"universite-de-la-reunion": {
+"url": "https://www.univ-reunion.fr/",
+"label": "UNIVERSITE DE LA REUNION",
+"source": "saisie manuelle"
+},
+"universite-de-mulhouse": {
+"url": "https://www.uha.fr/",
+"label": "UNIVERSITE DE MULHOUSE",
+"source": "saisie manuelle"
+},
+"universite-de-paris-etablissement-experimental": {
+"url": "https://u-paris.fr/",
+"label": "UNIVERSITE DE PARIS - établissement expérimental",
+"source": "saisie manuelle"
+},
+"universite-de-paris-viii-paris-vincennes": {
+"url": "https://www.univ-paris8.fr/",
+"label": "UNIVERSITE DE PARIS VIII.PARIS VINCENNES",
+"source": "saisie manuelle"
+},
+"universite-de-pau-et-du-pays-de-l-adour": {
+"url": "https://www.univ-pau.fr/",
+"label": "UNIVERSITE DE PAU ET DU PAYS DE L'ADOUR",
+"source": "saisie manuelle"
+},
+"universite-de-reims-champagne-ardenne": {
+"url": "https://www.univ-reims.fr/",
+"label": "UNIVERSITE DE REIMS CHAMPAGNE-ARDENNE",
+"source": "saisie manuelle"
+},
+"universite-de-tours-francois-rabelais": {
+"url": "https://www.univ-tours.fr/",
+"label": "UNIVERSITE DE TOURS FRANCOIS RABELAIS",
+"source": "saisie manuelle"
+},
+"universite-gustave-eiffel-etablissement-experimental": {
+"url": "https://www.univ-gustave-eiffel.fr/",
+"label": "UNIVERSITE GUSTAVE EIFFEL - établissement expérimental",
+"source": "saisie manuelle"
+},
+"universite-le-mans": {
+"url": "https://www.univ-lemans.fr/",
+"label": "UNIVERSITE LE MANS",
+"source": "saisie manuelle"
+},
+"universite-lyon-3-jean-moulin": {
+"url": "https://www.univ-lyon3.fr/",
+"label": "UNIVERSITE LYON 3 JEAN MOULIN",
+"source": "saisie manuelle"
+},
+"universite-lyon-ii-lumiere": {
+"url": "https://www.univ-lyon2.fr/",
+"label": "UNIVERSITE LYON II LUMIERE",
+"source": "saisie manuelle"
+},
+"universite-paris-1-pantheon-sorbonne": {
+"url": "https://www.pantheonsorbonne.fr/",
+"label": "UNIVERSITE PARIS 1 PANTHEON-SORBONNE",
+"source": "saisie manuelle"
+},
+"universite-paris-iii-sorbonne-nouvelle": {
+"url": "https://www.sorbonne-nouvelle.fr/",
+"label": "UNIVERSITE PARIS III SORBONNE NOUVELLE",
+"source": "saisie manuelle"
+},
+"universite-paris-sciences-et-lettres-psl-etablissement-exper": {
+"url": "https://psl.eu/",
+"label": "UNIVERSITE PARIS SCIENCES ET LETTRES (PSL) - établissement expérimental",
+"source": "saisie manuelle"
+},
+"universite-paris-xiii-paris-nord-villetaneuse": {
+"url": "https://www.univ-spn.fr/",
+"label": "UNIVERSITE PARIS XIII PARIS-NORD VILLETANEUSE",
+"source": "saisie manuelle"
+},
+"universite-paris-saclay-etablissement-exeprimental": {
+"url": "https://www.universite-paris-saclay.fr/",
+"label": "UNIVERSITE PARIS-SACLAY - établissement exéprimental",
+"source": "saisie manuelle"
+},
+"universite-polytechnique-hauts-de-france-etablissement-exper": {
+"url": "https://www.uphf.fr/",
+"label": "UNIVERSITE POLYTECHNIQUE HAUTS DE France - établissement expérimental",
+"source": "saisie manuelle"
+},
+"universite-versailles-st-quentin-yveline": {
+"url": "https://www.uvsq.fr/",
+"label": "UNIVERSITE VERSAILLES ST QUENTIN YVELINE",
+"source": "saisie manuelle"
+},
+"universite-marie-et-louis-pasteur": {
+"url": "https://www.umlp.fr/",
+"label": "Université Marie et Louis Pasteur",
+"source": "saisie manuelle"
+},
+"universite-de-toulouse": {
+"url": "https://www.utoulouse.fr/",
+"label": "Université de Toulouse",
+"source": "saisie manuelle"
+},
+"agrasc": {
+"url": "https://agrasc.gouv.fr/",
+"label": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+"source": "saisie manuelle"
+},
+"ancols": {
+"url": "https://www.ancols.fr/",
+"label": "ANCOLS - Agence nationale de contrôle du logement social",
+"source": "saisie manuelle"
+},
+"anfr": {
+"url": "https://www.anfr.fr/",
+"label": "ANFr - Agence nationale des fréquences",
+"source": "saisie manuelle"
+},
+"angdm": {
+"url": "https://www.angdm.gouv.fr/",
+"label": "ANGDM - Agence nationale pour la garantie des droits des mineurs",
+"source": "saisie manuelle"
+},
+"ansc": {
+"url": "https://ansc.interieur.gouv.fr/",
+"label": "ANSC - Agence nationale du numérique de la sécurité civile",
+"source": "saisie manuelle"
+},
+"anses": {
+"url": "https://www.anses.fr/",
+"label": "ANSéS - Agence nationale de sécurité sanitaire, de l'alimentation, de l'environnement et du travail",
+"source": "saisie manuelle"
+},
+"antai": {
+"url": "https://www.antai.gouv.fr/",
+"label": "ANTAI - Agence nationale de traitement automatisé des infractions",
+"source": "saisie manuelle"
+},
+"apij": {
+"url": "https://www.apij.justice.fr/",
+"label": "APIJ - Agence publique pour l'immobilier de la Justice",
+"source": "saisie manuelle"
+},
+"brgm": {
+"url": "https://www.brgm.fr/fr",
+"label": "BRGM - Bureau de recherches géologiques et minières",
+"source": "saisie manuelle"
+},
+"bnf": {
+"url": "https://www.bnf.fr/fr",
+"label": "BnF - Bibliothèque nationale de France",
+"source": "saisie manuelle"
+},
+"campus-france": {
+"url": "https://www.campusfrance.org/fr",
+"label": "CAMPUS France",
+"source": "saisie manuelle"
+},
+"cnac-gp": {
+"url": "https://www.centrepompidou.fr/fr",
+"label": "CNAC-GP - Centre national d'art et de culture - Georges Pompidou",
+"source": "saisie manuelle"
+},
+"cnaps": {
+"url": "https://www.cnaps.interieur.gouv.fr/",
+"label": "CNAPS - Conseil national des activités privées de sécurité",
+"source": "saisie manuelle"
+},
+"cnsmd-lyon-conservatoire-national-superieur-de-musique-et-de": {
+"url": "https://cnsmd-lyon.fr/",
+"label": "CNSMD Lyon - Conservatoire national supérieur de musique et de danse de Lyon",
+"source": "saisie manuelle"
+},
+"cnsmd-paris-conservatoire-national-superieur-de-musique-et-d": {
+"url": "https://www.conservatoiredeparis.fr/fr",
+"label": "CNSMD Paris - Conservatoire national supérieur de musique et de danse de Paris",
+"source": "saisie manuelle"
+},
+"chaillot-theatre-national-de-la-danse": {
+"url": "https://theatre-chaillot.fr/fr",
+"label": "Chaillot – Théâtre national de la Danse",
+"source": "saisie manuelle"
+},
+"enap": {
+"url": "https://www.enap.justice.fr/",
+"label": "ENAP - Ecole nationale de l'administration pénitentiaire",
+"source": "saisie manuelle"
+},
+"ensmis": {
+"url": "https://www.femis.fr/",
+"label": "ENSMIS - Ecole nationale supérieure des métiers de l'image et du son",
+"source": "saisie manuelle"
+},
+"enspolice": {
+"url": "https://www.ensp.interieur.gouv.fr/",
+"label": "ENSPolice - Ecole nationale supérieure de la police",
+"source": "saisie manuelle"
+},
+"epaurif": {
+"url": "https://www.epaurif.fr/",
+"label": "EPAURIF - Etablissement public d'aménagement universitaire de la région Ile-de-France",
+"source": "saisie manuelle"
+},
+"epcmpp": {
+"url": "https://philharmoniedeparis.fr/",
+"label": "EPCMPP - Etablissement public de la Cité de la musique - Philharmonie de Paris",
+"source": "saisie manuelle"
+},
+"epide": {
+"url": "https://www.epide.fr/",
+"label": "EPIDE - Etablissement pour l'insertion dans l'emploi",
+"source": "saisie manuelle"
+},
+"epmqb": {
+"url": "https://www.quaibranly.fr/",
+"label": "EPMQB - Etablissement public du musée du quai Branly",
+"source": "saisie manuelle"
+},
+"epmsm": {
+"url": "https://www.montsaintmichel.gouv.fr/",
+"label": "EPMSM - Etablissement public du Mont- Saint-Michel",
+"source": "saisie manuelle"
+},
+"eppghv": {
+"url": "https://www.lavillette.com/",
+"label": "EPPGHV - Etablissement public du parc et de la grande halle de la Villette",
+"source": "saisie manuelle"
+},
+"epv": {
+"url": "https://www.chateauversailles.fr/",
+"label": "EPV - Etablissement public du musée et du domaine national de Versailles",
+"source": "saisie manuelle"
+},
+"etablissement-public-du-marais-poitevin": {
+"url": "https://www.epmp-marais-poitevin.fr/",
+"label": "Etablissement public du Marais poitevin",
+"source": "saisie manuelle"
+},
+"etablissement-public-du-chateau-de-fontainebleau": {
+"url": "https://www.chateaudefontainebleau.fr/",
+"label": "Etablissement public du château de Fontainebleau",
+"source": "saisie manuelle"
+},
+"fei-france-education-international": {
+"url": "https://www.france-education-international.fr/",
+"label": "FEI – France éducation international",
+"source": "saisie manuelle"
+},
+"fnap": {
+"url": "https://www.ecologie.gouv.fr/politiques-publiques/fonds-national-daide-pierre-prets-haut-bilan-outils-financement-du-logement",
+"label": "FNAP - Fonds national des aides à la pierre",
+"source": "saisie manuelle"
+},
+"genes": {
+"url": "https://www.groupe-genes.fr/",
+"label": "GENES - Groupe des écoles nationales d'économie et statistique",
+"source": "saisie manuelle"
+},
+"geoderis": {
+"url": "https://geoderis.fr/",
+"label": "GEODERIS",
+"source": "saisie manuelle"
+},
+"gip-les-entreprises-sengagent": {
+"url": "https://lesentreprises-sengagent.gouv.fr/",
+"label": "GIP Les entreprises s’engagent",
+"source": "saisie manuelle"
+},
+"gip-plateforme-de-linclusion": {
+"url": "https://inclusion.gouv.fr/",
+"label": "GIP Plateforme de l’inclusion",
+"source": "saisie manuelle"
+},
+"grande-chancellerie-de-la-legion-d-honneur": {
+"url": "https://www.legiondhonneur.fr/fr",
+"label": "Grande Chancellerie de la Légion d'Honneur",
+"source": "saisie manuelle"
+},
+"inca": {
+"url": "https://www.cancer.fr/",
+"label": "INCa - Institut National du Cancer",
+"source": "saisie manuelle"
+},
+"infoma": {
+"url": "https://infoma.agriculture.gouv.fr/",
+"label": "INFOMA - Institut national de formation des personnels du ministère de l'agriculture",
+"source": "saisie manuelle"
+},
+"inrae": {
+"url": "https://www.inrae.fr/",
+"label": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement",
+"source": "saisie manuelle"
+},
+"ladom": {
+"url": "https://www.ladom.fr/",
+"label": "LADOM - L'agence de l'Outre-mer pour la mobilité",
+"source": "saisie manuelle"
+},
+"manufactures-nationales-mobilier-sevres": {
+"url": "https://www.manufacturesnationales.fr/",
+"label": "Manufactures nationales, Mobilier-Sèvres",
+"source": "saisie manuelle"
+},
+"mucem": {
+"url": "https://www.mucem.org/",
+"label": "MuCEM - Musée des civilisations de l'Europe et de la Méditerranée",
+"source": "saisie manuelle"
+},
+"musee-henner-moreau": {
+"url": "https://musee-henner.fr/",
+"label": "Musée Henner-Moreau",
+"source": "saisie manuelle"
+},
+"musee-d-orsay-et-musee-de-l-orangerie": {
+"url": "https://www.musee-orsay.fr/",
+"label": "Musée d'Orsay et musée de l'Orangerie",
+"source": "saisie manuelle"
+},
+"rmn-gp": {
+"url": "https://grandpalaisrmn.fr/",
+"label": "Rmn-GP - Réunion des musées nationaux - Grand Palais",
+"source": "saisie manuelle"
+},
+"reseau-des-uvres-universitaires-et-scolaires": {
+"url": "https://www.lescrous.fr/",
+"label": "Réseau des œuvres universitaires et scolaires",
+"source": "saisie manuelle"
+},
+"solideo-alpes-2030-societe-de-livraison-des-equipements-olym": {
+"url": "https://www.solideo-2030.com/",
+"label": "SOLIDEO Alpes 2030 - Société de livraison des équipements olympiques et paralympiques",
+"source": "saisie manuelle"
+},
+"x": {
+"url": "https://www.polytechnique.edu/",
+"label": "X - Ecole polytechnique",
+"source": "saisie manuelle"
+}
+}

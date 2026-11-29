@@ -1,0 +1,1864 @@
+[
+ {
+  "id": "association-de-coordination-technique-agricole",
+  "nom": "ASSOCIATION DE COORDINATION TECHNIQUE AGRICOLE",
+  "url": "https://www.acta.asso.fr/",
+  "statut": 200,
+  "meta": "Connecter les hommes et les savoirs pour accélérer l’émergence de l’innovation agricole."
+ },
+ {
+  "id": "association-de-coordination-technique-pour-l-industrie-agro",
+  "nom": "ASSOCIATION DE COORDINATION TECHNIQUE POUR L'INDUSTRIE AGRO ALIMENTAIRE",
+  "url": "https://www.actia-asso.eu/",
+  "statut": 200,
+  "meta": "Le réseau Français des instituts techniques de l’agro-alimentaire Vous recherchez Contact 149 rue de Bercy . 75595 Paris Cedex 12 Téléphone : 33 (0)1 81 72 16 42 Courriel : actia@actia-asso.eu Plan d’accès Actualités Informations légales ACTIA-DOCS"
+ },
+ {
+  "id": "bibliotheque-nationale-et-universitaire-de-strasbourg",
+  "nom": "BIBLIOTHEQUE NATIONALE ET UNIVERSITAIRE DE STRASBOURG",
+  "url": "https://www.bnu.fr/fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "bibliotheque-universitaire-des-langues-et-civilisations",
+  "nom": "BIBLIOTHEQUE UNIVERSITAIRE DES LANGUES ET CIVILISATIONS",
+  "url": "https://www.bulac.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "casa-de-velasquez-a-madrid",
+  "nom": "CASA DE VELASQUEZ A MADRID",
+  "url": "https://www.casadevelazquez.org/",
+  "statut": 200,
+  "meta": "Institution française basée à Madrid depuis 1928, la Casa de Velázquez soutient conjointement la recherche en sciences humaines et sociales et la création artistique au travers de nombreux dispositifs de résidence, d’un programme d’activités ouvertes au public et de publications spécialisées."
+ },
+ {
+  "id": "centrale-lille-institut",
+  "nom": "CENTRALE LILLE INSTITUT",
+  "url": "https://centralelille.fr/",
+  "statut": 200,
+  "meta": "Journées d'immersion 2026 - 2027 Suivez les cours, découvrez nos campus et vivez le quotidien d'un élève ingénieur En savoir plus Les formations d'ingénieurs Des formations d’ingénieur au cœur des enjeux sociétaux."
+ },
+ {
+  "id": "centralesupelec",
+  "nom": "CENTRALESUPELEC",
+  "url": "https://www.centralesupelec.fr/",
+  "statut": 200,
+  "meta": "Découvrez CentraleSupélec, une école d'excellence alliant innovation, recherche de pointe et partenariats internationaux pour former les ingénieurs et leaders de demain."
+ },
+ {
+  "id": "centre-informatique-national-de-l-enseignement-superieur",
+  "nom": "CENTRE INFORMATIQUE NATIONAL DE L'ENSEIGNEMENT SUPERIEUR",
+  "url": "https://www.cines.fr",
+  "statut": 200,
+  "meta": "Le Centre Informatique National de l’Enseignement Supérieur propose des moyens exceptionnels à l’ensemble de la communauté scientifique, comme des solutions de calcul, d'archivage,etc."
+ },
+ {
+  "id": "centre-national-des-oeuvres-universitaires-et-scolaires-cnou",
+  "nom": "CENTRE NATIONAL DES OEUVRES UNIVERSITAIRES ET SCOLAIRES - CNOUS",
+  "url": "https://www.lescrous.fr/",
+  "statut": 200,
+  "meta": "En 2025, le réseau des Crous a célébré ses 70 ans. Une année marquée par la transformation du système d’information du Dossier social étudiant, un engagement"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-aix-marseille",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - AIX - MARSEILLE",
+  "url": "https://www.crous-aix-marseille.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-amiens",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - AMIENS",
+  "url": "https://www.crous-amiens.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-antilles-guyane",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - ANTILLES GUYANE",
+  "url": "https://www.crous-antillesguyane.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-bordeaux",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - BORDEAUX",
+  "url": "https://www.crous-bordeaux.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-bourgogne-franche-com",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - BOURGOGNE FRANCHE-COMTE",
+  "url": "https://www.crous-bfc.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-clermont-ferrand",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - CLERMONT FERRAND",
+  "url": "https://www.crous-clermont.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-corte",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - CORTE",
+  "url": "https://www.crous-corse.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc... Quelles que soient les difficultés rencontrées, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-creteil",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - CRETEIL",
+  "url": "https://www.crous-creteil.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-grenoble",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - GRENOBLE",
+  "url": "https://www.crous-grenoble.fr/",
+  "statut": 200,
+  "meta": "Les services de la vie étudiante : bourses, logement étudiants, restauration universitaire, accompagnement social, culture et vie de campus."
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-lille",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - LILLE",
+  "url": "https://www.crous-lille.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-limoges",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - LIMOGES",
+  "url": "https://www.crous-limoges.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-lyon",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - LYON",
+  "url": "https://www.crous-lyon.fr/",
+  "statut": 200,
+  "meta": "Victime ou témoin d’une situation de violence, de harcèlement ou de discrimination dans une structure du Crous de Lyon ou dans le cadre de ses activités ?"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-montpellier",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - MONTPELLIER",
+  "url": "https://www.crous-montpellier.fr/",
+  "statut": 200,
+  "meta": "Vous êtes futur étudiant ou étudiant primo arrivant ? Retrouvez ici toutes les infos pour préparer votre vie étudiante ! (logement, aides financières ...)."
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-nancy-metz",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NANCY - METZ",
+  "url": "https://www.crous-lorraine.fr/",
+  "statut": 200,
+  "meta": "Si vous souhaitez demander une bourse pour vos études dans l’enseignement supérieur ou faire une demande pour un logement Crous, vous devez impérativement"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-nantes",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NANTES",
+  "url": "https://www.crous-nantes.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-nice",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NICE",
+  "url": "https://www.crous-nice.fr/",
+  "statut": 200,
+  "meta": "Interview Métiers - Assistante Sociale"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-normandie",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - NORMANDIE",
+  "url": "https://www.crous-normandie.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-orleans-tours",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - ORLEANS - TOURS",
+  "url": "https://www.crous-orleans-tours.fr/",
+  "statut": 200,
+  "meta": "Retrouvez toutes les informations concernant votre Crous sur notre Guide de l'étudiant 2025 en format PDF téléchargeable. Vous pouvez aussi l'obtenir en"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-poitiers",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - POITIERS",
+  "url": "https://www.crous-poitiers.fr/",
+  "statut": 200,
+  "meta": "Notez ces deux événements incontournables dans vos agendas"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-reims",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - REIMS",
+  "url": "https://www.crous-reims.fr/",
+  "statut": 200,
+  "meta": "Le Crous de Reims accompagne les étudiant(e)s dans leur vie quotidienne pendant leurs études supérieures : bourse, logement, restauration..."
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-rennes",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - RENNES",
+  "url": "https://www.crous-rennes.fr/",
+  "statut": "ConnectError",
+  "meta": null
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-reunion",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - REUNION",
+  "url": "https://www.crous-reunionmayotte.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-strasbourg",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - STRASBOURG",
+  "url": "https://www.crous-strasbourg.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-toulouse",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - TOULOUSE",
+  "url": "https://www.crous-toulouse.fr/",
+  "statut": 200,
+  "meta": "Découvrez toutes les étapes à suivre et les conseils pour faire une rentrée sereine !Le nouvel Établissement public expérimental (EPE), créé au 1er janvier"
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-versailles",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - VERSAILLES",
+  "url": "https://www.crous-versailles.fr/",
+  "statut": 200,
+  "meta": "Études, aides financières, logements, restauration, transports, vie de campus, référents handicap, etc. Quelles que soient leurs difficultés, nous"
+ },
+ {
+  "id": "centre-technique-du-livre-de-l-enseignement-superieur-ctles",
+  "nom": "CENTRE TECHNIQUE DU LIVRE DE L'ENSEIGNEMENT SUPERIEUR (CTLES)",
+  "url": "https://www.ctles.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "chancellerie-des-universites-de-paris",
+  "nom": "CHANCELLERIE DES UNIVERSITES DE PARIS",
+  "url": "https://www.sorbonne.fr/",
+  "statut": 200,
+  "meta": "Site officiel du Rectorat et de la Chancellerie des Universités de Paris. Découvrez la Chancellerie, l'histoire de la Sorbonne et des informations pratiques pour l'enseignement et la vie étudiante."
+ },
+ {
+  "id": "clermont-auvergne-inp",
+  "nom": "CLERMONT AUVERGNE INP",
+  "url": "https://www.clermont-auvergne-inp.fr/",
+  "statut": 200,
+  "meta": "Clermont Auvergne INP fédère 3 grandes écoles d’ingénieurs qui proposent 10 spécialités d’ingénieurs en étroite connexion avec les enjeux sociétaux et les exigences des mondes socio-économique et industriel."
+ },
+ {
+  "id": "communaute-d-universites-et-d-etablissements-universite-fede",
+  "nom": "COMMUNAUTE D'UNIVERSITES ET D'ETABLISSEMENTS UNIVERSITE FEDERALE DE TOULOUSE MIDI- PYRENEES",
+  "url": "https://www.univ-toulouse.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "communaute-d-universites-et-etablissements-normandie-univers",
+  "nom": "COMMUNAUTE D'UNIVERSITES ET ETABLISSEMENTS NORMANDIE UNIVERSITE - établissement expérimental",
+  "url": "https://www.normandie-univ.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "communaute-d-universites-et-etablissements-universite-de-lyo",
+  "nom": "COMMUNAUTE D'UNIVERSITES ET ETABLISSEMENTS UNIVERSITE DE LYON",
+  "url": "https://www.universite-lyon.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "conservatoire-national-des-arts-et-metiers",
+  "nom": "CONSERVATOIRE NATIONAL DES ARTS ET METIERS",
+  "url": "https://www.cnam.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "cy-cergy-paris-universite-etablissement-public-experimental",
+  "nom": "CY CERGY PARIS UNIVERSITE - établissement public expérimental",
+  "url": "https://www.cyu.fr/",
+  "statut": 200,
+  "meta": "CY Cergy Paris Université en chiffres : plus de 25 000 étudiantes et étudiants, 1 000 chercheuses et chercheurs, 550 doctorantes et doctorants, 3712 diplômées et diplômé…"
+ },
+ {
+  "id": "ecole-centrale-de-lyon",
+  "nom": "ECOLE CENTRALE DE LYON",
+  "url": "https://www.ec-lyon.fr/",
+  "statut": 200,
+  "meta": "Centrale Lyon est une école d'ingénieurs publique intensive en recherche qui forme plus de 3 000 élèves à travers ses cursus ingénieurs généralistes, ingénieurs de spéci…"
+ },
+ {
+  "id": "ecole-centrale-de-marseille",
+  "nom": "ECOLE CENTRALE DE MARSEILLE",
+  "url": "https://www.centrale-mediterranee.fr/fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-centrale-de-nantes",
+  "nom": "ECOLE CENTRALE DE NANTES",
+  "url": "https://www.ec-nantes.fr/english-version",
+  "statut": 200,
+  "meta": "A top-ranking school on the international stage with close links to industry."
+ },
+ {
+  "id": "ecole-des-hautes-etudes-en-sciences-sociales",
+  "nom": "ECOLE DES HAUTES ETUDES EN SCIENCES SOCIALES",
+  "url": "https://www.ehess.fr/fr",
+  "statut": "ConnectTimeout",
+  "meta": null
+ },
+ {
+  "id": "ecole-francaise-d-athenes",
+  "nom": "ECOLE FRANCAISE D'ATHENES",
+  "url": "https://www.efa.gr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-francaise-d-extreme-orient",
+  "nom": "ECOLE FRANCAISE D'EXTREME ORIENT",
+  "url": "https://www.efeo.fr/",
+  "statut": 200,
+  "meta": "L’École française d’Extrême-Orient est un établissement relevant du ministère français de l’Enseignement supérieur, de la Recherche et de l'Espace dont la mission scientifique est l’étude des civilisations classiques de l’Asie, au travers des sciences humaines et sociales."
+ },
+ {
+  "id": "ecole-francaise-de-rome",
+  "nom": "ECOLE FRANCAISE DE ROME",
+  "url": "https://www.efrome.it/",
+  "statut": 200,
+  "meta": "Site Web de l'École française de Rome. Fondée en 1875, l’École française de Rome est un établissement public à caractère scientifique, culturel et professionnel, placé sous la tutelle du ministère de l'enseignement supérieur et de la recherche. Membre du réseau des Écoles françaises à l'étranger"
+ },
+ {
+  "id": "ecole-nationale-d-ingenieurs-tarbes",
+  "nom": "ECOLE NATIONALE D INGENIEURS TARBES",
+  "url": "https://www.enit.fr/fr/index.html",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-d-ingenieurs-de-brest",
+  "nom": "ECOLE NATIONALE D'INGENIEURS DE BREST",
+  "url": "https://www.enib.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-de-voile-et-des-sports-nautiques",
+  "nom": "ECOLE NATIONALE DE VOILE ET DES SPORTS NAUTIQUES",
+  "url": "https://www.envsn.sports.gouv.fr/",
+  "statut": 200,
+  "meta": "Institut national du nautisme (I2N)"
+ },
+ {
+  "id": "ecole-nationale-des-chartes",
+  "nom": "ECOLE NATIONALE DES CHARTES",
+  "url": "https://www.chartes.psl.eu/",
+  "statut": 200,
+  "meta": "L’École nationale des chartes - PSL est un grand établissement d’enseignement supérieur qui forme aux métiers de la conservation du patrimoine."
+ },
+ {
+  "id": "ecole-nationale-des-sports-de-montagne",
+  "nom": "ECOLE NATIONALE DES SPORTS DE MONTAGNE",
+  "url": "https://www.ensm.sports.gouv.fr/",
+  "statut": 200,
+  "meta": "ENSM : institution publique pour la formation aux sports de montagne. ENSA Chamonix et CNSNMM Prémanon – diplômes d'État, haute performance."
+ },
+ {
+  "id": "ecole-nationale-du-genie-de-l-eau-et-de-l-environnement-de-s",
+  "nom": "ECOLE NATIONALE DU GENIE DE L'EAU ET DE L'ENVIRONNEMENT DE STRASBOURG",
+  "url": "https://engees.unistra.fr",
+  "statut": "ConnectTimeout",
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-clermont-ferran",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE CLERMONT-FERRAND",
+  "url": "https://www.clermont-fd.archi.fr/",
+  "statut": 200,
+  "meta": "École Nationale Supérieure d'Architecture de Clermont-Ferrand actus Actualités Actualités ecole Notre École, un projet Projet présenté par Simon Teyssou, architecte, directeur de l’ENSACF de 2019 à janvier 2025. Fidèle à son histoire et à son implantation géographique dans le Massif central, l’ENSACF affirme sa volonté de cultiver ses singularités. L’École souhaite consolider ses quatre domaines"
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-grenoble",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE GRENOBLE",
+  "url": "https://www.grenoble.archi.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-lyon",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE LYON",
+  "url": "https://www.lyon.archi.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-marne-vallee",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE MARNE-VALLEE",
+  "url": "https://paris-est.archi.fr/",
+  "statut": 200,
+  "meta": "L’École nationale supérieure d’architecture Paris-Est est une école nationale supérieure d’architecture relevant du ministère de la Culture."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-marseille",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE MARSEILLE",
+  "url": "https://www.marseille.archi.fr/",
+  "statut": 200,
+  "meta": "L'école nationale supérieure d'architecture de Marseille est un établissement d'enseignement supérieure sous la tutelle du Ministère de la Culture qui accueille 1150 étudiants et 160 enseignants chercheurs. Situé au cœur de Marseille, à la porte d'Aix, dans le nouveau bâtiment de l'IMVT. L’ensa•m forme des futurs professionnels capables de relever les défis environnementaux et sociaux permettant d’imaginer les architectures, les villes et les territoires de demain. La formation est fondée sur une culture commune du projet urbain et architectural et sur des enseignements transdisciplinaires : l’histoire, l’art, sciences et techniques ou encore les sciences humaines et sociales. Elle accueille des étudiants d’horizons divers, de la formation initiale (licence–master) jusqu’au doctorat en proposant également un master en alternance, une formation d’habilitation à la maîtrise d’œuvre en nom propre (HMONP), une formation professionnelle continue et un double cursus architecte-ingénieur."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-montpellier",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE MONTPELLIER",
+  "url": "https://www.montpellier.archi.fr/",
+  "statut": 200,
+  "meta": "La journée portes ouvertes aura lieu le samedi 27 février 2027 Toutes les informations ici Actualités Voir toutes les actualités évènement à la une Voir tous les événements Comment intégrer […]"
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-nancy",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE NANCY",
+  "url": "https://www.nancy.archi.fr/fr/",
+  "statut": 200,
+  "meta": "Actualité de l'école, enseignement supérieur, recherche, vie étudiante. Modalités d'admission. Présentation de l'école et de ses formations. Meurthe-et-Moselle (54)."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-nantes",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE NANTES",
+  "url": "https://www.nantes.archi.fr/",
+  "statut": 200,
+  "meta": "L’école nationale supérieure d'architecture de Nantes (ensa Nantes) est un établissement public d'enseignement supérieur et de recherche."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-normandie",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE NORMANDIE",
+  "url": "https://ensa-normandie.fr",
+  "statut": 200,
+  "meta": "Retrouvez toutes les informations de l’École nationale supérieure d'architecture de Normandie sur le site officiel."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-paris-bellevill",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE PARIS BELLEVILLE",
+  "url": "https://www.paris-belleville.archi.fr/",
+  "statut": 200,
+  "meta": "L'école nationale supérieure d'architecture de Paris-Belleville (Ensa-PB) offre une pédagogie s’appuyant sur la recherche et ouverte à l’international."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-paris-la-villet",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE PARIS LA VILLETTE",
+  "url": "https://paris-lavillette.archi.fr//",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-paris-malaquais",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE PARIS MALAQUAIS",
+  "url": "https://paris-malaquais.archi.fr/?module=home?module=home",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-paris-val-de-se",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE PARIS VAL DE SEINE",
+  "url": "https://www.paris-valdeseine.archi.fr/accueil.html",
+  "statut": 200,
+  "meta": "L'École nationale supérieure d'architecture de Paris-Val de Seine est un établissement public d’enseignement de l’architecture. Le campus accueille plus 40 000 étudiants et 8 000 enseignants et chercheurs. Implantée près de la Seine, l’ENSA Paris-Val de Seine se compose d’un ensemble architectural dont le maître d’œuvre est l’architecte Frédéric Borel, grand prix d’architecture 2010."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-st-etienne",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE ST-ETIENNE",
+  "url": "https://www.st-etienne.archi.fr/",
+  "statut": 200,
+  "meta": "École Nationale Supérieure d’Architecture de Saint-Étienne, Université Jean Monnet"
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-strasbourg",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE STRASBOURG",
+  "url": "https://www.strasbourg.archi.fr/",
+  "statut": 200,
+  "meta": "Découvrez l'École Nationale Supérieure d'Architecture de Strasbourg : formations en architecture, conférences, actualités et recherches."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-toulouse",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE TOULOUSE",
+  "url": "https://www.toulouse.archi.fr/fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-versailles",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE VERSAILLES",
+  "url": "https://www.versailles.archi.fr/fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-et-de-paysage-de-b",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE ET DE PAYSAGE DE BORDEAUX",
+  "url": "https://www.bordeaux.archi.fr/",
+  "statut": 200,
+  "meta": "Bienvenue à l'École Nationale Supérieure d'Architecture et de Paysage de Bordeaux. Établissement public placé sous la cotutelle des ministères de la culture, de l'enseignement supérieur et de l'agriculture, l'ENSAP Bordeaux est l’une des seules écoles en France à délivrer à la fois le Diplôme d' Etat d’Architecte et le Diplôme d'Etat de Paysagiste."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-informatique-pour-l-industrie-e",
+  "nom": "ECOLE NATIONALE SUPERIEURE D' INFORMATIQUE POUR L' INDUSTRIE ET L' ENTREPRISE",
+  "url": "https://www.ensiie.fr/",
+  "statut": 200,
+  "meta": "Une grande école publique qui forme depuis plus de 58 ans des ingénieur(e)s de haut niveau en Système d’information décisionnel, Mathématiques appliquées, Informatique avancée et technologies émergentes, comme l'IA, Data Sciences, Calcul haute performance, Réalité augmentée/virtuelle, Jeux vidéo, Cybersécurité, Quantique, avec un fort accent sur le DD&RS, la gestion des entreprises et l'esprit entrepreneurial. Une école d'excellence portée par les enjeux liés à la souveraineté numérique et la sobriété."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-art-de-bourges",
+  "nom": "ECOLE NATIONALE SUPERIEURE D'ART DE BOURGES",
+  "url": "https://ensa-bourges.fr/2023/10/06/fragilite-concert/",
+  "statut": 200,
+  "meta": "Gratuit / Sur réservation"
+ },
+ {
+  "id": "ecole-nationale-superieure-d-art-de-cergy",
+  "nom": "ECOLE NATIONALE SUPERIEURE D'ART DE CERGY",
+  "url": "https://www.ensapc.fr/fr/",
+  "statut": 200,
+  "meta": "L’École nationale supérieure d'arts de Paris-Cergy forme dans divers domaines de la création : cinéma, son, vidéo, peinture, photo, dessin, écriture, etc..."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-art-de-dijon",
+  "nom": "ECOLE NATIONALE SUPERIEURE D'ART DE DIJON",
+  "url": "https://ensa-dijon.fr/",
+  "statut": "ConnectTimeout",
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-d-art-de-limoges-aubusson",
+  "nom": "ECOLE NATIONALE SUPERIEURE D'ART DE LIMOGES-AUBUSSON",
+  "url": "https://www.ensad-limoges.fr/",
+  "statut": 200,
+  "meta": "L’École nationale supérieure d’art et de design de Limoges est l’une des dix écoles nationales supérieures d’art placées sous la tutelle directe du ministère de la Culture. Elle délivre deux diplômes en option Art et en option Design d’objet : le DNA (bac + 3 valant grade licence), et le DNSEP (bac + 5 valant grade master). Elle propose également deux mentions : Céramique et Bijou contemporain."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-architecture-de-bretagne",
+  "nom": "ECOLE NATIONALE SUPERIEURE D ARCHITECTURE DE BRETAGNE",
+  "url": "https://www.rennes.archi.fr/",
+  "statut": 200,
+  "meta": "Sorry, but you do not have permission to view this content."
+ },
+ {
+  "id": "ecole-nationale-superieure-d-art-de-nancy",
+  "nom": "ECOLE NATIONALE SUPERIEURE D'ART DE NANCY",
+  "url": "https://ensad-nancy.eu/",
+  "statut": 200,
+  "meta": "L’École nationale supérieure d’art et de design de Nancy (Ensad Nancy) est un établissement d’enseignement supérieur du ministère de la Culture. Elle délivre des diplômes valant grade Licence et Master en Art, Communication visuelle et Design. Elle dispose également d’une formation de niveau post-master à Shanghai – l’École Offshore – ainsi que d’un troisième cycle spécialisé dans le domaine de la recherche en typographie et design éditorial : l’Atelier national de recherche typographique (ANRT)"
+ },
+ {
+  "id": "ecole-nationale-superieure-de-chimie-de-montpellier",
+  "nom": "ECOLE NATIONALE SUPERIEURE DE CHIMIE DE MONTPELLIER",
+  "url": "https://www.enscm.fr/fr/",
+  "statut": 200,
+  "meta": "Ecole nationale supérieure de chimie de Montpellier"
+ },
+ {
+  "id": "ecole-nationale-superieure-de-chimie-de-paris",
+  "nom": "ECOLE NATIONALE SUPERIEURE DE CHIMIE DE PARIS",
+  "url": "https://www.chimieparistech.psl.eu/",
+  "statut": 200,
+  "meta": "Bienvenue à Chimie ParisTech – PSL Chimie ParisTech – PSL dispense une formation d’excellence, originale et complète, du bachelor au doctorat, tout en menant une recherche de pointe couvrant l’ensemble…"
+ },
+ {
+  "id": "ecole-nationale-superieure-de-chimie-de-rennes",
+  "nom": "ECOLE NATIONALE SUPERIEURE DE CHIMIE DE RENNES",
+  "url": "https://www.ensc-rennes.fr",
+  "statut": 200,
+  "meta": "Le site de l'ENSC Rennes est en refonte. Retrouvez ici nos actualités : journée portes ouvertes, salons étudiants, visioconférences."
+ },
+ {
+  "id": "ecole-nationale-superieure-de-formation-de-l-enseignement-ag",
+  "nom": "ECOLE NATIONALE SUPERIEURE DE FORMATION DE L'ENSEIGNEMENT AGRICOLE",
+  "url": "http://www.ensfea.fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-de-l-electronique-et-de-ses-appli",
+  "nom": "ECOLE NATIONALE SUPERIEURE DE L'ELECTRONIQUE ET DE SES APPLICATIONS",
+  "url": "https://www.ensea.fr",
+  "statut": 200,
+  "meta": "L'ENSEA forme en 3 ans des ingénieurs généralistes dans les secteurs de l'électronique, des technologies de l'information, de la gestion de l'énergie et des systèmes emb…"
+ },
+ {
+  "id": "ecole-nationale-superieure-de-mecanique-et-des-microtechniqu",
+  "nom": "ECOLE NATIONALE SUPERIEURE DE MECANIQUE ET DES MICROTECHNIQUES",
+  "url": "https://www.supmicrotech.fr",
+  "statut": 200,
+  "meta": "École Nationale Supérieure de Mécanique et des Microtechniques"
+ },
+ {
+  "id": "ecole-nationale-superieure-des-arts-et-industries-textiles",
+  "nom": "ECOLE NATIONALE SUPERIEURE DES ARTS ET INDUSTRIES TEXTILES",
+  "url": "https://www.ensait.fr/",
+  "statut": 200,
+  "meta": "Découvrez l'univers captivant de l'ingénierie textile à l'ENSAIT avec une formation de pointe axée sur l'innovation. Accessible après bac+2."
+ },
+ {
+  "id": "ecole-nationale-superieure-des-arts-et-metiers-ensam",
+  "nom": "ECOLE NATIONALE SUPERIEURE DES ARTS ET METIERS (ENSAM)",
+  "url": "https://artsetmetiers.fr/fr",
+  "statut": 200,
+  "meta": "Découvrez les formations initiales et continues proposées par l'École Supérieure Nationale d'Arts et Métiers - Grande Ecole d'Ingénieurs"
+ },
+ {
+  "id": "ecole-nationale-superieure-des-arts-et-techniques-du-theatre",
+  "nom": "ECOLE NATIONALE SUPERIEURE DES ARTS ET TECHNIQUES DU THEATRE",
+  "url": "https://www.ensatt.fr/",
+  "statut": 200,
+  "meta": "L’ENSATT est l'une des onze écoles nationales de théâtre en France. On y enseigne sous un même toit dix métiers du théâtre et de la scène."
+ },
+ {
+  "id": "ecole-nationale-superieure-des-sciences-agronomiques-de-bord",
+  "nom": "ECOLE NATIONALE SUPERIEURE DES SCIENCES AGRONOMIQUES DE BORDEAUX AQUITAINE BORDEAUX SCIENCES AGRO",
+  "url": "https://www.agro-bordeaux.fr",
+  "statut": 200,
+  "meta": "Grande école publique pour l'Agriculture, l'Alimentation et l'Environnement"
+ },
+ {
+  "id": "ecole-nationale-superieure-des-sciences-de-l-information-et",
+  "nom": "ECOLE NATIONALE SUPERIEURE DES SCIENCES DE L'INFORMATION ET DES BIBLIOTHEQUES",
+  "url": "https://www.enssib.fr/",
+  "statut": 200,
+  "meta": "L’Enssib est une grande école de service public, reconnue au niveau international, en sciences de l’information, des bibliothèques et en histoire de l’imprimé."
+ },
+ {
+  "id": "ecole-nationale-superieure-du-paysage",
+  "nom": "ECOLE NATIONALE SUPERIEURE DU PAYSAGE",
+  "url": "https://www.ecole-paysage.fr/fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-ingenieurs-de-caen",
+  "nom": "ECOLE NATIONALE SUPERIEURE INGENIEURS DE CAEN",
+  "url": "https://www.ensicaen.fr/",
+  "statut": 200,
+  "meta": "Bienvenue à l'ENSICAEN, école d'ingénieurs. Découvrez nos formations, nos laboratoires de recherche et notre vie étudiante dynamique."
+ },
+ {
+  "id": "ecole-nationale-superieure-louis-lumiere",
+  "nom": "ECOLE NATIONALE SUPERIEURE LOUIS LUMIERE",
+  "url": "https://www.ens-louis-lumiere.fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-mecanique-et-aerotechnique",
+  "nom": "ECOLE NATIONALE SUPERIEURE MECANIQUE ET AEROTECHNIQUE",
+  "url": "https://www.ensma.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-veterinaire-agroalimentaire-et-de-l-alimenta",
+  "nom": "ECOLE NATIONALE VETERINAIRE AGROALIMENTAIRE ET DE L'ALIMENTATION NANTES ATLANTIQUE",
+  "url": "https://www.oniris-nantes.fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-veterinaire-d-alfort",
+  "nom": "ECOLE NATIONALE VETERINAIRE D'ALFORT",
+  "url": "https://www.vet-alfort.fr/",
+  "statut": 200,
+  "meta": "L’EnvA est un établissement public d’enseignement supérieur agronomique, vétérinaire et forestier sous la tutelle du Ministère chargé de l’agriculture."
+ },
+ {
+  "id": "ecole-nationale-veterinaire-de-toulouse",
+  "nom": "ECOLE NATIONALE VETERINAIRE DE TOULOUSE",
+  "url": "https://envt.fr/",
+  "statut": 200,
+  "meta": "Découvrez l'ENVT - École Nationale Vétérinaire de Toulouse, une référence dans la formation vétérinaire. Excellence, passion et avenir assuré."
+ },
+ {
+  "id": "ecole-normale-superieure",
+  "nom": "ECOLE NORMALE SUPERIEURE",
+  "url": "https://www.ens.psl.eu/",
+  "statut": 200,
+  "meta": "L’ENS est un établissement public à caractère scientifique, culturel et professionnel (EPSCP) au sens de l’article L. 716-1 du code de l’éducation placé sous l’autorité directe du ministre chargé de l’Enseignement supérieur. Elle est soumise aux dispositions de ce même code et des textes pris pour son application sous réserve des dérogations prévues au présent décret. A la fois grande Ecole et université, l’Ecole normale supérieure dispense à Paris, au cœur du Quartier latin, une formation d’excellence par la recherche conduisant aux différents métiers de l’enseignement et de la recherche, et concourt à la formation par la recherche des cadres supérieurs des administrations publiques et des entreprises françaises et européennes. Elle définit et met en œuvre une politique de recherche scientifique et technologique dans une perspective multidisciplinaire et internationale. Depuis le 16 mars 2022, l’École est dirigée par Frédéric Worms."
+ },
+ {
+  "id": "ecole-normale-superieure-de-lyon",
+  "nom": "ECOLE NORMALE SUPERIEURE DE LYON",
+  "url": "https://www.ens-lyon.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-normale-superieure-de-rennes",
+  "nom": "ECOLE NORMALE SUPERIEURE DE RENNES",
+  "url": "https://www.ens-rennes.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-normale-superieure-paris-saclay",
+  "nom": "ECOLE NORMALE SUPERIEURE PARIS-SACLAY",
+  "url": "https://ens-paris-saclay.fr/",
+  "statut": 200,
+  "meta": "Grande École de formation aux métiers de la recherche et de l’enseignement supérieur, membre de l'Université Paris-Saclay, située sur le plateau de Saclay. Seul établissement d’enseignement supérieur à associer et faire dialoguer entre elles les sciences fondamentales, les sciences pour l’ingénieur et les sciences humaines et sociales."
+ },
+ {
+  "id": "ecole-pratique-des-hautes-etudes",
+  "nom": "ECOLE PRATIQUE DES HAUTES ETUDES",
+  "url": "https://www.ephe.psl.eu/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "ecole-nationale-superieure-de-la-photographie",
+  "nom": "ECOLE NATIONALE SUPERIEURE DE LA PHOTOGRAPHIE",
+  "url": "https://ensp-arles.com/",
+  "statut": 200,
+  "meta": "Fondée à Arles en 1982, l'École nationale supérieure de la photographie (ENSP Arles) est la seule école d'art en France dédiée à la photographie. De la formation, à la recherche et à l'expérimentation à la fois artistique, scientifique et technique des créateurs et des créatrices des images contemporaines, l'ENSP Arles est également un espace de rencontres et de partage entre étudiant·e·s, artistes, chercheur·cheuse·s et citoyen·ne·s."
+ },
+ {
+  "id": "epa-villa-arson",
+  "nom": "EPA VILLA ARSON",
+  "url": "https://villa-arson.fr",
+  "statut": 200,
+  "meta": "Un lieu unique dédié à l’art contemporain réunissant école, centre d’art, résidences d’artistes, architecture et jardins remarquables, ouvert au public."
+ },
+ {
+  "id": "epaurif",
+  "nom": "EPAURIF - Etablissement public d'aménagement universitaire de la région Ile-de-France",
+  "url": "https://www.epaurif.fr/",
+  "statut": 200,
+  "meta": "Epaurif : Etablissement Public d'Aménagement Universitaire de la Région Ile-De-France"
+ },
+ {
+  "id": "etablissement-public-campus-condorcet",
+  "nom": "ETABLISSEMENT PUBLIC CAMPUS CONDORCET",
+  "url": "https://www.campus-condorcet.fr/",
+  "statut": 200,
+  "meta": "Le Campus Condorcet est l'un des tout premiers pôles de recherche en sciences humaines et sociales à l'échelle mondiale."
+ },
+ {
+  "id": "ecole-d-economie-et-de-sciences-quantitatives",
+  "nom": "Ecole d'économie et de sciences quantitatives",
+  "url": "https://www.tse-fr.eu/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "fnap",
+  "nom": "FNAP - Fonds national des aides à la pierre",
+  "url": "https://www.ecologie.gouv.fr/politiques-publiques/fonds-national-daide-pierre-prets-haut-bilan-outils-financement-du-logement",
+  "statut": 200,
+  "meta": "Son objet principal est de financer les aides à la pierre selon des principes fixés par son conseil d’administration composé à parité de représentants de l’État et des bailleurs sociaux, ainsi que de parlementaires et de représentants de collectivités locales."
+ },
+ {
+  "id": "fondation-maison-des-sciences-de-l-homme",
+  "nom": "FONDATION MAISON DES SCIENCES DE L HOMME",
+  "url": "https://www.fmsh.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "fondation-nationale-sciences-politiques",
+  "nom": "FONDATION NATIONALE SCIENCES POLITIQUES",
+  "url": "https://www.sciencespo.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "fun-mooc",
+  "nom": "FUN-MOOC",
+  "url": "https://www.fun-mooc.fr/fr/",
+  "statut": 200,
+  "meta": "Des cours en ligne gratuits pour découvrir, apprendre, progresser et réussir avec des experts des meilleurs établissements d'enseignement supérieur."
+ },
+ {
+  "id": "institut-d-etudes-politiques-lille",
+  "nom": "INSTITUT D ETUDES POLITIQUES - LILLE",
+  "url": "https://sciencespo-lille.eu/",
+  "statut": 200,
+  "meta": "Sciences Po Lille, grande école de sciences politiques : formations exigeantes et professionnalisantes, 230 partenariats internationaux, vie de campus riche."
+ },
+ {
+  "id": "institut-d-optique-theorique-appliquee",
+  "nom": "INSTITUT D OPTIQUE THEORIQUE APPLIQUEE",
+  "url": "https://www.institutoptique.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-d-administration-des-entreprises-de-paris",
+  "nom": "INSTITUT D'ADMINISTRATION DES ENTREPRISES DE PARIS",
+  "url": "https://www.iae-paris.com/fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-d-etudes-politiques-aix-en-provence",
+  "nom": "INSTITUT D'ETUDES POLITIQUES - AIX EN PROVENCE",
+  "url": "https://www.sciencespo-aix.fr/",
+  "statut": 200,
+  "meta": "Dépasser les frontières, libérer les intelligences"
+ },
+ {
+  "id": "institut-d-etudes-politiques-bordeaux",
+  "nom": "INSTITUT D'ETUDES POLITIQUES - BORDEAUX",
+  "url": "https://www.sciencespobordeaux.fr/fr/index.html",
+  "statut": 200,
+  "meta": "Sciences Po Bordeaux a été créé en 1948 et compte aujourd’hui plus de 10.000 diplômés. Pluridisciplinarité et internationalisation sont les piliers de la formation de l’Institut d’Études Politiques bordelais."
+ },
+ {
+  "id": "institut-d-etudes-politiques-grenoble",
+  "nom": "INSTITUT D'ETUDES POLITIQUES - GRENOBLE",
+  "url": "https://www.sciencespo-grenoble.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "gip-plateforme-de-linclusion",
+  "nom": "GIP Plateforme de l’inclusion",
+  "url": "https://inclusion.gouv.fr/",
+  "statut": 200,
+  "meta": "La Plateforme de l’inclusion développe des services numériques d’intérêt général pour renforcer l’action des accompagnateurs, favoriser l’autonomie des usagers et rapprocher le monde de l’insertion des entreprises."
+ },
+ {
+  "id": "institut-d-etudes-politiques-rennes",
+  "nom": "INSTITUT D'ETUDES POLITIQUES - RENNES",
+  "url": "https://www.sciencespo-rennes.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-d-etudes-politiques-toulouse",
+  "nom": "INSTITUT D'ETUDES POLITIQUES - TOULOUSE",
+  "url": "https://www.sciencespo-toulouse.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-d-etudes-politiques-de-lyon",
+  "nom": "INSTITUT D'ETUDES POLITIQUES DE LYON",
+  "url": "https://www.sciencespo-lyon.fr/",
+  "statut": 200,
+  "meta": ".elementor-bc-flex-widget .elementor-821 .elementor-element.elementor-element-9b8b7ea.elementor-column .elementor-widget-wrap{align-items:center;}.elementor-821 .elementor-element.elementor-element-9b8b7ea.elementor-column.elementor-element[data-element_type=”column”] > .elementor-widget-wrap.elementor-element-populated{align-content:center;align-items:center;}.elementor-821 .elementor-element.elementor-element-3e89cd9 .jet-headline{align-items:flex-start;}.elementor-821 .elementor-element.elementor-element-3e89cd9 .jet-headline > .jet-headline__link{align-items:flex-start;}.elementor-821 .elementor-element.elementor-element-3e89cd9 .jet-headline__first .jet-headline__label{text-align:left;font-size:44px;text-transform:uppercase;}.elementor-821 .elementor-element.elementor-element-3e89cd9 .jet-headline__first{border-style:none;}.elementor-821 .elementor-element.elementor-element-3e89cd9 .jet-headline__second .jet-headline__label{color:var( –e-global-color-primary );font-size:44px;text-transform:uppercase;}.elementor-821 .elementor-element.elementor-element-3e89cd9 .jet-headline__second{margin:-10px 0px 0px 50px;}.elementor-821 .elementor-element.elementor-element-3d07a5d img{max-width:36%;height:22px;}body:not(.rtl) .elementor-821 .elementor-element.elementor-element-3d07a5d{left:-383px;}body.rtl .elementor-821 .elementor-element.elementor-element-3d07a5d{right:-383px;}.elementor-821 .elementor-element.elementor-element-3d07a5d{top:341px;}.elementor-821 .elementor-element.elementor-element-f2bc083 img{max-width:16%;height:24px;}body:not(.rtl) .elementor-821 .elementor-element.elementor-element-f2bc083{left:228px;}body.rtl .elementor-821 .elementor-element.elementor-element-f2bc083{right:228px;}.elementor-821 .elementor-element.elementor-element-f2bc083{top:41px;z-index:2;}.elementor-821 .elementor-element.elementor-element-be54578 img{max-width:44%;height:27px;}body:not(.rtl) .elementor-821 .elementor-element.elementor-element-be54578{left:330px;}body.rtl .elementor-821 .elementor-element.elementor-element-be54578{right:330px;}.elementor-821 .elementor-element.elementor-element-be54578{top:59px;}.elementor-821 .elementor-element.elementor-element-9e6796f{text-align:center;}.elementor-821 .elementor-element.elementor-element-9e6796f img{max-width:120%;}.elementor-821 .elementor-element.elementor-element-9e6796f > .elementor-widget-container{margin:0em […]"
+ },
+ {
+  "id": "institut-d-etudes-politiques-de-paris-sciences-po",
+  "nom": "INSTITUT D'ETUDES POLITIQUES DE PARIS-SCIENCES PO",
+  "url": "https://www.sciencespo.fr/fr/",
+  "statut": 200,
+  "meta": "Fondée sur des valeurs d’ouverture et d’excellence, Sciences Po est une université de recherche sélective de rang international dont le modèle unique associe spécialisation en sciences humaines et sociales, pluridisciplinarité et ancrage professionnel pour former des acteurs qui comprennent et transforment la société."
+ },
+ {
+  "id": "institut-de-physique-du-globe-de-paris",
+  "nom": "INSTITUT DE PHYSIQUE DU GLOBE DE PARIS",
+  "url": "https://www.ipgp.fr",
+  "statut": 200,
+  "meta": "L'IPGP est un établissement d'enseignement supérieur et de recherche en sciences de la Terre, des planètes et de l'environnement. Science pour la planète."
+ },
+ {
+  "id": "institut-des-sciences-et-industries-du-vivant-et-de-l-enviro",
+  "nom": "INSTITUT DES SCIENCES ET INDUSTRIES DU VIVANT ET DE L'ENVIRONNEMENT AGRO PARIS TECH",
+  "url": "https://www.agroparistech.fr/",
+  "statut": 200,
+  "meta": "AgroParisTech est une grande école du Ministère en charge de l'agriculture et composante de l'Université Paris-Saclay."
+ },
+ {
+  "id": "institut-denseignement-superieur-et-de-recherche-en-alimenta",
+  "nom": "INSTITUT D’ENSEIGNEMENT SUPERIEUR ET DE RECHERCHE EN ALIMENTATION, SANTE ANIMALE, SCIENCES AGRONOMIQUES ET DE L’ENVIRONNEMENT",
+  "url": "https://www.vetagro-sup.fr",
+  "statut": 200,
+  "meta": "Formation de docteurs vétérinaires, d'ingénieurs agronomes et d'inspecteurs de santé publique vétérinaire."
+ },
+ {
+  "id": "institut-francais-d-archeologie-orientale",
+  "nom": "INSTITUT FRANCAIS D'ARCHEOLOGIE ORIENTALE",
+  "url": "https://www.ifao.egnet.net/",
+  "statut": 200,
+  "meta": "L’IFAO fait partie du Réseau des Écoles françaises à l’étranger; il a pour vocation l’étude des cultures qui se sont succédé en Égypte depuis la préhistoire jusqu’à l’époque moderne."
+ },
+ {
+  "id": "institut-mines-telecom",
+  "nom": "INSTITUT MINES TELECOM",
+  "url": "https://www.imt.fr",
+  "statut": 200,
+  "meta": "L’Institut Mines-Télécom est le 1er groupe public de Grandes Écoles d’ingénieur·es et de management de France."
+ },
+ {
+  "id": "institut-national-d-histoire-de-l-art",
+  "nom": "INSTITUT NATIONAL D' HISTOIRE DE L'ART",
+  "url": "https://www.inha.fr/",
+  "statut": 200,
+  "meta": "L’INHA : répertorier, diffuser, comprendre l’histoire de l’art. Histoire des arts, recherche en histoire de l'art."
+ },
+ {
+  "id": "institut-national-d-enseignement-superieur-pour-l-agricultur",
+  "nom": "INSTITUT NATIONAL D'ENSEIGNEMENT SUPERIEUR POUR L'AGRICULTURE, L'ALIMENTATION ET L'ENVIRONNEMENT",
+  "url": "https://www.institut-agro-rennes-angers.fr",
+  "statut": 200,
+  "meta": "Formation initiale, continue, Recherche, Valorisation, Expertise : licence professionnelle, master, ingénieur, doctorat"
+ },
+ {
+  "id": "institut-national-des-langues-et-civilisations-orientales",
+  "nom": "INSTITUT NATIONAL DES LANGUES ET CIVILISATIONS ORIENTALES",
+  "url": "https://www.inalco.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-national-des-sciences-appliquees-centre-val-de-loir",
+  "nom": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES CENTRE VAL DE LOIRE",
+  "url": "https://www.insa-centrevaldeloire.fr/",
+  "statut": 200,
+  "meta": "L’INSA Centre Val de Loire est un institut public d’ingénieurs et de paysagistes-concepteurs, qui place ses étudiants au centre des enjeux sociétaux et territoriaux. Son identité est empreinte d’excellence scientifique et d’ouverture à la diversité incarnée par ses nombreux étudiants boursiers et internationaux.— Découvrir l’INSA CVL"
+ },
+ {
+  "id": "institut-national-des-sciences-appliquees-hauts-de-france",
+  "nom": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES HAUTS-DE-FRANCE",
+  "url": "https://www.insa-hautsdefrance.fr/",
+  "statut": 200,
+  "meta": "Génération ingénieur.e !"
+ },
+ {
+  "id": "institut-national-des-sciences-appliquees-lyon",
+  "nom": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES LYON",
+  "url": "https://www.insa-lyon.fr/fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-national-des-sciences-appliquees-rennes",
+  "nom": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES RENNES",
+  "url": "https://www.insa-rennes.fr/",
+  "statut": 200,
+  "meta": "L'INSA Rennes (Bretagne) est une école publique d'ingénieurs qui propose des formations de haut niveau."
+ },
+ {
+  "id": "institut-national-des-sciences-appliquees-rouen",
+  "nom": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES ROUEN",
+  "url": "https://www.insa-rouen.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-national-des-sciences-appliquees-strasbourg",
+  "nom": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES STRASBOURG",
+  "url": "https://www.insa-strasbourg.fr/fr/",
+  "statut": 200,
+  "meta": "Conférences et atelier : l’eau dans le bâtiment et l’aménagement Le 3 décembre, une journée de conférences et d’ateliers consacrée …"
+ },
+ {
+  "id": "institut-national-des-sciences-appliquees-toulouse",
+  "nom": "INSTITUT NATIONAL DES SCIENCES APPLIQUEES TOULOUSE",
+  "url": "https://www.insa-toulouse.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-national-polytechnique-de-toulouse",
+  "nom": "INSTITUT NATIONAL POLYTECHNIQUE DE TOULOUSE",
+  "url": "https://www.inp-toulouse.fr/fr/index.html",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-national-superieur-de-formation-et-de-recherche-pou",
+  "nom": "INSTITUT NATIONAL SUPERIEUR DE FORMATION ET DE RECHERCHE POUR L'EDUCATION DES JEUNES HANDICAPES ET LES ENSEIGNEMENTS ADAPTES",
+  "url": "https://www.insei.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-national-universitaire-jean-francois-champollion",
+  "nom": "INSTITUT NATIONAL UNIVERSITAIRE JEAN-FRANCOIS CHAMPOLLION",
+  "url": "https://www.univ-jfc.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-polytechnique-de-bordeaux",
+  "nom": "INSTITUT POLYTECHNIQUE DE BORDEAUX",
+  "url": "https://www.bordeaux-inp.fr/fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-polytechnique-de-grenoble",
+  "nom": "INSTITUT POLYTECHNIQUE DE GRENOBLE",
+  "url": "https://www.grenoble-inp.fr",
+  "statut": 200,
+  "meta": "Rejoignez Grenoble INP - UGA, établissement public d'enseignement et de recherche et bénéficiez d'environnements scientifique et naturel exceptionnels. Grenoble INP - UGA regroupe 8 écoles publiques d'ingénieurs et de management. Appuyés sur nos laboratoires de recherche et plateformes technologiques, les cursus de formation scientifiques sont orientés vers les grands défis de notre société. Avec 1200 ingénieur·e·s et 200 docteur·e·s diplômés chaque année, Grenoble INP - UGA contribue à faire du Groupe INP, le 1er réseau français d’écoles publiques d’ingénieurs."
+ },
+ {
+  "id": "institut-regional-d-administration-bastia",
+  "nom": "INSTITUT REGIONAL D'ADMINISTRATION - BASTIA",
+  "url": "https://ira-bastia.gouv.fr/",
+  "statut": 200,
+  "meta": "Une école de formation, sa mission principale : la formation de fonctionnaires de catégorie A d'administration générale...."
+ },
+ {
+  "id": "institut-regional-d-administration-lille",
+  "nom": "INSTITUT REGIONAL D'ADMINISTRATION - LILLE",
+  "url": "https://www.ira-lille.gouv.fr/",
+  "statut": 200,
+  "meta": "L’institut régional d’administration de Lille recrute et forme les cadres généralistes de la fonction publique, il est acteur de formation au profit des administrations pour l’ensemble des fonctionnaires."
+ },
+ {
+  "id": "institut-regional-d-administration-lyon",
+  "nom": "INSTITUT REGIONAL D'ADMINISTRATION - LYON",
+  "url": "https://www.ira-lyon.gouv.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-regional-d-administration-metz",
+  "nom": "INSTITUT REGIONAL D'ADMINISTRATION - METZ",
+  "url": "https://www.ira-metz.gouv.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-regional-d-administration-nantes",
+  "nom": "INSTITUT REGIONAL D'ADMINISTRATION - NANTES",
+  "url": "https://ira-nantes.gouv.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "institut-superieur-de-mecanique-de-paris",
+  "nom": "INSTITUT SUPERIEUR DE MECANIQUE DE PARIS",
+  "url": "https://www.isae-supmeca.fr/",
+  "statut": 200,
+  "meta": "Institut supérieur de mécanique de Paris. L’ingénieur ISAE-Supméca est reconnu pour ses compétences en ingénierie numérique, systèmes mécaniques et mécatroniques, conception, modélisation, simulation, matériaux, systèmes de production, génie industriel."
+ },
+ {
+  "id": "mines-paris-tech",
+  "nom": "MINES PARIS TECH",
+  "url": "https://www.minesparis.psl.eu/",
+  "statut": 200,
+  "meta": "Mines Paris – PSL, grande école d’ingénieurs et première en matière de recherche partenariale, forme des ingénieurs et produit des savoirs indispensables pour les entreprises."
+ },
+ {
+  "id": "museum-national-d-histoire-naturelle",
+  "nom": "MUSEUM NATIONAL D HISTOIRE NATURELLE",
+  "url": "https://www.mnhn.fr/fr",
+  "statut": 200,
+  "meta": "À la fois établissement de recherche, d’enseignement et musée, le Muséum est un carrefour de savoirs comprenant des collections, des laboratoires et divers sites ouverts au public à Paris, en Île-de-France et en région."
+ },
+ {
+  "id": "nantes-universite",
+  "nom": "NANTES UNIVERSITE",
+  "url": "https://www.univ-nantes.fr/",
+  "statut": 200,
+  "meta": "Retrouvez toutes les formations, tous les laboratoires de Nantes Université. Découvrez également les initiatives qui rythment la vie des campus."
+ },
+ {
+  "id": "nimes-universite",
+  "nom": "Nîmes Université",
+  "url": "https://www.unimes.fr/en/index.html",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "observatoire-de-la-cote-d-azur",
+  "nom": "OBSERVATOIRE DE LA COTE D'AZUR",
+  "url": "https://www.oca.eu/fr/",
+  "statut": 200,
+  "meta": "Observatoire de la Côte d'Azur"
+ },
+ {
+  "id": "observatoire-de-paris",
+  "nom": "OBSERVATOIRE DE PARIS",
+  "url": "https://observatoiredeparis.psl.eu/",
+  "statut": 200,
+  "meta": "Fondé en 1667, l’Observatoire de Paris est le plus grand pôle national de recherche en astronomie. Situés sur ses campus de Paris, Meudon et (…)"
+ },
+ {
+  "id": "agence-de-mutualisation-des-universites-et-des-etablissement",
+  "nom": "AGENCE DE MUTUALISATION DES UNIVERSITES ET DES ETABLISSEMENTS (AMUE)",
+  "url": "https://www.amue.fr/",
+  "statut": 200,
+  "meta": "Découvrez l'Amue : solutions et services mutualisés pour l'ESR. Actualités, évènements et communauté de l'Amue"
+ },
+ {
+  "id": "parc-amazonien-de-guyane",
+  "nom": "PARC AMAZONIEN DE GUYANE",
+  "url": "https://parc-amazonien-guyane.fr/",
+  "statut": 200,
+  "meta": "Site officiel du Parc amazonien de Guyane, parc national. Découvrez Camopi, Maripa-Soula, Papaïchton et Saül, leurs environnements et leurs habitants, uniques."
+ },
+ {
+  "id": "parc-national-de-forets",
+  "nom": "PARC NATIONAL DE FORETS",
+  "url": "https://forets-parcnational.fr/",
+  "statut": 200,
+  "meta": "Site officiel du premier Parc national dédié à la protection des forêts feuillues de plaine. Découvrez la faune et la flore de Champagne et Bourgogne."
+ },
+ {
+  "id": "parc-national-de-la-guadeloupe",
+  "nom": "PARC NATIONAL DE LA GUADELOUPE",
+  "url": "https://www.guadeloupe-parcnational.fr/",
+  "statut": 200,
+  "meta": "Le site officiel du Parc national de la Guadeloupe pour découvrir La Soufrière, les chutes du Carbet, le Grand Cul-de-sac marin, les Îlets Pigeon et nos actions de préservation de la biodiversité depuis 1989."
+ },
+ {
+  "id": "parc-national-de-la-reunion",
+  "nom": "PARC NATIONAL DE LA REUNION",
+  "url": "https://reunion-parcnational.fr/",
+  "statut": 200,
+  "meta": "Inscrit à l'UNESCO, le Parc national de La Réunion est reconnu pour la beauté de ses paysages et la richesse de sa biodiversité. Des patrimoines fragiles, à préserver."
+ },
+ {
+  "id": "parc-national-de-port-cros",
+  "nom": "PARC NATIONAL DE PORT CROS",
+  "url": "https://portcros-parcnational.fr/",
+  "statut": 200,
+  "meta": "Le site officiel du Parc national de Port-Cros. Pour découvrir les îles de Port-Cros et Porquerolles et, de La Garde à Ramatuelle, tout savoir sur le territoire du Parc national et ses actions de préservation de la nature."
+ },
+ {
+  "id": "parc-national-des-cevennes",
+  "nom": "PARC NATIONAL DES CEVENNES",
+  "url": "https://www.cevennes-parcnational.fr/",
+  "statut": 200,
+  "meta": "Le site officiel du Parc national des Cévennes pour tout savoir sur le mont Lozère, le mont Aigoual, les Causses, les Gorges du Tarn et les vallées cévenoles."
+ },
+ {
+  "id": "parc-national-des-ecrins",
+  "nom": "PARC NATIONAL DES ECRINS",
+  "url": "https://www.ecrins-parcnational.fr/",
+  "statut": 200,
+  "meta": "Explorez la beauté naturelle préservée du Parc national des Écrins. Découvrez ses sommets majestueux, ses sentiers de randonnée pittoresques et sa biodiversité."
+ },
+ {
+  "id": "parc-national-des-pyrenees",
+  "nom": "PARC NATIONAL DES PYRENEES",
+  "url": "https://pyrenees-parcnational.fr/",
+  "statut": 200,
+  "meta": "Gavarnie, pont d’Espagne, Néouvielle, pic du midi d’ossau, bouquetin, gypaète… pour tout savoir sur le Parc national des Pyrénées et ses actions de connaissance et préservation de la nature."
+ },
+ {
+  "id": "parc-national-du-mercantour",
+  "nom": "PARC NATIONAL DU MERCANTOUR",
+  "url": "https://mercantour-parcnational.fr/",
+  "statut": 200,
+  "meta": "Site officiel du Parc national du Mercantour. Tout savoir sur ce territoire des Alpes du Sud, ses patrimoines naturels et culturels, l'actualité et les actions de l'établissement."
+ },
+ {
+  "id": "parc-national-la-vanoise",
+  "nom": "PARC NATIONAL LA VANOISE",
+  "url": "https://vanoise-parcnational.fr/",
+  "statut": 200,
+  "meta": "Découvrir le Parc national de la Vanoise depuis la Tarentaise et la Maurienne. Tout savoir sur ce Parc de montagne et ses actions de protection de la nature."
+ },
+ {
+  "id": "parc-national-les-calanques",
+  "nom": "PARC NATIONAL LES CALANQUES",
+  "url": "https://calanques-parcnational.fr/",
+  "statut": 200,
+  "meta": "Le site officiel du Parc national pour tout savoir sur les Calanques de Marseille, Cassis, La Ciotat et les îles du Frioul."
+ },
+ {
+  "id": "reseau-national-de-telecommunication-pour-la-technologie-d-e",
+  "nom": "RESEAU NATIONAL DE TELECOMMUNICATION POUR LA TECHNOLOGIE D'ENSEIGNEMENT ET LA RECHERCHE",
+  "url": "https://www.renater.fr/",
+  "statut": 200,
+  "meta": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit..."
+ },
+ {
+  "id": "sorbonne-universite",
+  "nom": "SORBONNE UNIVERSITE",
+  "url": "https://www.sorbonne-universite.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-amiens-picardie-jules-verne",
+  "nom": "UNIVERSITE AMIENS PICARDIE JULES VERNE",
+  "url": "https://www.u-picardie.fr/",
+  "statut": 200,
+  "meta": "L'UPJV offre un large éventail de formations pluridisciplinaires et diplômantes : licences, masters, doctorats et à tous les niveaux en formation initiale ou continue."
+ },
+ {
+  "id": "universite-avignon-et-des-pays-de-vaucluse",
+  "nom": "UNIVERSITE AVIGNON ET DES PAYS DE VAUCLUSE",
+  "url": "https://univ-avignon.fr/",
+  "statut": 200,
+  "meta": "Étudier à Avignon Université, c'est profiter d'une offre de formation pluridisciplinaire et cultiver notre avenir !"
+ },
+ {
+  "id": "universite-bordeaux-montaigne-bordeaux-iii",
+  "nom": "UNIVERSITE BORDEAUX MONTAIGNE BORDEAUX III",
+  "url": "https://www.u-bordeaux-montaigne.fr/fr/index.html",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-bourgogne-franche-comte",
+  "nom": "UNIVERSITE BOURGOGNE FRANCHE COMTE",
+  "url": "https://www.ubfc.fr/",
+  "statut": 200,
+  "meta": "COMUE Université Bourgogne-Franche-Comté : Établissement national d'enseignement supérieur et de recherche"
+ },
+ {
+  "id": "universite-claude-bernard-lyon-1",
+  "nom": "UNIVERSITE CLAUDE BERNARD LYON 1",
+  "url": "https://www.univ-lyon1.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-clermont-auvergne",
+  "nom": "UNIVERSITE CLERMONT AUVERGNE",
+  "url": "https://www.uca.fr",
+  "statut": 200,
+  "meta": "L'Université Clermont Auvergne (UCA) est une université de plein exercice, développant au plus haut niveau l'ensemble de ses missions de recherche et de formation, une université pleinement actrice du développement territorial, une université ouverte sur le monde, mobilisant l'ensemble de ses personnels via un nouveau modèle de management universitaire. Enfin, l'UCA est une université innovante, assumant pleinement sa responsabilité sociétale et environnementale."
+ },
+ {
+  "id": "universite-cote-azur-etablissement-experimental",
+  "nom": "UNIVERSITE COTE AZUR - établissement expérimental",
+  "url": "https://univ-cotedazur.fr/",
+  "statut": 200,
+  "meta": "Université intensive en recherche portant des formations d’excellence dans les secteurs innovants, implantée à Nice, Sophia-Antipolis, Cannes, Grasse et Menton"
+ },
+ {
+  "id": "universite-d-artois",
+  "nom": "UNIVERSITE D ARTOIS",
+  "url": "https://www.univ-artois.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-d-aix-marseille",
+  "nom": "UNIVERSITE D'AIX MARSEILLE",
+  "url": "https://www.univ-amu.fr/",
+  "statut": 200,
+  "meta": "Plus grande université francophone pluridisciplinaire, Aix Marseille Université (AmU) accueille 80 000 étudiants et près de 8 000 personnels sur 5 grands campus aux standards internationaux."
+ },
+ {
+  "id": "universite-d-angers",
+  "nom": "UNIVERSITE D'ANGERS",
+  "url": "https://www.univ-angers.fr/fr/index.html",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-d-evry-val-d-essonne",
+  "nom": "UNIVERSITE D'EVRY VAL D'ESSONNE",
+  "url": "https://www.univ-evry.fr/accueil.html",
+  "statut": 200,
+  "meta": "L’Université Évry Paris-Saclay dispense des formations dans la plupart des disciplines (hors médecine) de la Licence au Doctorat. Elle développe également des filières professionnalisantes en lien étroit avec le monde socio-économique, ce qui la hisse très vite au premier rang des universités françaises en nombre d’étudiants apprentis de l’enseignement supérieur."
+ },
+ {
+  "id": "universite-d-orleans",
+  "nom": "UNIVERSITE D'ORLEANS",
+  "url": "https://www.univ-orleans.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-de-bordeaux",
+  "nom": "UNIVERSITE DE BORDEAUX",
+  "url": "https://www.u-bordeaux.fr/",
+  "statut": 200,
+  "meta": "L’université de Bordeaux est une grande université de recherche pluridisciplinaire, ancrée dans ses territoires et rayonnant à l’international."
+ },
+ {
+  "id": "universite-de-bretagne-sud",
+  "nom": "UNIVERSITE DE BRETAGNE SUD",
+  "url": "https://www.univ-ubs.fr/fr/index.html",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-de-caen",
+  "nom": "UNIVERSITE DE CAEN",
+  "url": "https://www.unicaen.fr/",
+  "statut": 200,
+  "meta": "L’université de Caen Normandie est un acteur majeur et un moteur de développement de l’enseignement supérieur et de la recherche en Normandie."
+ },
+ {
+  "id": "universite-de-chambery",
+  "nom": "UNIVERSITE DE CHAMBERY",
+  "url": "https://www.univ-smb.fr/",
+  "statut": 200,
+  "meta": "Université Savoie Mont Blanc, Annecy, Chambéry, Le Bourget du Lac, 3 campus pluridisciplinaires au coeur des alpes, France"
+ },
+ {
+  "id": "universite-de-corse-p-paoli",
+  "nom": "UNIVERSITE DE CORSE P PAOLI",
+  "url": "https://www.universita.corsica/fr/",
+  "statut": 200,
+  "meta": "Pluridisciplinaire et ancrée dans son territoire, l’Université de Corse Pasquale Paoli propose plus de 100 diplômes du niveau bac au doctorat."
+ },
+ {
+  "id": "universite-de-la-guyane",
+  "nom": "UNIVERSITE DE LA GUYANE",
+  "url": "https://www.univ-guyane.fr/",
+  "statut": 200,
+  "meta": "Une université française au cœur de l'Amazonie."
+ },
+ {
+  "id": "universite-de-la-polynesie-francaise",
+  "nom": "UNIVERSITE DE LA POLYNESIE FRANCAISE",
+  "url": "https://www.upf.pf/fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-de-la-reunion",
+  "nom": "UNIVERSITE DE LA REUNION",
+  "url": "https://www.univ-reunion.fr/",
+  "statut": "ConnectError",
+  "meta": null
+ },
+ {
+  "id": "universite-de-la-rochelle",
+  "nom": "UNIVERSITE DE LA ROCHELLE",
+  "url": "https://www.univ-larochelle.fr/",
+  "statut": 200,
+  "meta": "Étudier à La Rochelle Université c’est choisir l’ouverture dans un environnement privilégié tout en bénéficiant d'un suivi personnalisé."
+ },
+ {
+  "id": "universite-de-lille",
+  "nom": "UNIVERSITE DE LILLE",
+  "url": "https://www.univ-lille.fr/",
+  "statut": 200,
+  "meta": "L'université de Lille, 1ere université de France"
+ },
+ {
+  "id": "universite-de-limoges",
+  "nom": "UNIVERSITE DE LIMOGES",
+  "url": "https://www.unilim.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-de-lorraine",
+  "nom": "UNIVERSITE DE LORRAINE",
+  "url": "https://www.univ-lorraine.fr/",
+  "statut": 200,
+  "meta": "L'Université de Lorraine couvre tous les domaines scientifiques, pour innover et accompagner les évolutions de notre société"
+ },
+ {
+  "id": "universite-de-montpellier",
+  "nom": "UNIVERSITE DE MONTPELLIER",
+  "url": "https://www.umontpellier.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-de-mulhouse",
+  "nom": "UNIVERSITE DE MULHOUSE",
+  "url": "https://www.uha.fr/",
+  "statut": "ConnectError",
+  "meta": null
+ },
+ {
+  "id": "universite-de-nouvelle-caledonie",
+  "nom": "UNIVERSITE DE NOUVELLE CALEDONIE",
+  "url": "https://www.unc.nc/",
+  "statut": 200,
+  "meta": "Levier fort du développement de la jeunesse calédonienne, l’université contribue également à l’élargissement de la connaissance par la recherche et participe au rayonnement intellectuel"
+ },
+ {
+  "id": "universite-de-tours-francois-rabelais",
+  "nom": "UNIVERSITE DE TOURS FRANCOIS RABELAIS",
+  "url": "https://www.univ-tours.fr/",
+  "statut": 200,
+  "meta": "Nous osons enrichir l'imagination de nos étudiants et leur faisons confiance pour construire leur parcours, leurs expériences et répondons à leurs aspirations."
+ },
+ {
+  "id": "universite-des-antilles",
+  "nom": "UNIVERSITE DES ANTILLES",
+  "url": "https://www.univ-antilles.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-du-havre",
+  "nom": "UNIVERSITE DU HAVRE",
+  "url": "https://www.univ-lehavre.fr/fr/",
+  "statut": 200,
+  "meta": "Université française. Établissement public d’enseignement supérieur et de recherche. Lettres, sciences humaines, sciences et techniques, (...)"
+ },
+ {
+  "id": "universite-de-toulouse",
+  "nom": "Université de Toulouse",
+  "url": "https://www.utoulouse.fr/",
+  "statut": 200,
+  "meta": "Plus de 37 700 étudiantes, étudiants et 74 structures de recherche sont accueillis sur les sites de l’université en région Occitanie."
+ },
+ {
+  "id": "agence-de-sante-de-guadeloupe-saint-martin-et-saint-barthele",
+  "nom": "AGENCE DE SANTE DE GUADELOUPE, SAINT-MARTIN ET SAINT-BARTHELEMY",
+  "url": "https://www.guadeloupe.ars.sante.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-erasmus-france-education-formation",
+  "nom": "AGENCE ERASMUS+FRANCE/EDUCATION FORMATION",
+  "url": "https://agence.erasmusplus.fr/",
+  "statut": 200,
+  "meta": "L’agence Erasmus+ France / Education Formation assure la gestion et la promotion des volets éducation et formation du programme européen Erasmus+."
+ },
+ {
+  "id": "agence-regionale-de-sante-auvergne-rhone-alpes",
+  "nom": "AGENCE REGIONALE DE SANTE AUVERGNE-RHONE-ALPES",
+  "url": "https://www.auvergne-rhone-alpes.ars.sante.fr/",
+  "statut": 200,
+  "meta": "L’Agence régionale de santé Auvergne-Rhône-Alpes est l’ interlocuteur unique des professionnels de santé et du médico-social, des services de l’Etat, des collectivités territoriales et des organismes gestionnaires sur tous les sujets de santé dans la région."
+ },
+ {
+  "id": "agence-regionale-de-sante-bourgogne-franche-comte",
+  "nom": "AGENCE REGIONALE DE SANTE BOURGOGNE-FRANCHE-COMTE",
+  "url": "https://www.bourgogne-franche-comte.ars.sante.fr/",
+  "statut": 200,
+  "meta": "L’Agence régionale de santé met en oeuvre la politique régionale de santé. Elle est compétente pour piloter le système de santé dans sa globalité."
+ },
+ {
+  "id": "agence-regionale-de-sante-de-bretagne",
+  "nom": "AGENCE REGIONALE DE SANTE DE BRETAGNE",
+  "url": "https://www.bretagne.ars.sante.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-regionale-de-sante-de-corse",
+  "nom": "AGENCE REGIONALE DE SANTE DE CORSE",
+  "url": "https://www.corse.ars.sante.fr/",
+  "statut": 200,
+  "meta": "L’ARS met en place la politique de santé en Corse, de la prévention aux soins et à l’accompagnement médico-social."
+ },
+ {
+  "id": "agence-regionale-de-sante-de-guyane",
+  "nom": "AGENCE REGIONALE DE SANTE DE GUYANE",
+  "url": "https://www.guyane.ars.sante.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-regionale-de-sante-de-la-reunion",
+  "nom": "AGENCE REGIONALE DE SANTE DE LA REUNION",
+  "url": "https://www.lareunion.ars.sante.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-regionale-de-sante-de-martinique",
+  "nom": "AGENCE REGIONALE DE SANTE DE MARTINIQUE",
+  "url": "https://www.martinique.ars.sante.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-regionale-de-sante-de-mayotte",
+  "nom": "AGENCE REGIONALE DE SANTE DE MAYOTTE",
+  "url": "https://www.mayotte.ars.sante.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-regionale-de-sante-de-provence-alpes-cote-d-azur",
+  "nom": "AGENCE REGIONALE DE SANTE DE PROVENCE ALPES COTE D'AZUR",
+  "url": "https://www.paca.ars.sante.fr/",
+  "statut": 200,
+  "meta": "L’Agence régionale de santé met en place la politique de santé dans la région. Elle est compétente sur le champ de la santé, de la prévention aux soins, à l’accompagnement médico-social."
+ },
+ {
+  "id": "agence-regionale-de-sante-du-centre-val-de-loire",
+  "nom": "AGENCE REGIONALE DE SANTE DU CENTRE-VAL DE LOIRE",
+  "url": "https://www.centre-val-de-loire.ars.sante.fr/",
+  "statut": 200,
+  "meta": "L’ARS met en œuvre la politique de santé dans la région : prévention et promotion de la santé, veille et sécurité sanitaires, organisation de l’offre de soins et médico-sociale..."
+ },
+ {
+  "id": "agence-regionale-de-sante-grand-est",
+  "nom": "AGENCE REGIONALE DE SANTE GRAND EST",
+  "url": "https://www.grand-est.ars.sante.fr/",
+  "statut": 200,
+  "meta": "L’Agence régionale de santé pilote et met en oeuvre la politique régionale de santé en Grand Est, ainsi que la régulation de l’offre sanitaire et médico-sociale en réponse aux besoins de la population."
+ },
+ {
+  "id": "agence-regionale-de-sante-hauts-de-france",
+  "nom": "AGENCE REGIONALE DE SANTE HAUTS-DE-FRANCE",
+  "url": "https://www.hauts-de-france.ars.sante.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-regionale-de-sante-ile-de-france",
+  "nom": "AGENCE REGIONALE DE SANTE ILE DE FRANCE",
+  "url": "https://www.iledefrance.ars.sante.fr/",
+  "statut": 200,
+  "meta": "L’ARS Ile-de-France met en œuvre la politique régionale de santé, en coordination avec les partenaires et en tenant compte des spécificités de la région et de ses territoires. Ses actions visent à améliorer la santé de la population et à rendre le système de santé plus efficace."
+ },
+ {
+  "id": "agence-regionale-de-sante-normandie",
+  "nom": "AGENCE REGIONALE DE SANTE NORMANDIE",
+  "url": "https://www.normandie.ars.sante.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-regionale-de-sante-nouvelle-aquitaine",
+  "nom": "AGENCE REGIONALE DE SANTE NOUVELLE-AQUITAINE",
+  "url": "https://www.nouvelle-aquitaine.ars.sante.fr/",
+  "statut": 200,
+  "meta": "L'ARS pilote et met en œuvre la politique de santé dans la région : prévention et promotion de la santé, veille et sécurité sanitaires, organisation de l’offre de soins en ambulatoire et en établissements de santé, organisation de la prise en charge médico-sociale ..."
+ },
+ {
+  "id": "agence-regionale-de-sante-occitanie",
+  "nom": "AGENCE REGIONALE DE SANTE OCCITANIE",
+  "url": "https://www.occitanie.ars.sante.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-regionale-de-sante-pays-de-loire",
+  "nom": "AGENCE REGIONALE DE SANTE PAYS DE LOIRE",
+  "url": "https://www.pays-de-la-loire.ars.sante.fr/",
+  "statut": 200,
+  "meta": "Elle a pour mission de mettre en place la politique de santé dans la région. Elle est compétente sur le champ de la santé dans sa globalité, de la prévention aux soins, à l’accompagnement médico-social."
+ },
+ {
+  "id": "academie-des-sciences-d-outre-mer",
+  "nom": "ACADEMIE DES SCIENCES D'OUTRE MER",
+  "url": "https://www.academieoutremer.fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-de-l-eau-seine-normandie",
+  "nom": "AGENCE DE L'EAU SEINE-NORMANDIE",
+  "url": "https://www.eau-seine-normandie.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "centre-regional-oeuvres-univ-scolaires-paris",
+  "nom": "CENTRE REGIONAL OEUVRES UNIV SCOLAIRES - PARIS",
+  "url": "https://www.crous-paris.fr/",
+  "statut": 200,
+  "meta": "✨Jusqu'au 19 juillet Le Crous de Paris vous propose une programmation de folie à bord de La Barge du Crous !🎉 Culture ActionS : un appel à projets pour"
+ },
+ {
+  "id": "college-de-france",
+  "nom": "COLLEGE DE FRANCE",
+  "url": "https://www.college-de-france.fr/fr",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-du-littoral",
+  "nom": "UNIVERSITE DU LITTORAL",
+  "url": "https://www.upr.si/",
+  "statut": 200,
+  "meta": "Univerza na Primorskem (UP) je odprta, dinamična in inovativna univerza, delujoča v slovenskem primorju, z močno mednarodno vpetostjo. Srednje veliko javno univerzo sestavlja šest fakultet in en raziskovalni inštitut."
+ },
+ {
+  "id": "universite-grenoble-alpes",
+  "nom": "UNIVERSITE GRENOBLE ALPES",
+  "url": "https://www.univ-grenoble-alpes.fr/",
+  "statut": 200,
+  "meta": "Découvrez l’Université Grenoble Alpes : formations d'excellence, recherche de pointe, innovation et partenariats au cœur des Alpes."
+ },
+ {
+  "id": "universite-gustave-eiffel-etablissement-experimental",
+  "nom": "UNIVERSITE GUSTAVE EIFFEL - établissement expérimental",
+  "url": "https://www.univ-gustave-eiffel.fr/",
+  "statut": 200,
+  "meta": "L'université Gustave Eiffel est le seul établissement pluridisciplinaire français qui rassemble les missions et les compétences d'une université, d'un organisme de recherche, d'une école d'architecture (ENSA Paris-Est) et de trois écoles d'ingénieurs (EIVP, ENSG et ESIEE Paris) avec comme objectif commun d'être au cœur des problématiques des villes et des territoires de demain."
+ },
+ {
+  "id": "universite-le-mans",
+  "nom": "UNIVERSITE LE MANS",
+  "url": "http://www.univ-lemans.fr/fr/index.html",
+  "statut": 200,
+  "meta": "Le Mans Université est un établissement pluridisciplinaire d’enseignement supérieur et de recherche implanté au Mans et à Laval et regroupant près de 13 000 étudiants."
+ },
+ {
+  "id": "universite-lyon-3-jean-moulin",
+  "nom": "UNIVERSITE LYON 3 JEAN MOULIN",
+  "url": "https://www.univ-lyon3.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-lyon-ii-lumiere",
+  "nom": "UNIVERSITE LYON II LUMIERE",
+  "url": "https://www.univ-lyon2.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-paris-1-pantheon-sorbonne",
+  "nom": "UNIVERSITE PARIS 1 PANTHEON-SORBONNE",
+  "url": "https://www.pantheonsorbonne.fr/",
+  "statut": 200,
+  "meta": "Avec 800 ans d'histoire et 50 ans d'excellence, l’université Paris 1 Panthéon-Sorbonne ambitionne de constituer l’un des pôles de référence de savoir dans les sciences humaines et sociales. Sa devise : Omnibus sapientia, unicuique excellentia, le savoir pour tous, l’excellence pour chacun."
+ },
+ {
+  "id": "universite-paris-dauphine",
+  "nom": "UNIVERSITE PARIS DAUPHINE",
+  "url": "https://dauphine.psl.eu/",
+  "statut": 200,
+  "meta": "L’Université Paris Dauphine-PSL est à la fois université de recherche et grande école spécialisée en sciences des organisations & de la décision. Recherche scientifique, formations initiales et pour les professionnels."
+ },
+ {
+  "id": "universite-paris-est-creteil-val-de-marne",
+  "nom": "UNIVERSITE PARIS EST CRETEIL VAL DE MARNE",
+  "url": "https://www.u-pec.fr/",
+  "statut": 200,
+  "meta": "L’UPEC, université engagée sur son territoire de l'Est parisien, est présente dans tous les domaines de la connaissance depuis 1970. Elle forme chaque année plus de 42 000 étudiants et actifs de tous les âges."
+ },
+ {
+  "id": "universite-paris-iii-sorbonne-nouvelle",
+  "nom": "UNIVERSITE PARIS III SORBONNE NOUVELLE",
+  "url": "https://www.sorbonne-nouvelle.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-marie-et-louis-pasteur",
+  "nom": "Université Marie et Louis Pasteur",
+  "url": "https://www.umlp.fr/",
+  "statut": 200,
+  "meta": "Université Marie & Louis Pasteur : près de 400 formations supérieures, la recherche et ses laboratoires, la vie de campus et les actualités, à Besançon et en Franche-Comté."
+ },
+ {
+  "id": "universite-toulouse-capitole",
+  "nom": "Université Toulouse Capitole",
+  "url": "https://www.ut-capitole.fr/",
+  "statut": 200,
+  "meta": "UT Capitole, 800 ans d’excellence : 21 000 étudiants, 1 500 enseignants-chercheurs, formations interdisciplinaires et engagées, ouvertes sur le monde."
+ },
+ {
+  "id": "universite-de-mayotte",
+  "nom": "Université de Mayotte",
+  "url": "https://www.univ-mayotte.fr/fr/index.html",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-de-montpellier-paul-valery",
+  "nom": "Université de Montpellier Paul-Valéry",
+  "url": "https://www.umpv.fr/en",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-de-rennes",
+  "nom": "Université de Rennes",
+  "url": "https://www.univ-rennes.fr/",
+  "statut": 200,
+  "meta": "L'Université de Rennes regroupe des composantes de formation (UFR, facultés, écoles, instituts), des pôles de recherche et cinq grandes écoles qui participent à l’élaboration et à la mise en œuvre de la stratégie de l’Université de Rennes : École des hautes études en santé publique (EHESP), École nationale supérieure de chimie de Rennes (ENSCR), École normale supérieure de Rennes (ENS Rennes), Institut national des sciences appliquées de Rennes (INSA Rennes), Sciences Po Rennes."
+ },
+ {
+  "id": "universite-de-paris-etablissement-experimental",
+  "nom": "UNIVERSITE DE PARIS - établissement expérimental",
+  "url": "https://u-paris.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-de-paris-viii-paris-vincennes",
+  "nom": "UNIVERSITE DE PARIS VIII.PARIS VINCENNES",
+  "url": "https://www.univ-paris8.fr/",
+  "statut": 200,
+  "meta": "L'université Paris 8 est aujourd'hui un pôle d'enseignement et de recherche central en Île-de-France dans le domaine des humanités (dominante Arts, Lettres, Sciences Humaines et Sociales)."
+ },
+ {
+  "id": "universite-de-pau-et-du-pays-de-l-adour",
+  "nom": "UNIVERSITE DE PAU ET DU PAYS DE L'ADOUR",
+  "url": "https://www.univ-pau.fr/fr/index.html",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-de-perpignan",
+  "nom": "UNIVERSITE DE PERPIGNAN",
+  "url": "https://www.univ-perp.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-de-poitiers",
+  "nom": "UNIVERSITE DE POITIERS",
+  "url": "https://www.univ-poitiers.fr/",
+  "statut": 200,
+  "meta": "Fondée en 1431, l'Université de Poitiers regroupe toutes les disciplines dans ses 14 facultés, instituts et écoles."
+ },
+ {
+  "id": "universite-de-reims-champagne-ardenne",
+  "nom": "UNIVERSITE DE REIMS CHAMPAGNE-ARDENNE",
+  "url": "https://www.univ-reims.fr/",
+  "statut": "ConnectError",
+  "meta": null
+ },
+ {
+  "id": "universite-de-rouen-normandie",
+  "nom": "UNIVERSITE DE ROUEN-NORMANDIE",
+  "url": "https://www.univ-rouen.fr",
+  "statut": 200,
+  "meta": "Site institutionnel"
+ },
+ {
+  "id": "universite-de-saint-etienne",
+  "nom": "UNIVERSITE DE SAINT ETIENNE",
+  "url": "https://www.univ-st-etienne.fr/fr/index.html",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-de-strasbourg",
+  "nom": "UNIVERSITE DE STRASBOURG",
+  "url": "https://www.unistra.fr/fr",
+  "statut": 200,
+  "meta": "Découvrez l’Université de Strasbourg, ses formations et sa recherche au cœur de Strasbourg, Alsace, France."
+ },
+ {
+  "id": "universite-de-technologie-de-compiegne",
+  "nom": "UNIVERSITE DE TECHNOLOGIE DE COMPIEGNE",
+  "url": "https://www.utc.fr/",
+  "statut": 200,
+  "meta": "Donnons un sens à l'innovation"
+ },
+ {
+  "id": "universite-de-technologie-de-troyes",
+  "nom": "UNIVERSITE DE TECHNOLOGIE DE TROYES",
+  "url": "https://www.utt.fr/",
+  "statut": 503,
+  "meta": null
+ },
+ {
+  "id": "universite-de-toulon",
+  "nom": "UNIVERSITE DE TOULON",
+  "url": "https://www.univ-tln.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-bibliographique-de-l-enseignement-superieur",
+  "nom": "AGENCE BIBLIOGRAPHIQUE DE L'ENSEIGNEMENT SUPERIEUR",
+  "url": "https://abes.fr/",
+  "statut": 200,
+  "meta": "Située à Montpellier, l’Abes est un opérateur national au service des professionnels de la documentation et de l’IST."
+ },
+ {
+  "id": "agence-de-l-eau-artois-picardie",
+  "nom": "AGENCE DE L EAU ARTOIS PICARDIE",
+  "url": "https://www.eau-artois-picardie.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-de-l-eau-adour-garonne",
+  "nom": "AGENCE DE L'EAU ADOUR GARONNE",
+  "url": "https://eau-grandsudouest.fr/",
+  "statut": "ConnectError",
+  "meta": null
+ },
+ {
+  "id": "agence-de-l-eau-loire-bretagne",
+  "nom": "AGENCE DE L'EAU LOIRE-BRETAGNE",
+  "url": "https://agence.eau-loire-bretagne.fr/home.html",
+  "statut": 200,
+  "meta": "Agence de l'eau Loire-Bretagne : établissement public qui finance et accompagne les acteurs du bassin pour préserver l'eau et les milieux aquatiques."
+ },
+ {
+  "id": "agence-de-l-eau-rhin-meuse",
+  "nom": "AGENCE DE L'EAU RHIN MEUSE",
+  "url": "https://www.eau-rhin-meuse.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "agence-de-l-eau-rhone-mediterranee-et-corse",
+  "nom": "AGENCE DE L'EAU RHONE MEDITERRANEE ET CORSE",
+  "url": "https://www.eaurmc.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-paris-sciences-et-lettres-psl-etablissement-exper",
+  "nom": "UNIVERSITE PARIS SCIENCES ET LETTRES (PSL) - établissement expérimental",
+  "url": "https://psl.eu/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-paris-x",
+  "nom": "UNIVERSITE PARIS X",
+  "url": "https://www.parisnanterre.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-paris-xiii-paris-nord-villetaneuse",
+  "nom": "UNIVERSITE PARIS XIII PARIS-NORD VILLETANEUSE",
+  "url": "https://www.univ-spn.fr/",
+  "statut": 200,
+  "meta": "Campus Santéau cœur de la société En savoir plus Campus Santéau cœur de la société En savoir plus S’inscrire à Sorbonne Paris Nord Étape 1 CHOISIR SA FORMATION Étape 2 CANDIDATER À L’UNIVERSITÉ Étape 3 L’INSCRIPTION ADMINISTRATIVE Étape 4 L’INSCRIPTION […]"
+ },
+ {
+  "id": "universite-paris-pantheon-assas",
+  "nom": "UNIVERSITE PARIS-PANTHEON-ASSAS",
+  "url": "https://www.assas-universite.fr/fr/accueil",
+  "statut": 200,
+  "meta": "L'Université Paris-Panthéon-Assas est un grand établissement bâti sur un modèle intégrateur et inédit, donnant naissance à un nouveau pôle d’enseignement et de recherche au cœur de Paris."
+ },
+ {
+  "id": "universite-paris-saclay-etablissement-exeprimental",
+  "nom": "UNIVERSITE PARIS-SACLAY - établissement exéprimental",
+  "url": "https://www.universite-paris-saclay.fr/",
+  "statut": 200,
+  "meta": "Giving Tuesday 2026Le Giving Tuesday est la journée mondiale dédiée à la générosité, elle a lieu chaque 1er mardi du mois de décembre et s’inscrit en réponse au Black Friday, une journée marquée par une forte intensité de consommation."
+ },
+ {
+  "id": "universite-polytechnique-hauts-de-france-etablissement-exper",
+  "nom": "UNIVERSITE POLYTECHNIQUE HAUTS DE France - établissement expérimental",
+  "url": "https://www.uphf.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-rennes-ii-haute-bretagne",
+  "nom": "UNIVERSITE RENNES II HAUTE BRETAGNE",
+  "url": "https://www.univ-rennes2.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-technologie-belfort-montbeliard",
+  "nom": "UNIVERSITE TECHNOLOGIE BELFORT MONTBELIARD",
+  "url": "https://www.utbm.fr/",
+  "statut": 200,
+  "meta": "UTBM Université de Technologie Belfort-Montbéliard Formation Candidater Forums et salons Venez nous rencontrer ! Portes ouvertes, salons, forums : venez échanger avec nos équipes et nos étudiants. tous les rendez-vous 05 déc. Salon Studyrama Belfort 19 déc. Portes ouvertes virtuelles En ligne 16 janv. Journée portes ouvertes Sur nos campus nos actualités voir plus d’actualités […]"
+ },
+ {
+  "id": "universite-toulouse-ii",
+  "nom": "UNIVERSITE TOULOUSE II",
+  "url": "https://www.univ-tlse2.fr/",
+  "statut": 200,
+  "meta": null
+ },
+ {
+  "id": "universite-versailles-st-quentin-yveline",
+  "nom": "UNIVERSITE VERSAILLES ST QUENTIN YVELINE",
+  "url": "https://www.uvsq.fr/",
+  "statut": 200,
+  "meta": null
+ }
+]
