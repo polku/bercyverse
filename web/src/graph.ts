@@ -71,11 +71,3 @@ export function pathFromRoot(g: Graph, root: string, target: string): string[] {
   for (let c: string | null = target; c; c = prev.get(c) ?? null) path.unshift(c)
   return path
 }
-
-/** Position 3D stable : x/z viennent du plan 2D, la hauteur du niveau hiérarchique. */
-export function pos3d(n: DNode): { x: number; y: number; z: number } {
-  let h = 2166136261
-  for (let i = 0; i < n.id.length; i++) h = Math.imul(h ^ n.id.charCodeAt(i), 16777619)
-  const jitter = ((h >>> 0) % 1000) / 1000 - 0.5
-  return { x: n.x * 1.5, y: 90 - n.depth * 34 + jitter * 16, z: n.y * 1.5 }
-}

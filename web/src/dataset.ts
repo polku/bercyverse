@@ -103,6 +103,9 @@ export interface DNode {
   depth: number
   x: number
   y: number
+  /** Position sur la carte (îles) ; x, y = disposition du graphe. */
+  cx?: number
+  cy?: number
   size: number
   budget?: number | null
   detail: Detail

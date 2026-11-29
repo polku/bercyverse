@@ -9,7 +9,6 @@ import Lexique, { LexiqueContext } from './Lexique'
 import Ministeres from './Ministeres'
 import Dysfonctionnements from './Dysfonctionnements'
 import Recherche from './Recherche'
-import Fps3D from './Fps3D'
 import { CarteCouche } from './carte/couche'
 import './App.css'
 
@@ -62,7 +61,16 @@ export default function App() {
 function Explorer({ ds }: { ds: Dataset }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const sigmaRef = useRef<Sigma | null>(null)
-  const graph: Graph = useMemo(() => buildGraph(ds), [ds])
+  // vue « carte » (îles en relief, rivières, brouillard) ou vue « graphe » (nœuds et liens)
+  const [carte, setCarte] = useState<boolean>(() => {
+    try { return localStorage.getItem('bercyverse:carte') !== '0' } catch { return true }
+  })
+  // chaque vue a sa disposition : îles (cx, cy) pour la carte, disques imbriqués (x, y) pour le graphe
+  const dsVue: Dataset = useMemo(
+    () => (carte ? { ...ds, nodes: ds.nodes.map((n) => ({ ...n, x: n.cx ?? n.x, y: n.cy ?? n.y })) } : ds),
+    [ds, carte],
+  )
+  const graph: Graph = useMemo(() => buildGraph(dsVue), [dsVue])
   const byId = useMemo(() => new Map<string, DNode>(ds.nodes.map((n) => [n.id, n])), [ds])
 
   const [revealed, setRevealed] = useState<Set<string>>(() => {
@@ -81,7 +89,6 @@ function Explorer({ ds }: { ds: Dataset }) {
     return id && byId.has(id) ? id : null
   })
   const [toast, setToast] = useState<string | null>(null)
-  const [mode, setMode] = useState<'2d' | 'fps'>('2d')
   const [min, setMin] = useState<{ focus?: string } | null>(null)
   const [lexique, setLexique] = useState<{ focus?: string } | null>(null)
   const ouvrirLexique = useCallback((id?: string) => {
@@ -90,10 +97,6 @@ function Explorer({ ds }: { ds: Dataset }) {
   }, [])
 
   const [menu, setMenu] = useState(false)
-  // vue « carte » (îles en relief, rivières, brouillard) ou vue « graphe » (nœuds et liens)
-  const [carte, setCarte] = useState<boolean>(() => {
-    try { return localStorage.getItem('bercyverse:carte') !== '0' } catch { return true }
-  })
   const carteRef = useRef(carte)
   carteRef.current = carte
   const svgRef = useRef<SVGSVGElement>(null)
@@ -188,7 +191,7 @@ function Explorer({ ds }: { ds: Dataset }) {
 
   // Instance Sigma (vue carte)
   useEffect(() => {
-    if (mode !== '2d' || !containerRef.current) return
+    if (!containerRef.current) return
     const s = new Sigma(graph, containerRef.current, {
       primitives: PRIMITIVES,
       styles: {
@@ -256,7 +259,7 @@ function Explorer({ ds }: { ds: Dataset }) {
     })
     sigmaRef.current = s
     if (carteRef.current && svgRef.current) {
-      coucheRef.current = new CarteCouche(s, ds, svgRef.current)
+      coucheRef.current = new CarteCouche(s, dsVue, svgRef.current)
       coucheRef.current.maj(revealedRef.current, frontierRef.current, selectedRef.current)
     }
     s.on('clickNode', ({ node }) => select(node))
@@ -273,7 +276,7 @@ function Explorer({ ds }: { ds: Dataset }) {
       s.kill()
       sigmaRef.current = null
     }
-  }, [graph, select, focusNode, fitView, mode, estMasque, controles, carte, ds, kindOf])
+  }, [graph, select, focusNode, fitView, estMasque, controles, carte, dsVue, kindOf])
 
   const node = selected ? byId.get(selected) : null
 
@@ -318,15 +321,9 @@ function Explorer({ ds }: { ds: Dataset }) {
 
   return (
     <LexiqueContext.Provider value={ouvrirLexique}>
-    <div className={`app${node ? ' avec-fiche' : ''}${menu ? ' menu-ouvert' : ''}${mode === 'fps' ? ' mode-fps' : ''}`}>
-      {mode === '2d' ? (
-        <>
-          {carte && <svg ref={svgRef} className="carte-couche" />}
-          <div ref={containerRef} className="canvas" />
-        </>
-      ) : (
-        <Fps3D ds={ds} graph={graph} revealed={revealed} frontier={frontier} selected={selected} onSelect={select} masques={masques} />
-      )}
+    <div className={`app${node ? ' avec-fiche' : ''}${menu ? ' menu-ouvert' : ''}`}>
+      {carte && <svg ref={svgRef} className="carte-couche" />}
+      <div ref={containerRef} className="canvas" />
 
       <Recherche ds={ds} revealed={revealed} onPickNode={decouvrir} onPickMinistere={(id) => setMin({ focus: id })} />
 
@@ -364,20 +361,13 @@ function Explorer({ ds }: { ds: Dataset }) {
         </fieldset>
         <div className="actions">
           <button onClick={() => {
-            setMode(mode === '2d' ? 'fps' : '2d')
+            const v = !carte
+            setCarte(v)
             setMenu(false)
+            try { localStorage.setItem('bercyverse:carte', v ? '1' : '0') } catch { /* ignoré */ }
           }}>
-            {mode === '2d' ? 'Mode FPS (3D)' : 'Vue carte (2D)'}
+            {carte ? 'Vue graphe' : 'Vue carte'}
           </button>
-          {mode === '2d' && (
-            <button onClick={() => {
-              const v = !carte
-              setCarte(v)
-              try { localStorage.setItem('bercyverse:carte', v ? '1' : '0') } catch { /* ignoré */ }
-            }}>
-              {carte ? 'Vue graphe' : 'Vue carte'}
-            </button>
-          )}
           <button onClick={resetFog}>Recommencer</button>
           <button onClick={revealAll}>Tout révéler</button>
           <button onClick={() => setMin({})}>Ministères</button>

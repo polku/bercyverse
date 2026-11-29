@@ -420,11 +420,13 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
 
     # coordonnées stables
     sizes = {i: node_size(n.get("budget"), n["kind"]) for i, n in nodes.items()}
+    xy = layout(children, sizes, ROOT_ID)  # vue graphe : disques imbriqués (coordonnées historiques)
     from .carte import disposer
 
-    xy = disposer(children, {i: n["kind"] for i, n in nodes.items()}, {i: n.get("budget") for i, n in nodes.items()}, ROOT_ID)
+    cxy = disposer(children, {i: n["kind"] for i, n in nodes.items()}, {i: n.get("budget") for i, n in nodes.items()}, ROOT_ID)
     for i, n in nodes.items():
         n["x"], n["y"] = round(xy[i][0], 2), round(xy[i][1], 2)
+        n["cx"], n["cy"] = round(cxy[i][0], 2), round(cxy[i][1], 2)  # vue carte : îles
         n["size"] = round(sizes[i], 2)
 
     # ministères : liste annexe (hors graphe, hors hiérarchie budgétaire) : pour un ministère, les organismes dont la tutelle
