@@ -55,6 +55,7 @@ export class CarteCouche {
   private amarres: { ile: DNode; a: Pt }[] = []
   private noms: { ile: DNode; taille: number }[] = []
   private rayonSym = new Map<string, number>()
+  private devisesPos: Pt[] = []
 
   private fond: ImageBitmap | null = null
   private zone: { img: ImageBitmap; x0: number; y0: number; x1: number; y1: number; cote: Path2D; coteB: Path2D; niv: Path2D } | null = null
@@ -148,6 +149,23 @@ export class CarteCouche {
     for (const e of ds.edges) { this.voisins.get(e.s)?.add(e.t); this.voisins.get(e.t)?.add(e.s) }
     for (const n of ds.nodes) if (n.kind === 'operateur' || n.kind === 'categorie' || n.kind === 'hors_liste_plf') this.rayonSym.set(n.id, 2 + 3.2 * this.imp(this.c.recu.get(n.id) ?? 0))
 
+    // devises : chacune une seule fois, en mer, à la périphérie de l'archipel, là où il y a le plus de place
+    const etendue = Math.max(...ds.nodes.map((n) => Math.hypot(n.x - racine.x, n.y - racine.y)))
+    const candidats: { a: number; p: Pt; libre: number }[] = []
+    for (let deg = 0; deg < 360; deg += 4) {
+      const a = (deg * Math.PI) / 180
+      for (const f of [0.78, 0.9, 1.02]) {
+        const p: Pt = [racine.x + Math.cos(a) * etendue * f, racine.y + Math.sin(a) * etendue * f]
+        const libre = Math.min(...ds.nodes.map((n) => Math.hypot(n.x - p[0], n.y - p[1])))
+        candidats.push({ a, p, libre })
+      }
+    }
+    candidats.sort((u, v) => v.libre - u.libre)
+    for (const c of candidats) {
+      if (this.devisesPos.length === DEVISES.length) break
+      const ecart = (u: number, v: number) => Math.abs(Math.atan2(Math.sin(u - v), Math.cos(u - v)))
+      if (this.devisesPos.every((q) => ecart(Math.atan2(q[1] - racine.y, q[0] - racine.x), c.a) > Math.PI / 2.2)) this.devisesPos.push(c.p)
+    }
     this.dessiner = this.dessiner.bind(this)
     s.on('afterRender', this.dessiner)
   }
@@ -352,17 +370,12 @@ export class CarteCouche {
       ctx.lineJoin = 'round'; ctx.strokeStyle = '#070b16'; ctx.lineWidth = contour; ctx.strokeText(t, x, y)
       ctx.fillStyle = couleur; ctx.fillText(t, x, y); ctx.globalAlpha = 1
     }
-    // devises sur les plus grandes îles encore inexplorées (sans chevauchement à l'écran)
-    const posees: Pt[] = []
-    const inexplorees = this.noms.filter((nm) => !vu(nm.ile.id) && nm.taille >= 4).sort((u, v) => v.taille - u.taille)
-    inexplorees.forEach((nm) => {
-      const [x, y] = ecran(nm.ile.x, nm.ile.y)
-      if (x < 0 || y < 0 || x > CW || y > CH || posees.some(([u, v]) => Math.hypot(u - x, v - y) < 260)) return
-      posees.push([x, y])
-      const i = (posees.length - 1) % DEVISES.length // les trois devises alternent
-      const fs = Math.max(13, Math.min(20, 12 / Math.sqrt(r)))
-      ctx.save(); ctx.translate(x, y + 26 * kz); ctx.rotate(-0.12)
-      texte(DEVISES[i], 0, 0, `italic ${fs}px Georgia, 'Times New Roman', serif`, '#d8cba6', 3, 0.7)
+    // devises en mer, une fois chacune
+    this.devisesPos.forEach((p, i) => {
+      const [x, y] = ecran(p[0], p[1])
+      const fs = Math.max(14, Math.min(22, 13 / Math.sqrt(r)))
+      ctx.save(); ctx.translate(x, y); ctx.rotate(-0.12)
+      texte(DEVISES[i], 0, 0, `italic ${fs}px Georgia, 'Times New Roman', serif`, '#d8cba6', 3, 0.75)
       ctx.restore()
     })
     for (const nm of this.noms) {
