@@ -18,7 +18,7 @@ const REPOS_MS = 110 // délai sans mouvement de caméra avant de repeindre
 const MARGE = 0.25 // débord de chaque côté, en fraction de l'écran
 const ENCRE = '#1b160f', PAPIER = '#f1e8cf'
 /** Devises des terres inexplorées, à la manière du « Hic sunt dracones » des vieilles cartes. */
-const DEVISES = ['Hic sunt comitia Theodulica', 'Hic sunt tributa', 'Hic sunt deficitus']
+const DEVISES = ['Hic sunt comitia Theodulica', 'Hic sunt tributa']
 
 const ptsD = (p: Pt[]) => 'M' + p.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')
 /** Épaisseur à l'écran (px) d'un cours d'eau ou d'une route, selon le montant. */
