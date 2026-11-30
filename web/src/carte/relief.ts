@@ -19,6 +19,18 @@ export interface Champ {
 }
 export interface Source { x: number; y: number; r: number; base: number; sb: number; a: number; sa: number }
 const PAS_SRC = 50
+const DEFORME_MAX = 16 // déplacement maximal de la déformation (unités du graphe)
+
+/**
+ * Déformation douce du terrain (somme de sinus) : rend les côtes irrégulières, caps et baies,
+ * même pour une île faite d'une seule colline. Identique pour l'image d'ensemble et le zoom détaillé.
+ */
+export function deformer(x: number, y: number): [number, number] {
+  return [
+    x + 7 * Math.sin(0.051 * y + 0.9) + 4.5 * Math.sin(0.13 * y + 0.105 * x + 2.1) + 3 * Math.sin(0.27 * x + 0.31 * y),
+    y + 7 * Math.sin(0.047 * x + 2.3) + 4.5 * Math.sin(0.12 * x - 0.08 * y + 0.4) + 3 * Math.sin(0.29 * y - 0.23 * x + 1.7),
+  ]
+}
 const cle = (i: number, j: number) => `${i},${j}`
 
 export function ileDe(ds: Dataset): Map<string, string> {
@@ -45,15 +57,20 @@ export function champ(ds: Dataset, res = 520): Champ {
   const pas = (2 * borne) / (res - 1)
   const B = new Float32Array(res * res), M = new Float32Array(res * res), best = new Float32Array(res * res)
   const dom = new Int16Array(res * res).fill(-1)
+  const WX = new Float32Array(res * res), WY = new Float32Array(res * res)
+  for (let j = 0; j < res; j++) for (let i = 0; i < res; i++) {
+    const [wx, wy] = deformer(-borne + i * pas, -borne + j * pas)
+    WX[j * res + i] = wx; WY[j * res + i] = wy
+  }
 
   const tampon = (x: number, y: number, r: number, base: number, sb: number, a: number, sa: number) => {
-    const rad = Math.max(sb, sa) * 3
+    const rad = Math.max(sb, sa) * 3 + DEFORME_MAX
     const i0 = Math.max(0, Math.floor((x - rad + borne) / pas)), i1 = Math.min(res - 1, Math.ceil((x + rad + borne) / pas))
     const j0 = Math.max(0, Math.floor((y - rad + borne) / pas)), j1 = Math.min(res - 1, Math.ceil((y + rad + borne) / pas))
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-      const d2 = (-borne + i * pas - x) ** 2 + (-borne + j * pas - y) ** 2
-      const b = base * Math.exp(-d2 / (2 * sb * sb))
       const k = j * res + i
+      const d2 = (WX[k] - x) ** 2 + (WY[k] - y) ** 2
+      const b = base * Math.exp(-d2 / (2 * sb * sb))
       B[k] += b
       if (a) M[k] += a * Math.exp(-d2 / (2 * sa * sa))
       if (b > best[k]) { best[k] = b; dom[k] = r }
@@ -264,11 +281,12 @@ export function calculerZone(dz: DonneesZone, tampons: Tampon[], x0: number, y0:
     const y = y0 + j * py
     for (let i = 0; i < w; i++) {
       const x = x0 + i * px
-      const k = cle(Math.floor(x / PAS_SRC), Math.floor(y / PAS_SRC))
+      const [wx, wy] = deformer(x, y)
+      const k = cle(Math.floor(wx / PAS_SRC), Math.floor(wy / PAS_SRC))
       let B = 0, M = 0, best = 0, dom = -1
       for (const q of dz.grilleSrc.get(k) ?? []) {
         const s = dz.sources[q]
-        const d2 = (x - s.x) ** 2 + (y - s.y) ** 2
+        const d2 = (wx - s.x) ** 2 + (wy - s.y) ** 2
         const b = s.base * Math.exp(-d2 / (2 * s.sb * s.sb))
         B += b
         if (s.a) M += s.a * Math.exp(-d2 / (2 * s.sa * s.sa))
@@ -278,7 +296,7 @@ export function calculerZone(dz: DonneesZone, tampons: Tampon[], x0: number, y0:
       H[o] = Math.min(B, COTE + 0.08) + (B > COTE ? M : M * (B / COTE) ** 4)
       D[o] = dom
       let v = 0
-      for (const t of gT.get(k) ?? []) {
+      for (const t of gT.get(cle(Math.floor(x / PAS_SRC), Math.floor(y / PAS_SRC))) ?? []) {
         const d = Math.hypot(x - t.x, y - t.y) / t.r
         if (d < 1) v = Math.max(v, d < 0.7 ? 1 : 1 - (d - 0.7) / 0.3)
       }
