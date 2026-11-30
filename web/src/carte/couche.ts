@@ -17,6 +17,8 @@ const SCSP = 'Subvention pour charges de service public'
 const REPOS_MS = 110 // délai sans mouvement de caméra avant de repeindre
 const MARGE = 0.25 // débord de chaque côté, en fraction de l'écran
 const ENCRE = '#1b160f', PAPIER = '#f1e8cf'
+/** Devises des terres inexplorées, à la manière du « Hic sunt dracones » des vieilles cartes. */
+const DEVISES = ['Hic sunt comitia Theodulica', 'Hic sunt tributa', 'Hic sunt deficitus']
 
 const ptsD = (p: Pt[]) => 'M' + p.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')
 /** Épaisseur à l'écran (px) d'un cours d'eau ou d'une route, selon le montant. */
@@ -350,6 +352,19 @@ export class CarteCouche {
       ctx.lineJoin = 'round'; ctx.strokeStyle = '#070b16'; ctx.lineWidth = contour; ctx.strokeText(t, x, y)
       ctx.fillStyle = couleur; ctx.fillText(t, x, y); ctx.globalAlpha = 1
     }
+    // devises sur les plus grandes îles encore inexplorées (sans chevauchement à l'écran)
+    const posees: Pt[] = []
+    const inexplorees = this.noms.filter((nm) => !vu(nm.ile.id) && nm.taille >= 4).sort((u, v) => v.taille - u.taille)
+    inexplorees.forEach((nm) => {
+      const [x, y] = ecran(nm.ile.x, nm.ile.y)
+      if (x < 0 || y < 0 || x > CW || y > CH || posees.some(([u, v]) => Math.hypot(u - x, v - y) < 260)) return
+      posees.push([x, y])
+      const i = (posees.length - 1) % DEVISES.length // les trois devises alternent
+      const fs = Math.max(13, Math.min(20, 12 / Math.sqrt(r)))
+      ctx.save(); ctx.translate(x, y + 26 * kz); ctx.rotate(-0.12)
+      texte(DEVISES[i], 0, 0, `italic ${fs}px Georgia, 'Times New Roman', serif`, '#d8cba6', 3, 0.7)
+      ctx.restore()
+    })
     for (const nm of this.noms) {
       if (!vu(nm.ile.id) || (nm.taille < 15 && r > 0.45) || (nm.taille < 6 && r > 0.25)) continue
       const fs = Math.max(11, Math.min(22, 13 / Math.sqrt(r)))
