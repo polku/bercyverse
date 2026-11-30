@@ -198,7 +198,7 @@ function Explorer({ ds }: { ds: Dataset }) {
         nodes: { shape: { attribute: 'shape' }, color: { attribute: 'color' }, size: { attribute: 'size' }, label: { attribute: 'label' }, labelColor: '#e8ecf4', ...(carteRef.current ? { labelFont: "Georgia, 'Times New Roman', serif" } : {}) },
         edges: { path: { attribute: 'path' }, color: { attribute: 'color' }, size: { attribute: 'size' } },
       },
-      settings: { minCameraRatio: 0.02, maxCameraRatio: 4, labelRenderedSizeThreshold: 8, labelDensity: 0.35, labelGridCellSize: 200 },
+      settings: { enableCameraRotation: false, minCameraRatio: 0.02, maxCameraRatio: 4, labelRenderedSizeThreshold: 8, labelDensity: 0.35, labelGridCellSize: 200 },
       nodeReducer: (id, data) => {
         const rev = revealedRef.current.has(id)
         const fr = frontierRef.current.has(id)

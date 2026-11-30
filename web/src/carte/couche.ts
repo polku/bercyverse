@@ -56,6 +56,9 @@ export class CarteCouche {
   private noms: { ile: DNode; taille: number }[] = []
   private rayonSym = new Map<string, number>()
   private devisesPos: Pt[] = []
+  private dimW = 0
+  private dimH = 0
+  private dernierePeinture = 0
 
   private fond: ImageBitmap | null = null
   private zone: { img: ImageBitmap; x0: number; y0: number; x1: number; y1: number; cote: Path2D; coteB: Path2D; niv: Path2D } | null = null
@@ -232,11 +235,18 @@ export class CarteCouche {
   dessiner() {
     if (this.mort) return
     const cam = this.camera()
-    if (!this.ref) { this.peindre(); return }
+    const { width: W, height: H } = this.s.getDimensions()
+    // Taille d'écran changée (rotation, barre d'adresse mobile) : le canvas étiré serait déformé.
+    if (!this.ref || W !== this.dimW || H !== this.dimH) { this.peindre(); return }
     const r = this.ref
     const k = cam.kx / r.kx
     if (Math.abs(k - 1) < 1e-6 && Math.abs(cam.ax - r.ax) < 0.01 && Math.abs(cam.ay - r.ay) < 0.01) return
-    this.hote.style.transform = `translate(${cam.ax - k * r.ax}px, ${cam.ay - k * r.ay}px) scale(${k})`
+    // Geste continu (pincement mobile) : on ne laisse pas l'image s'étirer trop loin avant de repeindre.
+    const tx = cam.ax - k * r.ax, ty = cam.ay - k * r.ay
+    if ((k > 1.35 || k < 0.74 || Math.abs(tx) > W * MARGE * 0.8 || Math.abs(ty) > H * MARGE * 0.8) && performance.now() - this.dernierePeinture > 60) {
+      this.peindre(); return
+    }
+    this.hote.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`
     clearTimeout(this.minuterie)
     this.minuterie = window.setTimeout(() => this.peindre(), REPOS_MS)
   }
@@ -249,6 +259,8 @@ export class CarteCouche {
     this.ref = cam
     this.hote.style.transform = ''
     const { width: W, height: H } = this.s.getDimensions()
+    this.dimW = W; this.dimH = H
+    this.dernierePeinture = performance.now()
     const ox = W * MARGE, oy = H * MARGE // origine de l'écran dans le canvas
     const CW = Math.round(W * (1 + 2 * MARGE)), CH = Math.round(H * (1 + 2 * MARGE))
     const dpr = this.dpr
