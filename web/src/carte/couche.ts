@@ -392,11 +392,6 @@ export class CarteCouche {
       texte(`${fmtM(l.meur)} · ${l.n} flux`, x, y - 4, 'italic 10.5px Georgia, serif', '#f0dca3', 3)
     }
     const racine = this.byId.get(this.ds.root)!
-    const fb = Math.max(22, Math.min(60, 30 / Math.sqrt(r)))
-    const [bx, by] = ecran(racine.x, racine.y + R_BERCY * 0.55)
-    ctx.save(); ctx.letterSpacing = `${(fb * 0.22).toFixed(1)}px`
-    texte('BERCY', bx, by, `700 ${fb}px Georgia, 'Times New Roman', serif`, '#f3e3b0', 6)
-    ctx.restore()
     const [sx, sy] = ecran(racine.x, racine.y - R_BERCY * 0.55)
     texte(racine.name, sx, sy + 14, 'italic 13px Georgia, serif', '#d9c99c', 4)
 
