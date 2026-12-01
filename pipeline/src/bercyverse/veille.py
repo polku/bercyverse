@@ -104,9 +104,9 @@ _FICHIER_EXCLU = re.compile(r"(?:^|[-_/])(?:rep|reponse|arret|jugement|ano)(?:[-
 
 
 def document_principal(h: str) -> str | None:
-    """Lien `/fr/documents/N` du rapport lui-même : la page en liste aussi les réponses et le communiqué, distingués
-    par l'attribut `data-document` (« Rapport d'observations définitives », « Réponse du directeur… »)."""
-    for tag in re.finditer(r'<a\b[^>]*href="(/fr/documents/\d+)"[^>]*>', h):
+    """Lien du rapport lui-même (page `/fr/documents/N` ou PDF direct) : la page en liste aussi les réponses et le
+    communiqué, distingués par l'attribut `data-document` (« Observations définitives », « Réponse du directeur… »)."""
+    for tag in re.finditer(r'<a\b[^>]*href="(/fr/documents/\d+|/sites/default/files/[^"]+\.pdf)"[^>]*>', h):
         lib = re.search(r'data-document="([^"]*)"', tag.group(0))
         if not lib:
             continue
@@ -128,7 +128,7 @@ def lire_page_cc(url: str) -> dict | None:
     # les liens directs vers des PDF (anciennes pages) ne servent qu'à défaut
     doc = document_principal(h)
     if doc:
-        pdf = pdf_du_document(_get("https://www.ccomptes.fr" + doc).text)
+        pdf = doc if doc.endswith(".pdf") else pdf_du_document(_get("https://www.ccomptes.fr" + doc).text)
         pdfs = [pdf] if pdf and not _FICHIER_EXCLU.search(pdf.rsplit("/", 1)[-1].removesuffix(".pdf")) else []
     elif re.search(r'data-document="', h):
         pdfs = []  # la page ne propose que des arrêts, réponses ou communiqués
@@ -198,7 +198,7 @@ def decouvrir(conn: psycopg.Connection, simulation: bool = False, log=print) -> 
             meta = DocMeta(url=p["pdf"], title=f"Cour des comptes - {p['titre']}{an}", publisher="Cour des comptes",
                            doc_type="CC_ORGANISME", published_at=p["date"])
             trouves.append(Trouve("Cour des comptes (organisme)", meta.title or "", p["pdf"], o, None, meta))
-        time.sleep(1.0)
+        time.sleep(2.0)  # ménager le site (coupures observées à 1 s)
     if not simulation:
         VUS.parent.mkdir(parents=True, exist_ok=True)
         VUS.write_text(json.dumps(vus, ensure_ascii=False, indent=1), encoding="utf-8")

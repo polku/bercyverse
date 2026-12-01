@@ -17,6 +17,13 @@ def test_document_principal_sans_rapport():
     assert document_principal(page) is None
 
 
+def test_document_principal_pdf_direct():
+    page = ('<a href="/sites/default/files/2023-10/x-ENIM.pdf" title="Observations définitives" aria-hidden="true">'
+            '<a href="/sites/default/files/2023-10/x-ENIM.pdf" class="btn" data-document="Observations définitives">'
+            '<a href="/fr/documents/66110" data-document="Réponse de la présidente">')
+    assert document_principal(page) == "/sites/default/files/2023-10/x-ENIM.pdf"
+
+
 def test_document_principal_ecarte_les_arrets():
     assert document_principal('<a href="/fr/documents/62607" data-document="Arrêt">x</a>') is None
 
