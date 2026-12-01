@@ -1,4 +1,4 @@
-from bercyverse.veille import correspond, document_principal, jetons, pdf_du_document
+from bercyverse.veille import _FICHIER_EXCLU, correspond, document_principal, jetons, pdf_du_document
 
 # Extrait réduit de la mise en page actuelle d'une publication de la Cour (rapport + réponses + communiqué).
 PAGE = """
@@ -15,6 +15,19 @@ def test_document_principal_ignore_reponses_et_communique():
 def test_document_principal_sans_rapport():
     page = '<a href="/fr/documents/1" data-document="Réponse de la ministre">x</a>'
     assert document_principal(page) is None
+
+
+def test_document_principal_ecarte_les_arrets():
+    assert document_principal('<a href="/fr/documents/62607" data-document="Arrêt">x</a>') is None
+
+
+def test_fichiers_exclus():
+    for f in ["20230907-S2023-0829-Odeadom-rep-Pdt-CA-Odeadom", "S-2022-2019-Ano", "S-2022-1964_Ano",
+              "20250701-arret-S2025-0944-Ecpad"]:
+        assert _FICHIER_EXCLU.search(f), f
+    for f in ["20230504-S2023-0412-CNES", "20250219-S2025-0001-Entretien-des-voies-navigables-exemple-de-VNF",
+              "20231006-S2023-0641-Cereq", "20240418-S2023-1361_ANTS"]:
+        assert not _FICHIER_EXCLU.search(f), f
 
 
 def test_pdf_du_document():

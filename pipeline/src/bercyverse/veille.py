@@ -97,7 +97,10 @@ def pages_cc() -> list[str]:
     return [u for u in re.findall(r"<loc>(https://www\.ccomptes\.fr/fr/publications/[^<?]+)</loc>", t)]
 
 
-_ANNEXE = ("reponse", "communique", "synthese", "annexe", "lettre")
+# Ni rapport de contrôle ni constats : réponses des contrôlés, communiqués, et décisions juridictionnelles
+# (arrêts, jugements : gestion de fait, comptes des comptables publics).
+_ANNEXE = ("reponse", "communique", "synthese", "annexe", "lettre", "arret", "jugement", "ordonnance", "decision")
+_FICHIER_EXCLU = re.compile(r"(?:^|[-_/])(?:rep|reponse|arret|jugement|ano)(?:[-_.]|$)", re.I)
 
 
 def document_principal(h: str) -> str | None:
@@ -121,14 +124,19 @@ def pdf_du_document(h: str) -> str | None:
 
 def lire_page_cc(url: str) -> dict | None:
     h = _get(url).text
-    pdfs = [p for p in dict.fromkeys(re.findall(r'href="(/sites/default/files/[^"]+\.pdf)"', h))
-            if "reponse" not in p.lower() and "réponse" not in p.lower()]
-    if not pdfs:  # mise en page actuelle : le PDF est derrière une page /fr/documents/N
-        doc = document_principal(h)
-        pdf = pdf_du_document(_get("https://www.ccomptes.fr" + doc).text) if doc else None
-        if not pdf:
-            return None
-        pdfs = [pdf]
+    # mise en page actuelle : le rapport, désigné par son libellé, est derrière une page /fr/documents/N ;
+    # les liens directs vers des PDF (anciennes pages) ne servent qu'à défaut
+    doc = document_principal(h)
+    if doc:
+        pdf = pdf_du_document(_get("https://www.ccomptes.fr" + doc).text)
+        pdfs = [pdf] if pdf and not _FICHIER_EXCLU.search(pdf.rsplit("/", 1)[-1].removesuffix(".pdf")) else []
+    elif re.search(r'data-document="', h):
+        pdfs = []  # la page ne propose que des arrêts, réponses ou communiqués
+    else:
+        pdfs = [p for p in dict.fromkeys(re.findall(r'href="(/sites/default/files/[^"]+\.pdf)"', h))
+                if not _FICHIER_EXCLU.search(p.rsplit("/", 1)[-1].removesuffix(".pdf"))]
+    if not pdfs:
+        return None
     t = re.search(r"<title>(.*?)</title>", h, re.S)
     titre = re.sub(r"\s+", " ", htmllib.unescape(t.group(1))).strip().removesuffix("| Cour des comptes").strip() if t else url
     d = re.search(r'(?:article:published_time|datePublished)["\']?[^>]*?(\d{4}-\d{2}-\d{2})', h) or re.search(r"/files/(\d{4})-(\d{2})/", pdfs[0])
