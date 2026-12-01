@@ -23,9 +23,25 @@ const DEVISES = ['Hic sunt comitia Theodulica', 'Hic sunt tributa']
 const ptsD = (p: Pt[]) => 'M' + p.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')
 /** Épaisseur à l'écran (px) d'un cours d'eau ou d'une route, selon le montant. */
 const largeur = (m: number) => Math.min(7, 0.7 + Math.sqrt(m) / 14)
-const arc = (a: Pt, b: Pt, k: number): string => {
+/** Arc entre deux îles qui contourne Bercy (disque `centre`, `rayon`) : on le courbe du côté opposé
+ *  à Bercy, de plus en plus fort, jusqu'à ce qu'il passe au large. Renvoie le tracé et son milieu. */
+const arcAuLarge = (a: Pt, b: Pt, k0: number, centre: Pt, rayon: number): { d: string; mid: Pt } => {
   const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1]
-  return `M${a[0]},${a[1]}Q${mx - dy * k},${my + dx * k} ${b[0]},${b[1]}`
+  // la normale (-dy, dx) pointe-t-elle à l'opposé de Bercy ?
+  const signe = -dy * (mx - centre[0]) + dx * (my - centre[1]) >= 0 ? 1 : -1
+  let k = k0 * signe
+  const loin = (k: number) => {
+    const cx = mx - dy * k, cy = my + dx * k
+    for (let i = 1; i < 24; i++) {
+      const t = i / 24, u = 1 - t
+      const x = u * u * a[0] + 2 * u * t * cx + t * t * b[0], y = u * u * a[1] + 2 * u * t * cy + t * t * b[1]
+      if (Math.hypot(x - centre[0], y - centre[1]) < rayon) return false
+    }
+    return true
+  }
+  while (!loin(k) && Math.abs(k) < 2) k += 0.08 * signe
+  const cx = mx - dy * k, cy = my + dx * k
+  return { d: `M${a[0]},${a[1]}Q${cx},${cy} ${b[0]},${b[1]}`, mid: [(a[0] + 2 * cx + b[0]) / 4, (a[1] + 2 * cy + b[1]) / 4] }
 }
 
 interface Cam { kx: number; ky: number; ax: number; ay: number; ratio: number }
@@ -126,6 +142,8 @@ export class CarteCouche {
     }
     // gros flux d'abord en dessous, petits par-dessus
     this.segs.sort((a, b) => b.sg.meur - a.sg.meur)
+    const rc = this.byId.get(ds.root)!
+    const bercy: Pt = [rc.x, rc.y], auLarge = R_BERCY * 1.45
     const paires = new Map<string, { a: string; b: string; meur: number; n: number }>()
     for (const e of flux) {
       const a = ile.get(e.s)!, b = ile.get(e.t)!
@@ -136,11 +154,12 @@ export class CarteCouche {
       l.meur += e.amount ?? 0; l.n += 1
       paires.set(k, l)
       const S = this.byId.get(e.s)!, T = this.byId.get(e.t)!
-      this.croises.push({ s: S, t: T, d: arc([S.x, S.y], [T.x, T.y], 0.12) })
+      this.croises.push({ s: S, t: T, d: arcAuLarge([S.x, S.y], [T.x, T.y], 0.12, bercy, auLarge).d })
     }
     for (const l of paires.values()) {
       const A = this.byId.get(l.a)!, B = this.byId.get(l.b)!
-      this.liaisons.push({ ...l, path: new Path2D(arc([A.x, A.y], [B.x, B.y], 0.15)), mid: [(A.x + B.x) / 2 - (B.y - A.y) * 0.075, (A.y + B.y) / 2 + (B.x - A.x) * 0.075] })
+      const r = arcAuLarge([A.x, A.y], [B.x, B.y], 0.15, bercy, auLarge)
+      this.liaisons.push({ ...l, path: new Path2D(r.d), mid: r.mid })
     }
     const racine = this.byId.get(ds.root)!
     for (const n of ds.nodes) if (n.parent === ds.root) {
