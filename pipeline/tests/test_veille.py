@@ -24,6 +24,12 @@ def test_document_principal_pdf_direct():
     assert document_principal(page) == "/sites/default/files/2023-10/x-ENIM.pdf"
 
 
+def test_document_principal_prefere_le_rapport_au_refere():
+    page = ('<a href="/fr/documents/1" data-document="Référé">'
+            '<a href="/fr/documents/2" data-document="Observations définitives">')
+    assert document_principal(page) == "/fr/documents/2"
+
+
 def test_document_principal_ecarte_les_arrets():
     assert document_principal('<a href="/fr/documents/62607" data-document="Arrêt">x</a>') is None
 

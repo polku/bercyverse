@@ -105,15 +105,17 @@ _FICHIER_EXCLU = re.compile(r"(?:^|[-_/])(?:rep|reponse|arret|jugement|ano)(?:[-
 
 def document_principal(h: str) -> str | None:
     """Lien du rapport lui-même (page `/fr/documents/N` ou PDF direct) : la page en liste aussi les réponses et le
-    communiqué, distingués par l'attribut `data-document` (« Observations définitives », « Réponse du directeur… »)."""
+    communiqué, distingués par l'attribut `data-document` (« Observations définitives », « Réponse du directeur… »).
+    Le rapport complet passe avant un référé publié sur la même page."""
+    candidats = []
     for tag in re.finditer(r'<a\b[^>]*href="(/fr/documents/\d+|/sites/default/files/[^"]+\.pdf)"[^>]*>', h):
         lib = re.search(r'data-document="([^"]*)"', tag.group(0))
         if not lib:
             continue
         l = " ".join(jetons(htmllib.unescape(lib.group(1))))
         if not any(a in l for a in _ANNEXE):
-            return tag.group(1)
-    return None
+            candidats.append((0 if ("observations" in l or "rapport" in l) else 1, tag.group(1)))
+    return min(candidats, key=lambda c: c[0])[1] if candidats else None
 
 
 def pdf_du_document(h: str) -> str | None:
