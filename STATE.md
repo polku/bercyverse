@@ -196,6 +196,7 @@ Décalage de caméra mobile ; 95 organismes sans description de mission ; page d
 
 ## Vue carte et vue graphe (2026-11-30)
 - Deux vues, bouton « Vue carte » / « Vue graphe » (choix mémorisé, `bercyverse:carte`). **Le mode FPS est supprimé** (décision de l'utilisateur), three.js retiré.
+- L'exploration (brouillard, « ? », compteur, « Recommencer », « Tout révéler ») n'existe qu'en vue carte. La vue graphe montre tout d'emblée ; elle ne modifie pas la progression de la carte.
 - `export-graph` calcule deux dispositions : `x, y` = disques imbriqués d'origine (vue graphe, coordonnées stables), `cx, cy` = îles (`pipeline/src/bercyverse/carte.py`) : Bercy au centre, une île par enfant de la racine, plus gros budgets au plus près ; organismes groupés par programme et catégorie (Poisson, graine fixe).
 - Couche carte (`web/src/carte/`, SVG sous Sigma) : relief selon l'argent reçu (log), côtes, brouillard levé autour des nœuds découverts (plus large pour les gros montants ; un programme éclaire ses grands fleuves), rivières = subventions pour charges de service public, routes = transferts (arbres depuis chaque programme), routes maritimes cumulées par paire d'îles, liaisons Bercy → îles non abordées, noms des îles selon le zoom. Les arêtes Sigma sont masquées en vue carte.
 - Bercy : disque doré + nom ; l'essai d'illustration SVG (citadelle) a été jugé raté par l'utilisateur : attendre une vraie illustration fournie par lui.

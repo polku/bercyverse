@@ -122,9 +122,9 @@ function Explorer({ ds }: { ds: Dataset }) {
     })
   const nbParType = useMemo(() => {
     const m = new Map<Kind, number>()
-    for (const n of ds.nodes) if (revealed.has(n.id)) m.set(n.kind, (m.get(n.kind) ?? 0) + 1)
+    for (const n of ds.nodes) if (!carte || revealed.has(n.id)) m.set(n.kind, (m.get(n.kind) ?? 0) + 1)
     return m
-  }, [ds, revealed])
+  }, [ds, revealed, carte])
   const revealedRef = useRef(revealed)
   const selectedRef = useRef(selected)
   revealedRef.current = revealed
@@ -211,7 +211,7 @@ function Explorer({ ds }: { ds: Dataset }) {
       },
       settings: { enableCameraRotation: false, minCameraRatio: 0.02, maxCameraRatio: 4, labelRenderedSizeThreshold: 8, labelDensity: 0.35, labelGridCellSize: 200 },
       nodeReducer: (id, data) => {
-        const rev = revealedRef.current.has(id)
+        const rev = !carteRef.current || revealedRef.current.has(id) // vue graphe : tout est visible d'emblée
         const fr = frontierRef.current.has(id)
         const res = { ...data }
         res.labelColor = '#e8ecf4'
@@ -261,16 +261,7 @@ function Explorer({ ds }: { ds: Dataset }) {
         if (carteRef.current) return { ...data, visibility: 'hidden' as const } // rivières, routes et liaisons dessinées par la carte
         const [a, b] = graph.extremities(edge)
         if (estMasque(a) || estMasque(b)) return { ...data, visibility: 'hidden' as const }
-        const ra = revealedRef.current.has(a)
-        const rb = revealedRef.current.has(b)
-        const res = { ...data }
-        if (ra && rb) return res
-        if (ra || rb) {
-          res.color = '#3a4458'
-          return res
-        }
-        res.visibility = 'hidden'
-        return res
+        return data // vue graphe : tout est visible d'emblée
       },
     })
     sigmaRef.current = s
@@ -282,7 +273,7 @@ function Explorer({ ds }: { ds: Dataset }) {
     s.on('clickStage', () => select(null))
     const sel = selectedRef.current
     const t = setTimeout(
-      () => (sel ? focusNode(sel) : fitView(new Set([...revealedRef.current, ...frontierRef.current]))),
+      () => (sel ? focusNode(sel) : fitView(carteRef.current ? new Set([...revealedRef.current, ...frontierRef.current]) : new Set(graph.nodes()))),
       150,
     )
     return () => {
@@ -333,7 +324,7 @@ function Explorer({ ds }: { ds: Dataset }) {
     [ds, revealed],
   )
   const depensesTotal = ds.nodes.find((n) => n.id === ds.root)?.budget ?? 0
-  const missionsSeen = ds.territories.filter((t) => revealed.has(t.id))
+  const missionsSeen = carte ? ds.territories.filter((t) => revealed.has(t.id)) : ds.territories
 
   return (
     <LexiqueContext.Provider value={ouvrirLexique}>
@@ -345,14 +336,14 @@ function Explorer({ ds }: { ds: Dataset }) {
 
       <header className="hud">
         <h1>Bercyverse</h1>
-        <div className="progress">
+        {carte && <div className="progress">
           <div className="bar">
             <div style={{ width: `${(revealed.size / ds.nodes.length) * 100}%` }} />
           </div>
           <span>
             {revealed.size} / {ds.nodes.length} nœuds découverts · {fmtM(depensesRevelees)} de dépenses de l’État révélées sur {fmtM(depensesTotal)}
           </span>
-        </div>
+        </div>}
         <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu}>
           {menu ? 'Fermer le menu' : 'Menu et filtres'}
         </button>
@@ -384,8 +375,8 @@ function Explorer({ ds }: { ds: Dataset }) {
           }}>
             {carte ? 'Vue graphe' : 'Vue carte'}
           </button>
-          <button onClick={resetFog}>Recommencer</button>
-          <button onClick={revealAll}>Tout révéler</button>
+          {carte && <button onClick={resetFog}>Recommencer</button>}
+          {carte && <button onClick={revealAll}>Tout révéler</button>}
           <button onClick={() => setMin({})}>Ministères</button>
           <button onClick={() => setDysf(true)}>Contrôles</button>
           <button onClick={() => ouvrirLexique()}>Lexique</button>
