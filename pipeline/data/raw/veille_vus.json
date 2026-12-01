@@ -726,5 +726,95 @@
  "https://www.ccomptes.fr/fr/publications/universite-lyon-1-claude-bernard-69": {
   "statut": "ancien_ou_sans_date",
   "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/lagence-nationale-de-la-recherche-anr-une-trajectoire-budgetaire-devenue-insoutenable": {
+  "statut": "lue",
+  "date": "2026-12-01",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2026-10/20261008-S2026-1002-Agence-nationale-de-la-recherche-ANR.pdf"
+ },
+ "https://www.ccomptes.fr/fr/publications/lagence-de-service-et-de-paiement-asp-des-services-rendus-apprecies-des-procedures": {
+  "statut": "lue",
+  "date": "2026-12-01",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2026-05/20260526-S2025-1939_Agence-de-service-et-de-paiement.pdf"
+ },
+ "https://www.ccomptes.fr/fr/publications/letablissement-national-des-invalides-de-la-marine-enim": {
+  "statut": "lue",
+  "date": "2026-12-01",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2023-10/20230918-S2023-0865-Etablissement-invalides-marine-ENIM.pdf"
+ },
+ "https://www.ccomptes.fr/fr/publications/le-centre-national-denseignement-distance-cned": {
+  "statut": "lue",
+  "date": "2026-12-01",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2023-10/20220926-refere-S2022-0942-CNED.pdf"
+ },
+ "https://www.ccomptes.fr/fr/publications/etablissement-public-du-chateau-de-fontainebleau": {
+  "statut": "lue",
+  "date": "2026-12-01",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2023-10/20220915-S2022-1219-refere-etablissement-public-chateau-Fontainebleau.pdf"
+ },
+ "https://www.ccomptes.fr/fr/publications/lentretien-des-voies-navigables-lexemple-de-vnf": {
+  "statut": "lue",
+  "date": "2026-12-01",
+  "pdf": "https://www.ccomptes.fr/sites/default/files/2025-02/20250219-S2025-0001-Entretien-des-voies-navigables-exemple-de-VNF.pdf"
+ },
+ "https://www.ccomptes.fr/fr/publications/le-centre-national-de-la-recherche-scientifique-cnrs": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/lagence-nationale-pour-la-gestion-des-dechets-radioactifs-andra": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/suivi-de-la-communication-sur-letablissement-pour-linsertion-dans-lemploi-epide": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/le-centre-national-detudes-spatiales-cnes": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/le-centre-spatial-de-toulouse-et-la-conduite-des-programmes-orbitaux-du-cnes": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/le-conseil-national-des-activites-privees-de-securite": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-centrale-de-marseille": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/le-centre-detudes-et-de-recherches-sur-les-qualifications-cereq": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/lecole-nationale-dadministration-penitentiaire-enap": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/lagence-nationale-de-la-cohesion-des-territoires-anct": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/lagence-nationale-de-garantie-des-droits-des-mineurs-angdm": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/loffice-national-dinformation-sur-les-enseignements-et-les-professions-onisep": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/lagence-nationale-des-titres-securises-ants": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-centrale-de-nantes-ecn": {
+  "statut": "lue",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/loffice-de-developpement-de-leconomie-agricole-doutre-mer-odeadom": {
+  "statut": "lue",
+  "date": "2026-12-01"
  }
 }
