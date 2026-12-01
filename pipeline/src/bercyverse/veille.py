@@ -43,9 +43,18 @@ def _get(url: str) -> httpx.Response:
 
     if urlparse(url).netloc not in DOMAINES or "?" in url:
         raise ValueError(f"source non autorisée : {url}")
-    r = httpx.get(url, headers=_H, follow_redirects=True, timeout=40)
-    r.raise_for_status()
-    return r
+    # la Cour coupe parfois les connexions après une série de requêtes : trois essais espacés (30 s puis 90 s)
+    for attente in (30, 90, None):
+        try:
+            r = httpx.get(url, headers=_H, follow_redirects=True, timeout=40)
+            r.raise_for_status()
+            return r
+        except (httpx.TransportError, httpx.HTTPStatusError) as e:
+            if attente is None or (isinstance(e, httpx.HTTPStatusError) and e.response.status_code < 500
+                                   and e.response.status_code != 429):
+                raise
+            time.sleep(attente)
+    raise AssertionError("inaccessible")
 
 
 _SIGLES_GENERIQUES = {"gip", "gie", "epa", "epic", "epst", "epscp", "aai", "api"}
