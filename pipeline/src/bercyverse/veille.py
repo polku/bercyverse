@@ -184,8 +184,10 @@ def decouvrir(conn: psycopg.Connection, simulation: bool = False, log=print) -> 
     """Nouveaux documents (absents de la base) : rapports par organisme de la Cour, NEB, synthèses du Sénat."""
     vus = json.loads(VUS.read_text(encoding="utf-8")) if VUS.exists() else {}
     # « sans_pdf » venait d'une lecture qui ignorait les liens /fr/documents/N : ces pages sont relues
-    vus = {u: v for u, v in vus.items() if v.get("statut") != "sans_pdf"}
     connus = {u for (u,) in conn.execute("select url from documents")}
+    # une page dont le PDF n'a pas pu être ingéré (coupure du site) est relue à la veille suivante
+    vus = {u: v for u, v in vus.items()
+           if v.get("statut") != "sans_pdf" and not (v.get("pdf") and v["pdf"] not in connus)}
     trouves: list[Trouve] = []
     orgs = organismes_jetons(conn)
 
@@ -205,6 +207,7 @@ def decouvrir(conn: psycopg.Connection, simulation: bool = False, log=print) -> 
             vus[page]["statut"] = "ancien_ou_sans_date"
             p = None
         if p and p["pdf"] not in connus:
+            vus[page]["pdf"] = p["pdf"]
             an = f" ({p['date'].year})" if p["date"] else ""
             meta = DocMeta(url=p["pdf"], title=f"Cour des comptes - {p['titre']}{an}", publisher="Cour des comptes",
                            doc_type="CC_ORGANISME", published_at=p["date"])

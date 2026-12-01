@@ -1,22 +1,10 @@
 {
- "https://www.ccomptes.fr/fr/publications/business-france": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/etablissement-public-du-chateau-de-fontainebleau": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
  "https://www.ccomptes.fr/fr/publications/le-centre-national-de-la-musique": {
   "statut": "lue",
   "date": "2026-11-29"
  },
  "https://www.ccomptes.fr/fr/publications/la-cinematheque-francaise": {
   "statut": "lue",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/le-centre-national-de-la-recherche-scientifique-cnrs": {
-  "statut": "sans_pdf",
   "date": "2026-11-29"
  },
  "https://www.ccomptes.fr/fr/publications/le-bureau-de-recherches-geologiques-et-minieres-brgm": {
@@ -31,14 +19,6 @@
   "statut": "lue",
   "date": "2026-11-29"
  },
- "https://www.ccomptes.fr/fr/publications/le-conseil-national-des-activites-privees-de-securite": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-centrale-de-marseille": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
  "https://www.ccomptes.fr/fr/publications/etablissement-public-du-chateau-du-musee-et-du-domaine-national-de-versailles-epv": {
   "statut": "lue",
   "date": "2026-11-29"
@@ -47,160 +27,8 @@
   "statut": "lue",
   "date": "2026-11-29"
  },
- "https://www.ccomptes.fr/fr/publications/ecole-centrale-de-nantes-ecn": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
  "https://www.ccomptes.fr/fr/publications/le-centre-national-des-arts-du-cirque": {
   "statut": "lue",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/theatre-national-de-la-colline-tnco": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-louis-lumiere-ensll": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-des-hautes-etudes-en-sciences-sociales-ehess": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-nationale-veterinaire-de-toulouse-envt": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-de-technologie-de-belfort-montbeliard-utbm": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-superieur-de-mecanique-de-paris-ismp": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-de-technologie-de-troyes-aube": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/caisse-de-garantie-du-logement-locatif-social-cglls": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/agence-de-services-et-de-paiement-asp": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-nationale-des-ponts-et-chaussees-enpc": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institution-nationale-des-invalides-ini": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-centrale-de-lyon": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-de-strasbourg": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-du-mercantour-0": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-des-ecrins-pne": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-de-lyon-3-jean-moulin-lyon-rhone": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-sorbonne-nouvelle-paris-iii": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/etablissement-de-communication-et-de-production-audiovisuelle-de-la-defense-ecpad": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-de-port-cros-var": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/agence-nationale-de-traitement-automatise-des-infractions-antai": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-national-polytechnique-de-toulouse-inpt": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-de-la-vanoise": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/aix-marseille-universite-amu": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-de-bordeaux-iii-michel-montaigne": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/fonds-national-des-aides-la-pierre-fnap": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-national-des-sciences-appliquees-insa-de-rouen": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/etablissement-public-du-marais-poitevin-epmp": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-national-des-sciences-appliquees-de-rennes-insa-rennes": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/etablissement-public-du-palais-de-la-porte-doree": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-national-des-sciences-appliquees-de-lyon-insa-de-lyon": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-de-lorraine": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-polytechnique": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-national-des-sciences-appliquees-insa-de-toulouse": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-de-chimie-de-rennes-enscr": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-francaise-de-rome-efr": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-de-limoges": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-national-de-la-propriete-industrielle-inpi": {
-  "statut": "sans_pdf",
   "date": "2026-11-29"
  },
  "https://www.ccomptes.fr/fr/publications/la-societe-du-grand-paris": {
@@ -211,68 +39,8 @@
   "statut": "ancien_ou_sans_date",
   "date": "2026-11-29"
  },
- "https://www.ccomptes.fr/fr/publications/conservatoire-national-des-arts-et-metiers-cnam": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
  "https://www.ccomptes.fr/fr/publications/la-caisse-de-garantie-du-logement-locatif-social": {
   "statut": "ancien_ou_sans_date",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-de-saint-etienne-loire": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/centre-national-des-oeuvres-universitaires-et-scolaires-cnous": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/office-francais-de-protection-des-refugies-et-apatrides-ofpra": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-paris-iii-sorbonne-nouvelle-1": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/agence-nationale-de-la-recherche-anr": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-de-recherche-pour-le-developpement-ird": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-des-arts-et-metiers-ensam-paristech": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-de-paris-dauphine-upd": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-de-physique-du-globe-de-paris-ipgp": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-des-arts-et-metiers-ensam": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/fondation-nationale-des-sciences-politiques-fnsp": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/centre-national-de-la-recherche-scientifique-cnrs": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-paris-x-nanterre": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/voies-navigables-de-france-vnf": {
-  "statut": "sans_pdf",
   "date": "2026-11-29"
  },
  "https://www.ccomptes.fr/fr/publications/universite-de-technologie-de-compiegne-oise": {
@@ -283,164 +51,680 @@
   "statut": "ancien_ou_sans_date",
   "date": "2026-11-29"
  },
- "https://www.ccomptes.fr/fr/publications/institut-polytechnique-de-grenoble-isere": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-nationale-de-la-magistrature-enm": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-national-de-recherches-archeologiques-preventives-inrap": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-des-beaux-arts-ensba": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/centre-national-de-la-propriete-forestiere-cnpf": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-national-de-recherche-en-informatique-et-en-automatique-inria": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-de-la-police-ensp": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/service-hydrographique-et-oceanographique-de-la-marine-shom": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-de-la-reunion": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/meteo-france": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/opera-national-de-paris-onp": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-de-la-reunion": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-national-des-langues-et-civilisations-orientales-inalco": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-des-cevennes-pnc": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-de-port-cros-0": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-des-ecrins-0": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-de-la-guadeloupe-0": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-du-mercantour": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-amazonien-de-guyane": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-des-pyrenees": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/office-national-des-forets-onf": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/office-national-des-anciens-combattants-et-victimes-de-guerre-onac": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-paris-iii-sorbonne-nouvelle-0": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-paris-iii-sorbonne-nouvelle": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/office-national-des-anciens-combattants-et-victimes-de-guerre-onac-de-polynesie": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/institut-national-de-la-sante-et-de-la-recherche-medicale-inserm": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-des-cevennes": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-des-ecrins": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-de-port-cros": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-du-mercantour-pnm": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/parc-national-de-la-guadeloupe": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/office-national-des-anciens-combattants-et-victimes-de-guerre-onac-vg": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-louis-lumiere": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/agence-nationale-des-titres-securises-ants": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/office-national-des-forets": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/universite-jean-moulin-lyon-3-rhone": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
- "https://www.ccomptes.fr/fr/publications/le-centre-des-monuments-nationaux-depuis-2003": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
- },
  "https://www.ccomptes.fr/fr/publications/le-bureau-de-recherches-geologiques-et-minieres": {
   "statut": "ancien_ou_sans_date",
   "date": "2026-11-29"
  },
+ "https://www.ccomptes.fr/fr/publications/le-programme-habiter-mieux-de-lagence-nationale-de-lhabitat-anah": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/linstitut-national-du-travail-de-lemploi-et-de-la-formation-professionnelle-intefp": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/la-bibliotheque-publique-dinformation-bpi": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/letablissement-pour-linsertion-dans-lemploi-epide": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/business-france": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/la-gestion-du-commissariat-lenergie-atomique-et-aux-energies-alternatives-cea-et-ses": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/le-centre-national-de-la-recherche-scientifique-cnrs-et-les-sciences-de-lecologie-et": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/gestion-de-fait-des-deniers-de-voies-navigables-de-france-vnf-et-de-la-chambre-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/etablissement-de-communication-et-de-production-audiovisuelle-de-la-defense-ecpad-1": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-national-des-forets-onf-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/theatre-national-de-la-colline-tnco": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/centre-national-de-la-recherche-scientifique-cnrs-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-national-detudes-et-de-recherches-aerospatiales-onera-1": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-national-detudes-et-de-recherches-aerospatiales-onera-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-louis-lumiere-ensll": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-des-hautes-etudes-en-sciences-sociales-ehess": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-linformation-geographique-et-forestiere-ign-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-des-travaux-publics-de-letat-entpe": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-de-laviation-civile-enac-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-nationale-damelioration-des-conditions-de-travail-anact": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-nationale-des-titres-securises-ants-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-veterinaire-de-toulouse-envt": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-de-developpement-de-leconomie-agricole-doutre-mer-odeadom": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-la-propriete-industrielle-inpi-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-de-technologie-de-belfort-montbeliard-utbm": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-superieur-de-mecanique-de-paris-ismp": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-de-technologie-de-troyes-aube": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/caisse-de-garantie-du-logement-locatif-social-cglls": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-publique-pour-limmobilier-de-la-justice-apij": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-de-services-et-de-paiement-asp": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-des-ponts-et-chaussees-enpc": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-de-lenvironnement-et-de-la-maitrise-et-de-lenergie-ademe": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institution-nationale-des-invalides-ini": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-centrale-de-lyon": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-de-strasbourg": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-du-mercantour-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-des-ecrins-pne": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-maritime-ensm-le-havre-seine-maritime": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-de-lyon-3-jean-moulin-lyon-rhone": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-sorbonne-nouvelle-paris-iii": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/etablissement-de-communication-et-de-production-audiovisuelle-de-la-defense-ecpad": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/centre-national-detudes-spatiales-cnes": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-de-port-cros-var": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-nationale-de-traitement-automatise-des-infractions-antai": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-polytechnique-de-toulouse-inpt": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-de-la-vanoise": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/gestion-de-fait-des-deniers-de-voies-navigables-de-france-vnf-et-de-la-chambre": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/aix-marseille-universite-amu": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-francais-de-limmigration-et-de-lintegration-ofii": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-nationale-damelioration-des-conditions-de-travail-anact-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/voies-navigables-de-france-vnf-1": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-de-bordeaux-iii-michel-montaigne": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-du-sport-de-lexpertise-et-de-la-performance-insep": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/fonds-national-des-aides-la-pierre-fnap": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-des-sciences-appliquees-insa-de-rouen": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/etablissement-public-du-marais-poitevin-epmp": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-francais-du-cheval-et-de-lequitation-ifce": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-des-sciences-appliquees-de-rennes-insa-rennes": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/etablissement-public-du-palais-de-la-porte-doree": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-lorigine-et-de-la-qualite-inao-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-national-detudes-et-de-recherches-aerospatiales-onera-2": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-des-sciences-appliquees-de-lyon-insa-de-lyon": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-de-lorraine": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-polytechnique": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/etablissement-de-communication-et-de-production-audiovisuelle-de-la-defense-ecpad-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-la-sante-et-de-la-recherche-medicale-inserm-1": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-des-sciences-appliquees-insa-de-toulouse": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-francais-de-limmigration-et-de-lintegration-ofii-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-de-chimie-de-rennes-enscr": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-la-propriete-industrielle-inpi-2e-arret": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-du-sport-de-lexpertise-et-de-la-performance-insep-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-francaise-de-rome-efr": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-de-limoges": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-pour-lenseignement-du-francais-letranger-aefe": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-la-propriete-industrielle-inpi-1": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-la-propriete-industrielle-inpi": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/linstitut-national-de-la-propriete-industrielle-inpi": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/linstitut-francais-de-recherche-pour-lexploitation-de-la-mer-ifremer": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/lagence-nationale-pour-lamelioration-des-conditions-de-travail-anact-et-ses-relations": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/conservatoire-national-des-arts-et-metiers-cnam": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/la-situation-et-les-perspectives-de-lagence-de-loutre-mer-pour-la-mobilite-ladom": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-de-saint-etienne-loire": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/centre-national-de-recherche-scientifique-cnrs-delegation-regionale-dile-de-france": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/service-des-activites-aeriennes-de-linstitut-geographique-national-ign": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/centre-national-des-oeuvres-universitaires-et-scolaires-cnous": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-francais-de-protection-des-refugies-et-apatrides-ofpra": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-paris-iii-sorbonne-nouvelle-1": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-nationale-de-la-recherche-anr": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-de-recherche-pour-le-developpement-ird": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-de-developpement-de-leconomie-agricole-dans-les-departements-doutre-mer-odeadom": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-des-arts-et-metiers-ensam-paristech": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-de-paris-dauphine-upd": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-de-physique-du-globe-de-paris-ipgp": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/voies-navigables-de-france-vnf-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-de-laviation-civile-enac": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-des-arts-et-metiers-ensam": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/fondation-nationale-des-sciences-politiques-fnsp": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/centre-national-de-la-recherche-scientifique-cnrs": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-paris-x-nanterre": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-pour-lenseignement-francais-letranger-aefe": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/voies-navigables-de-france-vnf": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/centre-national-denseignement-distance-cned": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-polytechnique-de-grenoble-isere": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-linformation-geographique-et-forestiere-ign": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-de-la-magistrature-enm-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-de-la-magistrature-enm": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-recherches-archeologiques-preventives-inrap": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-des-beaux-arts-ensba": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/centre-national-de-la-propriete-forestiere-cnpf": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-recherche-en-informatique-et-en-automatique-inria": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-de-la-police-ensp": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/service-hydrographique-et-oceanographique-de-la-marine-shom": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-du-travail-de-lemploi-et-de-la-formation-professionnelle-intefp": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-de-la-reunion": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/conservatoire-de-lespace-littoral-et-des-rivages-lacustres-celrl": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-des-ponts-et-chaussees-enpc-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/centre-national-du-cinema-et-de-limage-animee-cnc": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/laboratoire-national-de-metrologie-et-dessais-lne": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-lorigine-et-de-la-qualite-inao": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/meteo-france": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/opera-national-de-paris-onp": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-de-la-reunion": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-des-langues-et-civilisations-orientales-inalco": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-des-cevennes-pnc": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/gestion-de-fait-du-musee-national-du-sport-mns": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-de-lenvironnement-et-de-la-maitrise-de-lenergie-ademe": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-de-port-cros-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-des-ecrins-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-de-la-guadeloupe-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-du-mercantour": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-amazonien-de-guyane": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-des-pyrenees": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/groupement-dinteret-public-gip-institut-national-du-cancer-inca": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-national-des-forets-onf": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-national-des-anciens-combattants-et-victimes-de-guerre-onac": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-paris-iii-sorbonne-nouvelle-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-la-sante-et-de-la-recherche-medicale-inserm-0": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-paris-iii-sorbonne-nouvelle": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-national-des-anciens-combattants-et-victimes-de-guerre-onac-de-polynesie": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-national-de-la-sante-et-de-la-recherche-medicale-inserm": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-des-cevennes": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-des-ecrins": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-de-port-cros": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-du-mercantour-pnm": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/parc-national-de-la-guadeloupe": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-national-des-anciens-combattants-et-victimes-de-guerre-onac-vg": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-louis-lumiere": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/lagence-pour-lenseignement-francais-letranger-aefe": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/lagence-de-lenvironnement-et-de-la-maitrise-de-lenergie-ademe-0": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/unites-de-recherche-ndeg-318-du-centre-national-de-la-recherche-scientifique-cnrs-et": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-national-detudes-et-de-recherches-aerospatiales-onera": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-geographique-national-ign": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/institut-geographique-national-ign-recours-en-revision-de-larret-ndeg176-655": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-nationale-des-titres-securises-ants": {
+  "statut": "sans_document",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-national-des-forets": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/universite-jean-moulin-lyon-3-rhone": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/lagence-de-lenvironnement-et-de-la-maitrise-de-lenergie-ademe": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/le-centre-des-monuments-nationaux-depuis-2003": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-de-loutre-mer-pour-la-mobilite-ladom": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/agence-nationale-pour-lamelioration-des-conditions-de-travail-anact": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/gestion-et-financement-du-centre-national-du-cinema-et-de-limage-animee-cnc": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/gestion-du-conservatoire-de-lespace-littoral-et-des-rivages-lacustres-celrl": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/lassociation-nationale-pour-la-formation-professionnelle-des-adultes-afpa": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/le-centre-spatial-de-toulouse-du-cnes-exercices-2008-2014": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/office-national-dinformation-sur-les-enseignements-et-les-professions-onisep": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
  "https://www.ccomptes.fr/fr/publications/ecole-nationale-superieure-des-beaux-arts-ensba-exercices-2001-2011": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
+ },
+ "https://www.ccomptes.fr/fr/publications/gestion-de-fait-des-deniers-du-musee-national-du-sport-mns": {
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
  },
  "https://www.ccomptes.fr/fr/publications/universite-lyon-1-claude-bernard-69": {
-  "statut": "sans_pdf",
-  "date": "2026-11-29"
+  "statut": "ancien_ou_sans_date",
+  "date": "2026-12-01"
  }
 }
