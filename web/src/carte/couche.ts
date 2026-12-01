@@ -391,10 +391,11 @@ export class CarteCouche {
       ctx.restore()
     })
     for (const nm of this.noms) {
-      if (!vu(nm.ile.id) || (nm.taille < 15 && r > 0.45) || (nm.taille < 6 && r > 0.25)) continue
+      const choisie = nm.ile.id === a
+      if (!vu(nm.ile.id) || (!choisie && ((nm.taille < 15 && r > 0.45) || (nm.taille < 6 && r > 0.25)))) continue
       const fs = Math.max(11, Math.min(22, 13 / Math.sqrt(r)))
       const [x, y] = ecran(nm.ile.x, nm.ile.y)
-      texte(nm.ile.name, x, y - fs * 1.1, `italic 700 ${fs}px Georgia, 'Times New Roman', serif`, '#e8ecf4', 4, Math.max(0, Math.min(1, (r - 0.05) / 0.15)))
+      texte(nm.ile.name, x, y - fs * 1.1, `italic 700 ${fs}px Georgia, 'Times New Roman', serif`, choisie ? '#f0d27a' : '#e8ecf4', 4, choisie ? 1 : Math.max(0, Math.min(1, (r - 0.05) / 0.15)))
     }
     for (const l of this.liaisons) {
       if (!vu(l.a) || !vu(l.b) || r >= 0.5) continue

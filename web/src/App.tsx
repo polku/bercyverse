@@ -108,6 +108,8 @@ function Explorer({ ds }: { ds: Dataset }) {
   surligneRef.current = surligne
   const [masques, setMasques] = useState<Set<Kind>>(new Set())
   const kindOf = useMemo(() => new Map(ds.nodes.map((n) => [n.id, n.kind])), [ds])
+  // îles de la carte (enfants de la racine) : leur nom est écrit par la couche carte
+  const iles = useMemo(() => new Set(ds.nodes.filter((n) => n.parent === ds.root).map((n) => n.id)), [ds])
   const masquesRef = useRef(masques)
   masquesRef.current = masques
   const estMasque = useCallback((id: string) => masquesRef.current.has(kindOf.get(id) as Kind), [kindOf])
@@ -181,6 +183,15 @@ function Explorer({ ds }: { ds: Dataset }) {
       setSelected(id)
       if (id) {
         reveal(id)
+        // Mobile : la fiche couvre le bas de l'écran (46vh) ; on amène le nœud au centre de la partie visible.
+        const s = sigmaRef.current
+        const d = s?.getNodeDisplayData(id)
+        if (s && d && window.matchMedia('(max-width: 700px)').matches) {
+          const { width: W, height: H } = s.getDimensions()
+          const cible = s.viewportToFramedGraph({ x: W / 2, y: H * 0.27 })
+          const cam = s.getCamera().getState()
+          s.getCamera().animate({ x: cam.x + d.x - cible.x, y: cam.y + d.y - cible.y }, { duration: 400 })
+        }
         history.replaceState(null, '', `#/o/${id}`)
       } else {
         history.replaceState(null, '', location.pathname)
@@ -242,7 +253,7 @@ function Explorer({ ds }: { ds: Dataset }) {
         if (carteRef.current) {
           // la carte dessine ses propres symboles ; le nœud Sigma reste pour le clic et l'étiquette
           res.color = '#00000000'
-          if (!revealedRef.current.has(id)) res.label = ''
+          if (!revealedRef.current.has(id) || iles.has(id)) res.label = ''
         }
         return res
       },
