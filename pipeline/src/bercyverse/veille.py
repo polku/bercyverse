@@ -48,23 +48,47 @@ def _get(url: str) -> httpx.Response:
     return r
 
 
-def organismes_jetons(conn: psycopg.Connection) -> dict[str, tuple[str, frozenset[str]]]:
+_SIGLES_GENERIQUES = {"gip", "gie", "epa", "epic", "epst", "epscp", "aai", "api"}
+
+
+def organismes_jetons(conn: psycopg.Connection) -> dict[str, tuple[str, frozenset[str], str | None]]:
+    """slug -> (nom, mots du nom hors sigle, sigle normalisé s'il est exploitable)."""
     out = {}
-    for slug, name in conn.execute("select slug, name from organismes where kind <> 'categorie'"):
+    lignes = list(conn.execute("select slug, name from organismes where kind <> 'categorie'"))
+    sigles = [jetons(split_sigle(n)[0] or "") for _, n in lignes]
+    compte: dict[str, int] = {}
+    for s in sigles:
+        if len(s) == 1:
+            compte[s[0]] = compte.get(s[0], 0) + 1
+    for (slug, name), sg in zip(lignes, sigles):
         _, rest = split_sigle(name)
         t = frozenset(jetons(rest))
-        if len(t) >= 2:
-            out[slug] = (name, t)
+        # sigle d'un seul mot, d'au moins 3 lettres, propre à un seul organisme et non générique (« GIP »)
+        sigle = sg[0] if len(sg) == 1 and len(sg[0]) >= 3 and not sg[0].isdigit() and compte[sg[0]] == 1 \
+            and sg[0] not in _SIGLES_GENERIQUES else None
+        if len(t) >= 2 or sigle:
+            out[slug] = (name, t, sigle)
     return out
 
 
-def correspond(slug_page: str, orgs: dict[str, tuple[str, frozenset[str]]]) -> str | None:
-    """Organisme dont tous les mots du nom figurent dans l'adresse de la page, et qui en forment au moins les trois quarts."""
+def correspond(slug_page: str, orgs: dict[str, tuple[str, frozenset[str], str | None]]) -> str | None:
+    """Organisme visé par une page de la Cour, d'après son adresse (filtrage mécanique, sans interprétation) :
+    - tous les mots du nom figurent dans l'adresse et en forment au moins les trois quarts ;
+    - ou le sigle y figure, accompagné d'au moins deux mots du nom (un seul si le sigle a 4 lettres ou plus),
+      pour écarter les homonymes (« Saint-Genès » n'est pas le GENES, « 15-25 ans » n'est pas l'ANS)."""
     s = {t for t in jetons(slug_page) if t not in _BRUIT and not re.fullmatch(r"\d{4}", t)}
+    if not s:
+        return None
     meilleur, score = None, 0.0
-    for o, (_, t) in orgs.items():
-        if t <= s and len(t) / max(1, len(s)) >= 0.75 and len(t) / len(s) > score:
-            meilleur, score = o, len(t) / len(s)
+    for o, (_, t, sigle) in orgs.items():
+        if len(t) >= 2 and t <= s and len(t) / len(s) >= 0.75:
+            sc = 1 + len(t) / len(s)
+        elif sigle and sigle in s and len(t & s) >= (1 if len(sigle) >= 4 else 2):
+            sc = len(t & s) / max(1, len(t))
+        else:
+            continue
+        if sc > score:
+            meilleur, score = o, sc
     return meilleur
 
 
@@ -73,12 +97,38 @@ def pages_cc() -> list[str]:
     return [u for u in re.findall(r"<loc>(https://www\.ccomptes\.fr/fr/publications/[^<?]+)</loc>", t)]
 
 
+_ANNEXE = ("reponse", "communique", "synthese", "annexe", "lettre")
+
+
+def document_principal(h: str) -> str | None:
+    """Lien `/fr/documents/N` du rapport lui-même : la page en liste aussi les réponses et le communiqué, distingués
+    par l'attribut `data-document` (« Rapport d'observations définitives », « Réponse du directeur… »)."""
+    for tag in re.finditer(r'<a\b[^>]*href="(/fr/documents/\d+)"[^>]*>', h):
+        lib = re.search(r'data-document="([^"]*)"', tag.group(0))
+        if not lib:
+            continue
+        l = " ".join(jetons(htmllib.unescape(lib.group(1))))
+        if not any(a in l for a in _ANNEXE):
+            return tag.group(1)
+    return None
+
+
+def pdf_du_document(h: str) -> str | None:
+    """Premier PDF cité par une page de document (visionneuse HTML qui embarque le fichier)."""
+    m = re.search(r'["\'](/sites/default/files/[^"\']+\.pdf)["\']', h)
+    return m.group(1) if m else None
+
+
 def lire_page_cc(url: str) -> dict | None:
     h = _get(url).text
     pdfs = [p for p in dict.fromkeys(re.findall(r'href="(/sites/default/files/[^"]+\.pdf)"', h))
             if "reponse" not in p.lower() and "réponse" not in p.lower()]
-    if not pdfs:
-        return None
+    if not pdfs:  # mise en page actuelle : le PDF est derrière une page /fr/documents/N
+        doc = document_principal(h)
+        pdf = pdf_du_document(_get("https://www.ccomptes.fr" + doc).text) if doc else None
+        if not pdf:
+            return None
+        pdfs = [pdf]
     t = re.search(r"<title>(.*?)</title>", h, re.S)
     titre = re.sub(r"\s+", " ", htmllib.unescape(t.group(1))).strip().removesuffix("| Cour des comptes").strip() if t else url
     d = re.search(r'(?:article:published_time|datePublished)["\']?[^>]*?(\d{4}-\d{2}-\d{2})', h) or re.search(r"/files/(\d{4})-(\d{2})/", pdfs[0])
@@ -111,9 +161,11 @@ def _taille(url: str) -> int | None:
         return None
 
 
-def decouvrir(conn: psycopg.Connection, log=print) -> list[Trouve]:
+def decouvrir(conn: psycopg.Connection, simulation: bool = False, log=print) -> list[Trouve]:
     """Nouveaux documents (absents de la base) : rapports par organisme de la Cour, NEB, synthèses du Sénat."""
     vus = json.loads(VUS.read_text(encoding="utf-8")) if VUS.exists() else {}
+    # « sans_pdf » venait d'une lecture qui ignorait les liens /fr/documents/N : ces pages sont relues
+    vus = {u: v for u, v in vus.items() if v.get("statut") != "sans_pdf"}
     connus = {u for (u,) in conn.execute("select url from documents")}
     trouves: list[Trouve] = []
     orgs = organismes_jetons(conn)
@@ -129,7 +181,7 @@ def decouvrir(conn: psycopg.Connection, log=print) -> list[Trouve]:
         except (httpx.HTTPError, ValueError) as e:
             log(f"  page illisible {page} : {e}")
             continue
-        vus[page] = dict(statut="sans_pdf" if not p else "lue", date=date.today().isoformat())
+        vus[page] = dict(statut="sans_document" if not p else "lue", date=date.today().isoformat())
         if p and (p["date"] is None or p["date"].year < DEPUIS):
             vus[page]["statut"] = "ancien_ou_sans_date"
             p = None
@@ -171,7 +223,7 @@ def exercice_suivant_publie() -> str | None:
 
 
 def veille(conn: psycopg.Connection, simulation: bool = False, delai: float = 1.2, log=print) -> dict:
-    trouves = decouvrir(conn, log)
+    trouves = decouvrir(conn, simulation, log)
     log(f"{len(trouves)} document(s) nouveau(x) :")
     for t in trouves:
         log(f"  - {t.source} | {t.titre[:90]} | {t.taille_ko or '?'} Ko | {t.url}")

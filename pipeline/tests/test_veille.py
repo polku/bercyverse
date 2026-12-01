@@ -1,0 +1,51 @@
+from bercyverse.veille import correspond, document_principal, jetons, pdf_du_document
+
+# Extrait réduit de la mise en page actuelle d'une publication de la Cour (rapport + réponses + communiqué).
+PAGE = """
+<a href="/fr/documents/57199" class="btn" title="(nouvelle fenêtre)" target="_blank" data-document="Rapport d'observations définitives">Lire le document</a>
+<a href="/fr/documents/57204" target="_blank" data-document="Réponse du directeur général">Réponse du directeur général</a>
+<a href="/fr/documents/57203" target="_blank" data-document="Communiqué">Lire le document</a>
+"""
+
+
+def test_document_principal_ignore_reponses_et_communique():
+    assert document_principal(PAGE) == "/fr/documents/57199"
+
+
+def test_document_principal_sans_rapport():
+    page = '<a href="/fr/documents/1" data-document="Réponse de la ministre">x</a>'
+    assert document_principal(page) is None
+
+
+def test_pdf_du_document():
+    h = '<div data-src="/sites/default/files/pdf/1/fonts/a.woff"></div><iframe src="/sites/default/files/2021-10/20211007-S2021-1592-1-Business-France.pdf">'
+    assert pdf_du_document(h) == "/sites/default/files/2021-10/20211007-S2021-1592-1-Business-France.pdf"
+
+
+def _org(nom: str, sigle: str | None = None):
+    return (nom, frozenset(jetons(nom)), sigle)
+
+
+ORGS = {
+    "ecm": _org("École centrale de Marseille"),
+    "anr": _org("Agence nationale de la recherche", "anr"),
+    "vnf": _org("Voies navigables de France", "vnf"),
+    "genes": _org("Groupe des écoles nationales d'économie et statistique", "genes"),
+    "ans": _org("Agence nationale du sport", "ans"),
+}
+
+
+def test_correspond_nom_complet():
+    assert correspond("ecole-centrale-de-marseille", ORGS) == "ecm"
+    assert correspond("ecole-centrale-de-marseille-exercices-2018-2022", ORGS) == "ecm"
+    assert correspond("lenseignement-superieur-face-au-defi", ORGS) is None
+
+
+def test_correspond_sigle_avec_mots_du_nom():
+    assert correspond("lagence-nationale-de-la-recherche-anr-une-trajectoire-budgetaire-devenue-insoutenable", ORGS) == "anr"
+    assert correspond("lentretien-des-voies-navigables-lexemple-de-vnf", ORGS) == "vnf"
+
+
+def test_correspond_ecarte_les_homonymes_de_sigle():
+    assert correspond("commune-de-saint-genes-du-retz-puy-de-dome-2", ORGS) is None
+    assert correspond("la-prevention-de-lobesite-chez-les-jeunes-15-25-ans", ORGS) is None
