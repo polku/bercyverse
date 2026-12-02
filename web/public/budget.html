@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment se fait le budget de l'État</title>
+<link rel="icon" href="favicon.svg">
+<style>
+:root { --bg: #0b0e16; --panel: #131827; --line: #262d42; --text: #e8ecf4; --muted: #8b95ad; --gold: #e0b84c;
+  --gouv: #5aa9e6; --parl: #c77dff; --exec: #63c174; --ctrl: #e0696a; }
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: radial-gradient(circle at 50% 0, #121830, var(--bg) 900px) no-repeat, var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, sans-serif; }
+a { color: var(--gold); }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+header.top a.retour { font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; background: #1d2438; color: var(--text); }
+header.top a.retour:hover { border-color: var(--gold); }
+h1 { font-size: clamp(26px, 5vw, 40px); line-height: 1.15; margin: 28px 0 8px; }
+h1 em { color: var(--gold); font-style: normal; }
+.chapo { color: var(--muted); font-size: 18px; max-width: 640px; }
+h2 { font-size: 22px; margin: 56px 0 6px; }
+h2 small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 18px 0 0; }
+.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* frise */
+.frise { position: relative; margin: 24px 0 0; padding-left: 34px; }
+.frise::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px;
+  background: linear-gradient(var(--gouv), var(--gouv) 52%, var(--parl) 52%, var(--parl) 80%, var(--exec) 80%, var(--ctrl)); }
+.etape { position: relative; margin: 0 0 18px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+.etape.vu { opacity: 1; transform: none; }
+.etape::before { content: ""; position: absolute; left: -29px; top: 18px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--c, var(--gold)); }
+.etape .quand { font-size: 13px; font-weight: 700; color: var(--c); letter-spacing: .03em; }
+.etape h3 { margin: 2px 0 4px; font-size: 18px; }
+.etape p { margin: 4px 0; }
+.etape .src { font-size: 12px; color: var(--muted); }
+.etape .src a { color: var(--muted); }
+.etape .lien { display: inline-block; margin-top: 6px; font-size: 13px; }
+.gouv { --c: var(--gouv); } .parl { --c: var(--parl); } .exec { --c: var(--exec); } .ctrl { --c: var(--ctrl); }
+.phase { margin: 30px 0 12px -34px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.phase b { color: var(--text); }
+
+/* encadrés */
+.encadre { margin: 22px 0; padding: 16px 18px; border: 1px solid var(--gold); border-radius: 10px; background: #1a1d24; }
+.encadre h3 { margin: 0 0 6px; color: var(--gold); font-size: 17px; }
+.chrono { list-style: none; padding: 0; margin: 10px 0 0; }
+.chrono li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.chrono li b { color: var(--gold); font-weight: 600; }
+@media (max-width: 560px) { .chrono li { grid-template-columns: 1fr; gap: 0; } }
+
+/* structure du budget */
+.poupee { display: grid; gap: 8px; margin: 16px 0; }
+.poupee div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: var(--panel); }
+.poupee div div { margin-top: 8px; background: #182036; }
+.poupee div div div { background: #1e2945; }
+.poupee b { color: var(--gold); }
+.poupee span { color: var(--muted); font-size: 14px; }
+.sources { font-size: 13px; color: var(--muted); }
+.sources li { margin: 4px 0; }
+footer { margin-top: 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .etape { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <a class="retour" href="./">← Retour à la carte</a>
+  <span class="src" style="color:var(--muted);font-size:13px">Bercyverse · budget de l'État 2026</span>
+</header>
+
+<h1>Comment se fait <em>le budget de l'État</em>&nbsp;?</h1>
+<p class="chapo">Un budget se prépare pendant plus d'un an avant d'être dépensé, puis il est contrôlé l'année d'après.
+Voici le parcours du budget 2026, celui que montre la carte de Bercyverse, de la première réunion à la vérification des comptes.</p>
+<div class="legende">
+  <span><i style="background:var(--gouv)"></i>Gouvernement</span>
+  <span><i style="background:var(--parl)"></i>Parlement</span>
+  <span><i style="background:var(--exec)"></i>Exécution</span>
+  <span><i style="background:var(--ctrl)"></i>Contrôle</span>
+</div>
+
+<h2><small>Avant de commencer</small>De quoi est fait un budget</h2>
+<p>La loi de finances découpe les dépenses de l'État en boîtes emboîtées. C'est ce découpage que dessine la carte.</p>
+<div class="poupee">
+  <div><b>Mission</b> <span>— une grande politique publique (« Sécurités », « Culture »…), votée par le Parlement</span>
+    <div><b>Programme</b> <span>— une partie de la mission confiée à un responsable (« Sécurité civile »), avec ses crédits</span>
+      <div><b>Opérateurs</b> <span>— les organismes publics financés par un programme pour mettre la politique en œuvre (agences, écoles, musées…)</span></div>
+    </div>
+  </div>
+</div>
+<p class="src" style="color:var(--muted);font-size:14px">Chaque programme est détaillé dans un <b>projet annuel de performances</b> (PAP), annexé au projet de loi de finances :
+ce sont ces documents que cite chaque fiche de Bercyverse.
+<a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044611960">LOLF, art. 39</a>.</p>
+
+<h2><small>Le parcours</small>Du premier chiffrage au vote</h2>
+<div class="frise">
+  <p class="phase"><b>Phase 1</b> · le gouvernement prépare (janvier → septembre de l'année précédente)</p>
+
+  <div class="etape gouv">
+    <div class="quand">10 février – 7 mars 2025</div>
+    <h3>Conférences techniques</h3>
+    <p>La direction du Budget et chaque ministère regardent ce qui a été dépensé l'année passée et ce qui le sera dans l'année en cours, puis évaluent les besoins en crédits et en emplois pour l'année suivante.</p>
+    <p class="src">Source : <a href="https://www.budget.gouv.fr/reperes/budget/articles/construction-plf-2026">budget.gouv.fr, calendrier du PLF 2026</a></p>
+  </div>
+
+  <div class="etape gouv">
+    <div class="quand">28 avril – 18 mai 2025</div>
+    <h3>Conférences budgétaires</h3>
+    <p>Sur la base d'une lettre de cadrage du Premier ministre, la direction du Budget négocie avec les ministères le montant des crédits et des emplois. Les désaccords sont listés pour être tranchés plus haut.</p>
+    <p class="src">Source : <a href="https://www.budget.gouv.fr/reperes/budget/articles/construction-plf-2026">budget.gouv.fr</a></p>
+  </div>
+
+  <div class="etape gouv">
+    <div class="quand">20 juin – 15 juillet 2025</div>
+    <h3>Arbitrages et lettres plafonds</h3>
+    <p>La ministre des Comptes publics rencontre chaque ministre ; ce qui reste en désaccord est arbitré par le Premier ministre. Mi-juillet, chaque ministre reçoit une lettre qui fixe ses crédits par mission et par programme, et son plafond d'emplois.</p>
+    <p class="src">Source : <a href="https://www.budget.gouv.fr/reperes/budget/articles/construction-plf-2026">budget.gouv.fr</a></p>
+  </div>
+
+  <div class="etape gouv">
+    <div class="quand">14 – 31 juillet 2025</div>
+    <h3>Répartition fine</h3>
+    <p>Les crédits et les emplois sont répartis entre missions et programmes, sur trois ans, pour pouvoir rédiger les documents budgétaires.</p>
+    <p class="src">Source : <a href="https://www.budget.gouv.fr/reperes/budget/articles/construction-plf-2026">budget.gouv.fr</a></p>
+  </div>
+
+  <div class="etape gouv">
+    <div class="quand">Été – septembre 2025</div>
+    <h3>Rédaction du projet et avis</h3>
+    <p>Les articles du projet de loi et ses annexes, dont les PAP, sont rédigés. Le Haut Conseil des finances publiques donne son avis sur le réalisme des prévisions, puis le Conseil d'État examine le texte, avant sa présentation en Conseil des ministres.</p>
+    <p class="src">Source : <a href="https://www.budget.gouv.fr/reperes/budget/articles/construction-plf-2026">budget.gouv.fr</a></p>
+    <a class="lien" href="./">Les PAP 2026 sont cités sur chaque fiche de la carte →</a>
+  </div>
+
+  <p class="phase"><b>Phase 2</b> · le Parlement examine et vote (octobre → décembre)</p>
+
+  <div class="etape parl">
+    <div class="quand">14 octobre 2025</div>
+    <h3>Dépôt à l'Assemblée nationale</h3>
+    <p>La loi impose un dépôt au plus tard le premier mardi d'octobre, pour laisser au Parlement le temps d'examen prévu par la Constitution. Le projet pour 2026 a été déposé le 14 octobre, accompagné des PAP.</p>
+    <p class="src">Sources : <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044611960">LOLF, art. 39</a> ·
+      <a href="https://www.budget.gouv.fr/reperes/budget/articles/construction-plf-2026">budget.gouv.fr</a></p>
+  </div>
+
+  <div class="etape parl">
+    <div class="quand">70 jours au maximum</div>
+    <h3>Assemblée, Sénat, navette</h3>
+    <p>L'Assemblée vote d'abord la première partie (les recettes et l'équilibre), puis seulement la seconde (les crédits de chaque mission). Le Sénat fait de même, puis le texte fait la navette. Si les deux chambres ne s'accordent pas, une commission mixte paritaire cherche un texte commun ; à défaut, l'Assemblée a le dernier mot.</p>
+    <p>La Constitution donne 70 jours au Parlement : au-delà, le gouvernement peut mettre le projet en vigueur par ordonnance.</p>
+    <p class="src">Sources : <a href="https://legifrance.gouv.fr/codes/article_lc/LEGIARTI000019241054/2026-05-01">Constitution, art. 47</a> ·
+      <a href="https://www.budget.gouv.fr/reperes/budget/articles/construction-plf-2026">budget.gouv.fr</a> ·
+      <a href="https://www.vie-publique.fr/video/289418-video-le-vote-de-la-loi-de-finances">vie-publique.fr, le vote de la loi de finances</a></p>
+  </div>
+
+  <div class="encadre">
+    <h3>Et quand ça bloque ? L'histoire réelle du budget 2026</h3>
+    <p>Le calendrier habituel prévoit une adoption à la mi-décembre. Pour 2026, il n'a pas tenu :</p>
+    <ul class="chrono">
+      <li><b>19 décembre 2025</b><span>Échec de la commission mixte paritaire : pas de budget au 1<sup>er</sup> janvier.</span></li>
+      <li><b>23 – 26 décembre 2025</b><span>Une <em>loi spéciale</em> est votée par l'Assemblée et le Sénat, puis promulguée (loi n° 2025-1316 du 26 décembre 2025). Elle autorise seulement à continuer de lever les impôts et d'emprunter : ce n'est pas un budget.</span></li>
+      <li><b>29 décembre 2025</b><span>Un décret répartit les « services votés », le minimum pour faire fonctionner l'État en attendant.</span></li>
+      <li><b>2 février 2026</b><span>Le gouvernement engage sa responsabilité (article 49, alinéa 3) : la loi de finances est réputée adoptée en lecture définitive.</span></li>
+      <li><b>19 février 2026</b><span>Le Conseil constitutionnel, saisi par des députés, rend sa décision ; la loi de finances pour 2026 est promulguée le même jour (loi n° 2026-103).</span></li>
+    </ul>
+    <p class="src" style="font-size:12px;color:var(--muted)">Sources :
+      <a href="https://www.legifrance.gouv.fr/dossierlegislatif/JORFDOLE000053146411">dossier législatif de la loi spéciale</a> ·
+      <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053173986">loi n° 2025-1316</a> ·
+      <a href="https://www.budget.gouv.fr/documentation/documents-budgetaires-lois/exercice-2026/loi-speciale-2026">budget.gouv.fr, loi spéciale 2026</a> ·
+      <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053508155/2026-03-27">loi n° 2026-103</a> ·
+      <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053509638">décision n° 2026-901 DC</a></p>
+  </div>
+
+  <p class="phase"><b>Phase 3</b> · l'État dépense (l'année du budget)</p>
+
+  <div class="etape exec">
+    <div class="quand">Année 2026</div>
+    <h3>Exécution</h3>
+    <p>Les ministères engagent et paient les dépenses dans la limite des crédits votés, programme par programme. Les montants que montre la carte sont ceux du projet de loi de finances pour 2026 : ceux qui ont été proposés, pas ceux qui seront finalement dépensés.</p>
+    <a class="lien" href="./">Voir les crédits 2026 sur la carte →</a>
+  </div>
+
+  <p class="phase"><b>Phase 4</b> · on vérifie (l'année suivante)</p>
+
+  <div class="etape ctrl">
+    <div class="quand">Avril de l'année suivante</div>
+    <h3>La Cour des comptes analyse l'exécution</h3>
+    <p>La Cour des comptes publie une note d'analyse de l'exécution budgétaire pour chaque mission. Celles sur l'année 2025 sont parues en avril 2026 ; Bercyverse en cite les constats sur les fiches des organismes concernés.</p>
+    <a class="lien" href="./">Voir les contrôles et constats →</a>
+  </div>
+
+  <div class="etape ctrl">
+    <div class="quand">Avant le 1<sup>er</sup> mai de l'année suivante</div>
+    <h3>Approbation des comptes</h3>
+    <p>Le gouvernement dépose le projet de loi qui arrête les résultats de l'année et approuve les comptes de l'État. Il est accompagné de la certification des comptes par la Cour des comptes. La boucle est bouclée : ces résultats nourrissent la préparation du budget suivant.</p>
+    <p class="src">Source : <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006321071/">LOLF, art. 46</a></p>
+  </div>
+</div>
+
+<h2><small>Pour aller plus loin</small>Sources</h2>
+<ul class="sources">
+  <li><a href="https://www.budget.gouv.fr/reperes/budget/articles/construction-plf-2026">Élaboration du projet de loi de finances pour 2026 : le calendrier de travail</a> (budget.gouv.fr)</li>
+  <li><a href="https://legifrance.gouv.fr/codes/article_lc/LEGIARTI000019241054/2026-05-01">Constitution du 4 octobre 1958, article 47</a> (Légifrance)</li>
+  <li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044611960">Loi organique relative aux lois de finances (LOLF), article 39</a> et <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006321071/">article 46</a> (Légifrance)</li>
+  <li><a href="https://www.vie-publique.fr/video/289418-video-le-vote-de-la-loi-de-finances">Le vote de la loi de finances</a> (vie-publique.fr, vidéo)</li>
+  <li>Loi spéciale et loi de finances pour 2026 : liens dans l'encadré ci-dessus.</li>
+</ul>
+<footer>Page explicative de Bercyverse. Les dates sont celles des sources citées ; aucune n'est estimée.</footer>
+</main>
+<script>
+// les étapes apparaissent quand on les atteint en défilant
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target) }
+}), { threshold: 0.15 }) : null
+document.querySelectorAll('.etape').forEach((el) => io ? io.observe(el) : el.classList.add('vu'))
+</script>
+</body>
+</html>

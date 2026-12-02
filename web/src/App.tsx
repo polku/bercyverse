@@ -381,6 +381,7 @@ function Explorer({ ds }: { ds: Dataset }) {
           <button onClick={() => setDysf(true)}>Contrôles</button>
           <button onClick={() => ouvrirLexique()}>Lexique</button>
         </div>
+        <a className="budgetLien" href="budget.html">Comment se fait le budget de l’État ? →</a>
         <p className="demo">
           Données du PLF 2026 (PAP et liste des opérateurs). Extraction automatisée : en cas de doute, la
           source de chaque montant est liée dans la fiche.
