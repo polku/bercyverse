@@ -1,0 +1,23 @@
+[
+  {"id": "bibliotheque-nationale-et-universitaire-de-strasbourg", "citation": "La Bnu est aujourd’hui une bibliothèque de recherche de référence, pluridisciplinaire dans le champ des sciences humaines et sociales, disposant de collections uniques.", "page": "https://www.bnu.fr/fr/nos-projets/linstitution"},
+  {"id": "centralesupelec", "citation": null, "page": null},
+  {"id": "communaute-d-universites-et-etablissements-universite-angers", "citation": null, "page": null},
+  {"id": "communaute-d-universites-et-etablissements-universite-paris", "citation": null, "page": null},
+  {"id": "ecole-centrale-de-nantes", "citation": null, "page": null, "note": "écartée à la relecture : la phrase renvoie à la précédente (« Au-delà de cette formation »)"},
+  {"id": "ecole-nationale-des-sports-de-montagne", "citation": null, "page": null},
+  {"id": "ecole-nationale-superieure-d-architecture-de-montpellier", "citation": null, "page": null},
+  {"id": "ecole-nationale-superieure-d-architecture-de-versailles", "citation": null, "page": null, "note": "écartée à la relecture : la phrase renvoie à la précédente (« Depuis cette position unique »)"},
+  {"id": "ecole-nationale-superieure-d-art-de-bourges", "citation": null, "page": null, "note": "écartée à la relecture : slogan"},
+  {"id": "ecole-nationale-superieure-d-art-de-dijon", "citation": null, "page": null},
+  {"id": "ecole-nationale-superieure-d-architecture-de-bretagne", "citation": null, "page": null},
+  {"id": "ecole-nationale-superieure-de-chimie-de-rennes", "citation": null, "page": null},
+  {"id": "ecole-nationale-superieure-du-paysage", "citation": null, "page": null},
+  {"id": "ecole-normale-superieure-de-lyon", "citation": "L'ENS de Lyon forme par et pour la recherche des étudiants motivés, qui ont le désir d'apprendre.", "page": "https://www.ens-lyon.fr/lecole/nous-connaitre"},
+  {"id": "institut-d-etudes-politiques-grenoble", "citation": "Sciences Po Grenoble – UGA propose, en cinq ans, un parcours intellectuel ambitieux destiné à former les décideurs de demain.", "page": "https://www.sciencespo-grenoble.fr/sciences-po-grenoble-uga/qui-sommes-nous"},
+  {"id": "institut-d-etudes-politiques-rennes", "citation": null, "page": null, "note": "écartée à la relecture : trop vague"},
+  {"id": "institut-national-des-sciences-appliquees-rouen", "citation": null, "page": null},
+  {"id": "nantes-universite", "citation": null, "page": null, "note": "écartée à la relecture : ne parle que d'innovation"},
+  {"id": "sorbonne-universite", "citation": "Sorbonne Université promeut l’égalité d’accès aux savoirs pour tous, de la licence au doctorat et tout au long de la vie.", "page": "https://www.sorbonne-universite.fr/universite/politique-detablissement/recherche-et-formation"},
+  {"id": "universite-d-angers", "citation": null, "page": null},
+  {"id": "universite-de-la-polynesie-francaise", "citation": null, "page": null}
+]
