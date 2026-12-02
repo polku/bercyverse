@@ -1,0 +1,79 @@
+{
+ "document_id": 820,
+ "observations": [
+  {
+   "page_no": 5,
+   "organisme": "angdm",
+   "kind": "alerte",
+   "summary": "L'ANGDM doit appliquer des règles nombreuses, disparates et techniques, source de complexité alors que ses effectifs fondent, et gère des contentieux porteurs de risques juridiques et financiers.",
+   "excerpt": "Cette situation est source de complexité, alors que l’agence fait face à la fonte de ses effectifs. Par ailleurs, elle gère des contentieux nombreux, dont celui des maladies professionnelles, porteurs de risques juridiques et financiers."
+  },
+  {
+   "page_no": 7,
+   "organisme": "angdm",
+   "kind": "recommandation",
+   "summary": "La Cour recommande à l'ANGDM de publier un règlement d'intervention sur les prestations financées par le programme 174.",
+   "excerpt": "Recommandation n° 1. (ANGDM, 2024) : Publier un règlement d’intervention sur les prestations financées par le programme 174."
+  },
+  {
+   "page_no": 7,
+   "organisme": "angdm",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de confier les compétences de l'ANGDM en matière de contentieux des accidents du travail et maladies professionnelles à l'agent judiciaire de l'État.",
+   "excerpt": "Recommandation n° 2. (ANGDM, DGEC, DB, DSS, 2024) : Confier les compétences de l’ANGDM en matière de contentieux des accidents du travail et de la maladie professionnelle à l’agent judiciaire de l’État."
+  },
+  {
+   "page_no": 7,
+   "organisme": "angdm",
+   "kind": "recommandation",
+   "summary": "La Cour recommande à l'ANGDM de réserver le caractère obligatoire de l'évaluation sociale aux prestations les plus importantes.",
+   "excerpt": "Recommandation n° 3. (ANGDM, 2024) : Réserver le caractère obligatoire de l’évaluation sociale aux prestations les plus importantes."
+  },
+  {
+   "page_no": 7,
+   "organisme": "angdm",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de confier explicitement la co-tutelle de l'agence au ministère chargé de la sécurité sociale.",
+   "excerpt": "Recommandation n° 4. (DGEC, DB, DSS, 2024) : Confier explicitement la co-tutelle de l’agence au ministère chargé de la sécurité sociale."
+  },
+  {
+   "page_no": 7,
+   "organisme": "angdm",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de mettre un terme au versement de subventions aux organisations syndicales sur la base de l'accord de 2007.",
+   "excerpt": "Recommandation n° 5. (ANGDM, DB, 2024) : Mettre un terme au versement de subventions aux organisations syndicales sur la base de l’accord de 2007."
+  },
+  {
+   "page_no": 7,
+   "organisme": "angdm",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de préparer le transfert des activités de l'ANGDM à la Caisse des dépôts et au régime général et un plan de fermeture de l'agence à horizon 2030.",
+   "excerpt": "Recommandation n° 6. (DGEC, DB, DSS, ANGDM, 2025) : Préparer le transfert des activités de l’ANGDM à la Caisse des dépôts et au régime général de la sécurité sociale et un plan de fermeture de l’agence à horizon 2030"
+  },
+  {
+   "page_no": 15,
+   "organisme": "angdm",
+   "kind": "constat",
+   "summary": "Dans la perspective de la fermeture de l'établissement, la Cour juge fondamental que les conditions d'attribution des prestations soient bien définies et rendues publiques.",
+   "excerpt": "De plus, dans la perspective de la fermeture à terme de l’établissement, il est fondamental que les conditions d’attribution de ces prestations soient non seulement bien définies mais également rendues publiques."
+  },
+  {
+   "page_no": 33,
+   "organisme": "angdm",
+   "kind": "recommandation",
+   "summary": "La subvention prévue par l'accord de 2007, dont l'objet n'entre pas dans les missions de l'ANGDM, devrait être supprimée, ou à défaut l'agence devrait se doter d'outils de contrôle des dépenses.",
+   "excerpt": "La subvention d’intervention prévue par l’accord de 2007, dont l’objet n’entre pas dans les missions de l’ANGDM, devrait donc être supprimée. A minima, l’agence devrait se doter d’outils permettant de s’assurer que les dépenses exposées correspondent effectivement à l’objet des subventions au titre desquelles elles sont demandées et qu’elles ne sont pas par ailleurs prises en charge par d’autres sources de financement, et notamment par la subvention versée par la CANSSM."
+  },
+  {
+   "page_no": 57,
+   "organisme": "angdm",
+   "kind": "alerte",
+   "summary": "Le renvoi à 2028-2030 de la réflexion sur la fermeture de l'agence paraît trop tardif ; il faut y travailler dès 2024-2027 pour permettre la fermeture effective de l'ANGDM en 2030.",
+   "excerpt": "Le renvoi à 2028-2030 de la réflexion sur la fermeture de l’agence paraît toutefois trop tardif et inadapté aux enjeux. Il est nécessaire de commencer à travailler à cette fermeture durant la période 2024-2027, de façon à disposer en 2027 d’un schéma clair, mis en œuvre en 2028 et 2029 aux termes de conventions avec le régime général et avec la CDC et portant notamment sur les transferts de personnels, afin de permettre la fermeture effective de l’ANGDM en 2030."
+  }
+ ],
+ "notes": [
+  "Synthèse p.6 non candidate. Aucune observation rattachée au BRGM, à l'ENIM ou à l'ANAH (cités en comparaison ou en note).",
+  "Retirés faute de mention de l'ANGDM à proximité (« l'agence » seulement) : p.5 co-tutelle et double comptabilité, p.15 répartition non optimale du contentieux AT-MP, p.24 évaluation sociale trop systématique ; leur substance est reprise par les recommandations."
+ ]
+}

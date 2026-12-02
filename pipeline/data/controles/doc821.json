@@ -1,0 +1,100 @@
+{
+ "document_id": 821,
+ "observations": [
+  {
+   "page_no": 5,
+   "organisme": "onisep",
+   "kind": "dysfonctionnement",
+   "summary": "L'évolution du positionnement de l'Office a été mal retranscrite par les deux contrats d'objectifs et de performance, jugés très insuffisants dans leur contenu, leur rédaction et leurs indicateurs.",
+   "excerpt": "Pour s’adapter, mais également pour rendre un service plus complet et de meilleure qualité avec le savoir-faire dont il dispose, l’Office a modifié son positionnement et sa stratégie. Cette évolution fut mal retranscrite par les deux contrats d’objectifs et de performance 2017-2019 et 2021-2023, très insuffisants dans leur contenu, leur rédaction et leurs indicateurs."
+  },
+  {
+   "page_no": 6,
+   "organisme": "onisep",
+   "kind": "alerte",
+   "summary": "Le caractère innovant du programme Avenir(s), une programmation budgétaire floue et la hausse de l'offre concurrente des régions, associations et entreprises font courir un risque à l'Office.",
+   "excerpt": "Mais le caractère innovant et ambitieux de ce projet (il existe très peu d’exemples similaires dans le monde), associé à une programmation budgétaire aux contours flous, ainsi qu’à la forte augmentation de l’offre des régions, d’associations et d’entreprises privées qui peuvent être en partie concurrentes, lui font courir un risque."
+  },
+  {
+   "page_no": 6,
+   "organisme": "onisep",
+   "kind": "dysfonctionnement",
+   "summary": "La gouvernance reste une faiblesse de l'ONISEP : organisation interne variable et peu claire, absence de règlement intérieur et encadrement par les tutelles à renforcer.",
+   "excerpt": "Enfin, la gouvernance reste une faiblesse de l’ONISEP, même si les efforts de communication interne de la direction générale sont notables. L’organisation interne a beaucoup varié ces dernières années et manque de clarté, il n’y a pas de règlement intérieur et surtout l’encadrement par les tutelles doit être renforcé."
+  },
+  {
+   "page_no": 6,
+   "organisme": "onisep",
+   "kind": "recommandation",
+   "summary": "La Cour juge souhaitable de supprimer le conseil d'orientation stratégique qui ne s'est jamais réuni, de renforcer la tutelle financière avec la direction du budget et de l'étendre au ministère du travail.",
+   "excerpt": "En conséquence, il paraîtrait souhaitable de simplifier la structure de gouvernance en supprimant le conseil d’orientation stratégique qui ne s’est jamais réuni, de renforcer la tutelle financière et de performance en y associant davantage la direction du budget et d’étendre cette tutelle au ministère en charge du travail dans la mesure où le champ de compétence de l’Office couvre de plus en plus l’orientation tout au long de la vie."
+  },
+  {
+   "page_no": 6,
+   "organisme": "onisep",
+   "kind": "constat",
+   "summary": "Malgré des conventions souvent peu précises, le nouveau partage des compétences avec les régions met du temps à se mettre en place et le partage des rôles n'est pas toujours clair.",
+   "excerpt": "La loi du 5 septembre 2018 a profondément modifié le partage des compétences et les relations de l’ONISEP avec les régions. Malgré la signature de conventions, souvent peu précises, le cadre nouveau met du temps à se mettre en place et le partage des rôles sur le terrain n’est pas toujours clair."
+  },
+  {
+   "page_no": 9,
+   "organisme": "onisep",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de mener un audit complet du programme Avenir(s) en 2026 pour en confirmer les résultats ou, si besoin, le réorienter ou le stopper.",
+   "excerpt": "Recommandation n° 1. (ONISEP, tutelles) Mener un audit complet du programme Avenir(s) en 2026 afin d’en confirmer les premiers résultats ou, si besoin, de le réorienter ou le stopper."
+  },
+  {
+   "page_no": 9,
+   "organisme": "onisep",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de supprimer progressivement les 17 postes de directeur territorial de l'ONISEP.",
+   "excerpt": "Recommandation n° 2. (ONISEP, tutelles) : Supprimer progressivement les 17 postes de directeur territorial."
+  },
+  {
+   "page_no": 9,
+   "organisme": "onisep",
+   "kind": "recommandation",
+   "summary": "La Cour recommande à l'ONISEP de mettre en place une comptabilité analytique permettant de connaître le coût complet des services et produits éditoriaux commercialisés.",
+   "excerpt": "Recommandation n° 3. (ONISEP) : Mettre en place une comptabilité analytique permettant de connaître le coût complet des services et des produits éditoriaux destinés à être commercialisés."
+  },
+  {
+   "page_no": 9,
+   "organisme": "onisep",
+   "kind": "recommandation",
+   "summary": "La Cour rappelle à l'ONISEP l'obligation d'appliquer la durée légale du temps de travail de 1 607 h à tous les personnels et d'en assurer un contrôle effectif.",
+   "excerpt": "Rappel du droit n° 1 : (ONISEP) : Appliquer la durée légale du temps de travail de 1 607 h pour tous les personnels conformément à l’article L. 611-1 du CGFP et mettre en place un contrôle effectif du temps de travail."
+  },
+  {
+   "page_no": 9,
+   "organisme": "onisep",
+   "kind": "recommandation",
+   "summary": "La Cour rappelle à l'ONISEP l'obligation de comptabiliser ses stocks conformément aux normes comptables des établissements publics.",
+   "excerpt": "Rappel du droit n° 2 : (ONISEP) : Comptabiliser les stocks conformément à la règle n° 8 du recueil des normes comptables des établissements publics."
+  },
+  {
+   "page_no": 52,
+   "organisme": "onisep",
+   "kind": "dysfonctionnement",
+   "summary": "L'ancien accord sur le temps de travail de l'ONISEP ne permettait pas de réaliser les 1 607 h et son calcul témoignait d'une incompréhension manifeste de la réglementation.",
+   "excerpt": "Le précédent accord établi en 2002 ne permettait pas aux agents de réaliser les 1 607 h, obligation réaffirmée en 2019 par la loi de transformation publique. En effet, la base annuelle retenue par l’établissement était précédemment de 1 530 heures, très inférieure aux 1 600 h en vigueur à l’époque. Le calcul opéré témoignait d’une incompréhension manifeste de la réglementation puisque huit jours fériés étaient déduits des 1 600 h – alors qu’ils sont déjà décomptés – ainsi que deux jours de fractionnement."
+  },
+  {
+   "page_no": 53,
+   "organisme": "onisep",
+   "kind": "dysfonctionnement",
+   "summary": "L'opérateur ne dispose pas de contrôle automatisé du temps de travail et, selon la Cour, le temps de travail annuel théorique serait de 1 571 heures pour un agent à temps plein.",
+   "excerpt": "L’opérateur ne dispose pas d’un système permettant un contrôle automatisé du temps de travail. Il appartient au supérieur hiérarchique de s’assurer de l’effectivité des horaires. Les jours de congés sont quant à eux suivis dans le logiciel RH Virtualia. Selon la Cour, le temps de travail annuel théorique serait actuellement de 1 571 heures par an pour un agent à temps plein73."
+  },
+  {
+   "page_no": 65,
+   "organisme": "onisep",
+   "kind": "dysfonctionnement",
+   "summary": "La Cour avait relevé des anomalies dans la comptabilisation des stocks, le bilan de l'ONISEP ne retraçant que leur valeur nette, ce qui altère la transparence des comptes.",
+   "excerpt": "Dans son précédent rapport, la Cour avait souligné des anomalies dans la comptabilisation des stocks : « Contrairement aux règles comptables, le bilan de l’ONISEP ne retrace que la valeur nette de ses stocks de publications, ce qui altère la transparence des comptes."
+  }
+ ],
+ "notes": [
+  "Synthèse p.7-8 non candidates. Aucune observation rattachée au CNED ou au CNRS (cités en comparaison).",
+  "Retirés : p.5 constat sur l'open data (phrase unique de plus de 700 caractères) ; p.6 faiblesses du réseau territorial (ONISEP non nommé à proximité), couvert par la recommandation n° 2."
+ ]
+}

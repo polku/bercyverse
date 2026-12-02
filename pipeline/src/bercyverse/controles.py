@@ -84,6 +84,8 @@ def org_patterns(conn: psycopg.Connection) -> dict[str, tuple[str, re.Pattern]]:
         alts = []
         if s and len(s) >= 3 and not s.islower():
             alts.append(r"\b" + _souple(s, casse=True) + r"\b")
+            if len(s) >= 4 and s.isalpha():  # la Cour écrit « Céreq », « Andra », « Onisep » : sigle lu comme un nom
+                alts.append(r"\b" + _souple(s.capitalize(), casse=True) + r"\b")
         if len(rest.split()) >= 3:
             alts.append(_souple(rest))
         if slug in NOMS_COURTS:

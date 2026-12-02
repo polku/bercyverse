@@ -1,0 +1,143 @@
+{
+ "document_id": 822,
+ "observations": [
+  {
+   "page_no": 6,
+   "organisme": "ants",
+   "kind": "dysfonctionnement",
+   "summary": "Le centre d'appels de l'ANTS reste méconnu des usagers et ses outils donnent des résultats perfectibles, au moins un usager sur cinq ne parvenant pas à joindre un téléconseiller.",
+   "excerpt": "Toutefois, le centre d’appels est encore relativement méconnu des usagers, qui ont tendance à solliciter en priorité l’aide de proches ou à s’informer sur internet lorsqu’ils rencontrent des difficultés dans leurs démarches. De plus, le serveur vocal interactif et l’outil de gestion de la relation client assurent les services attendus avec des résultats perfectibles : ainsi, en termes de taux de « décroché », au moins un usager sur cinq n’arrive pas à joindre un téléconseiller lorsqu’il appelle le « 3400 »."
+  },
+  {
+   "page_no": 6,
+   "organisme": "ants",
+   "kind": "constat",
+   "summary": "Malgré une stratégie de communication ayant accru le nombre d'abonnés, la présence de l'ANTS sur les réseaux sociaux demeure marginale.",
+   "excerpt": "Enfin, en dépit d’une stratégie de communication qui a permis d’augmenter le nombre d’abonnés, la présence de l’ANTS sur les réseaux sociaux demeure marginale."
+  },
+  {
+   "page_no": 6,
+   "organisme": "ants",
+   "kind": "constat",
+   "summary": "Outre ses effectifs propres, près de 600 personnes supplémentaires travaillent pour l'ANTS, qui sous-traite la majorité de ses activités.",
+   "excerpt": "En avril 2023, l’ANTS emploie un effectif de 133 équivalents temps plein, un niveau comparable à 2018. Cependant, en réalité, près de 600 personnes supplémentaires travaillent pour le compte de l’ANTS, qui sous-traite la majorité de ses activités."
+  },
+  {
+   "page_no": 6,
+   "organisme": "ants",
+   "kind": "alerte",
+   "summary": "L'ANTS recourt très largement aux intérimaires et contractuels, qui représentent 80 % de ses effectifs en 2023 et occupent des postes de la catégorie C jusqu'aux emplois de direction.",
+   "excerpt": "En outre, l’ANTS a très largement recours à des intérimaires ou des contractuels pour assurer ses missions. Ces derniers représentent 80 % des effectifs de l’Agence en 2023 (contre 72 % en 2018) et occupent des postes allant de la catégorie C à des emplois de direction."
+  },
+  {
+   "page_no": 7,
+   "organisme": "ants",
+   "kind": "constat",
+   "summary": "Le niveau des taxes affectées à l'ANTS est sans corrélation évidente avec ses coûts, et l'attribution d'une subvention pour charge de service public améliorerait le pilotage de sa situation financière.",
+   "excerpt": "En effet, l’évolution et le niveau des recettes issues des taxes qui lui sont affectées sont sans corrélation évidente avec ses coûts de fonctionnement et de production, ce qui conduit à un plafonnement strict de ces recettes. Une modification du schéma de financement de l’ANTS, en lui attribuant une subvention pour charge de service public – comme c’est le cas pour la plupart des agences – contribuerait à améliorer le pilotage de sa situation financière."
+  },
+  {
+   "page_no": 8,
+   "organisme": "ants",
+   "kind": "recommandation",
+   "summary": "La Cour recommande à l'ANTS de renforcer la qualité du service rendu par le centre de contact citoyens.",
+   "excerpt": "Recommandation n° 1. (ANTS) : Renforcer la qualité du service rendu par le centre de contact citoyens."
+  },
+  {
+   "page_no": 8,
+   "organisme": "ants",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de revoir la composition du conseil d'administration de l'ANTS pour y intégrer des personnalités qualifiées.",
+   "excerpt": "Recommandation n° 2. (ANTS, DMATES) : Revoir la composition du conseil d’administration de l’ANTS pour y intégrer des personnalités qualifiées."
+  },
+  {
+   "page_no": 8,
+   "organisme": "ants",
+   "kind": "recommandation",
+   "summary": "La Cour recommande d'internaliser les compétences techniques et informatiques clés correspondant à des besoins permanents et d'adapter le schéma d'emploi.",
+   "excerpt": "Recommandation n° 3. (SG MININT, ANTS) : Internaliser les compétences techniques et informatiques clés correspondant à des besoins permanents ou récurrents et adapter en conséquence le schéma d’emploi."
+  },
+  {
+   "page_no": 8,
+   "organisme": "ants",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de définir une stratégie de consolidation des emprises de l'ANTS à deux sites, à Paris et à Charleville-Mézières, avec des scénarios financiers pluriannuels.",
+   "excerpt": "Recommandation n° 4. (ANTS, DIE) : Définir une stratégie de consolidation des emprises à deux sites au total (un à Paris et un à Charleville-Mézières), validée par le conseil d’administration et incluant des scénarios financiers pluriannuels."
+  },
+  {
+   "page_no": 8,
+   "organisme": "ants",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de modifier le schéma de financement de l'Agence en lui attribuant une subvention pour charge de service public.",
+   "excerpt": "Recommandation n° 5. (DMATES) : Modifier le schéma de financement de l’Agence en lui attribuant une subvention pour charge de service public."
+  },
+  {
+   "page_no": 8,
+   "organisme": "ants",
+   "kind": "recommandation",
+   "summary": "La Cour recommande à l'ANTS d'actualiser ses outils de contrôle interne au regard des audits externes et de déployer des contrôles de supervision.",
+   "excerpt": "Recommandation n° 6. (ANTS) : Actualiser les outils de contrôle interne mis en place au regard des audits externes, puis déployer des contrôles de supervision afin de vérifier l’effectivité du dispositif prévu."
+  },
+  {
+   "page_no": 8,
+   "organisme": "ants",
+   "kind": "recommandation",
+   "summary": "La Cour recommande à l'ANTS de formaliser sa politique d'achats, notamment le rôle des comités achats et l'étendue du contrôle de la dépense par l'agent comptable.",
+   "excerpt": "Recommandation n° 7. (ANTS) : Formaliser la politique d’achats de l’Agence en précisant notamment le rôle des « comités achats » et l’étendue du contrôle hiérarchisé de la dépense de l’agent comptable."
+  },
+  {
+   "page_no": 30,
+   "organisme": "ants",
+   "kind": "dysfonctionnement",
+   "summary": "La Cour constate que le renvoi des demandeurs de titres d'identité vers les mairies nuit à la qualité du service rendu par le centre d'appels.",
+   "excerpt": "Sans remettre en cause ce lien, la Cour constate que cette dispersion nuit à la qualité du service rendu, qui ne dépend pas de téléconseillers spécialisés mais de plusieurs milliers d’agents de mairie dont le centre d’appels n’est pas l’activité principale. Les indicateurs mentionnés précédemment ne prennent pas en compte les statistiques pour ces usagers."
+  },
+  {
+   "page_no": 37,
+   "organisme": "ants",
+   "kind": "constat",
+   "summary": "Le conseil d'administration de l'ANTS est composé principalement des ministères clients, dont les intérêts ne coïncident pas toujours avec ceux de l'Agence, et ne compte aucun membre qualifié du secteur privé ou des collectivités.",
+   "excerpt": "Toutefois, bien que cette assemblée soit formée d’acteurs concernés, elle comprend principalement les ministères qui sont les « clients » directs de l’ANTS. Or, il arrive que les intérêts de ces ministères ne coïncident pas avec ceux de l’Agence. Paradoxalement, malgré les enjeux multidimensionnels de la délivrance des titres sécurisés qui s’étendent bien au-delà du domaine public et du ministère de l’intérieur, le conseil d’administration ne compte aucun membre qualifié issu du secteur privé ou représentant les collectivités territoriales."
+  },
+  {
+   "page_no": 50,
+   "organisme": "ants",
+   "kind": "constat",
+   "summary": "La Cour n'a pas eu communication des travaux de ré-internalisation des compétences clés prévus par le contrat d'objectifs et de performance de l'ANTS.",
+   "excerpt": "Le contrat d’objectifs et de performance de l’ANTS pour 2021-2023 prévoyait « une démarche de ré-internalisation des ressources et compétences clés », dont « la trajectoire et les indicateurs liés devront être définis à la suite du diagnostic » réalisé en 2021. La Cour des comptes n’a pas eu communication de travaux réalisés dans ce cadre."
+  },
+  {
+   "page_no": 51,
+   "organisme": "ants",
+   "kind": "dysfonctionnement",
+   "summary": "Les prises de baux successives ont visé à absorber une demande que l'Agence n'a pas pu ou su anticiper, et la surface occupée demeure insuffisante.",
+   "excerpt": "Les prises de baux successives ont visé à absorber cette demande que l’Agence n’a pas pu, ou su, anticiper. Or, malgré l’extension progressive des emprises géographiques, la surface occupée demeure insuffisante."
+  },
+  {
+   "page_no": 56,
+   "organisme": "ants",
+   "kind": "constat",
+   "summary": "La Cour estime que le reversement de taxes affectées doit être justifié par une corrélation forte entre ressources et activité, ce que la situation de l'Agence ne satisfait pas.",
+   "excerpt": "La Cour considère, de longue date, que le reversement de taxes affectées à un établissement public doit être justifié par une corrélation forte entre ses ressources et son activité31. La situation actuelle de l’Agence ne satisfait pas à ce critère."
+  },
+  {
+   "page_no": 56,
+   "organisme": "ants",
+   "kind": "dysfonctionnement",
+   "summary": "Lors de la chute de la demande de titres, l'ANTS aurait dû recevoir moins de taxes affectées, mais son financement a été maintenu voire accru.",
+   "excerpt": "Lors de la chute de la demande de titres sécurisés en 2020 et 2021, l’ANTS aurait dû recevoir moins de taxes affectées, évitant ainsi de présenter une trésorerie fortement excédentaire. Ce ne fut pas le cas, avec un maintien, voire une hausse du financement accordé à l’Agence."
+  },
+  {
+   "page_no": 62,
+   "organisme": "ants",
+   "kind": "recommandation",
+   "summary": "L'ANTS devrait améliorer la documentation de son outil de gestion des risques en s'appuyant sur des sondages pour chaque risque.",
+   "excerpt": "L’ANTS devrait améliorer la documentation de l’outil « processus risque action » en se basant, pour chaque risque, sur la réalisation de sondages afin d’avoir un diagnostic basé sur la réalité de l’activité."
+  }
+ ],
+ "notes": [
+  "La synthèse commence p.5 (non candidate) : seules ses parties p.6-7 sont exploitées.",
+  "Aucune observation rattachée à l'ANTAI (simplement citée).",
+  "Retirés car l'ANTS n'y est désignée que par « l'Agence » : p.7 (contrôle interne, restes à payer) et p.64 (politique achat non formalisée), couverts par les recommandations 6 et 7."
+ ]
+}

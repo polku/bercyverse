@@ -1,0 +1,115 @@
+{
+ "document_id": 814,
+ "observations": [
+  {
+   "page_no": 5,
+   "organisme": "cnes",
+   "kind": "alerte",
+   "summary": "Le CNES doit répondre à un important besoin de rénovation du CST, qui a souffert d'un sous-investissement chronique entraînant des dégradations et parfois des normes de sécurité non respectées.",
+   "excerpt": "Pour maintenir son expertise technique et les services proposés à l’écosystème spatial français et européen, voire international pour les missions scientifiques, le CNES doit répondre à un important besoin de rénovation du CST. Ce dernier a en effet souffert, ces dernières années, d’un sous-investissement chronique entraînant des dégradations importantes et, dans certains cas, des normes en matière de sécurité non respectées."
+  },
+  {
+   "page_no": 5,
+   "organisme": "cnes",
+   "kind": "alerte",
+   "summary": "Les investissements du plan de rénovation du CST s'élèvent à 112,5 M€ sur 10 ans, mais seule une partie est inscrite dans le PMT et les financements totaux restent à garantir.",
+   "excerpt": "Les investissements programmés sont coûteux et s’élèvent à 112,5 M€ sur 10 ans, mais avec seulement une partie inscrite dans le PMT. Les financements totaux seront à garantir."
+  },
+  {
+   "page_no": 5,
+   "organisme": "cnes",
+   "kind": "alerte",
+   "summary": "Pour la rénovation des bâtiments Lagrange et Le Verrier, la complexité de l'opération et les exigences techniques du CNES faisaient peser un risque sur les coûts.",
+   "excerpt": "L’examen de l’opération de la rénovation des bâtiments Lagrange et Le Verrier (12 M€) a montré que si les procédures du CNES assuraient le respect des règles de la commande publique, la complexité de ce type d’opération, ainsi que le niveau d’exigences techniques de l’établissement, faisaient peser un risque sur les coûts : complexité des chantiers, conduits sous forte contrainte sécuritaire et opérationnelle puisque le site doit continuer à assurer ses missions ; minimisation des estimations par des prestataires, notamment les maîtres d’œuvre, peu sensibilisés aux spécificités du CNES."
+  },
+  {
+   "page_no": 5,
+   "organisme": "cnes",
+   "kind": "constat",
+   "summary": "La nouvelle direction des systèmes orbitaux et des applications devra encore démontrer son efficacité.",
+   "excerpt": "Cette nouvelle organisation, qui devra encore démontrer son efficacité, devrait permettre de limiter le risque de déconnexion entre conception et utilisation, et ainsi éviter de concevoir des systèmes sous le seul prisme"
+  },
+  {
+   "page_no": 6,
+   "organisme": "cnes",
+   "kind": "dysfonctionnement",
+   "summary": "Le processus de sélection des projets du CNES, devenu complexe, n'a pas toujours trouvé l'équilibre, certains programmes ayant été décidés sans visibilité des coûts et des financements.",
+   "excerpt": "Le processus de sélection des projets nécessite un équilibre entre la concertation d’un grand nombre d’experts et l’efficacité de la prise de décision. Ce processus, devenu complexe, n’a pas toujours réussi cet équilibre, certains programmes ayant été décidés sans visibilité des coûts et des financements."
+  },
+  {
+   "page_no": 6,
+   "organisme": "cnes",
+   "kind": "constat",
+   "summary": "Certains programmes ont dérivé, en général pour des raisons techniques, mais l'estimation initiale des coûts a parfois été minimisée par le CNES.",
+   "excerpt": "Si certains programmes ont dérivé sur le plan financier ou sur leur calendrier, les raisons tiennent en général à des difficultés techniques inhérentes à ce genre de projet, même si, parfois l’estimation initiale des coûts a pu être minimisée par le CNES (mission MMX Rover par exemple)."
+  },
+  {
+   "page_no": 6,
+   "organisme": "cnes",
+   "kind": "dysfonctionnement",
+   "summary": "La préparation du futur des systèmes orbitaux souffre d'une insuffisance de cadrage stratégique et les nouvelles orientations sur la conduite de l'innovation ne font pas consensus au sein du CNES.",
+   "excerpt": "La préparation du futur des systèmes orbitaux, notamment à travers l’effort d’innovation, souffre d’une insuffisance de cadrage stratégique. En outre, les parties prenantes sont nombreuses, difficiles à accorder, et les nouvelles orientations stratégiques définies dans le COP 2022 – 2025 sur la manière dont le CNES doit conduire l’innovation (définir des projets lui-même ou favoriser l’émergence de projets dans l’écosystème ; partir de la technologie ou plutôt des besoins du marché…) ne font pas consensus au sein de l’établissement."
+  },
+  {
+   "page_no": 6,
+   "organisme": "cnes",
+   "kind": "constat",
+   "summary": "Les innovations produites par les projets de R et T du CNES pourraient être mieux valorisées, par une meilleure protection intellectuelle ou un meilleur recouvrement des redevances.",
+   "excerpt": "Les projets de R et T pilotés par le CNES sont efficaces pour produire des innovations utiles mais celles-ci pourraient être mieux valorisées, soit par une meilleure protection intellectuelle, soit par une amélioration du système de recouvrement des redevances auprès des industriels."
+  },
+  {
+   "page_no": 7,
+   "organisme": "cnes",
+   "kind": "recommandation",
+   "summary": "La Cour recommande au CNES de rénover la procédure de recouvrement des redevances pour brevets dues par les industriels.",
+   "excerpt": "Recommandation n° 1 : (CNES) Rénover la procédure de recouvrement des redevances pour brevets due par les industriels."
+  },
+  {
+   "page_no": 7,
+   "organisme": "cnes",
+   "kind": "recommandation",
+   "summary": "La Cour recommande de mieux définir le périmètre des dépenses d'innovation pour que l'effort du CNES reste cohérent avec ses orientations, et de préciser la stratégie de valorisation des innovations.",
+   "excerpt": "Recommandation n°3 du référé : Mieux définir le périmètre des dépenses d’innovation, de façon à s’assurer que l’effort du CNES reste cohérent avec ses orientations stratégiques et définir plus précisément la stratégie de valorisation des innovations technologiques."
+  },
+  {
+   "page_no": 16,
+   "organisme": "cnes",
+   "kind": "dysfonctionnement",
+   "summary": "D'importants besoins d'investissement sont nés d'une programmation insuffisante des travaux d'entretien, les dépenses d'entretien immobilier n'ayant pas été jugées prioritaires.",
+   "excerpt": "Toutefois, d’importants besoins d’investissements sont nés d’une insuffisante programmation de travaux d’entretien et d’une évolution de la réglementation. 1.2.1.1 Les dépenses d’entretien immobilier ont été insuffisantes pour couvrir les besoins Depuis plusieurs années, les dépenses d’entretien immobilier n’ont pas été considérées comme prioritaires dans l’affectation des moyens."
+  },
+  {
+   "page_no": 18,
+   "organisme": "cnes",
+   "kind": "alerte",
+   "summary": "Des travaux d'entretien repoussés faute de crédits affectent la sécurité du site et font peser des risques incompatibles avec ses activités, la sécurité incendie d'un bâtiment n'ayant pas été conforme pendant plusieurs années.",
+   "excerpt": "Certains travaux d’entretien, repoussés faute de crédits, affectent directement la sécurité du site et menacent le maintien en condition opérationnelle des installations du site, soit parce que la réglementation concernant la sécurité incendie n’est pas assurée, soit parce que l’alimentation électrique est fragile soit parce que la protection contre la foudre n’est pas assurée. Ces retards font peser des risques incompatibles avec les activités du site. Ainsi, pendant 4 à 5 ans, la sécurité incendie du bâtiment Fresnel n’aura pas été conforme à la réglementation."
+  },
+  {
+   "page_no": 42,
+   "organisme": "cnes",
+   "kind": "constat",
+   "summary": "Le CNES élargit parfois le périmètre des dépenses d'innovation à des phases de projet avancées pour montrer qu'il y consacre une part importante de ses ressources.",
+   "excerpt": "Le CNES élargit d’ailleurs parfois le périmètre des dépenses d’innovation à des activités de phases A, de phases B, voire de phases C/D, pour démontrer qu’il consacre une part importante de ses ressources à des activités d’innovation et de préparation de l’avenir."
+  },
+  {
+   "page_no": 54,
+   "organisme": "cnes",
+   "kind": "dysfonctionnement",
+   "summary": "Les recommandations antérieures de la Cour sur le contrôle des redevances n'ont pas été mises en œuvre et le système de recouvrement n'a pas évolué depuis 2013.",
+   "excerpt": "Ces recommandations n’ont pas été mises en œuvre. Le système de recouvrement des redevances n’a pas évolué depuis 2013. C’est d’autant plus regrettable que ces recettes de redevances pourraient constituer des compléments de financement non négligeables au profit de CNES, dont il a été relevé dans le chapitre précédent la fragilité des financements consacrés à l’innovation."
+  },
+  {
+   "page_no": 55,
+   "organisme": "cnes",
+   "kind": "alerte",
+   "summary": "L'effort budgétaire sur les seuls projets de recherche et technologies a baissé de 41 % en 13 ans, alors que l'innovation est présentée comme une priorité stratégique.",
+   "excerpt": "Or, selon le périmètre retenu, l’effort financier n’apparaît pas toujours en croissance. Plus précisément, l’analyse conduite sur les seuls projets de recherche et technologies, qui assurent l’innovation technologique, et donc la compétitivité des industriels, ou une plus grande assurance de mener des missions scientifiques complexes, montre que l’effort budgétaire a baissé de 41 % en 13 ans, alors que l’innovation est présentée comme une priorité stratégique."
+  }
+ ],
+ "notes": [
+  "Rapport consacré au Centre spatial de Toulouse, établissement du CNES : observations rattachées au slug cnes. Aucune observation rattachée au CNRS ou à l'ONERA.",
+  "La recommandation n° 2 du référé (financement du plan CST-NG) vise l'État ; non retenue faute de mention du CNES dans l'extrait.",
+  "Retiré : p.21 regret sur l'insuffisante ambition du COP 2022-2025 pour financer le plan CST-NG (CNES non nommé à proximité)."
+ ]
+}

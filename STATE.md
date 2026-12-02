@@ -44,7 +44,7 @@ bercyverse/
 
 **6. Rémunérations** : somme des 10 plus fortes (2022-2024, k€) depuis le jaune : 1 173 valeurs, 393 organismes (`remunerations_operateurs`).
 
-**7. Contrôles** : 232 observations (`observations_controle`) sur 43 organismes (dont 14 rapports Cour des comptes dédiés : docs 365-376, 673 CNAP, 674 Versailles), affichées dans la fiche avec extrait recopié, résumé, type, origine et lien page. 11 observations écartées à la relecture manuelle + 1 corrigée (`referentiel/controles_revue.json`).
+**7. Contrôles** : 624 observations (`observations_controle`) sur 58 organismes (dont 35 rapports Cour des comptes dédiés : docs 365-376, 673 CNAP, 674 Versailles, et 21 rapports trouvés par la veille le 2026-12-01 : docs 810-824, 840-845, 392 observations). Repérage des noms tolérant aux accents, à l'apostrophe typographique et aux sigles écrits comme des noms (« Céreq », « Andra »). Limite connue : un passage qui ne dit que « l'établissement » loin du nom est rejeté (référé Fontainebleau : 1 seule observation), affichées dans la fiche avec extrait recopié, résumé, type, origine et lien page. 11 observations écartées à la relecture manuelle + 1 corrigée (`referentiel/controles_revue.json`).
 
 **Fiche** (`Panel.tsx`) : identité, missions, finances 2026 (par programme, avec pages), personnel (ETPT + rémunérations), relations cliquables, contrôles, sources (liens `#page=N`). Tout ce qui manque est dit (« non documenté », « non collecté »).
 
