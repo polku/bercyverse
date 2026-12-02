@@ -131,6 +131,9 @@ def validate(conn: psycopg.Connection, data: dict) -> Report:
     pats = org_patterns(conn)
     pages = {p: norm(t) for p, t in conn.execute("select page_no, text from pages where document_id=%s", (doc,))}
     ids = dict(conn.execute("select slug, id from organismes").fetchall())
+    # rapport consacré à un organisme (nommé dans le titre) : « l'établissement » ou « l'Office » le désigne lui
+    titre, typ = conn.execute("select coalesce(title, ''), doc_type from documents where id=%s", (doc,)).fetchone()
+    sujet = {s for s, (_, rx) in pats.items() if typ == "CC_ORGANISME" and rx.search(titre)}
     seen = set()
     for i, o in enumerate(data.get("observations", [])):
         tag = f"obs #{i} ({o.get('organisme')}, p.{o.get('page_no')})"
@@ -153,7 +156,7 @@ def validate(conn: psycopg.Connection, data: dict) -> Report:
             if o["organisme"] in CONTEXTE_REQUIS and not CONTEXTE_REQUIS[o["organisme"]].search(page):
                 raise ValueError("sigle ambigu : la page ne contient aucun indice de l'organisme visé")
             pos = page.index(ex)
-            if not pats[o["organisme"]][1].search(page[max(0, pos - 500): pos + len(ex)]):
+            if o["organisme"] not in sujet and not pats[o["organisme"]][1].search(page[max(0, pos - 500): pos + len(ex)]):
                 raise ValueError("l'organisme n'est pas nommé dans l'extrait ni juste avant")
             if not 15 <= len(summ) <= 320:
                 raise ValueError("résumé de longueur invalide")
