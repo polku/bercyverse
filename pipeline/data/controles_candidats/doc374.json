@@ -240,6 +240,10 @@
    "page_no": 50,
    "organismes": [
     {
+     "slug": "ecole-du-louvre",
+     "nom": "Ecole du Louvre"
+    },
+    {
      "slug": "musee-du-louvre",
      "nom": "Musée du Louvre"
     }
@@ -390,6 +394,10 @@
     {
      "slug": "musee-du-louvre",
      "nom": "Musée du Louvre"
+    },
+    {
+     "slug": "oppic",
+     "nom": "OPPIC - Opérateur du patrimoine et des projets immobiliers de la Culture"
     }
    ]
   },

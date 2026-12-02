@@ -1,0 +1,28 @@
+{
+ "document_id": 844,
+ "titre": "Cour des comptes - Établissement public du château de Fontainebleau (2022)",
+ "pages": [
+  {
+   "page_no": 1,
+   "organismes": [
+    {
+     "slug": "etablissement-public-du-chateau-de-fontainebleau",
+     "nom": "Etablissement public du château de Fontainebleau"
+    },
+    {
+     "slug": "oppic",
+     "nom": "OPPIC - Opérateur du patrimoine et des projets immobiliers de la Culture"
+    }
+   ]
+  },
+  {
+   "page_no": 3,
+   "organismes": [
+    {
+     "slug": "etablissement-public-du-chateau-de-fontainebleau",
+     "nom": "Etablissement public du château de Fontainebleau"
+    }
+   ]
+  }
+ ]
+}

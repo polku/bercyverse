@@ -125,6 +125,14 @@
    "page_no": 45,
    "organismes": [
     {
+     "slug": "ecole-nationale-veterinaire-d-alfort",
+     "nom": "ECOLE NATIONALE VETERINAIRE D'ALFORT"
+    },
+    {
+     "slug": "ecole-nationale-veterinaire-de-toulouse",
+     "nom": "ECOLE NATIONALE VETERINAIRE DE TOULOUSE"
+    },
+    {
      "slug": "inrae",
      "nom": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement"
     }
@@ -190,6 +198,10 @@
     {
      "slug": "genes",
      "nom": "GENES - Groupe des écoles nationales d'économie et statistique"
+    },
+    {
+     "slug": "ipp",
+     "nom": "IPP - Institut Polytechnique de Paris"
     }
    ]
   },

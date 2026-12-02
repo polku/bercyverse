@@ -374,6 +374,15 @@
      "nom": "CNM - Centre national de la musique"
     }
    ]
+  },
+  {
+   "page_no": 91,
+   "organismes": [
+    {
+     "slug": "cnm",
+     "nom": "CNM - Centre national de la musique"
+    }
+   ]
   }
  ]
 }

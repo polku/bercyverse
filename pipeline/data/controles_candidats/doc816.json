@@ -1,0 +1,395 @@
+{
+ "document_id": 816,
+ "titre": "Cour des comptes - École Centrale de Marseille (2023)",
+ "pages": [
+  {
+   "page_no": 2,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 5,
+   "organismes": [
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    },
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    },
+    {
+     "slug": "ecole-centrale-de-nantes",
+     "nom": "ECOLE CENTRALE DE NANTES"
+    }
+   ]
+  },
+  {
+   "page_no": 6,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 7,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 13,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 21,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 22,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 23,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 25,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    },
+    {
+     "slug": "ecole-centrale-de-nantes",
+     "nom": "ECOLE CENTRALE DE NANTES"
+    }
+   ]
+  },
+  {
+   "page_no": 27,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    },
+    {
+     "slug": "ecole-centrale-de-nantes",
+     "nom": "ECOLE CENTRALE DE NANTES"
+    }
+   ]
+  },
+  {
+   "page_no": 28,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 29,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    },
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 30,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    },
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    },
+    {
+     "slug": "inserm",
+     "nom": "INSERM - Institut national de la santé et de la recherche médicale"
+    },
+    {
+     "slug": "ird",
+     "nom": "IRD - Institut de recherche pour le développement"
+    }
+   ]
+  },
+  {
+   "page_no": 31,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 32,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 34,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 35,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 36,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 38,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 39,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 42,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    },
+    {
+     "slug": "ecole-centrale-de-nantes",
+     "nom": "ECOLE CENTRALE DE NANTES"
+    }
+   ]
+  },
+  {
+   "page_no": 43,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    },
+    {
+     "slug": "ecole-centrale-de-nantes",
+     "nom": "ECOLE CENTRALE DE NANTES"
+    }
+   ]
+  },
+  {
+   "page_no": 44,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 45,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 47,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 49,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 50,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 51,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 52,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 55,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 57,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 58,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 60,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 61,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 62,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 63,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-lyon",
+     "nom": "ECOLE CENTRALE DE LYON"
+    },
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  },
+  {
+   "page_no": 64,
+   "organismes": [
+    {
+     "slug": "ecole-centrale-de-marseille",
+     "nom": "ECOLE CENTRALE DE MARSEILLE"
+    }
+   ]
+  }
+ ]
+}

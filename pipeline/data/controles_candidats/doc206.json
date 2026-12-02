@@ -12,6 +12,10 @@
     {
      "slug": "apij",
      "nom": "APIJ - Agence publique pour l'immobilier de la Justice"
+    },
+    {
+     "slug": "enm",
+     "nom": "ENM - Ecole nationale de la magistrature"
     }
    ]
   },
@@ -61,6 +65,10 @@
     {
      "slug": "apij",
      "nom": "APIJ - Agence publique pour l'immobilier de la Justice"
+    },
+    {
+     "slug": "enm",
+     "nom": "ENM - Ecole nationale de la magistrature"
     },
     {
      "slug": "ierdj",

@@ -1,0 +1,678 @@
+{
+ "document_id": 845,
+ "titre": "Cour des comptes - L’entretien des voies navigables : l’exemple de VNF (2025)",
+ "pages": [
+  {
+   "page_no": 2,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 4,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 5,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 6,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 8,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 9,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 10,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 11,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 14,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 15,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 17,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 24,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 25,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 26,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 27,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 29,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 30,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    },
+    {
+     "slug": "ademe",
+     "nom": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie"
+    }
+   ]
+  },
+  {
+   "page_no": 32,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 33,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 34,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 35,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 37,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    },
+    {
+     "slug": "afitf",
+     "nom": "AFITF - Agence de financement des infrastructures de transport de France"
+    }
+   ]
+  },
+  {
+   "page_no": 38,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 40,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 41,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 42,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 43,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 44,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 45,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 46,
+   "organismes": [
+    {
+     "slug": "cerema",
+     "nom": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement"
+    },
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 50,
+   "organismes": [
+    {
+     "slug": "brgm",
+     "nom": "BRGM - Bureau de recherches géologiques et minières"
+    },
+    {
+     "slug": "cerema",
+     "nom": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement"
+    },
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 51,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 52,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 54,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 55,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 56,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 57,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    },
+    {
+     "slug": "afitf",
+     "nom": "AFITF - Agence de financement des infrastructures de transport de France"
+    }
+   ]
+  },
+  {
+   "page_no": 58,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 59,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 60,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 61,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 62,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 64,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 65,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 66,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 68,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 69,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 70,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 71,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 72,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 73,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 74,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 75,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 76,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 78,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 79,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 80,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 81,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 84,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 86,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 87,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 89,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 90,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 91,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 92,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 93,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 117,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 120,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 121,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 122,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 123,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 124,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  }
+ ]
+}

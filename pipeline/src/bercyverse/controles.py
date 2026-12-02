@@ -50,23 +50,46 @@ NOMS_COURTS = {
     "cinematheque-francaise": r"Cin[ée]math[èe]que",
     # ENSM désigne aussi l'École nationale supérieure maritime : voir CONTEXTE_REQUIS (clé = slug).
     "ecole-nationale-des-sports-de-montagne": r"[ÉE]cole nationale des sports de montagne|\bENSM\b",
+    # « l'École » ou « Centrale Marseille » ; ECN/ECM sont repris des rapports de la Cour qui leur sont consacrés
+    "ecole-centrale-de-marseille": r"[ÉE]cole centrale de Marseille|Centrale Marseille|(?-i:\bECM\b)",
+    "ecole-centrale-de-nantes": r"[ÉE]cole centrale de Nantes|Centrale Nantes|(?-i:\bECN\b)",
 }
 
 
+_VARIANTES = {"a": "aàâä", "c": "cç", "e": "eéèêë", "i": "iîï", "o": "oôö", "u": "uùûü", "'": "'’"}
+
+
+def _souple(s: str, casse: bool = False) -> str:
+    """Motif qui tolère les accents (« EPIDE » trouve « ÉPIDE ») et les deux apostrophes ; casse ignorée sauf `casse`."""
+    out = []
+    for ch in s:
+        v = _VARIANTES.get(ch.lower())
+        if v:
+            if casse and ch.isupper():
+                v = v.upper()
+            elif not casse:
+                v = v + v.upper()
+            out.append("[" + re.escape(v) + "]")
+        else:
+            out.append(re.escape(ch) if casse or not ch.isalpha() else f"[{ch.lower()}{ch.upper()}]")
+    return "".join(out)
+
+
 def org_patterns(conn: psycopg.Connection) -> dict[str, tuple[str, re.Pattern]]:
-    """slug -> (nom, motif de mention). Sigle (≥3 car., casse respectée) ou nom complet sans sigle."""
+    """slug -> (nom, motif de mention). Sigle (≥3 car., casse respectée) ou nom complet (casse ignorée),
+    sans tenir compte des accents ni du type d'apostrophe."""
     out = {}
     for slug, name in conn.execute("select slug, name from organismes where kind <> 'categorie'"):
         s, rest = split_sigle(name)
         alts = []
         if s and len(s) >= 3 and not s.islower():
-            alts.append(r"\b" + re.escape(s) + r"\b")
+            alts.append(r"\b" + _souple(s, casse=True) + r"\b")
         if len(rest.split()) >= 3:
-            alts.append(re.escape(rest))
+            alts.append(_souple(rest))
         if slug in NOMS_COURTS:
             out[slug] = (name, re.compile(NOMS_COURTS[slug], re.I))
         elif alts:
-            out[slug] = (name, re.compile("|".join(alts), re.I if not s else 0))
+            out[slug] = (name, re.compile("|".join(alts)))
     return out
 
 

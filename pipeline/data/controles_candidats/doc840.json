@@ -1,0 +1,588 @@
+{
+ "document_id": 840,
+ "titre": "Cour des comptes - L’Agence nationale de la recherche (ANR) : une trajectoire budgétaire devenue insoutenable, une réponse indispensable de l’État (2026)",
+ "pages": [
+  {
+   "page_no": 2,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 3,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 5,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 6,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 8,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 10,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 11,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 12,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 15,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "inca",
+     "nom": "INCa - Institut National du Cancer"
+    },
+    {
+     "slug": "ademe",
+     "nom": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie"
+    }
+   ]
+  },
+  {
+   "page_no": 17,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    },
+    {
+     "slug": "cnes",
+     "nom": "CNES - Centre national d'études spatiales"
+    },
+    {
+     "slug": "inca",
+     "nom": "INCa - Institut National du Cancer"
+    },
+    {
+     "slug": "inrae",
+     "nom": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement"
+    },
+    {
+     "slug": "inria",
+     "nom": "INRIA - Institut national de recherche en informatique et en automatique"
+    }
+   ]
+  },
+  {
+   "page_no": 18,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 20,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    },
+    {
+     "slug": "inrae",
+     "nom": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement"
+    },
+    {
+     "slug": "inria",
+     "nom": "INRIA - Institut national de recherche en informatique et en automatique"
+    },
+    {
+     "slug": "inserm",
+     "nom": "INSERM - Institut national de la santé et de la recherche médicale"
+    },
+    {
+     "slug": "universite-de-lorraine",
+     "nom": "UNIVERSITE DE LORRAINE"
+    }
+   ]
+  },
+  {
+   "page_no": 21,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 23,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 26,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 30,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    },
+    {
+     "slug": "ecole-nationale-superieure-de-chimie-de-rennes",
+     "nom": "ECOLE NATIONALE SUPERIEURE DE CHIMIE DE RENNES"
+    },
+    {
+     "slug": "inp",
+     "nom": "INP - Institut national du patrimoine"
+    },
+    {
+     "slug": "inserm",
+     "nom": "INSERM - Institut national de la santé et de la recherche médicale"
+    },
+    {
+     "slug": "universite-de-montpellier",
+     "nom": "UNIVERSITE DE MONTPELLIER"
+    },
+    {
+     "slug": "universite-grenoble-alpes",
+     "nom": "UNIVERSITE GRENOBLE ALPES"
+    },
+    {
+     "slug": "universite-de-rennes",
+     "nom": "Université de Rennes"
+    },
+    {
+     "slug": "universite-de-strasbourg",
+     "nom": "UNIVERSITE DE STRASBOURG"
+    },
+    {
+     "slug": "agence-bibliographique-de-l-enseignement-superieur",
+     "nom": "AGENCE BIBLIOGRAPHIQUE DE L'ENSEIGNEMENT SUPERIEUR"
+    }
+   ]
+  },
+  {
+   "page_no": 32,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 34,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    },
+    {
+     "slug": "inrae",
+     "nom": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement"
+    },
+    {
+     "slug": "inria",
+     "nom": "INRIA - Institut national de recherche en informatique et en automatique"
+    },
+    {
+     "slug": "inserm",
+     "nom": "INSERM - Institut national de la santé et de la recherche médicale"
+    }
+   ]
+  },
+  {
+   "page_no": 39,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 40,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "inca",
+     "nom": "INCa - Institut National du Cancer"
+    },
+    {
+     "slug": "inserm",
+     "nom": "INSERM - Institut national de la santé et de la recherche médicale"
+    },
+    {
+     "slug": "ademe",
+     "nom": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie"
+    }
+   ]
+  },
+  {
+   "page_no": 41,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "inrae",
+     "nom": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement"
+    },
+    {
+     "slug": "inria",
+     "nom": "INRIA - Institut national de recherche en informatique et en automatique"
+    },
+    {
+     "slug": "inserm",
+     "nom": "INSERM - Institut national de la santé et de la recherche médicale"
+    }
+   ]
+  },
+  {
+   "page_no": 45,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 46,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 47,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 48,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 49,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 50,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 53,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 54,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 55,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 57,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 59,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 61,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 62,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 63,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 65,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 67,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 68,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 69,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 70,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "ademe",
+     "nom": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie"
+    }
+   ]
+  },
+  {
+   "page_no": 73,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 78,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 80,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 81,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 82,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "ademe",
+     "nom": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie"
+    }
+   ]
+  },
+  {
+   "page_no": 85,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 88,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 89,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 93,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 94,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  }
+ ]
+}

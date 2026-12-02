@@ -150,8 +150,21 @@
    ]
   },
   {
+   "page_no": 91,
+   "organismes": [
+    {
+     "slug": "epide",
+     "nom": "EPIDE - Etablissement pour l'insertion dans l'emploi"
+    }
+   ]
+  },
+  {
    "page_no": 92,
    "organismes": [
+    {
+     "slug": "anses",
+     "nom": "ANSéS - Agence nationale de sécurité sanitaire, de l'alimentation, de l'environnement et du travail"
+    },
     {
      "slug": "cereq",
      "nom": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications"
@@ -168,6 +181,10 @@
     {
      "slug": "cereq",
      "nom": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications"
+    },
+    {
+     "slug": "epide",
+     "nom": "EPIDE - Etablissement pour l'insertion dans l'emploi"
     }
    ]
   }
