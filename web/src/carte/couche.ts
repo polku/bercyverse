@@ -171,23 +171,15 @@ export class CarteCouche {
     for (const e of ds.edges) { this.voisins.get(e.s)?.add(e.t); this.voisins.get(e.t)?.add(e.s) }
     for (const n of ds.nodes) if (n.kind === 'operateur' || n.kind === 'categorie' || n.kind === 'hors_liste_plf') this.rayonSym.set(n.id, 2 + 3.2 * this.imp(this.c.recu.get(n.id) ?? 0))
 
-    // devises : chacune une seule fois, en mer, à la périphérie de l'archipel, là où il y a le plus de place
+    // devises : une à gauche de l'archipel, une à droite, en mer, là où il y a le plus de place
     const etendue = Math.max(...ds.nodes.map((n) => Math.hypot(n.x - racine.x, n.y - racine.y)))
-    const candidats: { a: number; p: Pt; libre: number }[] = []
-    for (let deg = 0; deg < 360; deg += 4) {
-      const a = (deg * Math.PI) / 180
-      for (const f of [0.78, 0.9, 1.02]) {
-        const p: Pt = [racine.x + Math.cos(a) * etendue * f, racine.y + Math.sin(a) * etendue * f]
-        const libre = Math.min(...ds.nodes.map((n) => Math.hypot(n.x - p[0], n.y - p[1])))
-        candidats.push({ a, p, libre })
-      }
-    }
-    candidats.sort((u, v) => v.libre - u.libre)
-    for (const c of candidats) {
-      if (this.devisesPos.length === DEVISES.length) break
-      const ecart = (u: number, v: number) => Math.abs(Math.atan2(Math.sin(u - v), Math.cos(u - v)))
-      if (this.devisesPos.every((q) => ecart(Math.atan2(q[1] - racine.y, q[0] - racine.x), c.a) > Math.PI / 2.2)) this.devisesPos.push(c.p)
-    }
+    // même distance des deux côtés : la plus petite où les deux emplacements sont en mer libre
+    const libre = (p: Pt) => Math.min(...ds.nodes.map((n) => Math.hypot(n.x - p[0], n.y - p[1])))
+    // un peu sous l'horizontale, pour que celle de gauche passe sous le panneau
+    const yD = racine.y - etendue * 0.2 // y du graphe vers le haut : « moins » descend à l'écran
+    let f = 1
+    while (f < 1.4 && (libre([racine.x - etendue * f, yD]) < etendue * 0.22 || libre([racine.x + etendue * f, yD]) < etendue * 0.22)) f += 0.02
+    this.devisesPos.push([racine.x - etendue * f, yD], [racine.x + etendue * f, yD])
     this.dessiner = this.dessiner.bind(this)
     s.on('afterRender', this.dessiner)
   }
