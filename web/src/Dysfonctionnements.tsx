@@ -76,14 +76,15 @@ export default function Dysfonctionnements({ ds, byId, revealed, surligne, onSur
       </label>
       <div className="onglets">
         <button className={onglet === 'constats' ? 'actif' : ''} onClick={() => setOnglet('constats')}>Constats ({lignes.length})</button>
-        <button className={onglet === 'redondances' ? 'actif' : ''} onClick={() => setOnglet('redondances')}>Redondances entre organismes ({reds.length})</button>
+        <button className={onglet === 'redondances' ? 'actif' : ''} onClick={() => setOnglet('redondances')}>Paires qui se recoupent ({reds.length})</button>
       </div>
 
       {onglet === 'constats' ? (
         <>
           <div className="chips">
             {KINDS.map((k) => (
-              <button key={k} className={kinds.has(k) ? 'actif' : ''} onClick={() => bascule(k)}>
+              <button key={k} className={kinds.has(k) ? 'actif' : ''} onClick={() => bascule(k)}
+                title={k === 'redondance' ? 'Constats de redondance, comptés par organisme visé. Les paires d’organismes nommées ensemble par un rapport sont dans l’onglet « Paires qui se recoupent ».' : undefined}>
                 {CONTROLE_LABEL[k]} {parKind(k)}
               </button>
             ))}
