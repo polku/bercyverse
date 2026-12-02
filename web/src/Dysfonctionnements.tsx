@@ -106,6 +106,7 @@ export default function Dysfonctionnements({ ds, byId, revealed, surligne, onSur
                 <a className="src" href={sourceUrl(ds, c.doc, c.page)} target="_blank" rel="noreferrer">
                   {ds.documents[String(c.doc)]?.title ?? 'source'} · p.{c.page}
                 </a>
+                {ds.documents[String(c.doc)]?.date && <small className="muted"> {ds.documents[String(c.doc)].date}</small>}
               </li>
             ))}
           </ul>

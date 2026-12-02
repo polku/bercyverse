@@ -156,7 +156,7 @@ export interface Dataset {
   stats_ratio?: StatsRatio | null
   root: string
   territories: Territory[]
-  documents: Record<string, { title: string; url: string }>
+  documents: Record<string, { title: string; url: string; date?: string }>
   nodes: DNode[]
   edges: DEdge[]
 }

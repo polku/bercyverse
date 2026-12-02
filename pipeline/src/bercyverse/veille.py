@@ -57,6 +57,38 @@ def _get(url: str) -> httpx.Response:
     raise AssertionError("inaccessible")
 
 
+_MOIS = {m: i + 1 for i, m in enumerate(["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+                                          "septembre", "octobre", "novembre", "décembre"])}
+
+
+def date_depot_senat(h: str) -> date | None:
+    """« … annexe 15, déposé le 24 novembre 2025 » sur la page HTML d'un rapport du Sénat."""
+    t = htmllib.unescape(re.sub(r"<[^>]+>", " ", h))
+    m = re.search(r"déposé le\s+(\d{1,2})(?:er)?\s+(\w+)\s+(\d{4})", t, re.I)
+    if not m or m.group(2).lower() not in _MOIS:
+        return None
+    return date(int(m.group(3)), _MOIS[m.group(2).lower()], int(m.group(1)))
+
+
+def dater_senat(conn: psycopg.Connection, log=print) -> int:
+    """Date de dépôt des synthèses du Sénat sans date, lue sur la page du rapport (…-syn.pdf → ….html)."""
+    n = 0
+    for i, url in list(conn.execute(
+            "select id, url from documents where published_at is null and url ~ '^https://www\\.senat\\.fr/rap/.*-syn\\.pdf$'")):
+        page = re.sub(r"-syn\.pdf$", ".html", url)
+        try:
+            d = date_depot_senat(_get(page).text)
+        except (httpx.HTTPError, ValueError) as e:
+            log(f"  {page} : {e}")
+            continue
+        if d:
+            conn.execute("update documents set published_at=%s where id=%s", (d, i))
+            n += 1
+        else:
+            log(f"  {page} : date de dépôt introuvable")
+    return n
+
+
 _SIGLES_GENERIQUES = {"gip", "gie", "epa", "epic", "epst", "epscp", "aai", "api"}
 
 
@@ -257,6 +289,9 @@ def veille(conn: psycopg.Connection, simulation: bool = False, delai: float = 1.
             except Exception as e:  # une erreur sur un fichier n'arrête pas la veille
                 log(f"  ÉCHEC {t.url.rsplit('/', 1)[-1]} : {type(e).__name__}: {e}")
             time.sleep(delai)
+        n = dater_senat(conn, log)
+        if n:
+            log(f"{n} synthèse(s) du Sénat datée(s) d'après leur page.")
     suivant = exercice_suivant_publie()
     if suivant:
         log(f"Note : le dossier du PLF suivant est publié ({suivant}). Il sort du périmètre 2026 : non ingéré.")

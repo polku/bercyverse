@@ -75,3 +75,14 @@ def test_correspond_sigle_avec_mots_du_nom():
 def test_correspond_ecarte_les_homonymes_de_sigle():
     assert correspond("commune-de-saint-genes-du-retz-puy-de-dome-2", ORGS) is None
     assert correspond("la-prevention-de-lobesite-chez-les-jeunes-15-25-ans", ORGS) is None
+
+
+def test_date_depot_senat():
+    from datetime import date
+
+    from bercyverse.veille import date_depot_senat
+
+    h = "<p>Rapport g&eacute;n&eacute;ral n&deg;&nbsp;139 (2025-2026), tome III, annexe 15, d&eacute;pos&eacute; le  24 novembre 2025</p>"
+    assert date_depot_senat(h) == date(2025, 11, 24)
+    assert date_depot_senat("<p>déposé le 1er décembre 2025</p>") == date(2025, 12, 1)
+    assert date_depot_senat("<p>aucune date</p>") is None

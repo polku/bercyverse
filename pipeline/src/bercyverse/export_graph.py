@@ -8,6 +8,7 @@ Les coordonnées sont calculées ici, de façon déterministe : elles sont donc 
 import colorsys
 import json
 import math
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -93,6 +94,26 @@ def _meur(v) -> float | None:
     return None if v is None else round(float(v) / 1e6, 3)
 
 
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+        "novembre", "décembre"]
+
+
+def date_documents(conn: psycopg.Connection) -> dict[int, str]:
+    """Date affichable de chaque document : jour de publication s'il est connu, sinon le mois imprimé
+    en couverture des notes d'exécution budgétaire (« Avril 2026 », page 1). Jamais devinée."""
+    res = {}
+    for i, d, typ, p1 in conn.execute(
+            "select d.id, d.published_at, d.doc_type, p.text from documents d "
+            "left join pages p on p.document_id = d.id and p.page_no = 1"):
+        if d:
+            res[i] = f"{d.day}{'er' if d.day == 1 else ''} {MOIS[d.month - 1]} {d.year}"
+        elif typ == "NEB" and p1:
+            m = re.search(r"\b(" + "|".join(MOIS) + r")\s+(20\d\d)\b", p1, re.I)
+            if m:
+                res[i] = f"{m.group(1).lower()} {m.group(2)}"
+    return res
+
+
 def export(conn: psycopg.Connection, out_path: Path) -> dict:
     progs = {r[0]: dict(code=r[0], title=r[1], mission=r[2], doc=r[3], page=r[4]) for r in conn.execute(
         "select code, title, mission, document_id, start_page from programmes")}
@@ -100,7 +121,9 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
                        mission=r[7], pcode=r[8], plabel=r[9])
             for r in conn.execute("""select id, slug, name, short_name, kind, statut, parent_id, mission,
                                      programme_code, programme_label from organismes""")}
-    docs = {r[0]: dict(title=r[1], url=r[2]) for r in conn.execute("select id, title, url from documents")}
+    dates = date_documents(conn)
+    docs = {r[0]: dict(title=r[1], url=r[2]) | ({"date": dates[r[0]]} if r[0] in dates else {})
+            for r in conn.execute("select id, title, url from documents")}
 
     # code chef de file : colonne, sinon mode des faits, sinon mode des membres (catégories)
     chef_facts: dict[int, Counter] = defaultdict(Counter)
@@ -367,7 +390,7 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
     for x in ens_docs:
         if x not in docs:
             r = conn.execute("select title, url from documents where id=%s", (x,)).fetchone()
-            docs[x] = dict(title=r[0], url=r[1])
+            docs[x] = dict(title=r[0], url=r[1]) | ({"date": dates[x]} if x in dates else {})
     ens_terr: list[dict] = []
     if ens.get("secu"):
         rb = next(x for x in ens["secu"] if x["section"] == "charges" and x["libelle"] == "Régimes de base")

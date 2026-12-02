@@ -391,6 +391,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
                     <span className={`kind kind-${c.kind}`}><Gl id={`k_${c.kind}`}>{CONTROLE_LABEL[c.kind]}</Gl></span>{' '}
                     <span className="origin">
                       {ds.documents[String(c.doc)]?.title.startsWith('Cour') ? 'Cour des comptes' : 'Sénat'}
+                      {ds.documents[String(c.doc)]?.date && <>, {ds.documents[String(c.doc)].date}</>}
                     </span>{' '}
                     <Src ds={ds} doc={c.doc} page={c.page} />
                     <p>{c.summary}</p>
