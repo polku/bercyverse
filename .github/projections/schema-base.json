@@ -1,0 +1,20 @@
+{
+  "id": "schema-base",
+  "title": "Schéma de la base",
+  "extractor": {
+    "sources": [
+      ".github/projections/schema-base/extract.py"
+    ],
+    "command": [
+      "python3",
+      ".github/projections/schema-base/extract.py"
+    ]
+  },
+  "renderer": "database",
+  "execution": {
+    "determinism": "pure",
+    "scope": [
+      "pipeline/src/bercyverse/schema.sql"
+    ]
+  }
+}

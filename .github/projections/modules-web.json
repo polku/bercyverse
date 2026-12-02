@@ -1,0 +1,20 @@
+{
+  "id": "modules-web",
+  "title": "Modules de l'interface web",
+  "extractor": {
+    "sources": [
+      ".github/projections/modules-web/extract.py"
+    ],
+    "command": [
+      "python3",
+      ".github/projections/modules-web/extract.py"
+    ]
+  },
+  "renderer": "graph",
+  "execution": {
+    "determinism": "pure",
+    "scope": [
+      "web/src"
+    ]
+  }
+}

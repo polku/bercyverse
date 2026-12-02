@@ -1,0 +1,4 @@
+{"format": "projections.bookmarks", "version": 0, "bookmarks": [
+  {"id": "veille-controles", "title": "Ajout de la veille des rapports", "projectionId": "commandes-pipeline", "before": "c29b0991a5fb", "after": "4b21cc736ef5"},
+  {"id": "vue-controles", "title": "Ajout de la vue Contrôles", "projectionId": "modules-web", "before": "a766dd81e0f5", "after": "c29b0991a5fb"}
+]}

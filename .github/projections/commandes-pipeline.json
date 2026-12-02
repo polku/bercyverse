@@ -1,0 +1,20 @@
+{
+  "id": "commandes-pipeline",
+  "title": "Commandes du pipeline",
+  "extractor": {
+    "sources": [
+      ".github/projections/commandes-pipeline/extract.py"
+    ],
+    "command": [
+      "python3",
+      ".github/projections/commandes-pipeline/extract.py"
+    ]
+  },
+  "renderer": "graph",
+  "execution": {
+    "determinism": "pure",
+    "scope": [
+      "pipeline/src/bercyverse"
+    ]
+  }
+}
