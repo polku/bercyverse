@@ -202,18 +202,24 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
 
     add(ROOT_ID, name="Budget de l'État — PLF 2026", kind="root", territory=mid[None], parent=None, depth=0,
         detail=dict(synthetique=True))
+    from . import descriptions as _descr
+
+    # résumés (rédigés automatiquement) + extrait mot pour mot du PAP, contrôlés à l'import
+    descr = json.loads(_descr.SORTIE.read_text(encoding="utf-8")) if _descr.SORTIE.exists() else {}
     for m in mission_names + [None]:
         if m is None and not any(p["mission"] is None for p in progs.values()) and not any(
                 o["pcode"] is None and not o["parent"] for o in orgs.values()):
             continue
-        add(mid[m], name=m or "Hors mission", kind="mission", territory=mid[m], parent=ROOT_ID, depth=1, detail={})
+        add(mid[m], name=m or "Hors mission", kind="mission", territory=mid[m], parent=ROOT_ID, depth=1,
+            detail=dict(description=descr.get(f"mission:{m}")))
         children[ROOT_ID].append(mid[m])
     for code in sorted(progs):
         p = progs[code]
         add(f"p{code}", name=f"P{code} · {p['title']}", kind="programme", territory=mid[p["mission"]],
             parent=mid[p["mission"]], depth=2,
             detail=dict(code=code, titre=p["title"], mission=p["mission"], documente=p["documented"],
-                        source=dict(doc=p["doc"], page=p["page"]) if p["doc"] else None))
+                        source=dict(doc=p["doc"], page=p["page"]) if p["doc"] else None,
+                        description=descr.get(f"p{code}")))
         children[mid[p["mission"]]].append(f"p{code}")
 
     slug_of = {o["id"]: o["slug"] for o in orgs.values()}
@@ -487,6 +493,8 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             used_docs.add(d["taxes_affectees"].get("doc"))
         if d.get("credits"):
             used_docs.add(d["credits"].get("doc"))
+        if d.get("description"):
+            used_docs.add(d["description"]["doc"])
         for v in d.get("ventilation") or []:
             used_docs.add(v.get("doc"))
         for x in ((d.get("ensemble") or {}).get("retraites_cor") or []) + ((d.get("ensemble") or {}).get("agirc_arrco") or []) + ((d.get("ensemble") or {}).get("niveaux") or []) + ((d.get("ensemble") or {}).get("fonctions") or []) + ((d.get("ensemble") or {}).get("soldes_cn") or []):

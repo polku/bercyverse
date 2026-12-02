@@ -1,0 +1,1262 @@
+{
+ "mission:Action extérieure de l'État": {
+  "doc": 6,
+  "extrait": "Le programme 105 regroupe les moyens de l’action diplomatique de la France, en particulier les crédits de fonctionnement, en administration centrale comme à l’étranger, et les crédits d’intervention pour les contributions financières aux organisations internationales et la coopération de sécurité et de défense",
+  "page": 9,
+  "resume": "Finance l'action diplomatique de la France, les services consulaires aux Français de l'étranger et la diplomatie culturelle et d'influence, dont l'enseignement français à l'étranger."
+ },
+ "mission:Administration générale et territoriale de l'État": {
+  "doc": 7,
+  "extrait": "Le programme 354 « Administration territoriale de l’État » (ATE) porte les crédits de fonctionnement et d’investissement des services déconcentrés ainsi que les crédits de rémunération de plus de 70 000 agents issus de six périmètres ministériels",
+  "page": 8,
+  "resume": "Finance les préfectures, sous-préfectures et directions départementales de l'État, l'organisation des élections, l'aide publique aux partis et le pilotage du ministère de l'intérieur."
+ },
+ "mission:Agriculture, alimentation, forêt et affaires rurales": {
+  "doc": 8,
+  "extrait": "Il finance à la fois des interventions nationales et cofinance les actions soutenues par les fonds européens (fonds européen agricole de garantie (FEAGA), fonds européen agricole pour le développement rural (FEADER)), afin de renforcer le revenu des agriculteurs et de soutenir des pratiques plus durables.",
+  "page": 8,
+  "resume": "Finance le soutien à l'agriculture, à l'agroalimentaire et à la forêt, la sécurité sanitaire de l'alimentation, l'allègement des charges pour l'emploi saisonnier agricole et le pilotage du ministère."
+ },
+ "mission:Aide publique au développement": {
+  "doc": 9,
+  "extrait": "Les crédits de la mission APD transitent par trois canaux : la coopération bilatérale, la coopération européenne (restes à liquider du Fonds européen de développement mis en œuvre par la Commission européenne), et la coopération multilatérale.",
+  "page": 8,
+  "resume": "Finance l'aide de la France aux pays en développement, par la coopération bilatérale, européenne et multilatérale, le renforcement de l'Agence française de développement et la restitution des biens mal acquis."
+ },
+ "mission:Avances aux collectivités territoriales": {
+  "doc": 47,
+  "extrait": "les avances remboursables de droits de mutation à titre onéreux destinées à soutenir les départements et d’autres collectivités affectés par les conséquences économiques de l’épidémie",
+  "page": 10,
+  "resume": "Retrace les avances de l'État aux collectivités : avances mensuelles sur le produit des impôts qui leur reviennent, avances aux collectivités et établissements publics et avances de droits de mutation liées au Covid-19."
+ },
+ "mission:Avances à l'audiovisuel public": {
+  "doc": 46,
+  "extrait": "Ce financement a vocation à faire contribuer les entreprises du secteur à l’effort de réduction du déficit public, tout en préservant la mise en œuvre de leurs missions de service public.",
+  "page": 10,
+  "resume": "Finance les entreprises de l'audiovisuel public (France Télévisions, Radio France, ARTE France, France Médias Monde, INA, TV5 Monde) pour l'exercice de leurs missions de service public."
+ },
+ "mission:Cohésion des territoires": {
+  "doc": 11,
+  "extrait": "Afin d’assurer à toute personne la possibilité de dormir sous un toit, d’accéder et de se maintenir dans un logement pérenne, la stratégie du Gouvernement est celle du « Logement d’abord »",
+  "page": 10,
+  "resume": "Finance l'hébergement et l'accès au logement des personnes vulnérables, les aides personnelles au logement, la rénovation énergétique et la production de logements sociaux, ainsi que l'aménagement du territoire."
+ },
+ "mission:Conseil et contrôle de l'État": {
+  "doc": 12,
+  "extrait": "regroupe les moyens affectés au Conseil d’État, aux cours administratives d’appel, aux tribunaux administratifs, à la Cour nationale du droit d’asile et au Tribunal du stationnement payant.",
+  "page": 8,
+  "resume": "Finance le Conseil économique, social et environnemental, la Cour des comptes et les chambres régionales des comptes, ainsi que le Conseil d'État, les tribunaux administratifs et la Cour nationale du droit d'asile."
+ },
+ "mission:Contrôle de la circulation et du stationnement routiers": {
+  "doc": 39,
+  "extrait": "finance les structures et les dispositifs concourant à la sécurité routière, à la modernisation de ses applications, au financement de certains équipements des collectivités territoriales et au désendettement de l’État.",
+  "page": 9,
+  "resume": "Finance, à partir des amendes routières, les radars automatiques et le traitement des infractions, le procès-verbal électronique, des équipements des collectivités et le désendettement de l'État."
+ },
+ "mission:Contrôle et exploitation aériens": {
+  "doc": 37,
+  "extrait": "Elle est à la fois une autorité réglementaire, un pôle de surveillance de la sécurité, un prestataire de services de navigation aérienne et de formation, et un partenaire des acteurs aéronautiques.",
+  "page": 8,
+  "resume": "Finance la direction générale de l'aviation civile, chargée de la sûreté et de la sécurité du transport aérien, des services de navigation aérienne et de la transition écologique de l'aviation civile."
+ },
+ "mission:Culture": {
+  "doc": 14,
+  "extrait": "aux politiques publiques en matière de patrimoine, de création artistique, de transmission des savoirs et démocratisation culturelle, de recherche culturelle et culture scientifique, pilotées par le ministère de la Culture, ainsi que les fonctions support du ministère.",
+  "page": 10,
+  "resume": "Finance la protection et la mise en valeur du patrimoine, la création artistique, l'éducation artistique et culturelle, l'enseignement supérieur et la recherche culturels et les fonctions support du ministère."
+ },
+ "mission:Direction de l'action du Gouvernement": {
+  "doc": 15,
+  "extrait": "La mission « Direction de l’action du Gouvernement » regroupe les crédits et les emplois des services du Premier ministre et des autorités administratives indépendantes dont le budget lui est rattaché.",
+  "page": 8,
+  "resume": "Finance les services du Premier ministre (coordination gouvernementale, sécurité nationale, numérique de l'État) et des autorités indépendantes de protection des droits et libertés, comme la CNIL ou l'Arcom."
+ },
+ "mission:Défense": {
+  "doc": 52,
+  "extrait": "Le réarmement ainsi initié donne la priorité aux moyens de souveraineté (dissuasion et espace), aux munitions et à la capacité des armées à s’engager à court terme (drones, défense sol/air, guerre dans le champ électromagnétique, frappes dans la profondeur)",
+  "page": 11,
+  "resume": "Finance les armées : équipements et munitions, dissuasion nucléaire, entretien des matériels, personnels, réserve opérationnelle et soutien des forces, dans le cadre de la loi de programmation militaire."
+ },
+ "mission:Développement agricole et rural": {
+  "doc": 40,
+  "extrait": "Il mobilise principalement le réseau des chambres d’agriculture, les organismes nationaux à vocation agricole et rurale (ONVAR), les organismes de sélection animale (OS) et soutient l’émergence et l’animation de dynamiques collectives d’agriculteurs engagés dans la transition de leur exploitation",
+  "page": 8,
+  "resume": "Finance le développement et le transfert en agriculture (chambres d'agriculture, organismes agricoles) et la recherche appliquée des instituts techniques, pour accompagner la transition des systèmes agricoles."
+ },
+ "mission:Engagements financiers de l'État": {
+  "doc": 18,
+  "extrait": "OBJECTIF 1 : Couvrir le programme d'émission dans les meilleures conditions d'efficience et de sécurité (P117)",
+  "page": 8,
+  "resume": "Finance la charge de la dette et la trésorerie de l'État, les appels en garantie de l'État, l'épargne logement, la dette de SNCF Réseau reprise par l'État et le soutien aux prêts structurés à risque."
+ },
+ "mission:Enseignement scolaire": {
+  "doc": 19,
+  "extrait": "La réussite de tous les élèves passe par deux objectifs structurants : l’élévation générale du niveau de réussite scolaire et la réduction des inégalités sociales dans un environnement serein favorable au bien-être des élèves.",
+  "page": 10,
+  "resume": "Finance l'école maternelle et élémentaire, le collège et le lycée : enseignants, savoirs fondamentaux, élèves en situation de handicap, éducation prioritaire, bourses et orientation."
+ },
+ "mission:Financement des aides aux collectivités pour l'électrification rurale": {
+  "doc": 41,
+  "extrait": "a pour objet de soutenir les autorités organisatrices de la distribution d’électricité (AODE), par une aide financière, dans leurs travaux de restructuration des réseaux électriques ainsi que dans les opérations de maîtrise de la demande en électricité, de production d’énergie renouvelable en sites isolés et plus généralement de transition énergétique en milieu rural.",
+  "page": 9,
+  "resume": "Aide les autorités organisatrices de la distribution d'électricité à financer les travaux sur les réseaux électriques ruraux, la maîtrise de la demande d'électricité et la transition énergétique en milieu rural."
+ },
+ "mission:Gestion des finances publiques": {
+  "doc": 21,
+  "extrait": "La mission « Gestion des finances publiques » porte les politiques publiques relatives au recouvrement des recettes et au paiement des dépenses de l’État, les activités douanières, ainsi que des fonctions d’état-major, d’expertises, de conseil et de contrôle du ministère de l’économie, des finances et de la souveraineté industrielle et numérique (MEFSIN).",
+  "page": 8,
+  "resume": "Finance la direction générale des finances publiques (recettes, paiement des dépenses, comptes publics), la douane et les fonctions de pilotage et de soutien des ministères économiques et financiers."
+ },
+ "mission:Gestion du patrimoine immobilier de l'État": {
+  "doc": 42,
+  "extrait": "développer l’entretien et la maintenance préventive des bâtiments, source d’économies sur le long terme ; financer les travaux lourds, notamment de remise en état et en conformité",
+  "page": 10,
+  "resume": "Finance l'entretien, la remise en état et la rationalisation du parc immobilier de l'État, à partir notamment des produits de cessions immobilières et des redevances d'occupation du domaine."
+ },
+ "mission:Immigration, asile et intégration": {
+  "doc": 20,
+  "extrait": "Elle se structure autour de trois grands axes d’action : • la maîtrise des flux migratoires ; • l’intégration des personnes immigrées en situation régulière ; • la garantie du droit d’asile.",
+  "page": 8,
+  "resume": "Finance la maîtrise des flux migratoires et l'éloignement, l'accueil et l'examen des demandes d'asile, ainsi que l'intégration des étrangers en situation régulière et l'accès à la nationalité française."
+ },
+ "mission:Investir pour la France de 2030": {
+  "doc": 22,
+  "extrait": "De la recherche fondamentale, à l’émergence d’une idée jusqu’à la production d’un bien ou d’un service nouveau, France 2030 soutient tout le cycle de vie de l’innovation jusqu’à son déploiement et son industrialisation, étapes qui n’étaient traditionnellement pas prises en charge par les investissements d’avenir.",
+  "page": 8,
+  "resume": "Finance le plan France 2030 et les programmes d'investissements d'avenir : soutien à l'innovation, à la recherche, à l'industrialisation et à la décarbonation de secteurs clés de l'économie."
+ },
+ "mission:Justice": {
+  "doc": 23,
+  "extrait": "Avec ces moyens, le ministère de la Justice fournit aux juridictions, à l’administration pénitentiaire et à la protection judiciaire de la jeunesse les moyens matériels et humains nécessaires à l’exercice de leur mission.",
+  "page": 10,
+  "resume": "Finance les juridictions judiciaires, l'administration pénitentiaire, la protection judiciaire de la jeunesse, l'aide juridictionnelle et l'aide aux victimes, ainsi que le pilotage du ministère de la Justice."
+ },
+ "mission:Monde combattant, mémoire et liens avec la Nation": {
+  "doc": 10,
+  "extrait": "le programme 169 « Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation », relevant du ministère des armées, qui s’adresse au monde combattant, à la jeunesse et à l’ensemble de la société française, offrant ainsi une vision globale des politiques concourant aux liens entre les armées et la Nation.",
+  "page": 8,
+  "resume": "Finance la reconnaissance et la réparation en faveur des combattants et victimes de guerre, la mémoire, la Journée défense et citoyenneté, et l'indemnisation des victimes de persécutions antisémites."
+ },
+ "mission:Médias, livre et industries culturelles": {
+  "doc": 24,
+  "extrait": "les crédits consacrés, d’une part, à la politique en faveur du développement et du pluralisme des médias, hors audiovisuel public (programme 180 « Presse et médias ») et, d’autre part, à la politique en faveur du secteur du livre, de la lecture publique et de l’industrie musicale (programme 334 « Livre et industries culturelles »)",
+  "page": 8,
+  "resume": "Finance le soutien à la presse (pluralisme, diffusion, modernisation, Agence France Presse), aux radios associatives, ainsi qu'au livre, à la lecture publique et à l'industrie musicale, hors audiovisuel public."
+ },
+ "mission:Outre-mer": {
+  "doc": 25,
+  "extrait": "Le ministère des outre-mer coordonne, sous l’autorité du Premier ministre, l’action du Gouvernement en faveur des territoires ultramarins et de leurs habitants. A cet effet, il met en œuvre des moyens budgétaires en faveur de l’emploi en outre-mer (programme 138) et des conditions de vie dans les outre-mer (programme 123).",
+  "page": 8,
+  "resume": "Finance l'emploi et les conditions de vie dans les outre-mer : exonérations de cotisations sociales, service militaire adapté, continuité territoriale, logement social et aide aux collectivités."
+ },
+ "mission:Pensions": {
+  "doc": 44,
+  "extrait": "pensions de retraite et d’invalidité des fonctionnaires de l’État et des ouvriers d’État, pensions de retraite des militaires, pensions militaires d’invalidité, autres allocations assimilées.",
+  "page": 9,
+  "resume": "Retrace les pensions de retraite et d'invalidité versées par l'État à ses fonctionnaires civils et militaires et aux ouvriers d'État, ainsi que les pensions militaires d'invalidité et des victimes de guerre."
+ },
+ "mission:Prêts et avances à des particuliers ou à des organismes privés": {
+  "doc": 49,
+  "extrait": "La mission « Prêts et avances à des particuliers ou à des organismes privés » retrace des dispositifs pérennes mis en place par l’État pour l’octroi d’avances à des agents de l’État",
+  "page": 10,
+  "resume": "Retrace des avances aux agents de l’État affectés à l’étranger pour se loger et des prêts à des entreprises, dont la filière nickel calédonienne et la liaison express Paris–Charles de Gaulle."
+ },
+ "mission:Prêts et avances à divers services de l'État ou organismes gérant des services publics": {
+  "doc": 45,
+  "extrait": "Enfin, les avances sont accordées à titre principal pour couvrir des besoins de trésorerie de courte durée, inférieure à un an, ou, pour des besoins d’investissement d’organismes divers d’administration centrale ne pouvant s’endetter à plus d’un an, pour une durée de deux ans renouvelable une fois.",
+  "page": 9,
+  "resume": "Retrace les prêts et avances du Trésor accordés à des services de l’État ou à des organismes publics, surtout pour couvrir des besoins de trésorerie de courte durée ou d’investissement."
+ },
+ "mission:Prêts à des États étrangers": {
+  "doc": 48,
+  "extrait": "Elle retrace en dépenses et en recettes l’octroi et le remboursement (en capital) des prêts de l’État qui sont consentis à des États étrangers, directement ou par l’intermédiaire de l’Agence française de développement.",
+  "page": 9,
+  "resume": "Retrace les prêts de l’État à des États étrangers, directement ou via l’Agence française de développement : aide au développement, consolidation de dettes, soutien à l’export et prêts à la Grèce."
+ },
+ "mission:Publications officielles et information administrative": {
+  "doc": 38,
+  "extrait": "La DILA a pour mission de garantir aux citoyens l’accès au droit et la diffusion de l’information légale et administrative notamment via les sites internet qu’elle opère parmi lesquels Légifrance",
+  "page": 8,
+  "resume": "Finance la direction de l’information légale et administrative (DILA), qui diffuse le droit et l’information administrative (Légifrance, service-public.fr) et exerce une activité d’éditeur et d’imprimeur."
+ },
+ "mission:Recherche et enseignement supérieur": {
+  "doc": 27,
+  "extrait": "Elle intègre la quasi-totalité des dépenses  de recherche civile de l’État et l’essentiel des dépenses d’enseignement supérieur.",
+  "page": 10,
+  "resume": "Finance l’enseignement supérieur et la quasi-totalité de la recherche civile de l’État, ainsi que les bourses et la vie étudiante, la recherche spatiale et la carrière des chercheurs."
+ },
+ "mission:Relations avec les collectivités territoriales": {
+  "doc": 29,
+  "extrait": "La mission «  Relations avec les collectivités territoriales  » regroupe les crédits budgétaires des programmes 119 et 122, qui ont vocation à soutenir les collectivités territoriales et répondent à trois objectifs",
+  "page": 8,
+  "resume": "Soutient les collectivités territoriales : financement de leur fonctionnement, aide à l’investissement local et compensation des charges transférées par la décentralisation."
+ },
+ "mission:Remboursements et dégrèvements": {
+  "doc": 30,
+  "extrait": "prendre en charge les dépenses liées à des situations  dans lesquelles l’État restitue des recettes fiscales ou renonce à recouvrer certaines créances sur les redevables.",
+  "page": 8,
+  "resume": "Prend en charge les remboursements, dégrèvements et restitutions d’impôts d’État et d’impôts locaux, ainsi que les remises gracieuses et annulations de créances fiscales."
+ },
+ "mission:Régimes sociaux et de retraite": {
+  "doc": 28,
+  "extrait": "Il s’agit principalement des régimes de retraite des agents du cadre permanent de la SNCF et des agents du cadre permanent de la RATP, du régime social des marins, et du régime des anciens mineurs, ainsi que de plusieurs autres petits régimes fermés.",
+  "page": 8,
+  "resume": "Subventionne des régimes spéciaux de retraite, principalement ceux de la SNCF, de la RATP, des marins et des anciens mineurs, ainsi que plusieurs petits régimes fermés."
+ },
+ "mission:Santé": {
+  "doc": 31,
+  "extrait": "La mission « Santé » regroupe les crédits du budget de l’État consacrés à l’élaboration et à la mise en œuvre de la politique de santé publique.",
+  "page": 8,
+  "resume": "Finance la politique de santé publique : prévention, sécurité sanitaire et offre de soins, aide médicale de l’État, indemnisation des victimes de l’amiante et investissements du Ségur de la santé."
+ },
+ "mission:Solidarité, insertion et égalité des chances": {
+  "doc": 33,
+  "extrait": "porte les dépenses de l’État relatives à la lutte contre la pauvreté, à l’inclusion sociale et à la protection des personnes.",
+  "page": 8,
+  "resume": "Finance la lutte contre la pauvreté (prime d’activité, RSA recentralisé, aide alimentaire), la protection de l’enfance, l’allocation aux adultes handicapés et l’égalité entre les femmes et les hommes."
+ },
+ "mission:Sport, jeunesse et vie associative": {
+  "doc": 34,
+  "extrait": "La mission « Sport, jeunesse et vie associative » porte les politiques publiques relatives au sport, à la jeunesse, l’engagement citoyen, l’éducation populaire et la vie associative.",
+  "page": 8,
+  "resume": "Finance les politiques du sport, de la jeunesse, de l’engagement citoyen (service civique), de l’éducation populaire et de la vie associative."
+ },
+ "mission:Sécurités": {
+  "doc": 32,
+  "extrait": "Ces crédits devront permettre à l’ensemble des services assurant la sécurité des concitoyens de poursuivre leur engagement pour assurer la sécurité des Français, notamment face à la délinquance et à l’insécurité routière, aux crises d’ordre public ou de sécurité civile en soutien des populations, dans tous les territoires.",
+  "page": 8,
+  "resume": "Finance la police et la gendarmerie nationales, la sécurité routière et la sécurité civile, pour protéger la population face à la délinquance, à l’insécurité routière et aux crises."
+ },
+ "mission:Transformation et fonction publiques": {
+  "doc": 35,
+  "extrait": "La mission « Transformation et fonction publiques » porte les crédits destinés à accompagner la transformation de l’action de l’État et de ses opérateurs afin que cette dernière soit plus efficiente, en optimisant les moyens financiers et humains alloués et en améliorant la qualité du service rendu aux usagers.",
+  "page": 8,
+  "resume": "Finance la politique de ressources humaines de la fonction publique, les projets de transformation de l’action publique et la rénovation des bâtiments de l’État et de ses opérateurs."
+ },
+ "mission:Travail, emploi et administration des ministères sociaux": {
+  "doc": 36,
+  "extrait": "La mission « Travail, emploi et administration des ministères sociaux » porte les crédits permettant la mise en œuvre des politiques publiques pour l’emploi, la formation professionnelle et le travail, ainsi que la totalité des moyens support de l’ensemble des champs d’activités des administrations chargées des affaires sociales.",
+  "page": 10,
+  "resume": "Finance les politiques de l’emploi, de la formation professionnelle et du travail (accès à l’emploi, mutations économiques, droit du travail) ainsi que les moyens des ministères sociaux."
+ },
+ "mission:Écologie, développement et mobilité durables": {
+  "doc": 16,
+  "extrait": "Sortir notre pays de sa dépendance aux énergies fossiles, accompagner son adaptation environnementale et le placer sur la trajectoire de la neutralité carbone à horizon 2050 sont les enjeux essentiels de la mission « Écologie, développement et mobilité durables » (EDMD), qui porte des moyens financiers significatifs.",
+  "page": 12,
+  "resume": "Finance la transition énergétique et climatique, le service public de l’énergie, les infrastructures de transport, les affaires maritimes, la prévention des risques, l’eau et la biodiversité."
+ },
+ "mission:Économie": {
+  "doc": 17,
+  "extrait": "Ces politiques sont consacrées à l’amélioration de la compétitivité des entreprises, à l’établissement d’un environnement offrant une concurrence saine entre acteurs économiques, à la protection des consommateurs et à la mise en œuvre d’une stratégie économique soutenant une croissance durable, équilibrée et favorisant les exportations.",
+  "page": 8,
+  "resume": "Finance le soutien à la compétitivité et à l’export des entreprises, la régulation des marchés, la protection des consommateurs, l’Insee, la direction générale du Trésor et le plan France Très haut débit."
+ },
+ "p101": {
+  "doc": 23,
+  "extrait": "Le programme 101 finance ses quatre composantes : l’aide juridictionnelle, l’accès à la connaissance de ses droits, l’aide aux victimes d’infractions pénales, la m édiation familiale et les espaces de rencontre entre parents et enfants.",
+  "page": 172,
+  "resume": "Finance l'accès au droit et à la justice : aide juridictionnelle pour les personnes aux ressources modestes, information juridique gratuite, aide aux victimes d'infractions et médiation familiale."
+ },
+ "p102": {
+  "doc": 36,
+  "extrait": "Le programme 102 a pour objectif de favoriser l’accès ou le retour à l’emploi des demandeurs d’emploi, en particulier ceux qui en sont les plus éloignés.",
+  "page": 24,
+  "resume": "Finance l'accès ou le retour à l'emploi des personnes les plus éloignées du marché du travail : service public de l'emploi, insertion par l'activité économique, entreprises adaptées et accompagnement des jeunes."
+ },
+ "p103": {
+  "doc": 36,
+  "extrait": "Le programme 103 vise à accompagner les actifs et les entreprises dans leurs phases de transition et leur montée en compétence, à accompagner des territoires affectés pa r des mutations économiques ou des restructurations d’entreprises et à stimuler l’ emploi et la compétitivité.",
+  "page": 86,
+  "resume": "Finance l'accompagnement des salariés, des entreprises et des territoires face aux mutations économiques (activité partielle, reclassement), la formation professionnelle et le développement de l'apprentissage."
+ },
+ "p104": {
+  "doc": 20,
+  "extrait": "La direction générale des étrangers en France (DGEF) est chargée du pilotage de la politique d’accueil et d’intégration des étrangers primo-arrivants.",
+  "page": 60,
+  "resume": "Finance l'accueil et l'intégration des étrangers primo-arrivants (formations linguistique et civique, insertion professionnelle, accompagnement des réfugiés) et l'instruction des demandes de nationalité."
+ },
+ "p105": {
+  "doc": 6,
+  "extrait": "Le programme 105 regroupe les moyens de l’action diplomatique de la France en administration centrale et à l’étranger, y compris la masse salariale du ministère de l’Europe et des affaires étrangères (MEAE).",
+  "page": 18,
+  "resume": "Finance l’action diplomatique de la France : sécurité internationale et protection des Français, contributions aux organisations internationales et fonctionnement du réseau diplomatique."
+ },
+ "p107": {
+  "doc": 23,
+  "extrait": "La réinsertion des personnes placées sous main de justice (PPSMJ) fait l’objet d’une refonte profonde, portée par les États généraux de l’insertion et de la probation, lancés en juin 2025.",
+  "page": 77,
+  "resume": "Finance l'administration pénitentiaire : sécurité des prisons et des agents, lutte contre la criminalité organisée, réinsertion des personnes placées sous main de justice et nouvelles places de prison."
+ },
+ "p109": {
+  "doc": 11,
+  "extrait": "Le programme 109 « Aide à l’accès au logement », doté de 16,1 Md€ en 2026, finance les aides aux personnes qui rencontrent des difficultés pour accéder à un logement décent ou s’y maintenir durablement.",
+  "page": 52,
+  "resume": "Finance les aides personnelles au logement (APL, allocations de logement familiale et sociale) et la prime de déménagement, qui réduisent les dépenses de logement des ménages modestes."
+ },
+ "p110": {
+  "doc": 9,
+  "extrait": "Au niveau multilatéral, les principales contributions à des fonds généralistes qui permettent de renforcer les fondamentaux économiques des pays en développement les plus pauvres sont les contributions relatives à l’Association internationale de développement (AID) et au Fonds africain de développement (FAD)",
+  "page": 15,
+  "resume": "Finance l’aide économique et financière de la France aux pays en développement : contributions aux banques et fonds multilatéraux, bonification des prêts de l’AFD, aides budgétaires et annulations de dette."
+ },
+ "p111": {
+  "doc": 36,
+  "extrait": "Le programme 111 a pour objectif l’amélioration des conditions d’emploi et de travail des salariés du secteur concurrentiel (21 millions de personnes), au moyen de plusieurs leviers : la qualité du droit, sa diffusion et le contrôle de sa mise en œuvre, le conseil et l’appui au dialogue social.",
+  "page": 154,
+  "resume": "Finance l'amélioration des conditions de travail des salariés du secteur privé : prévention des risques professionnels et santé au travail, élaboration et contrôle du droit du travail, soutien au dialogue social."
+ },
+ "p112": {
+  "doc": 11,
+  "extrait": "Le programme 112 « Impulsion et coordination de la politique d’aménagement du territoire » apporte des solutions « sur mesure » grâce aux nombreux dispositifs à destination de la ruralité et au profit de ses habitants.",
+  "page": 140,
+  "resume": "Finance l’aménagement du territoire : contrats État-régions et territoriaux, ingénierie de l’Agence nationale de la cohésion des territoires et soutien aux territoires ruraux (Villages d’avenir)."
+ },
+ "p113": {
+  "doc": 16,
+  "extrait": "Le programme « Paysages, eau et biodiversité » est le support des politiques de l’eau, de la biodiversité, de la protection du littoral, des milieux marins et des paysages.",
+  "page": 140,
+  "resume": "Finance les politiques de l'eau, de la biodiversité, du littoral, des milieux marins et des paysages, avec notamment les aires protégées, l'Office français de la biodiversité et les parcs nationaux."
+ },
+ "p114": {
+  "doc": 18,
+  "extrait": "Le programme 114 « Appels en garantie de l’État » porte des dépenses budgétaires qui découlent de la mise en jeu des garanties octroyées par l’État ; il est constitué de crédits évaluatifs (art. 10 de la LOLF).",
+  "page": 36,
+  "resume": "Finance les sommes payées par l’État lorsque ses garanties sont appelées : prêts garantis aux entreprises, soutien à l’exportation, prêts aidés au logement et autres garanties accordées à des tiers."
+ },
+ "p117": {
+  "doc": 18,
+  "extrait": "La stratégie du programme consiste à gérer la dette de l’État et sa trésorerie au mieux des intérêts du contribuable et dans les meilleures conditions de sécurité.",
+  "page": 14,
+  "resume": "Finance la charge de la dette de l’État et la gestion de sa trésorerie, assurées par l’Agence France Trésor : émission des emprunts, placement des excédents et maîtrise des risques financiers."
+ },
+ "p119": {
+  "doc": 29,
+  "extrait": "Il comprend sept actions et poursuit deux objectifs principaux : d’une part, accompagner, via des dotations d’investissement, les projets des territoires dans une logique d’effet de levier et, d’autre part, compenser les charges transférées  aux collectivités dans le cadre de la décentralisation et les pertes de produits fiscaux induites par des réformes des impôts locaux.",
+  "page": 18,
+  "resume": "Finance les dotations de l’État aux collectivités locales : aides à leurs projets d’investissement (DETR, DSIL, DPV, DSID) et dotations compensant les compétences transférées par la décentralisation."
+ },
+ "p122": {
+  "doc": 29,
+  "extrait": "L’action n° 01 « Aides exceptionnelles aux collectivités territoriales » regroupe des subventions destinées à soutenir ponctuellement les collectivités confrontées à des circonstances exceptionnelles, telles que des événements climatiques ou géologiques de grande ampleur.",
+  "page": 40,
+  "resume": "Finance des aides exceptionnelles aux collectivités frappées par des catastrophes climatiques ou géologiques, des dotations pour l’outre-mer et le fonctionnement de la Direction générale des collectivités locales."
+ },
+ "p123": {
+  "doc": 25,
+  "extrait": "Les crédits de ce programme visent à améliorer les conditions de vie des habitants ultramarins en particulier en développant les infrastructures et les services nécessaires à ces territoires afin de combler les retards observés dans certains secteurs et converger vers les niveaux observés dans l’hexagone.",
+  "page": 56,
+  "resume": "Finance des politiques propres aux outre-mer pour améliorer les conditions de vie : logement social, soutien aux collectivités, mobilité, aide en cas de catastrophes naturelles et reconstruction."
+ },
+ "p126": {
+  "doc": 12,
+  "extrait": "Le Conseil a pour mission d’éclairer par ses recommandations le débat et la décision publics.",
+  "page": 48,
+  "resume": "Finance le Conseil économique, social et environnemental, assemblée de la société civile qui conseille les pouvoirs publics par ses avis et organise des dispositifs de participation citoyenne."
+ },
+ "p129": {
+  "doc": 15,
+  "extrait": "Le programme 129 « Coordination du travail gouvernemental » rassemble dans un cadre budgétaire rationalisé les crédits des administrations relevant du Premier ministre responsables des fonctions d’état-major, de stratégie et de prospective, ainsi que de coordination et de soutien.",
+  "page": 20,
+  "resume": "Finance les services du Premier ministre qui dirigent et coordonnent l’action du Gouvernement (stratégie, sécurité informatique de l’État, lutte contre les drogues, formation des hauts fonctionnaires)."
+ },
+ "p131": {
+  "doc": 14,
+  "extrait": "Le ministère de la Culture apporte un soutien financier à l’emploi artistique au travers notamment du financement des aides du Fonds national pour l’emploi pérenne dans le spectacle (Fonpeps).",
+  "page": 111,
+  "resume": "Finance le soutien de l’État à la création artistique : spectacle vivant et arts visuels, emploi des artistes et des artistes-auteurs, opérateurs nationaux de la création et leurs grands chantiers d’équipement."
+ },
+ "p134": {
+  "doc": 17,
+  "extrait": "Les politiques publiques inscrites sur le programme visent, d’une part, à développer la compétitivité des entreprises et à favoriser un environnement économique propice à la croissance et à l’emploi dans une dimension nationale et internationale, et d’autre part, à assurer la régulation et la sécurisation des marchés, et la protection des consommateurs.",
+  "page": 20,
+  "resume": "Finance le soutien à la compétitivité et à l'internationalisation des entreprises, l'accompagnement des secteurs postal et télécoms, la régulation des marchés et la protection des consommateurs."
+ },
+ "p135": {
+  "doc": 11,
+  "extrait": "Le programme 135 regroupe les crédits relatifs au logement, à la construction, à l’urbanisme et à l’aménagement.",
+  "page": 68,
+  "resume": "Finance la politique du logement et de l’urbanisme : aides à la rénovation énergétique de l’Anah (MaPrimeRénov’), production de logements sociaux, accession à la propriété et lutte contre l’habitat indigne."
+ },
+ "p137": {
+  "doc": 33,
+  "extrait": "Les crédits du programme 137 soutiennent en premier lieu les associations qui portent les dispositifs d’information, d’orientation et d’accompagnement des femmes victimes de toutes formes de violences, et contribuent à la prise en charge des auteurs de violences conjugales.",
+  "page": 90,
+  "resume": "Finance la lutte contre les violences faites aux femmes (associations, 3919, aide d’urgence), l’accès aux droits et la santé des femmes, l’égalité professionnelle et la diffusion de la culture de l’égalité."
+ },
+ "p138": {
+  "doc": 25,
+  "extrait": "Les actions menées par la direction générale des outre-me r dans le cadre du programm e 138 « Emploi outre-mer » visent à assurer le développement écon omique des territoires ultramarins et la création d’emploi",
+  "page": 14,
+  "resume": "Soutient l’emploi outre-mer par des exonérations de cotisations patronales, la formation professionnelle des jeunes et des actifs (service militaire adapté, LADOM) et des aides aux entreprises."
+ },
+ "p139": {
+  "doc": 19,
+  "extrait": "Ce contrat ouvre à ces établissements le droit à un financement public qui couvre la rémunération des enseignants et les dépenses de fonctionnement des classes sous contrat.",
+  "page": 186,
+  "resume": "Finance les établissements d'enseignement privés sous contrat avec l'État : rémunération des enseignants, formation continue et une partie des dépenses de fonctionnement des classes sous contrat."
+ },
+ "p140": {
+  "doc": 19,
+  "extrait": "Pour renforcer les acquis fondamentaux dès le début de la scolarité obligatoire, de nouveaux programmes de français et de mathématiques, conçus à partir de pratiques reconnues comme efficaces et des recherches scientifiques les plus récentes, sont mis en œuvre de la petite section à la 6e.",
+  "page": 30,
+  "resume": "Finance l'école publique maternelle et élémentaire : apprentissage des savoirs fondamentaux, lutte contre les inégalités sociales et territoriales, scolarisation des élèves handicapés."
+ },
+ "p141": {
+  "doc": 19,
+  "extrait": "L’enseignement du second degré porte l’ambition que chaque élève développe l’ensemble de ses potentialités, atteigne l’excellence tout au long de son parcours de formation et se prépare à l’exercice de la citoyenneté.",
+  "page": 72,
+  "resume": "Finance les collèges et lycées publics : consolidation des acquis, poursuite d'études ou insertion professionnelle, inclusion des élèves handicapés, santé et orientation des élèves."
+ },
+ "p142": {
+  "doc": 27,
+  "extrait": "L’enseignement supérieur agricole est constitué d’un réseau  de seize établissements (dix publics et six privés sous contrat avec l’État) qui assurent, dans le cadre des cursus de référence, des formations d’ingénieurs, de vétérinaires et de paysagistes",
+  "page": 376,
+  "resume": "Finance l’enseignement supérieur agricole (écoles d’ingénieurs agronomes, de vétérinaires et de paysagistes) ainsi que la recherche et le transfert de connaissances agricoles."
+ },
+ "p143": {
+  "doc": 19,
+  "extrait": "Ses formations permettent aux jeunes d’intégrer un large éventail de domaines professionnels : les métiers des filières agricoles et agroalimentaires, les métiers de la filière forêt-bois, les métiers liés à la préservation et la mise en valeur des milieux naturels",
+  "page": 320,
+  "resume": "Finance l'enseignement technique agricole, qui forme élèves, apprentis et stagiaires aux métiers de l'agriculture, de l'agroalimentaire, de la forêt, de l'environnement et des services en milieu rural."
+ },
+ "p144": {
+  "doc": 52,
+  "extrait": "Le programme 144 rassemble les actions qui contribuent à éclairer le ministère des Armées sur l’environnement stratégique présent et futur, dans le but d’élaborer et de conduire la politique de défense de la France.",
+  "page": 26,
+  "resume": "Finance le renseignement de défense (DGSE, DRSD), les études et la recherche stratégique et technologique qui préparent les armées de demain, ainsi que la diplomatie de défense du ministère des Armées."
+ },
+ "p145": {
+  "doc": 18,
+  "extrait": "La finalité du programme « Épargne » est de contribuer à la mobilisation de l’épargne pour le financement de l’économie.",
+  "page": 60,
+  "resume": "Finance les primes d’épargne-logement des anciens plans et comptes épargne-logement et porte la politique de l’épargne réglementée et de long terme, au service du logement et du financement de l’économie."
+ },
+ "p146": {
+  "doc": 52,
+  "extrait": "Le programme 146 « Équipement des forces » vise à mettre à disposition des armées les armements et matériels nécessaires à la réalisation de leurs missions.",
+  "page": 292,
+  "resume": "Finance l’acquisition des armements et matériels des armées (dissuasion, renseignement, transport, combat, protection) et soutient les savoir-faire industriels de défense français et européens."
+ },
+ "p147": {
+  "doc": 11,
+  "extrait": "La politique de la ville intervient de manière territorialisée dans les quartiers urbains défavorisés, tant en métropole qu’en outre-mer.",
+  "page": 178,
+  "resume": "Finance des actions en faveur des habitants des quartiers prioritaires de la ville : contrats de ville, rénovation urbaine, cités éducatives, médiateurs adultes-relais et insertion des jeunes par l’EPIDE."
+ },
+ "p148": {
+  "doc": 35,
+  "extrait": "la formation des fonctionnaires et notamment les crédits versés aux 5 instituts régionaux d’administration au titre de la formation des attachés",
+  "page": 47,
+  "resume": "Finance les actions interministérielles de la politique de la fonction publique : formation des fonctionnaires (dont les instituts régionaux d'administration), action sociale pour les agents et appui aux politiques de ressources humaines."
+ },
+ "p149": {
+  "doc": 8,
+  "extrait": "Le programme 149 cofinance l’ensemble de ces mesures en vue de renforcer le revenu des agriculteurs, tout en leur permettant de s’engager dans des pratiques agricoles plus performantes.",
+  "page": 20,
+  "resume": "Soutient l’agriculture et la forêt : cofinancement des aides européennes (zones défavorisées, agroenvironnement, bio, gestion des risques), ressource en eau agricole et défense des forêts contre les incendies."
+ },
+ "p150": {
+  "doc": 27,
+  "extrait": "Ces crédits permettront d’une part, de poursuivre la mise en œuvre de la loi de programmation pour la recherche (LPR), notamment en matière salariale et de créations de chaires de professeurs juniors, de maintenir les dispositifs de soutien à l’accès aux études (tels que les compensations boursières, les campus connectés ou le services de santé pour les étudiants)",
+  "page": 38,
+  "resume": "Finance les formations et la recherche des universités : personnels, accès aux études, santé des étudiants, immobilier universitaire et formation initiale des enseignants."
+ },
+ "p151": {
+  "doc": 6,
+  "extrait": "Le ministère de l’Europe et des affaires étrangères assure une protection consulaire, des missions d’aide sociale et d’aide à la scolarité et rend des services essentiels à la communauté française (état civil, délivrance de titres, élections).",
+  "page": 124,
+  "resume": "Finance le réseau consulaire qui protège et accompagne les Français à l’étranger (état civil, titres, élections, aides sociales et scolaires) et instruit les demandes de visas."
+ },
+ "p152": {
+  "doc": 32,
+  "extrait": "Ce modèle spécifique lui permet de couvrir l’ensemble des missions de contact et de renseignement, de sécurité publique et d’investigations judiciaires, de maintien de l’ordre et de gestion des grands évènements et des crises.",
+  "page": 82,
+  "resume": "Finance la gendarmerie nationale, force armée assurant la sécurité de la majeure partie du territoire : brigades de proximité, sécurité publique, enquêtes judiciaires, maintien de l'ordre et gestion des crises."
+ },
+ "p155": {
+  "doc": 36,
+  "extrait": "Le programme 155 a donc vu son périmètre élargi à l’ensemble des champs d’activité des administrations en charge des affaires sociales : santé, travail, emploi, solidarités et cohésion sociale.",
+  "page": 188,
+  "resume": "Finance les moyens des ministères sociaux (santé, travail, emploi, solidarités) : personnels, systèmes d'information, fonctions support et fonctionnement, ainsi que la subvention aux agences régionales de santé."
+ },
+ "p156": {
+  "doc": 21,
+  "extrait": "Le programme « Gestion fiscale et financière de l’État et du secteur public local », qui regroupe les moyens consacrés aux opérations de recettes (assiette, recouvrement, contrôle) et de dépenses de l’État, des collectivités territoriales et des établissements sanitaires et médico-sociaux publics, à la tenue de leurs comptes et à la conduite de la politique fiscale du Gouvernement",
+  "page": 20,
+  "resume": "Finance la Direction générale des finances publiques : calcul, recouvrement et contrôle des impôts, lutte contre la fraude fiscale, paiement des dépenses et tenue des comptes publics."
+ },
+ "p157": {
+  "doc": 33,
+  "extrait": "Les crédits du programme 157 contribuent très majoritairement au soutien du revenu des personnes handicapées par le financement de l’allocation aux adultes handicapés (AAH)",
+  "page": 62,
+  "resume": "Finance surtout l’allocation aux adultes handicapés (AAH), ainsi que l’aide de l’État à la rémunération des travailleurs handicapés en ESAT et la lutte contre la maltraitance des personnes vulnérables."
+ },
+ "p158": {
+  "doc": 10,
+  "extrait": "rassemble trois dispositifs d’indemnisation en faveur de victimes de la Seconde guerre mondiale ou de leurs ayants cause",
+  "page": 70,
+  "resume": "Indemnise les victimes de spoliations antisémites et les orphelins de parents victimes de persécutions antisémites ou d’actes de barbarie pendant la Seconde Guerre mondiale."
+ },
+ "p159": {
+  "doc": 16,
+  "extrait": "L’action 13 du programme 159 porte la SCSP de Météo-France, établissement dont la mission première est d’assurer la sécurité météorologique des personnes et des biens.",
+  "page": 187,
+  "resume": "Finance l'expertise et les données au service de la transition écologique : Commissariat général au développement durable, Cerema, information géographique de l'IGN et prévisions de Météo-France."
+ },
+ "p161": {
+  "doc": 32,
+  "extrait": "la lutte contre les feux de forêts doit parallèlement rester une priorité forte. Ceci nécessite une poursuite des investissements dans les moyens nationaux aériens et terrestres, ainsi que dans les pactes capacitaires des SIS cofinancés par l’État",
+  "page": 160,
+  "resume": "Finance les moyens nationaux de la sécurité civile (avions bombardiers d'eau, hélicoptères, unités militaires, démineurs), l'alerte des populations et le soutien aux services d'incendie et de secours."
+ },
+ "p162": {
+  "doc": 11,
+  "extrait": "regroupe des actions régionales ou interrégionales, de nature interministérielle et territorialisée, caractérisées par la nécessité d’une action rapide et parfois complexe de l’État.",
+  "page": 208,
+  "resume": "Regroupe des actions territoriales interministérielles : eau et algues vertes en Bretagne, investissements en Corse, chlordécone aux Antilles, littoral d’Occitanie, Guyane et lutte contre les sargasses."
+ },
+ "p163": {
+  "doc": 34,
+  "extrait": "Les politiques de jeunesse développées par le programme répondent aux objectifs suivants : accompagner le parcours des jeunes vers l’autonomie, lutter contre le non recours aux droits en améliorant et simplifiant l’accès à l’information",
+  "page": 76,
+  "resume": "Finance les politiques de jeunesse (service civique, mentorat, information jeunesse, mobilité internationale), l’éducation populaire et le soutien à la vie associative, dont la formation des bénévoles."
+ },
+ "p164": {
+  "doc": 12,
+  "extrait": "Par leurs rapports, les juridictions financières contribuent à informer le citoyen de l’usage de l’argent public et de la qualité de la gestion publique.",
+  "page": 68,
+  "resume": "Finance la Cour des comptes, les chambres régionales et territoriales des comptes et les institutions associées, qui jugent et contrôlent les comptes publics, les certifient et évaluent les politiques publiques."
+ },
+ "p165": {
+  "doc": 12,
+  "extrait": "a pour finalité de garantir le respect du droit par l’administration.",
+  "page": 16,
+  "resume": "Finance le Conseil d’État, les cours administratives d’appel, les tribunaux administratifs, la Cour nationale du droit d’asile et le tribunal du stationnement payant, ainsi que le conseil juridique au Gouvernement."
+ },
+ "p166": {
+  "doc": 23,
+  "extrait": "Afin de rendre une justice de meilleure qualité et répondre au mieux aux attentes des justiciables, l’action de la DSJ vise à poursuivre l’amélioration, déjà constatée, des délais de traitement des décisions de justice, tant civiles que pénales.",
+  "page": 22,
+  "resume": "Finance les juridictions judiciaires (Cour de cassation, cours d'appel, tribunaux, conseils de prud'hommes) : recrutement de magistrats et greffiers, frais de justice, immobilier et outils numériques."
+ },
+ "p169": {
+  "doc": 10,
+  "extrait": "regroupe les crédits consacrés aux actions et interventions réalisées au profit du monde combattant dans le cadre de la réparation et de la reconnaissance de la Nation à son égard et aux politiques concourant à la diffusion de l’esprit de défense au sein de la Nation.",
+  "page": 16,
+  "resume": "Finance la reconnaissance et la réparation dues aux anciens combattants, victimes de guerre et harkis, la journée défense et citoyenneté, le service militaire volontaire et la politique de mémoire."
+ },
+ "p172": {
+  "doc": 27,
+  "extrait": "soutient les organismes publics de recherche placés sous la tutelle ou la cotutelle du ministère chargé de la recherche, l’activité de leurs personnels et leur coopération avec les établissements d’enseignement supérieur et de recherche",
+  "page": 160,
+  "resume": "Finance les organismes nationaux de recherche, la recherche sur projets de l’Agence nationale de la recherche, les grandes infrastructures de recherche et le transfert de technologie."
+ },
+ "p174": {
+  "doc": 16,
+  "extrait": "Dans le domaine des aides aux ménages, le programme 174, comme les années précédentes, finance le chèque énergie dont l’objectif est d’aider les ménages à revenus modestes (estimé à près de 4 millions en 2025) à payer les dépenses d’énergie de leur logement.",
+  "page": 300,
+  "resume": "Finance la politique de l'énergie et du climat : chèque énergie pour les ménages modestes, études pour l'éolien en mer, qualité de l'air et garantie des droits des anciens mineurs après la fermeture des mines."
+ },
+ "p175": {
+  "doc": 14,
+  "extrait": "La politique de l’État en matière de patrimoine culturel et d’architecture a pour objectifs de : • sauvegarder, protéger, étudier, mettre en valeur et enrichir le patrimoine de notre pays ;",
+  "page": 22,
+  "resume": "Finance la protection, la restauration et la mise en valeur du patrimoine (monuments historiques, musées, archives, archéologie) ainsi que la politique de l’architecture et l’accès des publics au patrimoine."
+ },
+ "p176": {
+  "doc": 32,
+  "extrait": "À ce titre, elle assure la sécurité des personnes et des biens, le contrôle des frontières et la lutte contre l’immigration clandestine, la lutte contre la criminalité organisée, la délinquance spécialisée, la protection du pays contre la menace extérieure et le terrorisme ainsi que le maintien de l’ordre public et la sécurité routière.",
+  "page": 22,
+  "resume": "Finance la police nationale : sécurité des personnes et des biens, contrôle des frontières, lutte contre la criminalité organisée et le terrorisme, maintien de l'ordre public et sécurité routière."
+ },
+ "p177": {
+  "doc": 11,
+  "extrait": "L’ambition de l’État est d’assurer à toute personne la possibilité de dormir sous un toit, et d’accéder et se maintenir dans un logement pérenne.",
+  "page": 28,
+  "resume": "Finance l’hébergement d’urgence des personnes sans abri, les accueils de jour et équipes mobiles, et la politique du « Logement d’abord » : logement adapté, accompagnement social et prévention des expulsions."
+ },
+ "p178": {
+  "doc": 52,
+  "extrait": "le programme 178 assure le fonctionnement quotidien des forces, organise leur entraînement en vue de l’engagement opérationnel et conduit les missions et opérations militaires, sur le territoire national et à l’étranger",
+  "page": 80,
+  "resume": "Finance le fonctionnement quotidien des armées, leur entraînement, l’entretien de leurs matériels et la conduite des opérations militaires en France et à l’étranger, ainsi que les contributions à l’OTAN."
+ },
+ "p180": {
+  "doc": 24,
+  "extrait": "ce programme comporte cinq actions consacrées aux relations financières de l’État avec l’Agence France-Presse (AFP) (action 1), aux aides directes à la presse écrite (action 2), au soutien aux médias de proximité (action 5), au soutien à l’expression radiophonique locale (action 6) et au soutien à la Compagnie internationale de radio et télévision (CIRT) (action 7).",
+  "page": 16,
+  "resume": "Soutient la presse et les médias : aides directes à la presse écrite (pluralisme, distribution, modernisation), financement de l’Agence France-Presse, médias de proximité et radios associatives locales."
+ },
+ "p181": {
+  "doc": 16,
+  "extrait": "Le programme 181 porte principalement la contribution de l’État au budget de l’Agence de l’environnement et de la maîtrise de l’énergie (ADEME), acteur majeur pour la mise en œuvre de la transition écologique et énergétique",
+  "page": 236,
+  "resume": "Finance la prévention des risques naturels, technologiques et sanitaires liés à l'environnement, la gestion des déchets et l'économie circulaire, ainsi que la contribution de l'État au budget de l'ADEME."
+ },
+ "p182": {
+  "doc": 23,
+  "extrait": "Elle garantit et assure l’aide aux décisions de l’autorité judiciaire en matière civile et pénale, et prend en charge les mineurs et jeunes majeurs qui lui sont confiés.",
+  "page": 134,
+  "resume": "Finance la protection judiciaire de la jeunesse, qui prend en charge les mineurs et jeunes majeurs confiés par la justice, avec des structures publiques et associatives, et contribue à la protection de l'enfance."
+ },
+ "p183": {
+  "doc": 31,
+  "extrait": "Les deux actions qui composent le programme « Protection maladie » visent à assurer, en complément des politiques de sécurité sociale, un effort de la solidarité nationale en faveur de l’accès aux soins des publics les plus défavorisés et de l’indemnisation des victimes de l’amiante.",
+  "page": 68,
+  "resume": "Finance l’aide médicale de l’État, qui prend en charge les soins des étrangers démunis en situation irrégulière, et l’indemnisation des victimes de l’amiante par le fonds dédié (FIVA)."
+ },
+ "p185": {
+  "doc": 6,
+  "extrait": "l’action culturelle, éducative, scientifique, universitaire et économique de la France permet à notre pays d’influer sur la scène internationale au-delà de son poids démographique",
+  "page": 76,
+  "resume": "Finance l’influence de la France à l’étranger : enseignement et langue française, accueil d’étudiants et chercheurs étrangers, rayonnement culturel et diplomatie économique."
+ },
+ "p190": {
+  "doc": 27,
+  "extrait": "Pour la recherche dans le domaine des nouvelles technologies de l’énergie (NTE) , le programme s’appuie sur les compétences du Commissariat à l’énergie atomique et aux énergies alternatives (CEA) et de l’IFP Énergies nouvelles (IFPEN).",
+  "page": 298,
+  "resume": "Finance la recherche sur l’énergie (nucléaire civil, fusion, nouvelles technologies de l’énergie) menée par le CEA et l’IFP Énergies nouvelles, et soutient la recherche de la filière aéronautique civile."
+ },
+ "p191": {
+  "doc": 27,
+  "extrait": "Il vise simultanément à maximiser les retombées civiles de la recherche de défense et à faire bénéficier le domaine de la défense des avancées de la recherche civile.",
+  "page": 362,
+  "resume": "Finance des recherches à applications à la fois civiles et militaires menées par le CNES (spatial) et le CEA (menaces NRBC-E, électronique, quantique, cybersécurité)."
+ },
+ "p192": {
+  "doc": 27,
+  "extrait": "Au-delà du soutien à l’innovation, un second axe d’action de l’État consiste à soutenir la formation et la recherche.",
+  "page": 333,
+  "resume": "Soutient l’innovation industrielle (nanoélectronique, jeunes entreprises innovantes, crédit d’impôt innovation) et des écoles sous tutelle du ministère de l’économie, comme l’Institut Mines-Télécom et le GENES."
+ },
+ "p193": {
+  "doc": 27,
+  "extrait": "la contribution française à l’ESA, qui transite par le CNES car il représente la France au sein de l’organisation internationale",
+  "page": 267,
+  "resume": "Finance la politique spatiale civile : subvention au Centre national d’études spatiales (CNES) et contributions françaises à l’Agence spatiale européenne et à Eumetsat, l’organisation météorologique européenne."
+ },
+ "p195": {
+  "doc": 28,
+  "extrait": "Le nouveau schéma de financement des régimes spéciaux prévoit que depuis 2025, le régime général de sécurité sociale assure l’équilibrage des régimes spéciaux fermés du programme : le régime des mines, de la SEITA, du régime ferroviaire franco-éthiopien et des prestations d’allocations supplémentaire de retraite des personnels de l’ORTF.",
+  "page": 48,
+  "resume": "Finance l’équilibre de régimes spéciaux de retraite fermés (mines, SEITA, ORTF…), des caisses de retraite de la Comédie-Française et de l’Opéra de Paris et du régime des gérants de tabacs."
+ },
+ "p197": {
+  "doc": 28,
+  "extrait": "Le programme 197 « Régimes de retraite et de sécurité sociale des marins » retrace la participation financière de l’État au régime spécial de retraite des marins et la subvention pour charges de service public destinée à couvrir les coûts de fonctionnement de l’Établissement national des invalides de la marine (Énim) qui en assure la gestion.",
+  "page": 30,
+  "resume": "Finance la participation de l’État au régime spécial de retraite et de sécurité sociale des marins et le fonctionnement de l’Établissement national des invalides de la marine (Énim) qui le gère."
+ },
+ "p198": {
+  "doc": 28,
+  "extrait": "Le nouveau schéma de financement des régimes spéciaux prévoit que depuis 2025, le régime général de sécurité sociale assure l’équilibrage des régimes spéciaux fermés du programme 198 constitués pour l’essentiel par les régimes de la SNCF et de la RATP.",
+  "page": 14,
+  "resume": "Finance l’équilibre des régimes spéciaux de retraite fermés des transports terrestres, principalement ceux de la SNCF et de la RATP, via une compensation au régime général de la sécurité sociale."
+ },
+ "p200": {
+  "doc": 30,
+  "extrait": "Le programme P200 couvre les dépenses effectuées en atténuation de recettes fiscales de l’État et de ses opérateurs.",
+  "page": 14,
+  "resume": "Retrace les remboursements et dégrèvements d’impôts d’État : trop-versés d’impôt, restitutions de crédits d’impôt, corrections après contentieux, remises gracieuses et créances irrécouvrables."
+ },
+ "p201": {
+  "doc": 30,
+  "extrait": "Les dépenses intégrées à ce programme, toutes afférentes à la fiscalité locale, sont de différentes natures :",
+  "page": 38,
+  "resume": "Retrace les remboursements et dégrèvements d’impôts locaux (taxes foncières, taxe d’habitation), les corrections d’erreurs ou après contentieux et les créances fiscales locales irrécouvrables."
+ },
+ "p203": {
+  "doc": 16,
+  "extrait": "Le programme participe également à la gestion et à l’entretien des réseaux de transport, qui constitue un deuxième levier de réduction des émissions de gaz à effet de serre.",
+  "page": 28,
+  "resume": "Finance l'entretien et la modernisation des réseaux routier, ferroviaire et fluvial, les ports, les trains nationaux conventionnés et le développement d'alternatives au transport routier."
+ },
+ "p204": {
+  "doc": 31,
+  "extrait": "En mobilisant notamment les crédits du programme 204, ces orientations permettront de renforcer l’efficience de la prévention, d’assurer un haut niveau de sécurité sanitaire et de garantir un accès équitable aux soins sur l’ensemble du territoire",
+  "page": 16,
+  "resume": "Finance la prévention et la sécurité sanitaire (Institut national du cancer, ANSES), la préparation aux crises sanitaires, la recherche en santé publique et la modernisation de l’offre de soins."
+ },
+ "p205": {
+  "doc": 16,
+  "extrait": "Dans ce contexte, le programme 205 « Affaires maritimes, pêche et aquaculture » vise à accompagner l’action régulatrice de l’État concernant le navire, le marin, la mer et ses ressources par :",
+  "page": 96,
+  "resume": "Finance l'action de l'État en mer : sécurité maritime et sauvetage, formation maritime, soutien à l'économie maritime, surveillance de l'environnement marin et gestion durable de la pêche et de l'aquaculture."
+ },
+ "p206": {
+  "doc": 8,
+  "extrait": "La direction générale de l’alimentation (DGAL) conduit les politiques de la sécurité sanitaire et de la qualité des aliments, de la santé des animaux et des végétaux au service de la santé et de la sécurité des consommateurs",
+  "page": 96,
+  "resume": "Finance la sécurité sanitaire des aliments, la santé des animaux et des végétaux (prévention et lutte contre les épizooties et les ravageurs, contrôles sanitaires) et la politique de l’alimentation."
+ },
+ "p207": {
+  "doc": 32,
+  "extrait": "Le programme 207 a pour finalité de lutter contre l’insécurité routière et donc de réduire le nombre de personnes tuées et blessées sur les routes de France.",
+  "page": 134,
+  "resume": "Finance la lutte contre l'insécurité routière pour réduire le nombre de tués et de blessés : prévention, campagnes de sensibilisation, dépistage, ainsi que l'éducation routière et l'accès au permis de conduire."
+ },
+ "p209": {
+  "doc": 9,
+  "extrait": "Les actions du programme 209, qui intervient exclusivement sur des objets en dons, contribuent à faire face aux grands défis mondiaux (santé, climat et environnement, etc.), principalement dans leur activité bilatérale via le financement de l’activité en don-projet de l’AFD.",
+  "page": 60,
+  "resume": "Finance, sous forme de dons, l’aide au développement du ministère des Affaires étrangères : projets de l’AFD, aide humanitaire, soutien aux ONG et à la coopération décentralisée des collectivités."
+ },
+ "p212": {
+  "doc": 52,
+  "extrait": "Le programme 212 « Soutien de la politique de la défense » finance les politiques transverses du ministère : transformation numérique, politique immobilière, aménagement du territoire et politique environnementale, politique culturelle, reconversion des militaires, logement familial, action sociale.",
+  "page": 196,
+  "resume": "Finance les fonctions de soutien du ministère des Armées : rémunération de l’ensemble de ses personnels, ressources humaines, logement et immobilier, systèmes d’information, action sociale et politique culturelle."
+ },
+ "p214": {
+  "doc": 19,
+  "extrait": "Outre le financement des fonctions d’état-major, le secrétariat général des deux ministères met à disposition des programmes de ces trois missions son expertise et ses compétences dans les domaines suivants : ressources humaines, évaluation et prospective, certification des élèves, gestion financière, politique immobilière (dont constructions scolaires à la charge de l’État), informatique, politique des achats, logistique",
+  "page": 244,
+  "resume": "Finance les fonctions support des ministères de l'Éducation nationale, de l'Enseignement supérieur et des Sports : état-major, ressources humaines, examens, immobilier, informatique, achats et logistique."
+ },
+ "p215": {
+  "doc": 8,
+  "extrait": "Il regroupe pour l’essentiel les moyens en personnel et en fonctionnement de l’administration centrale et une partie des moyens en personnel et en fonctionnement des services déconcentrés.",
+  "page": 156,
+  "resume": "Finance le pilotage du ministère de l’Agriculture : personnel et fonctionnement de l’administration centrale et d’une partie des services locaux, statistiques, numérique, immobilier et formation des agents."
+ },
+ "p216": {
+  "doc": 7,
+  "extrait": "Le programme 216 « Conduite et pilotage des politiques de l’intérieur » porte les fonctions de pilotage du ministère de l’Intérieur (MI) au travers des activités d’état-major, d’expertise, de conseil et de contrôle qu’il assure.",
+  "page": 88,
+  "resume": "Finance le pilotage et les fonctions support du ministère de l’Intérieur : affaires juridiques et contentieux, prévention de la délinquance et de la radicalisation, achats et transformation numérique."
+ },
+ "p217": {
+  "doc": 16,
+  "extrait": "Le programme 217 est le programme support de la mise en œuvre des politiques publiques du pôle ministériel regroupant les ministères et ministères délégués en charge de la transition écologique, de la cohésion des territoires, de la transition énergétique, des transports et de la mer.",
+  "page": 386,
+  "resume": "Finance les personnels et le fonctionnement du pôle ministériel de la transition écologique, des territoires, des transports et de la mer, ainsi que trois autorités indépendantes dont la Commission de régulation de l'énergie."
+ },
+ "p218": {
+  "doc": 21,
+  "extrait": "Il regroupe les moyens consacrés aux activités de conception, d’expertise, de régulation, de conseil et de contrôle, au soutien de l’administration centrale ainsi qu’à l’animation et à la mise en œuvre des politiques ministérielles transversales et, dans certains cas, interministérielles.",
+  "page": 92,
+  "resume": "Finance l'état-major et les fonctions support des ministères économiques et financiers et des services de contrôle, d'expertise et de lutte contre la fraude (direction du budget, IGF, Tracfin…)."
+ },
+ "p219": {
+  "doc": 34,
+  "extrait": "Par son action, le ministère chargé des sports contribue à la promotion de l’activité physique et sportive s’exerçant dans le cadre de conditions favorables, pour le plus grand nombre et sur l’ensemble du territoire.",
+  "page": 18,
+  "resume": "Finance la politique du sport : haut niveau et grands événements internationaux, développement de la pratique pour tous (Pass’Sport, sport-santé, handicap), équipements sportifs et emploi dans le sport."
+ },
+ "p224": {
+  "doc": 14,
+  "extrait": "Le programme 224 « Soutien aux politiques du ministère de la Culture » regroupe les crédits dévolus à l’action culturelle internationale et aux fonctions de soutien du ministère de la Culture dont la masse salariale en titre 2.",
+  "page": 250,
+  "resume": "Finance les fonctions de soutien du ministère de la Culture, dont la rémunération de ses personnels, ainsi que son action européenne et internationale, la transition écologique et l’égalité dans la culture."
+ },
+ "p230": {
+  "doc": 19,
+  "extrait": "L’École est un lieu d’acquisition des savoirs, d’apprentissage de la citoyenneté et de socialisation, jouant un rôle clé dans la transmission des valeurs de la République et le respect de la laïcité.",
+  "page": 140,
+  "resume": "Finance la vie scolaire en complément des enseignements : climat scolaire, lutte contre le harcèlement et la violence, citoyenneté, santé des élèves, aides sociales et scolarisation des élèves handicapés."
+ },
+ "p231": {
+  "doc": 27,
+  "extrait": "Ses missions fondamentales : accompagner les étudiants au quotidien, en proposant des aides sociales (notamment les bourses), des solutions d’hébergement via les résidences universitaires, et une offre de restauration accessible et de qualité.",
+  "page": 118,
+  "resume": "Finance l’aide aux étudiants : bourses sur critères sociaux, logement et restauration universitaires des CROUS, santé étudiante (dont santé mentale) et accueil des étudiants en situation de handicap."
+ },
+ "p232": {
+  "doc": 7,
+  "extrait": "Le ministère de l’intérieur garantit l’exercice des droits des citoyens dans le domaine des élections. Les crédits nécessaires à l’exercice de ces missions sont portés par le programme « Vie politique ».",
+  "page": 68,
+  "resume": "Finance l’organisation des élections, l’aide publique aux partis politiques, le remboursement des dépenses de campagne des candidats et la commission qui contrôle les comptes de campagne."
+ },
+ "p235": {
+  "doc": 16,
+  "extrait": "Elle assure, au nom de l’État, le contrôle des activités nucléaires civiles ainsi que de la radioprotection, et exerce des missions de recherche, d’expertise, de formation et d’information des publics.",
+  "page": 454,
+  "resume": "Finance l'Autorité de sûreté nucléaire et de radioprotection, qui contrôle les activités nucléaires civiles, mène des travaux de recherche et d'expertise, surveille la radioactivité et informe le public."
+ },
+ "p302": {
+  "doc": 21,
+  "extrait": "Le programme « facilitation et sécurisation des échanges » regroupe les moyens affectés à la direction générale des douanes et droits indirects (DGDDI) pour l’exercice de ses missions.",
+  "page": 138,
+  "resume": "Finance la douane : lutte contre les fraudes et les trafics, contrôle des marchandises aux frontières, protection et accompagnement des entreprises dans leurs échanges internationaux."
+ },
+ "p303": {
+  "doc": 20,
+  "extrait": "La politique d’immigration poursuit le double objectif de maîtriser les flux d’immigration légale et mieux lutter contre l’immigration irrégulière.",
+  "page": 20,
+  "resume": "Finance la politique d'immigration (immigration légale, lutte contre l'immigration irrégulière, rétention, éloignement) et le droit d'asile, de l'examen des demandes à l'hébergement des demandeurs."
+ },
+ "p304": {
+  "doc": 33,
+  "extrait": "Le programme 304 L Inclusion sociale et protection des personnes M est le support des dépenses de l’État relatives à la lutte contre la pauvreté, ainsi que des dépenses concourant à l’inclusion sociale et la protection des personnes.",
+  "page": 20,
+  "resume": "Finance la prime d’activité, le RSA recentralisé de certains départements, l’aide alimentaire, la protection juridique des majeurs vulnérables et des actions de protection de l’enfance."
+ },
+ "p305": {
+  "doc": 17,
+  "extrait": "La direction gère la trésorerie et la dette de l’État à travers l’Agence France Trésor (AFT), service à compétence nationale",
+  "page": 118,
+  "resume": "Finance la direction générale du Trésor (prévisions, politique économique et financière, gestion de la dette, réseau à l'étranger) et des missions confiées à la Banque de France et à La Banque Postale."
+ },
+ "p308": {
+  "doc": 15,
+  "extrait": "Le programme 308 « Protection des droits et libertés » regroupe les crédits de sept autorités administratives indépendantes, d’une autorité publique indépendante, l’Autorité de régulation de la communication audiovisuelle et numérique (ARCOM), du Comité consultatif national d’éthique (CCNE) et de la Commission nationale consultative des droits de l’homme (CNCDH).",
+  "page": 102,
+  "resume": "Finance des autorités indépendantes chargées de protéger les droits et libertés, dont la CNIL, la CADA, l’ARCOM, le Défenseur des droits, la HATVP, le Contrôleur des lieux de privation de liberté et le CCNE."
+ },
+ "p310": {
+  "doc": 23,
+  "extrait": "des fonctions transversales (ressources humaines, achat, budget, immobilier, communication, statistiques) visant à mutualiser au niveau du ministère les compétences dans ces domaines afin de renforcer leur professionnalisation.",
+  "page": 198,
+  "resume": "Finance les fonctions de pilotage et de soutien communes du ministère de la Justice : informatique et numérique, techniques d’enquêtes numériques judiciaires, ressources humaines, achats, immobilier et communication."
+ },
+ "p334": {
+  "doc": 24,
+  "extrait": "les crédits spécifiquement attribués par l’État, d’une part, à sa politique en faveur du livre et de la lecture (action 1) et, d’autre part, aux priorités du ministère de la Culture en matière d’industries culturelles, et plus spécialement dans le domaine de la musique enregistrée (action 2).",
+  "page": 44,
+  "resume": "Finance la politique du livre et de la lecture (création, librairies, bibliothèques, Bibliothèque nationale de France) et le soutien aux industries culturelles, notamment la musique enregistrée."
+ },
+ "p335": {
+  "doc": 23,
+  "extrait": "Le programme 335 permet au Conseil supérieur de la ma gistrature d’exercer les missions que lui confient la Constitution et la loi organique du n° 94-100 du 2 févr ier 1994 en matière de nomi nation, de discipline et de déontologie des magistrats, afin de garantir l’indépendance de l’autorité judiciaire.",
+  "page": 268,
+  "resume": "Permet au Conseil supérieur de la magistrature d’exercer ses missions de nomination, de discipline et de déontologie des magistrats et d’examiner les plaintes des justiciables."
+ },
+ "p336": {
+  "doc": 18,
+  "extrait": "Ce programme, créé par la loi n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012, constitue le support de la contribution française au capital du Mécanisme européen de stabilité (MES), institution financière internationale qui a son siège à Luxembourg.",
+  "page": 88,
+  "resume": "Porte la contribution de la France au capital du Mécanisme européen de stabilité, institution qui apporte une aide financière aux pays de la zone euro confrontés à de graves difficultés de financement."
+ },
+ "p338": {
+  "doc": 18,
+  "extrait": "Le programme 338 porte la participation de la France aux augmentations de capital de la Banque européenne d’investissement (BEI) décidées par son Conseil des gouverneurs.",
+  "page": 98,
+  "resume": "Porte la participation de la France aux augmentations de capital de la Banque européenne d'investissement, banque de l'Union qui finance des projets d'investissement favorisant l'intégration européenne."
+ },
+ "p343": {
+  "doc": 17,
+  "extrait": "La généralisation de la fibre optique jusqu’à l’abonné et de la 4G pour l’ensemble des Français est indispensable à la résorption des fractures numériques.",
+  "page": 82,
+  "resume": "Finance le déploiement de la fibre optique sur tout le territoire via les réseaux d'initiative publique des collectivités et les raccordements complexes, ainsi que des actions d'inclusion numérique."
+ },
+ "p344": {
+  "doc": 18,
+  "extrait": "Il s’agit, à travers ce fonds de soutien, de faciliter le remboursement de ces emprunts par anticipation ou d’alléger la charge d’intérêt qu’ils représentent.",
+  "page": 106,
+  "resume": "Finance le fonds qui aide collectivités locales et établissements publics locaux à sortir des emprunts structurés à risque, en facilitant leur remboursement anticipé ou en allégeant leurs intérêts."
+ },
+ "p345": {
+  "doc": 16,
+  "extrait": "En 2026, le programme 345 assurera ainsi le financement de huit grandes missions de service public de l’énergie :",
+  "page": 350,
+  "resume": "Compense les surcoûts des obligations de service public de l'énergie : soutien aux énergies renouvelables et au biométhane, péréquation tarifaire, aides aux ménages précaires et hydrogène décarboné."
+ },
+ "p348": {
+  "doc": 35,
+  "extrait": "Ces crédits sont notamment dédiés au cofinancement d’opérations lourdes de rénovation énergétique, permettant une forte réduction de la consommation énergétique ; ces dernières incluront également des travaux de densification des espaces occupés",
+  "page": 17,
+  "resume": "Finance la rénovation énergétique et la réduction des surfaces des bâtiments de l'État et de ses opérateurs, ainsi que l'adaptation des locaux aux nouveaux modes de travail et à l'accueil des usagers."
+ },
+ "p349": {
+  "doc": 35,
+  "extrait": "Le programme 349 finance l’accompagnement de transformations via les crédits de la direction interministérielle de la transformation publique (DITP), et du fonds pour la transformation de l’action publique (FTAP).",
+  "page": 28,
+  "resume": "Finance la transformation de l'action publique : appui aux administrations, suivi des priorités du Gouvernement dans les territoires, simplification administrative, qualité des services publics et réseau France services."
+ },
+ "p354": {
+  "doc": 7,
+  "extrait": "Le programme 354 « Administration territoriale de l’État » (ATE) porte les crédits de fonctionnement et d’investissement des services déconcentrés et de plus de 70 000 agents issus de six périmètres ministériels",
+  "page": 18,
+  "resume": "Finance le fonctionnement, l’immobilier, le numérique et une partie des agents des préfectures, sous-préfectures et directions départementales et régionales qui représentent l’État dans les territoires."
+ },
+ "p355": {
+  "doc": 18,
+  "extrait": "Les crédits du programme correspondent aux charges d’intérêt résultant de la reprise de dette. Le programme permet ainsi de suivre la charge induite par cette dette sur le budget de l’État.",
+  "page": 80,
+  "resume": "Paie les intérêts de la dette de SNCF Réseau reprise par l'État lors de la réforme ferroviaire, ce qui permet de suivre la charge de cette dette sur le budget de l'État."
+ },
+ "p361": {
+  "doc": 14,
+  "extrait": "La participation de tous les Français à la vie la culturelle est un objectif prioritaire du ministère, avec une attention portée à tous les âges de la vie : de l’éveil artistique et culturel aux dispositifs en direction des séniors.",
+  "page": 177,
+  "resume": "Finance l’accès de tous à la culture (éducation artistique et culturelle, pass Culture, publics éloignés), l’enseignement supérieur et la recherche culturels, et la politique en faveur de la langue française."
+ },
+ "p362": {
+  "doc": 16,
+  "extrait": "L’objectif de ce programme, déployé initialement au sein de la mission « Plan de relance » et rattaché à compter du projet de loi de finances pour 2026 à la mission « Écologie, développement et mobilités durables », est de contribuer à la transition écologique de l’économie",
+  "page": 482,
+  "resume": "Achève le financement des mesures écologiques du plan de relance déjà engagées : rénovation énergétique des bâtiments, mobilités vertes, biodiversité, friches, agriculture et décarbonation de l'industrie."
+ },
+ "p365": {
+  "doc": 9,
+  "extrait": "Les crédits du programme 365 permettent de doter en capital l’Agence française de développement (AFD).",
+  "page": 54,
+  "resume": "Renforce les fonds propres de l’Agence française de développement en convertissant en capital des prêts que l’État lui accorde, afin qu’elle puisse poursuivre ses prêts aux pays étrangers."
+ },
+ "p367": {
+  "doc": 17,
+  "extrait": "le maintien du programme 367 s’est imposé afin d’assurer le financement en recettes des opérations patrimoniales prévues en 2026 et conduites à partir du CAS PFE.",
+  "page": 148,
+  "resume": "Alimente en recettes le compte d'affectation spéciale « Participations financières de l'État » pour financer les opérations patrimoniales de l'État actionnaire conduites par l'Agence des participations de l'État."
+ },
+ "p368": {
+  "doc": 35,
+  "extrait": "Il regroupe les moyens humains nécessaires à la conception, à l’animation et à la mise en œuvre de politiques de dimension interministérielle.",
+  "page": 78,
+  "resume": "Finance les agents des services interministériels chargés de la politique de la fonction publique, des systèmes d'information RH de l'État et de la transformation publique (DGAFP, CISIRH, DITP)."
+ },
+ "p370": {
+  "doc": 9,
+  "extrait": "met en place un mécanisme innovant visant à restituer les avoirs issus de la corruption internationale aux populations victimes des infractions, via la mise en œuvre d’actions de développement dans le pays concerné et en accord avec ce dernier.",
+  "page": 106,
+  "resume": "Reverse le produit de la vente des « biens mal acquis » confisqués en France à des dirigeants étrangers sous forme d’actions de développement au profit des populations des pays concernés."
+ },
+ "p379": {
+  "doc": 31,
+  "extrait": "Ce programme temporaire a vocation à assurer le reversement des recettes de la Facilité pour la Reprise et la Résilience (FRR) de l’Union européenne dédiées au volet investissement du Ségur de la Santé.",
+  "page": 88,
+  "resume": "Reverse à la sécurité sociale les fonds européens du plan de relance destinés au Ségur investissement : rénovation d’hôpitaux et d’établissements médico-sociaux, dont les EHPAD, et numérique en santé."
+ },
+ "p380": {
+  "doc": 16,
+  "extrait": "Le fonds d’accélération de la transition écologique dans les territoires (« Fonds vert ») a été créé en 2023 pour encourager et financer la transition écologique des territoires avec un outil au plus près de nos concitoyens.",
+  "page": 434,
+  "resume": "Finance le Fonds vert, qui subventionne les projets locaux de transition écologique : recyclage des friches, rénovation des bâtiments publics, renaturation, prévention des risques, adaptation au climat et mobilités."
+ },
+ "p381": {
+  "doc": 8,
+  "extrait": "Ce dispositif, conçu spécifiquement pour les employeurs de travailleurs occasionnels, permet aux exploitations agricoles qui embauchent des travailleurs saisonniers, de bénéficier d’une exonération des cotisations patronales.",
+  "page": 202,
+  "resume": "Compense aux organismes sociaux l’exonération de cotisations patronales accordée aux exploitations agricoles qui embauchent des travailleurs saisonniers (dispositif TO-DE)."
+ },
+ "p384": {
+  "doc": 9,
+  "extrait": "Le nouveau programme budgétaire 384 « Fonds de solidarité pour le développement » permet de verser des contributions internationales volontaires à des fonds verticaux dans les domaines de la santé, de l’éducation et du climat.",
+  "page": 116,
+  "resume": "Verse des contributions volontaires à des fonds internationaux de santé, d’éducation et de climat (dont Gavi, l’Alliance du vaccin), à la suite de l’ancien Fonds de solidarité pour le développement."
+ },
+ "p385": {
+  "doc": 34,
+  "extrait": "La SOLIDEO Alpes 2030 a notamment pour mission de veiller à la livraison de tous les ouvrages pérennes, à la réalisation de l’ensemble des opérations d’aménagement nécessaires à l’organisation des JOPH de 2030",
+  "page": 111,
+  "resume": "Accompagne la préparation des Jeux olympiques et paralympiques d'hiver 2030 dans les Alpes françaises, en particulier la livraison des sites et ouvrages olympiques par la SOLIDEO Alpes 2030."
+ },
+ "p421": {
+  "doc": 22,
+  "extrait": "Il contribue au renforcement du potentiel de recherche français, au développement de « grandes universités de recherche » de rang mondial et à l’émergence, sur tout le territoire, d’initiatives associant programmes de recherche d’excellence et formations innovantes.",
+  "page": 18,
+  "resume": "Finance des projets d'excellence dans l'enseignement supérieur et la recherche (universités de recherche, laboratoires, équipements, formations innovantes) issus des investissements d'avenir."
+ },
+ "p422": {
+  "doc": 22,
+  "extrait": "Depuis quelques années, la valorisation de la recherche et le transfert de technologies suscitent un intérêt qui ne se dément pas grâce à la prise de conscience collective du gisement d’innovation et de compétitivité pour l’économie française que représente la recherche.",
+  "page": 38,
+  "resume": "Finance, via les investissements d'avenir, la valorisation de la recherche et le transfert de technologies vers l'économie, notamment en santé, numérique, transports et transition écologique."
+ },
+ "p423": {
+  "doc": 22,
+  "extrait": "Dans le domaine de l’industrie et des services, le PIA 3 se propose d’accompagner les entreprises dans leurs réponses aux grands défis économiques auxquels elles sont confrontées : innovation, investissement, évolution des modèles d’affaires, structuration des filières, internationalisation, renforcement de la qualification des salariés.",
+  "page": 58,
+  "resume": "Accompagne les entreprises de l'industrie et des services face à leurs grands défis : innovation, investissement, structuration des filières, internationalisation et qualification des salariés."
+ },
+ "p424": {
+  "doc": 22,
+  "extrait": "À son lancement en 2021, la logique du programme 424 en lien avec le quatrième programme d’investissements d’avenir (PIA 4) a été de construire des priorités d’investissements répondant aux enjeux de transition de notre économie et de notre société et qui représentent à un terme plus ou moins proche, des relais robustes de croissance économique pour notre pays.",
+  "page": 76,
+  "resume": "Finance les investissements de France 2030 dans des priorités stratégiques (décarbonation, électronique, santé, espace, intelligence artificielle, quantique) et la réindustrialisation."
+ },
+ "p425": {
+  "doc": 22,
+  "extrait": "Lors du lancement du quatrième programme d’investissements d’avenir (PIA 4) en LFI pour 2021, un volet dédié au « financement structurel des écosystèmes d’innovation » avait pour objectif d’assurer une contribution pérenne aux acteurs et structures de l’enseignement et de la formation, de la recherche et de l’innovation dans la continuité des précédents PIA.",
+  "page": 100,
+  "resume": "Finance durablement, dans le cadre de France 2030, les acteurs de l'enseignement, de la recherche et de l'innovation, ainsi que des projets de R&D risqués et la croissance des start-ups."
+ },
+ "p612": {
+  "doc": 37,
+  "extrait": "À ce titre, la DSNA rend l’ensemble des services de gestion du trafic aérien civil et les services de navigation aérienne (ATM et ANS), hormis les services météorologiques assurés par Météo-France.",
+  "page": 48,
+  "resume": "Finance la direction des services de la navigation aérienne, qui assure le contrôle et la gestion du trafic aérien civil en France, ainsi que la modernisation de ses systèmes et de son organisation."
+ },
+ "p613": {
+  "doc": 37,
+  "extrait": "Il porte ainsi les actions transversales liées aux moyens et ressources supports mis à disposition des services et des agents de la DGAC.",
+  "page": 20,
+  "resume": "Finance les fonctions support de la direction générale de l’aviation civile (ressources humaines, finances, immobilier, informatique), le remboursement de sa dette et l’ENAC."
+ },
+ "p614": {
+  "doc": 37,
+  "extrait": "En 2026, la DSAC poursuivra ses actions destinées à garantir la sécurité des activités aériennes, dans un cadre réglementaire largement européen couvrant les domaines de la production, de la maintenance, des opérations aériennes, des personnels navigants, des aéroports et du contrôle de la circulation aérienne",
+  "page": 94,
+  "resume": "Finance la surveillance et la certification de la sécurité et de la sûreté aériennes, la régulation du transport aérien (droits des passagers, nuisances, décarbonation) et le soutien à l’innovation du secteur."
+ },
+ "p623": {
+  "doc": 38,
+  "extrait": "Le programme 623 «  Édition et diffusion  » regroupe l’ensemble des activités dites «  métiers » de la direction de l’information légale et administrative (DILA).",
+  "page": 22,
+  "resume": "Finance les activités de la DILA : diffusion légale du droit (Légifrance), annonces légales (BODACC, BOAMP), information des usagers (service-public.fr, vie-publique.fr) et imprimerie."
+ },
+ "p624": {
+  "doc": 38,
+  "extrait": "Le programme 624 « Pilotage et ressources humaines » regroupe les crédits de personnel de la DILA, de rétribution de la Société anonyme de composition et d’impression des journaux officiels (SACIJO)",
+  "page": 48,
+  "resume": "Finance le personnel, le fonctionnement et l’immobilier de la Direction de l’information légale et administrative (DILA) ainsi que la rémunération de son imprimeur historique, la SACIJO."
+ },
+ "p721": {
+  "doc": 42,
+  "extrait": "Le Directeur de l’immobilier de l’État est responsable du présent programme qui concerne la contribution au désendettement de l’État perçue sur les produits de cessions immobilières et reversée au budget général.",
+  "page": 18,
+  "resume": "Retrace la contribution au désendettement de l'État prélevée sur les produits des ventes de biens immobiliers de l'État et reversée au budget général."
+ },
+ "p723": {
+  "doc": 42,
+  "extrait": "Le programme « Opérations immobilières et entretien des bâtiments de l’État » finance des projets immobiliers et des dépenses d’entretien immobilier. Son champ d’action couvre le parc immobilier dont l’État est propriétaire ou qui figure à l’actif de son bilan.",
+  "page": 26,
+  "resume": "Finance les projets immobiliers et l'entretien des bâtiments de l'État utilisés par ses administrations et opérateurs : maintenance, remise en conformité et économies d'énergie."
+ },
+ "p731": {
+  "doc": 43,
+  "extrait": "l’Agence des participations de l’État a pour vocation d’incarner et d’exercer les missions de  l’État actionnaire dans le cadre des orientations fixées par le Gouvernement et se doit, à ce titre, de promouvoir les intérêts patrimoniaux de l’État",
+  "page": 20,
+  "resume": "Retrace les opérations en capital de l’État actionnaire (prises de participation, augmentations de capital, cessions) dans des entreprises stratégiques, de service public ou en difficulté."
+ },
+ "p732": {
+  "doc": 43,
+  "extrait": "Au moyen d’apport s financiers résultant des cessions de participations financières, l’État réduit les dettes qu’il a contractées, di rectement ou indirectement, par l’intermédiaire d’entités publiques",
+  "page": 52,
+  "resume": "Retrace les contributions au désendettement de l’État et d’établissements publics, financées principalement par le produit des cessions de participations financières de l’État."
+ },
+ "p741": {
+  "doc": 44,
+  "extrait": "Placé sous la responsabilité du service des retraites de l’État de la DGFiP, le programme 741 retrace les flux financiers relatifs aux pensions civiles et militaires de retraite et allocations temporaires d’invalidité.",
+  "page": 30,
+  "resume": "Retrace le paiement des pensions de retraite des fonctionnaires civils et militaires de l’État et des allocations temporaires d’invalidité, financées surtout par contributions employeurs et retenues pour pension."
+ },
+ "p742": {
+  "doc": 44,
+  "extrait": "Le FSPŒIE a été institué par l’article 3 de la loi du 21 mars 1928, afin d’assurer, selon le principe de la répartition, la couverture des risques vieillesse et invalidité des ouvriers de l’État.",
+  "page": 50,
+  "resume": "Retrace le financement des pensions de retraite et d’invalidité des ouvriers des établissements industriels de l’État et des rentes d’accident du travail des ouvriers civils des établissements militaires."
+ },
+ "p743": {
+  "doc": 44,
+  "extrait": "Le programme 743 Pensions militaires d’invalidité et des victimes de guerre et autres pensions est composé de deux ensembles de dépenses de pensions et autres avantages à vocation viagère",
+  "page": 66,
+  "resume": "Retrace les pensions militaires d’invalidité et des victimes de guerre, l’allocation de reconnaissance du combattant et d’autres pensions dont l’État est redevable, financées par la solidarité nationale."
+ },
+ "p751": {
+  "doc": 39,
+  "extrait": "Le programme 751 « Structures et dispositifs de sécurité routière » a pour finalité la lutte contre l’insécurité routière afin de réduire le nombre de personnes tuées ou blessées sur les routes en France.",
+  "page": 18,
+  "resume": "Finance le contrôle automatisé de la vitesse (radars, traitement des infractions par l’ANTAI) afin de lutter contre l’insécurité routière et de réduire le nombre de tués et de blessés sur les routes."
+ },
+ "p753": {
+  "doc": 39,
+  "extrait": "Le dispositif du « PVe » substitue au carnet à souche des outils nomades de verbalisation.",
+  "page": 40,
+  "resume": "Finance le procès-verbal électronique géré par l’ANTAI, qui automatise la verbalisation et l’envoi des avis de contravention et de forfaits de post-stationnement pour l’État et les collectivités."
+ },
+ "p754": {
+  "doc": 39,
+  "extrait": "concerne le reversement aux collectivités territoriales des recettes encaissées par l’État au titre des amendes de police relatives à la circulation routière.",
+  "page": 58,
+  "resume": "Reverse aux collectivités territoriales une part du produit des amendes de police de la circulation, pour financer des opérations d’amélioration des transports en commun, de la sécurité et de la circulation routières."
+ },
+ "p755": {
+  "doc": 39,
+  "extrait": "Le programme 755 « Désendettement de l’État » retrace la part du produit des amendes revenant à l’État sous forme de recettes non fiscales du budget général",
+  "page": 66,
+  "resume": "Retrace la part du produit des amendes de circulation, issues ou non des radars automatiques, qui revient à l’État et est reversée au budget général."
+ },
+ "p775": {
+  "doc": 40,
+  "extrait": "orienter l’action des structures chargées du conseil aux agriculteurs et de l’accompagnement des démarches collectives de développement, en cohérence avec les objectifs principaux du PNDAR : accompagner les transitions des exploitations agricoles vers des systèmes plus résilients et sobres en intrants",
+  "page": 16,
+  "resume": "Finance les chambres d’agriculture et organismes de conseil qui diffusent aux agriculteurs les progrès techniques et les innovations, pour accompagner la transition vers des exploitations sobres en intrants."
+ },
+ "p776": {
+  "doc": 40,
+  "extrait": "Les actions soutenues dans ce cadre visent à accélérer la transition des exploitations agricoles vers des systèmes sobres en intrants et résilients, et à favoriser le bouclage des cycles de matière organique.",
+  "page": 30,
+  "resume": "Finance la recherche appliquée et l’innovation agricoles, notamment les programmes des instituts techniques agricoles et des appels à projets, pour accélérer la transition vers des exploitations sobres en intrants."
+ },
+ "p793": {
+  "doc": 41,
+  "extrait": "L’objectif stratégique de ce programme est de soutenir les autorités organisatrices de la distribution d’électricité (AODE), par une aide financière, dans leurs travaux de renforcement, d’extension, d’enfouissement et de sécurisation des réseaux électriques.",
+  "page": 18,
+  "resume": "Aide les autorités organisatrices de la distribution d'électricité à financer le renforcement, l'extension, l'enfouissement et la sécurisation des réseaux électriques ruraux."
+ },
+ "p794": {
+  "doc": 41,
+  "extrait": "L’objectif premier de ce programme est le financement d’unités de production décentralisée d’électricité, notamment dans les départements et régions d’outre-mer.",
+  "page": 32,
+  "resume": "Finance des unités de production décentralisée d'électricité, notamment dans les outre-mer et à partir d'énergies renouvelables, ainsi que des actions de maîtrise de la demande et de transition énergétique."
+ },
+ "p821": {
+  "doc": 45,
+  "extrait": "L’objet du programme est de permettre à l’État d’accorder des avances de trésorerie à l’Agence de services et de paiement (ASP), afin de préfinancer les aides européennes de la politique agricole commune (PAC) avant leur remboursement par l’Union européenne.",
+  "page": 20,
+  "resume": "Permet à l’État d’avancer à l’Agence de services et de paiement la trésorerie nécessaire pour verser aux agriculteurs les aides de la politique agricole commune avant leur remboursement par l’Union européenne."
+ },
+ "p823": {
+  "doc": 45,
+  "extrait": "L’objet du programme est de permettre à l’État d’octroyer des avances aux organismes distincts de l’État et gérant des services publics. Les avances permettent de prévenir une fragmentation de la dette des administrations publiques ou un accroissement de leur charge d’intérêt.",
+  "page": 26,
+  "resume": "Permet à l’État d’accorder des avances de court ou moyen terme à des organismes publics distincts de l’État gérant des services publics, pour faire face à une urgence ou financer des investissements."
+ },
+ "p824": {
+  "doc": 45,
+  "extrait": "Le programme porte actuellement les crédits correspondant à une seule avance, bénéficiant au Budget annexe du contrôle et exploitation aériens (BACEA).",
+  "page": 34,
+  "resume": "Permet à l’État de prêter à ses propres services non distincts, aujourd’hui uniquement au budget annexe du contrôle et de l’exploitation aériens, notamment pour financer ses investissements."
+ },
+ "p825": {
+  "doc": 45,
+  "extrait": "Si ceux-ci refusent d’indemniser la victime ou si l’offre d’indemnisation proposée est insuffisante, l’ONIAM accorde à la victime une indemnisation, puis se retourne contre le laboratoire ou son assureur.",
+  "page": 40,
+  "resume": "Finance des avances de l’État à l’ONIAM pour indemniser les victimes du Benfluorex (Médiator) lorsque le laboratoire refuse ou fait une offre insuffisante, en attendant son remboursement par décision de justice."
+ },
+ "p826": {
+  "doc": 45,
+  "extrait": "permettre d’octroyer des prêts aux exploitants d’aérodromes, qui sont juridiquement des personnes publiques ou privées distinctes de l’État, touchés par la crise sanitaire liée à la Covid-19 au titre des dépenses de sûreté et de sécurité et assurant une mission de service public.",
+  "page": 46,
+  "resume": "Retrace les prêts accordés aux exploitants d’aérodromes touchés par la crise de la Covid-19 pour financer leurs dépenses de sûreté et de sécurité, faute de recettes suffisantes de la taxe d’aéroport."
+ },
+ "p827": {
+  "doc": 45,
+  "extrait": "L’objet du programme est de permettre à l’État d’octroyer des prêts à Île-de-France Mobilités (IDFM) afin de soutenir cet établissement public local au regard des conséquences de la crise sanitaire résultant de la Covid-19 qui pèsent sur le financement du système de transport en commun francilien.",
+  "page": 54,
+  "resume": "Retrace les prêts sans intérêt accordés par l’État à Île-de-France Mobilités pour compenser les pertes de recettes du transport en commun francilien liées à la crise de la Covid-19."
+ },
+ "p828": {
+  "doc": 45,
+  "extrait": "Ces prêts étaient destinés à répondre à la baisse attendue des recettes tarifaires des autorités organisatrices de la mobilité (AOM) et à la baisse du versement mobilité prévu à l’article L. 2333-66 du Code général des collectivités territoriales.",
+  "page": 62,
+  "resume": "Retrace les prêts accordés aux autorités organisatrices de la mobilité pour compenser la baisse de leurs recettes tarifaires et du versement mobilité due à la Covid-19, et leur remboursement d’ici 2031."
+ },
+ "p830": {
+  "doc": 45,
+  "extrait": "L’objet du programme créé en loi de finances initiale pour 2023 est de permettre à l’État d’octroyer des prêts destinés au préfinancement des dépenses pluriannuelles engagées au titre du fonds social européen (FSE+).",
+  "page": 72,
+  "resume": "Finance des prêts à FranceAgriMer pour préfinancer les dépenses d’aide alimentaire du Fonds social européen et du fonds européen pour la pêche, en attendant leur remboursement par l’Union européenne."
+ },
+ "p832": {
+  "doc": 47,
+  "extrait": "Ce programme permet à l’État d’aider diverses collectivités qui connaissent des difficultés momentanées de trésorerie.",
+  "page": 18,
+  "resume": "Permet à l’État d’accorder des avances de trésorerie aux collectivités locales, aux établissements publics locaux, à la Nouvelle-Calédonie et aux collectivités d’outre-mer en difficulté passagère."
+ },
+ "p833": {
+  "doc": 47,
+  "extrait": "Ce programme se compose de quatre actions ayant toutes pour objectif le versement, par douzième, des avances des produits issus de la fiscalité directe locale, des mécanismes de compensation financière des anciennes recettes fiscales ou des frais de gestion de certains impôts locaux",
+  "page": 28,
+  "resume": "Verse chaque mois aux régions, départements, communes et autres organismes des avances sur les impôts locaux et les parts d’impôts nationaux (TVA, accises sur l’énergie) qui leur reviennent."
+ },
+ "p834": {
+  "doc": 47,
+  "extrait": "Il a joué le rôle de support budgétaire de versement d’avances remboursables prévues par l’article 25 de la loi n° 2020-935 du 30 juillet 2020 de finances rectificative pour 2020, au profit des départements et des autres collectivités bénéficiaires des droits de mutation à titre onéreux (DMTO)",
+  "page": 40,
+  "resume": "Retrace le remboursement des avances versées en 2020 aux départements et autres collectivités dont les recettes de droits de mutation avaient baissé avec la crise du Covid-19."
+ },
+ "p841": {
+  "doc": 46,
+  "extrait": "France Télévisions est chargée de concevoir et programmer des émissions de télévision à caractère national, régional et local ainsi que des émissions de télévision et de radio ultramarines.",
+  "page": 18,
+  "resume": "Finance France Télévisions, qui conçoit et programme des émissions nationales, régionales, locales et ultramarines, axées sur la création, la jeunesse, l’information et la proximité."
+ },
+ "p842": {
+  "doc": 46,
+  "extrait": "Le programme 842 a pour objet le financement de la société ARTE France, définie à l’article 45 de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de communication.",
+  "page": 36,
+  "resume": "Finance ARTE France, qui fournit les programmes de la chaîne culturelle européenne ARTE, diffusés à la télévision, en ligne et sur les réseaux sociaux, avec une priorité aux créations inédites."
+ },
+ "p843": {
+  "doc": 46,
+  "extrait": "Radio France est chargée de concevoir et de programmer des émissions de radio à caractère national et local ; elle favorise l’expression régionale sur ses antennes décentralisées sur l’ensemble du territoire, et valorise le patrimoine et la création artistique.",
+  "page": 50,
+  "resume": "Finance Radio France : ses sept chaînes nationales et locales (France Inter, France Info, France Culture, ICI…), ses offres numériques et ses quatre formations musicales."
+ },
+ "p844": {
+  "doc": 46,
+  "extrait": "FMM, société en charge de l’audiovisuel extérieur de la France, est une société nationale de programme, définie au IV de l’article 44 de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de communication",
+  "page": 66,
+  "resume": "Finance France Médias Monde (France 24, RFI), l’audiovisuel extérieur de la France, qui diffuse en français et en langues étrangères des émissions de télévision, de radio et en ligne sur l’actualité."
+ },
+ "p845": {
+  "doc": 46,
+  "extrait": "Le programme 845 pilote l’action de l’État en matière de conservation, de valorisation et de constitution progressive du patrimoine audiovisuel français, composé des archives sonores et audiovisuelles diffusées en France par les radios et les télévisions.",
+  "page": 86,
+  "resume": "Finance l’Institut national de l’audiovisuel, qui collecte, conserve et valorise les archives de la radio et de la télévision, assure leur dépôt légal et mène des activités de recherche et de formation."
+ },
+ "p847": {
+  "doc": 46,
+  "extrait": "TV5 Monde est une chaîne multilatérale francophone basée à Paris, associant les radiodiffuseurs publics de la France, de la Belgique, de la Suisse, du Canada, du Québec et de Monaco.",
+  "page": 102,
+  "resume": "Finance TV5 Monde, chaîne francophone multilatérale diffusée dans le monde entier, qui sert de vitrine à la Francophonie et favorise les échanges de programmes entre pays francophones."
+ },
+ "p848": {
+  "doc": 46,
+  "extrait": "Le programme 848 a vocation à financer des projets de transformation prioritaires des entreprises visant à accroître la qualité, la visibilité et l’impact des offres",
+  "page": 118,
+  "resume": "Finance des projets de transformation des sociétés de l’audiovisuel public (proximité, numérique, information destinée aux jeunes) ; il n’est pas doté en 2026."
+ },
+ "p851": {
+  "doc": 48,
+  "extrait": "Ce programme met en œuvre l’aide économique et financ ière destinée à financer des projets participant au développement économique de pays étrangers tout en faisant appel, pour le ur réalisation, à des biens et services produits en France.",
+  "page": 16,
+  "resume": "Finance des prêts de l’État à des pays étrangers pour des projets de développement, notamment durable (transports, eau, énergies renouvelables, santé), réalisés avec des biens et services produits en France."
+ },
+ "p852": {
+  "doc": 48,
+  "extrait": "Les crédits du programme 852 correspondent aux opérations de refinancement qui permettent de mettre en œuvre les traitements de dette accordés par la France.",
+  "page": 29,
+  "resume": "Finance les opérations de refinancement par lesquelles la France met en œuvre les restructurations de dette accordées, notamment dans le cadre du Club de Paris, à des pays en développement en difficulté."
+ },
+ "p853": {
+  "doc": 48,
+  "extrait": "Ce programme comporte une action unique par laquelle  l’État octroie des prêts à l’AFD à des termes très préférentiels.",
+  "page": 38,
+  "resume": "Finance des prêts de l’État à l’Agence française de développement à conditions très préférentielles, qui lui permettent d’accorder des prêts concessionnels à des États ou entités étrangers."
+ },
+ "p854": {
+  "doc": 48,
+  "extrait": "L’objectif de ce programme est d’assurer la stabilité financière de la zone euro grâce à des prêts bilatéraux consentis par la France à un autre État membre de la zone euro.",
+  "page": 46,
+  "resume": "Retrace les prêts bilatéraux accordés par la France à la Grèce en 2010 pour la stabilité de la zone euro, dispositif interrompu depuis et relayé par le Mécanisme européen de stabilité."
+ },
+ "p861": {
+  "doc": 49,
+  "extrait": "Afin de faciliter la prise de fonctions des agents de l’État servant à l’étranger, un dispositif d’avances a été créé par l’article 65 de la loi de finances initiale pour 1979, facilitant les démarches relatives à la location d’un logement à proximité du poste d’affectation",
+  "page": 18,
+  "resume": "Finance des avances aux agents de l’État affectés à l’étranger pour les aider à louer un logement dans les pays où les bailleurs exigent d’importants paiements anticipés lors de la prise à bail."
+ },
+ "p862": {
+  "doc": 49,
+  "extrait": "Le programme 862 permet de financer des prêts du Fonds pour le développement économique et social (FDES) attribués par l’État à des entreprises pour accompagner leur restructuration financière et commerciale.",
+  "page": 26,
+  "resume": "Finance des prêts du Fonds pour le développement économique et social accordés par l’État à des entreprises en difficulté pour accompagner leur restructuration financière et commerciale."
+ },
+ "p869": {
+  "doc": 49,
+  "extrait": "Ce projet vise à réaliser une liaison ferroviaire rapide, directe et à haut niveau de service entre la Gare de l’Est à Paris et l’aéroport Paris-Charles-de-Gaulle.",
+  "page": 52,
+  "resume": "Finance, par un prêt de l’État à la société concessionnaire, la construction de CDG Express, liaison ferroviaire directe entre la gare de l’Est à Paris et l’aéroport Paris-Charles-de-Gaulle."
+ },
+ "p876": {
+  "doc": 49,
+  "extrait": "Le présent programme a pour objet de porter le financement en prêt du plan Nano 2022 dans le cadre de la contribution du Programme d’investissements d’avenir (PIA) 3.",
+  "page": 44,
+  "resume": "Porte le financement en prêt du plan Nano 2022, programme de recherche et de pré-industrialisation de nouvelles générations de composants électroniques, dans le cadre des investissements d’avenir."
+ },
+ "p877": {
+  "doc": 49,
+  "extrait": "avait pour vocation de répondre aux difficultés économiques des entreprises touchées dans le contexte de la crise sanitaire, en mettant en place un dispositif public d’octroi d’avances remboursables et de prêts à taux bonifiés",
+  "page": 60,
+  "resume": "Retrace les avances remboursables et prêts bonifiés accordés aux PME et ETI fragilisées par la crise sanitaire puis par le conflit en Ukraine ; aucun nouveau crédit n’est prévu."
+ },
+ "p878": {
+  "doc": 49,
+  "extrait": "Le programme 878 contribue à soutenir les activités de la filière nickel en Nouvelle-Calédonie. Dans ce cadre, deux prêts ont été accordés en 2021 (200 M€) et en 2022 (220 M€) à l’entreprise VALE Nouvelle Calédonie SAS",
+  "page": 36,
+  "resume": "Soutient la filière nickel en Nouvelle-Calédonie par des prêts accordés en 2021 et 2022 à l’entreprise Prony Resources New Caledonia (anciennement Vale Nouvelle-Calédonie)."
+ }
+}

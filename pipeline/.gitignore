@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# lots de pages des PAP à résumer : régénérés par prepare-descriptions
+data/descriptions_lots/

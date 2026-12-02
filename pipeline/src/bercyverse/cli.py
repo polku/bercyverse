@@ -467,3 +467,25 @@ def veille_controles(simulation: bool = typer.Option(False, help="Lister sans t�
     if res["ingeres"]:
         typer.echo(f"À extraire (documents {res['ingeres']}) : uv run bercyverse prepare-controles, puis lecture par sous-agents, "
                    "validate-controles --load, export-graph.")
+
+
+@app.command("prepare-descriptions")
+def prepare_descriptions() -> None:
+    """Écrit les lots de pages des PAP à résumer (missions et programmes) dans data/descriptions_lots/."""
+    from . import db, descriptions
+
+    with db.connect() as conn:
+        n = descriptions.preparer(conn)
+    typer.echo(f"{n} missions et programmes à décrire, dans {descriptions.LOTS}")
+
+
+@app.command("import-descriptions")
+def import_descriptions() -> None:
+    """Contrôle (extrait mot pour mot dans la page citée) puis enregistre les descriptions."""
+    from . import db, descriptions
+
+    with db.connect() as conn:
+        ok, refus = descriptions.importer(conn, list((descriptions.DATA_DIR / "raw").glob("sortie_descriptions_*.json")))
+    typer.echo(f"{len(ok)} descriptions retenues, {len(refus)} refusées")
+    for r in refus:
+        typer.echo(f"  refusée : {r}")

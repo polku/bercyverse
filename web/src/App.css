@@ -58,6 +58,8 @@ a:hover { text-decoration: underline; }
 .small { font-size: 11px; }
 .legend { max-height: 84px; overflow-y: auto; }
 
+.enbref > p:first-child { margin: 10px 0 4px; font-size: 14px; }
+.enbref blockquote { margin: 4px 0 0; padding: 4px 8px; border-left: 2px solid var(--gold); color: var(--muted); font-size: 12px; font-style: italic; }
 .obs { list-style: none; padding: 0; margin: 0; }
 .obs li { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .obs p { margin: 4px 0; }

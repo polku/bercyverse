@@ -89,6 +89,16 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         </p>
       )}
 
+      {d.description && (
+        <div className="enbref">
+          <p>{d.description.resume}</p>
+          <blockquote>
+            « {d.description.extrait} » <Src ds={ds} doc={d.description.doc} page={d.description.page} />
+          </blockquote>
+          <p className="muted small">Résumé rédigé automatiquement à partir du PAP ; l’extrait est recopié mot pour mot.</p>
+        </div>
+      )}
+
       {(mission || d.mission_site || d.titre || (node.kind === 'programme' && !d.documente)) && <h3>Missions</h3>}
       {mission && (
         <p>{mission.texte} <Src ds={ds} doc={mission.doc} page={mission.page} /></p>

@@ -41,6 +41,8 @@ export interface Detail {
   site?: { url: string; label: string; qid: string; source: string } | null
   /** Description de mission recopiée mot pour mot d'une page du site de l'organisme (absente des documents budgétaires). */
   mission_site?: { texte: string; page: string; origine: string } | null
+  /** missions et programmes : résumé rédigé automatiquement + extrait mot pour mot du PAP */
+  description?: { resume: string; extrait: string; doc: number; page: number } | null
   sigle?: string | null
   programme?: number | null
   categorie?: string | null
