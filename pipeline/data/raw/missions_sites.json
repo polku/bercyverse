@@ -114,6 +114,11 @@
   "page": "https://ens-paris-saclay.fr/",
   "origine": "balise description"
  },
+ "ecole-nationale-superieure-de-la-photographie": {
+  "texte": "Fondée à Arles en 1982, l'École nationale supérieure de la photographie (ENSP Arles) est la seule école d'art en France dédiée à la photographie. De la formation, à la recherche et à l'expérimentation à la fois artistique, scientifique et technique des créateurs et des créatrices des images contemporaines, l'ENSP Arles est également un espace de rencontres et de partage entre étudiant·e·s, artistes, chercheur·cheuse·s et citoyen·ne·s.",
+  "page": "https://ensp-arles.com/",
+  "origine": "balise description"
+ },
  "epa-villa-arson": {
   "texte": "Un lieu unique dédié à l’art contemporain réunissant école, centre d’art, résidences d’artistes, architecture et jardins remarquables, ouvert au public.",
   "page": "https://villa-arson.fr",
@@ -514,136 +519,6 @@
   "page": "https://www.crous-versailles.fr/",
   "origine": "page du site"
  },
- "communaute-d-universites-et-etablissements-normandie-univers": {
-  "texte": "Normandie Université vise à renforcer l’attractivité et la visibilité de ses établissements membres, notamment à l’international.",
-  "page": "https://www.normandie-univ.fr/presentation-2/missions-et-activites/",
-  "origine": "page du site"
- },
- "ecole-centrale-de-marseille": {
-  "texte": "Développer la recherche et sa valorisation à l’échelle internationale et diffuser la culture scientifique.",
-  "page": "https://www.centrale-mediterranee.fr/fr/centrale-mediterranee/organization-and-strategy/vision-mission-valeurs",
-  "origine": "page du site"
- },
- "ecole-nationale-d-ingenieurs-tarbes": {
-  "texte": "L’ENIT est une école publique en 5 ans qui forme depuis 60 ans des ingénieurs généralistes dans les domaines du Génie Mécanique et du Génie Industriel.",
-  "page": "https://www.enit.fr/fr/accueil.html",
-  "origine": "page du site"
- },
- "ecole-nationale-superieure-d-architecture-de-grenoble": {
-  "texte": "Elle veille au respect de la diversité architecturale, paysagère et culturelle et a pour mission d’assurer la formation initiale et continue tout au long de la vie des professionnels de l’architecture, de la ville, des territoires et du paysage.",
-  "page": "https://www.grenoble.archi.fr/presentation/",
-  "origine": "page du site"
- },
- "ecole-nationale-superieure-d-architecture-de-strasbourg": {
-  "texte": "L’ENSAS aspire à former des architectes ancrés dans le réel et aptes à l’écoute, acteurs de la nécessaire adaptation du cadre de vie.",
-  "page": "https://www.strasbourg.archi.fr/lecole/nos-valeurs-pourquoi-choisir-lensas",
-  "origine": "page du site"
- },
- "ecole-nationale-superieure-des-arts-et-industries-textiles": {
-  "texte": "L’ENSAIT est une Ecole ouverte sur le Monde, en évolution constante, elle forme des ingénieurs dynamiques et polyvalents, au fait des techniques les plus innovantes, connaissant les secteurs de pointe, capables de conseiller au mieux les acteurs de l’industrie textile.",
-  "page": "https://www.ensait.fr/lensait/",
-  "origine": "page du site"
- },
- "ecole-nationale-superieure-mecanique-et-aerotechnique": {
-  "texte": "Dans le cadre de ses missions de service public, l’ISAE-ENSMA développe des activités de recherche et de formation, fortement connectées, qui s’appuient sur de nombreux partenariats académiques et industriels.",
-  "page": "https://www.ensma.fr/",
-  "origine": "page du site"
- },
- "ecole-normale-superieure-de-rennes": {
-  "texte": "L’École normale supérieure de Rennes, est un établissement public à caractère scientifique, culturel et professionnel dont la mission est de former les hauts cadres scientifiques de la fonction publique.",
-  "page": "https://www.ens-rennes.fr/ecole",
-  "origine": "page du site"
- },
- "institut-d-etudes-politiques-aix-en-provence": {
-  "texte": "Établissement public d’enseignement supérieur créé en 1956, Sciences Po Aix a pour vocation de former les cadres des secteurs public et privé de demain.",
-  "page": "https://www.sciencespo-aix.fr/ecole/a-propos/une-grande-ecole/",
-  "origine": "page du site"
- },
- "institut-d-etudes-politiques-de-lyon": {
-  "texte": "Fondé en 1948, Sciences Po Lyon est un établissement public d’enseignement supérieur ayant pour vocation de former des cadres des secteurs public et privé.",
-  "page": "https://www.sciencespo-lyon.fr/a-propos/",
-  "origine": "page du site"
- },
- "institut-national-polytechnique-de-toulouse": {
-  "texte": "Créé en 1969, Toulouse INP est un acteur majeur de la formation en ingénierie et de la recherche, ainsi qu’un élément fondateur du paysage universitaire toulousain.",
-  "page": "https://www.inp-toulouse.fr/fr/toulouse-inp/choisir-toulouse-inp.html",
-  "origine": "page du site"
- },
- "agence-de-mutualisation-des-universites-et-des-etablissement": {
-  "texte": "Nous organisons la coopération entre nos membres et servons de support à leurs actions communes en vue d’améliorer la qualité de leur gestion.",
-  "page": "https://www.amue.fr/",
-  "origine": "page du site"
- },
- "agence-regionale-de-sante-de-guyane": {
-  "texte": "L’Agence Régionale de Santé est un interlocuteur unique chargé du pilotage du système de santé et de la mise en œuvre de la politique de santé publique dans la région.",
-  "page": "https://www.guyane.ars.sante.fr/index.php/presentation-de-l-ars?parent=4624",
-  "origine": "page du site"
- },
- "universite-lyon-3-jean-moulin": {
-  "texte": "Riche de ses coopérations, l’Université Jean Moulin Lyon 3 promeut les recherches en sciences humaines et sociales (SHS) dans leur spécificité et leur diversité, des plus fondamentales aux plus impliquées dans la cité.",
-  "page": "https://www.univ-lyon3.fr/l-universite-jean-moulin",
-  "origine": "page du site"
- },
- "universite-de-reims-champagne-ardenne": {
-  "texte": "Université pluridisciplinaire de formation et de recherche, l’université de Reims Champagne-Ardenne est positionnée et reconnue au national comme à l'international dans le domaine de la bioéconomie.",
-  "page": "https://www.univ-reims.fr/universite/presentation/l-universite-de-reims-champagne-ardenne/l-universite-de-reims-champagne-ardenne,7726,13917.html",
-  "origine": "page du site"
- },
- "universite-rennes-ii-haute-bretagne": {
-  "texte": "L’Université Rennes 2 est le plus important centre de recherche et d’enseignement supérieur en arts, lettres, langues, sciences humaines et sociales de l’Ouest de la France.",
-  "page": "https://www.univ-rennes2.fr/universite",
-  "origine": "page du site"
- },
- "centre-regional-oeuvres-univ-scolaires-rennes": {
-  "texte": "Notre mission est d’améliorer les conditions de vie et d’études : bourse, logement, restauration, aides sociales, vie de campus, jobs étudiants.",
-  "page": "https://www.crous-rennes.fr/",
-  "origine": "page du site"
- },
- "conservatoire-national-des-arts-et-metiers": {
-  "texte": "Porté par l’héritage de l’abbé Grégoire, son fondateur, le Cnam accompagne tous ceux qui souhaitent actualiser ou compléter leurs connaissances et leurs compétences : salariés, travailleurs indépendants, créateurs d’entreprise, demandeurs d’emploi, fonctionnaires.",
-  "page": "https://presentation.cnam.fr/nos-missions/",
-  "origine": "page du site"
- },
- "ecole-nationale-superieure-d-architecture-de-toulouse": {
-  "texte": "L’École Nationale Supérieure d'Architecture de Toulouse forme les architectes de demain.",
-  "page": "https://www.toulouse.archi.fr/fr/lecole/qui-sommes-nous",
-  "origine": "page du site"
- },
- "ecole-nationale-superieure-des-arts-et-metiers-ensam": {
-  "texte": "Depuis sa création en 1780, Arts et Métiers s’attache à répondre aux défis industriels et aux enjeux sociétaux, en constante évolution.",
-  "page": "https://artsetmetiers.fr/fr/lecole",
-  "origine": "page du site"
- },
- "ecole-nationale-veterinaire-de-toulouse": {
-  "texte": "L’école vétérinaire de Toulouse forme les vétérinaires de demain",
-  "page": "https://envt.fr/",
-  "origine": "page du site"
- },
- "ecole-pratique-des-hautes-etudes": {
-  "texte": "Fondée en 1868, l'École Pratique des Hautes Études occupe une place singulière dans le paysage de l'enseignement supérieur et de la recherche français. Elle se démarque par son très haut niveau d'érudition et sa pédagogie de formation à la recherche par la pratique de la recherche.",
-  "page": "https://www.ephe.psl.eu/",
-  "origine": "page du site"
- },
- "institut-denseignement-superieur-et-de-recherche-en-alimenta": {
-  "texte": "VetAgro Sup est la seule structure française à former à la fois des vétérinaires, des ingénieurs agronomes et des inspecteurs de santé publique vétérinaire dans une approche globale des questions de santé.",
-  "page": "https://www.vetagro-sup.fr/vetagro-sup/nos-missions/",
-  "origine": "page du site"
- },
- "institut-national-universitaire-jean-francois-champollion": {
-  "texte": "L’Institut National Universitaire Champollion est un jeune établissement public d’enseignement supérieur, membre associé de l’Université de Toulouse.",
-  "page": "https://www.univ-jfc.fr/universite/decouvrir-champollion",
-  "origine": "page du site"
- },
- "universite-de-la-guyane": {
-  "texte": "Nous nous engageons à promouvoir l’excellence académique, la recherche innovante et la valorisation de la biodiversité amazonienne.",
-  "page": "https://www.univ-guyane.fr/universite/notre-vision/",
-  "origine": "page du site"
- },
- "universite-lyon-ii-lumiere": {
-  "texte": "Avec une offre de formation variée, s’adressant à tous les publics, l’Université Lumière Lyon 2 conjugue ouverture et réussite du plus grand nombre.",
-  "page": "https://www.univ-lyon2.fr/universite/decouvrir-l-universite",
-  "origine": "page du site"
- },
  "centre-technique-du-livre-de-l-enseignement-superieur-ctles": {
   "texte": "Le Centre Technique du Livre de l’enseignement supérieur (CTLes) est un établissement public administratif qui propose aux bibliothèques de l’enseignement supérieur d’Île-de-France un service de stockage à distance et de communication pour des collections à faible taux de rotation.",
   "page": "https://www.ctles.fr/",
@@ -657,6 +532,11 @@
  "communaute-d-universites-et-etablissements-universite-de-lyo": {
   "texte": "L’Université de Lyon est une Communauté d’universités et établissements (ComUE) qui rassemble 11 membres, 19 associés et 5 organismes de recherche et partenaires scientifiques sur Lyon et Saint-Étienne.",
   "page": "https://www.universite-lyon.fr/",
+  "origine": "page du site"
+ },
+ "ecole-nationale-d-ingenieurs-de-brest": {
+  "texte": "La formation généraliste en électronique, informatique et mécatronique est conçue pour répondre aux besoins des entreprises de hautes technologies.",
+  "page": "https://www.enib.fr/projet/",
   "origine": "page du site"
  },
  "ecole-nationale-de-voile-et-des-sports-nautiques": {
@@ -949,6 +829,16 @@
   "page": "https://www.uvsq.fr/fiche-didentite",
   "origine": "page du site"
  },
+ "centre-regional-oeuvres-univ-scolaires-rennes": {
+  "texte": "Notre mission est d’améliorer les conditions de vie et d’études : bourse, logement, restauration, aides sociales, vie de campus, jobs étudiants.",
+  "page": "https://www.crous-rennes.fr/",
+  "origine": "page du site"
+ },
+ "universite-de-reims-champagne-ardenne": {
+  "texte": "Université pluridisciplinaire de formation et de recherche, l’université de Reims Champagne-Ardenne est positionnée et reconnue au national comme à l'international dans le domaine de la bioéconomie.",
+  "page": "https://www.univ-reims.fr/universite/presentation/l-universite-de-reims-champagne-ardenne/l-universite-de-reims-champagne-ardenne,7726,13917.html",
+  "origine": "page du site"
+ },
  "association-de-coordination-technique-pour-l-industrie-agro": {
   "texte": "L’Actia dynamise et catalyse ce réseau unique de développement, de transfert, d’information et de formation en faisant jouer en synergie les savoir-faire et les complémentarités de chacun.",
   "page": "https://www.actia-asso.eu/presentation/",
@@ -964,6 +854,11 @@
   "page": "https://www.cyu.fr/universite/ambitions-valeurs",
   "origine": "page du site"
  },
+ "ecole-des-hautes-etudes-en-sciences-sociales": {
+  "texte": "Depuis 1975, elle défend l’idée d’une unité des sciences sociales dans leur capacité à comprendre les sociétés passées et présentes. Elle propose une formation originale par la recherche, fondée sur le séminaire, les terrains, les aires culturelles et l’interdisciplinarité.",
+  "page": "https://www.ehess.fr/fr",
+  "origine": "page du site"
+ },
  "ecole-nationale-superieure-d-architecture-de-paris-la-villet": {
   "texte": "L’École nationale supérieure d’architecture de Paris-la Villette (ENSAPLV) forme des acteurs professionnels de l’architecture et de l’aménagement, aptes à relever les enjeux sociétaux et environnementaux, avec une attention particulière portée aux mondes urbains.",
   "page": "https://paris-lavillette.archi.fr/lecole-en-un-clic/",
@@ -972,6 +867,16 @@
  "fondation-maison-des-sciences-de-l-homme": {
   "texte": "Soutenir la recherche et diffuser les connaissances en sciences humaines et sociales",
   "page": "https://www.fmsh.fr/notre-mission",
+  "origine": "page du site"
+ },
+ "institut-national-d-enseignement-superieur-pour-l-agricultur": {
+  "texte": "L'école met les compétences de ses enseignants-chercheurs au service d'étudiants inscrits dans 4 cursus d'ingénieurs et autres formations allant de la licence au doctorat, pour former des professionnels du vivant, managers engagés et citoyens du monde.",
+  "page": "https://www.institut-agro-rennes-angers.fr/ecole/decouvrir-linstitut-agro-rennes-angers/thematiques-missions-organisation",
+  "origine": "page du site"
+ },
+ "institut-regional-d-administration-metz": {
+  "texte": "Depuis 1973, l'Institut régional d'administration de Metz recrute et forme des talents au service de la fonction publique.",
+  "page": "https://www.ira-metz.gouv.fr/",
   "origine": "page du site"
  },
  "universite-paris-sciences-et-lettres-psl-etablissement-exper": {
@@ -1029,6 +934,11 @@
   "page": "https://www.normandie.ars.sante.fr/qui-sommes-nous-22",
   "origine": "page du site"
  },
+ "universite-grenoble-alpes": {
+  "texte": "Au cœur de l’un des écosystèmes d’innovation les plus denses au monde, l’Université Grenoble Alpes fait le lien entre formation, recherche et innovation dans un modèle intégré unique en France.",
+  "page": "https://decouvrir.univ-grenoble-alpes.fr/",
+  "origine": "page du site"
+ },
  "universite-de-perpignan": {
   "texte": "Établissement d'enseignement supérieur et de recherche, elle est un acteur majeur et incontournable dans le développement et l'attractivité de ses territoires, notamment dans la grande Région Occitanie.",
   "page": "https://www.univ-perp.fr/upvd/decouvrir-lupvd-1",
@@ -1044,10 +954,125 @@
   "page": "https://www.uphf.fr/actualites/presentation-luniversite",
   "origine": "page du site"
  },
- "ecole-nationale-superieure-de-la-photographie": {
-  "texte": "Fondée à Arles en 1982, l'École nationale supérieure de la photographie (ENSP Arles) est la seule école d'art en France dédiée à la photographie. De la formation, à la recherche et à l'expérimentation à la fois artistique, scientifique et technique des créateurs et des créatrices des images contemporaines, l'ENSP Arles est également un espace de rencontres et de partage entre étudiant·e·s, artistes, chercheur·cheuse·s et citoyen·ne·s.",
-  "page": "https://ensp-arles.com/",
-  "origine": "balise description"
+ "communaute-d-universites-et-etablissements-normandie-univers": {
+  "texte": "Normandie Université vise à renforcer l’attractivité et la visibilité de ses établissements membres, notamment à l’international.",
+  "page": "https://www.normandie-univ.fr/presentation-2/missions-et-activites/",
+  "origine": "page du site"
+ },
+ "ecole-centrale-de-marseille": {
+  "texte": "Développer la recherche et sa valorisation à l’échelle internationale et diffuser la culture scientifique.",
+  "page": "https://www.centrale-mediterranee.fr/fr/centrale-mediterranee/organization-and-strategy/vision-mission-valeurs",
+  "origine": "page du site"
+ },
+ "ecole-nationale-d-ingenieurs-tarbes": {
+  "texte": "L’ENIT est une école publique en 5 ans qui forme depuis 60 ans des ingénieurs généralistes dans les domaines du Génie Mécanique et du Génie Industriel.",
+  "page": "https://www.enit.fr/fr/accueil.html",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-d-architecture-de-grenoble": {
+  "texte": "Elle veille au respect de la diversité architecturale, paysagère et culturelle et a pour mission d’assurer la formation initiale et continue tout au long de la vie des professionnels de l’architecture, de la ville, des territoires et du paysage.",
+  "page": "https://www.grenoble.archi.fr/presentation/",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-d-architecture-de-strasbourg": {
+  "texte": "L’ENSAS aspire à former des architectes ancrés dans le réel et aptes à l’écoute, acteurs de la nécessaire adaptation du cadre de vie.",
+  "page": "https://www.strasbourg.archi.fr/lecole/nos-valeurs-pourquoi-choisir-lensas",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-des-arts-et-industries-textiles": {
+  "texte": "L’ENSAIT est une Ecole ouverte sur le Monde, en évolution constante, elle forme des ingénieurs dynamiques et polyvalents, au fait des techniques les plus innovantes, connaissant les secteurs de pointe, capables de conseiller au mieux les acteurs de l’industrie textile.",
+  "page": "https://www.ensait.fr/lensait/",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-mecanique-et-aerotechnique": {
+  "texte": "Dans le cadre de ses missions de service public, l’ISAE-ENSMA développe des activités de recherche et de formation, fortement connectées, qui s’appuient sur de nombreux partenariats académiques et industriels.",
+  "page": "https://www.ensma.fr/",
+  "origine": "page du site"
+ },
+ "ecole-normale-superieure-de-rennes": {
+  "texte": "L’École normale supérieure de Rennes, est un établissement public à caractère scientifique, culturel et professionnel dont la mission est de former les hauts cadres scientifiques de la fonction publique.",
+  "page": "https://www.ens-rennes.fr/ecole",
+  "origine": "page du site"
+ },
+ "institut-d-etudes-politiques-aix-en-provence": {
+  "texte": "Établissement public d’enseignement supérieur créé en 1956, Sciences Po Aix a pour vocation de former les cadres des secteurs public et privé de demain.",
+  "page": "https://www.sciencespo-aix.fr/ecole/a-propos/une-grande-ecole/",
+  "origine": "page du site"
+ },
+ "institut-d-etudes-politiques-de-lyon": {
+  "texte": "Fondé en 1948, Sciences Po Lyon est un établissement public d’enseignement supérieur ayant pour vocation de former des cadres des secteurs public et privé.",
+  "page": "https://www.sciencespo-lyon.fr/a-propos/",
+  "origine": "page du site"
+ },
+ "institut-national-polytechnique-de-toulouse": {
+  "texte": "Créé en 1969, Toulouse INP est un acteur majeur de la formation en ingénierie et de la recherche, ainsi qu’un élément fondateur du paysage universitaire toulousain.",
+  "page": "https://www.inp-toulouse.fr/fr/toulouse-inp/choisir-toulouse-inp.html",
+  "origine": "page du site"
+ },
+ "agence-de-mutualisation-des-universites-et-des-etablissement": {
+  "texte": "Nous organisons la coopération entre nos membres et servons de support à leurs actions communes en vue d’améliorer la qualité de leur gestion.",
+  "page": "https://www.amue.fr/",
+  "origine": "page du site"
+ },
+ "agence-regionale-de-sante-de-guyane": {
+  "texte": "L’Agence Régionale de Santé est un interlocuteur unique chargé du pilotage du système de santé et de la mise en œuvre de la politique de santé publique dans la région.",
+  "page": "https://www.guyane.ars.sante.fr/index.php/presentation-de-l-ars?parent=4624",
+  "origine": "page du site"
+ },
+ "universite-lyon-3-jean-moulin": {
+  "texte": "Riche de ses coopérations, l’Université Jean Moulin Lyon 3 promeut les recherches en sciences humaines et sociales (SHS) dans leur spécificité et leur diversité, des plus fondamentales aux plus impliquées dans la cité.",
+  "page": "https://www.univ-lyon3.fr/l-universite-jean-moulin",
+  "origine": "page du site"
+ },
+ "universite-rennes-ii-haute-bretagne": {
+  "texte": "L’Université Rennes 2 est le plus important centre de recherche et d’enseignement supérieur en arts, lettres, langues, sciences humaines et sociales de l’Ouest de la France.",
+  "page": "https://www.univ-rennes2.fr/universite",
+  "origine": "page du site"
+ },
+ "conservatoire-national-des-arts-et-metiers": {
+  "texte": "Porté par l’héritage de l’abbé Grégoire, son fondateur, le Cnam accompagne tous ceux qui souhaitent actualiser ou compléter leurs connaissances et leurs compétences : salariés, travailleurs indépendants, créateurs d’entreprise, demandeurs d’emploi, fonctionnaires.",
+  "page": "https://presentation.cnam.fr/nos-missions/",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-d-architecture-de-toulouse": {
+  "texte": "L’École Nationale Supérieure d'Architecture de Toulouse forme les architectes de demain.",
+  "page": "https://www.toulouse.archi.fr/fr/lecole/qui-sommes-nous",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-des-arts-et-metiers-ensam": {
+  "texte": "Depuis sa création en 1780, Arts et Métiers s’attache à répondre aux défis industriels et aux enjeux sociétaux, en constante évolution.",
+  "page": "https://artsetmetiers.fr/fr/lecole",
+  "origine": "page du site"
+ },
+ "ecole-nationale-veterinaire-de-toulouse": {
+  "texte": "L’école vétérinaire de Toulouse forme les vétérinaires de demain",
+  "page": "https://envt.fr/",
+  "origine": "page du site"
+ },
+ "ecole-pratique-des-hautes-etudes": {
+  "texte": "Fondée en 1868, l'École Pratique des Hautes Études occupe une place singulière dans le paysage de l'enseignement supérieur et de la recherche français. Elle se démarque par son très haut niveau d'érudition et sa pédagogie de formation à la recherche par la pratique de la recherche.",
+  "page": "https://www.ephe.psl.eu/",
+  "origine": "page du site"
+ },
+ "institut-denseignement-superieur-et-de-recherche-en-alimenta": {
+  "texte": "VetAgro Sup est la seule structure française à former à la fois des vétérinaires, des ingénieurs agronomes et des inspecteurs de santé publique vétérinaire dans une approche globale des questions de santé.",
+  "page": "https://www.vetagro-sup.fr/vetagro-sup/nos-missions/",
+  "origine": "page du site"
+ },
+ "institut-national-universitaire-jean-francois-champollion": {
+  "texte": "L’Institut National Universitaire Champollion est un jeune établissement public d’enseignement supérieur, membre associé de l’Université de Toulouse.",
+  "page": "https://www.univ-jfc.fr/universite/decouvrir-champollion",
+  "origine": "page du site"
+ },
+ "universite-de-la-guyane": {
+  "texte": "Nous nous engageons à promouvoir l’excellence académique, la recherche innovante et la valorisation de la biodiversité amazonienne.",
+  "page": "https://www.univ-guyane.fr/universite/notre-vision/",
+  "origine": "page du site"
+ },
+ "universite-lyon-ii-lumiere": {
+  "texte": "Avec une offre de formation variée, s’adressant à tous les publics, l’Université Lumière Lyon 2 conjugue ouverture et réussite du plus grand nombre.",
+  "page": "https://www.univ-lyon2.fr/universite/decouvrir-l-universite",
+  "origine": "page du site"
  },
  "museum-national-d-histoire-naturelle": {
   "texte": "À la fois établissement de recherche, d’enseignement et musée, le Muséum est un carrefour de savoirs comprenant des collections, des laboratoires et divers sites ouverts au public à Paris, en Île-de-France et en région.",

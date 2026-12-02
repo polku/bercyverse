@@ -26,7 +26,11 @@ def normaliser(t: str) -> str:
     t = re.sub(r"[’‘`´]", "'", t)
     t = re.sub(r"[“”«»]", '"', t)
     t = re.sub(r"[‐‑–—]", "-", t)
-    return re.sub(r"\s+", " ", t).strip().lower()
+    t = re.sub(r"\s+", " ", t)
+    # une balise HTML remplacée par une espace sépare le mot de sa ponctuation : « responsable . », « l' institut »
+    t = re.sub(r" (?=[.,)])", "", t)
+    t = re.sub(r"(?<=') ", "", t)
+    return t.strip().lower()
 
 
 def texte_page(h: str) -> str:
@@ -51,10 +55,13 @@ def importer(retenues: Path, sorties: list[Path]) -> dict[str, dict]:
     cand: dict[str, dict] = {}
     for r in json.loads(retenues.read_text(encoding="utf-8")):
         cand[r["id"]] = dict(texte=r["meta"], page=r["url"], origine="balise description")
-    for f in sorties:
+    # ordre numérique des passes (lecture_2 avant lecture_10) : la dernière lecture l'emporte, y compris un rejet (null)
+    for f in sorted(sorties, key=lambda p: [int(x) for x in re.findall(r"\d+", p.name)]):
         for r in json.loads(f.read_text(encoding="utf-8")):
             if r.get("citation") and r.get("page"):
                 cand[r["id"]] = dict(texte=r["citation"].strip(), page=r["page"], origine="page du site")
+            else:
+                cand.pop(r["id"], None)
     with ThreadPoolExecutor(8) as ex:
         ok = list(ex.map(lambda kv: contenu_dans_page(kv[1]["texte"], kv[1]["page"]), cand.items()))
     res = {k: v for (k, v), o in zip(cand.items(), ok) if o and len(v["texte"]) <= 600}  # au-delà : trop long pour une fiche
