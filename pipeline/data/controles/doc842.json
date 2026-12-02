@@ -175,7 +175,9 @@
    "kind": "alerte",
    "summary": "La Cour estime que le renouvellement fréquent de l'équipe de direction ne favorise pas la prise en charge des défis auxquels l'Énim fait face.",
    "excerpt": "Quelle que soit la qualité individuelle de ces agents, cette situation ne favorise pas la prise en charge des défis qui s’imposent aujourd’hui à l’Énim."
-  }
+  },
+  {"page_no": 10, "organisme": "enim", "kind": "constat", "summary": "La Cour relève que, malgré l'évolution du secteur maritime, la réglementation des branches retraite et maladie de l'Énim a été très peu adaptée et apparaît frappée d'obsolescence.", "excerpt": "À l’inverse, la réglementation des branches retraite et maladie de l’Énim n’a été que très peu adaptée et apparaît aujourd’hui frappée d’obsolescence."},
+  {"page_no": 12, "organisme": "enim", "kind": "dysfonctionnement", "summary": "La Cour observe que le système de déclaration de fonctions puis de classement catégoriel des marins complique de manière disproportionnée la gestion du régime.", "excerpt": "La Cour observe que ce système de déclaration de fonctions puis de classement catégoriel nécessite de nombreuses données et complique de manière disproportionnée les tâches de gestion du régime."}
  ],
  "notes": [
   "IMPORTANT : le rapport écrit « Énim » (casse mixte) ; le motif de repérage de l'organisme n'accepte que le sigle « ENIM » en majuscules (casse respectée) ou le nom complet, donc il ne reconnaît que l'en-tête « (ÉNIM) » en haut de page. Les 19 observations de « observations_bloquees_par_le_motif_de_nom » nomment pourtant explicitement l'Énim dans l'extrait (extraits vérifiés mot pour mot, rejet uniquement sur le critère du nom). Pour les réintégrer, ajouter par exemple \"enim\": r\"\\b[ÉE]nim\\b\" à NOMS_COURTS dans controles.py, puis les remettre dans « observations ».",

@@ -52,6 +52,10 @@
     {
      "slug": "anr",
      "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "inrae",
+     "nom": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement"
     }
    ]
   },

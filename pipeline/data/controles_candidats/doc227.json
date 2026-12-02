@@ -19,6 +19,15 @@
      "nom": "INCa - Institut National du Cancer"
     }
    ]
+  },
+  {
+   "page_no": 50,
+   "organismes": [
+    {
+     "slug": "inca",
+     "nom": "INCa - Institut National du Cancer"
+    }
+   ]
   }
  ]
 }

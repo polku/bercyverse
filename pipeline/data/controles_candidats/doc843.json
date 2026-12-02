@@ -3,6 +3,15 @@
  "titre": "Cour des comptes - Le Centre national d'enseignement à distance (Cned) (2022)",
  "pages": [
   {
+   "page_no": 1,
+   "organismes": [
+    {
+     "slug": "cned",
+     "nom": "CNED - Centre national d'enseignement à distance"
+    }
+   ]
+  },
+  {
    "page_no": 2,
    "organismes": [
     {

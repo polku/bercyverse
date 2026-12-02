@@ -6,6 +6,10 @@
    "page_no": 4,
    "organismes": [
     {
+     "slug": "anses",
+     "nom": "ANSéS - Agence nationale de sécurité sanitaire, de l'alimentation, de l'environnement et du travail"
+    },
+    {
      "slug": "inca",
      "nom": "INCa - Institut National du Cancer"
     }

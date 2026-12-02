@@ -133,7 +133,9 @@
    "kind": "recommandation",
    "summary": "L'ANTS devrait améliorer la documentation de son outil de gestion des risques en s'appuyant sur des sondages pour chaque risque.",
    "excerpt": "L’ANTS devrait améliorer la documentation de l’outil « processus risque action » en se basant, pour chaque risque, sur la réalisation de sondages afin d’avoir un diagnostic basé sur la réalité de l’activité."
-  }
+  },
+  {"page_no": 5, "organisme": "ants", "kind": "constat", "summary": "La Cour relève que l'autonomie de l'ANTS est restreinte par son positionnement dans la chaîne de délivrance et que ses responsabilités restent limitées malgré l'actualisation de son décret.", "excerpt": "Cependant, l’autonomie de l’Agence est restreinte par son positionnement au sein de la chaîne de délivrance et par la nature politiquement sensible des enjeux qu’elle traite. Ses responsabilités restent limitées malgré l’actualisation, en 2017, du décret portant sa création et des nouvelles missions qui lui sont imparties."},
+  {"page_no": 12, "organisme": "ants", "kind": "constat", "summary": "La Cour note que l'ANTS n'exerce pas d'autorité sur les nombreux acteurs de la production des titres et que ses responsabilités sont mal appréhendées des acteurs de terrain.", "excerpt": "Surtout, le processus de production des titres sécurisés fait intervenir une diversité d’acteurs sur lesquels l’ANTS n’exerce pas d’autorité. Ses responsabilités sont mal appréhendées des acteurs de terrain."}
  ],
  "notes": [
   "La synthèse commence p.5 (non candidate) : seules ses parties p.6-7 sont exploitées.",

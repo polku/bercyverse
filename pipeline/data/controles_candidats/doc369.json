@@ -3,7 +3,25 @@
  "titre": "Cour des comptes - Le Bureau de recherches géologiques et minières (BRGM) (2025)",
  "pages": [
   {
+   "page_no": 1,
+   "organismes": [
+    {
+     "slug": "brgm",
+     "nom": "BRGM - Bureau de recherches géologiques et minières"
+    }
+   ]
+  },
+  {
    "page_no": 2,
+   "organismes": [
+    {
+     "slug": "brgm",
+     "nom": "BRGM - Bureau de recherches géologiques et minières"
+    }
+   ]
+  },
+  {
+   "page_no": 3,
    "organismes": [
     {
      "slug": "brgm",
@@ -30,7 +48,25 @@
    ]
   },
   {
+   "page_no": 6,
+   "organismes": [
+    {
+     "slug": "brgm",
+     "nom": "BRGM - Bureau de recherches géologiques et minières"
+    }
+   ]
+  },
+  {
    "page_no": 7,
+   "organismes": [
+    {
+     "slug": "brgm",
+     "nom": "BRGM - Bureau de recherches géologiques et minières"
+    }
+   ]
+  },
+  {
+   "page_no": 8,
    "organismes": [
     {
      "slug": "brgm",
@@ -48,11 +84,42 @@
    ]
   },
   {
+   "page_no": 10,
+   "organismes": [
+    {
+     "slug": "brgm",
+     "nom": "BRGM - Bureau de recherches géologiques et minières"
+    }
+   ]
+  },
+  {
+   "page_no": 11,
+   "organismes": [
+    {
+     "slug": "brgm",
+     "nom": "BRGM - Bureau de recherches géologiques et minières"
+    }
+   ]
+  },
+  {
+   "page_no": 12,
+   "organismes": [
+    {
+     "slug": "brgm",
+     "nom": "BRGM - Bureau de recherches géologiques et minières"
+    }
+   ]
+  },
+  {
    "page_no": 13,
    "organismes": [
     {
      "slug": "brgm",
      "nom": "BRGM - Bureau de recherches géologiques et minières"
+    },
+    {
+     "slug": "cerema",
+     "nom": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement"
     }
    ]
   },
@@ -62,6 +129,10 @@
     {
      "slug": "brgm",
      "nom": "BRGM - Bureau de recherches géologiques et minières"
+    },
+    {
+     "slug": "cerema",
+     "nom": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement"
     }
    ]
   },
@@ -115,6 +186,10 @@
     {
      "slug": "brgm",
      "nom": "BRGM - Bureau de recherches géologiques et minières"
+    },
+    {
+     "slug": "ineris",
+     "nom": "INERIS - Institut national de l'environnement industriel et des risques"
     }
    ]
   },
@@ -133,6 +208,14 @@
     {
      "slug": "brgm",
      "nom": "BRGM - Bureau de recherches géologiques et minières"
+    },
+    {
+     "slug": "cirad",
+     "nom": "CIRAD - Centre de coopération internationale en recherche agronomique pour le développement"
+    },
+    {
+     "slug": "ifremer",
+     "nom": "IFREMER - Institut français de recherche pour l'exploitation de la mer"
     }
    ]
   },
@@ -315,6 +398,10 @@
     {
      "slug": "brgm",
      "nom": "BRGM - Bureau de recherches géologiques et minières"
+    },
+    {
+     "slug": "cirad",
+     "nom": "CIRAD - Centre de coopération internationale en recherche agronomique pour le développement"
     }
    ]
   },

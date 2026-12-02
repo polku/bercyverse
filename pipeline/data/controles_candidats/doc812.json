@@ -3,6 +3,15 @@
  "titre": "Cour des comptes - Suivi de la communication sur l’Établissement pour l’insertion dans l’emploi (Épide) (2025)",
  "pages": [
   {
+   "page_no": 1,
+   "organismes": [
+    {
+     "slug": "epide",
+     "nom": "EPIDE - Etablissement pour l'insertion dans l'emploi"
+    }
+   ]
+  },
+  {
    "page_no": 2,
    "organismes": [
     {
@@ -22,6 +31,15 @@
   },
   {
    "page_no": 4,
+   "organismes": [
+    {
+     "slug": "epide",
+     "nom": "EPIDE - Etablissement pour l'insertion dans l'emploi"
+    }
+   ]
+  },
+  {
+   "page_no": 5,
    "organismes": [
     {
      "slug": "epide",
@@ -192,6 +210,10 @@
     {
      "slug": "epide",
      "nom": "EPIDE - Etablissement pour l'insertion dans l'emploi"
+    },
+    {
+     "slug": "afpa",
+     "nom": "AFPA - Agence nationale pour la formation professionnelle des adultes"
     }
    ]
   },
@@ -371,6 +393,10 @@
     {
      "slug": "epide",
      "nom": "EPIDE - Etablissement pour l'insertion dans l'emploi"
+    },
+    {
+     "slug": "afpa",
+     "nom": "AFPA - Agence nationale pour la formation professionnelle des adultes"
     }
    ]
   },

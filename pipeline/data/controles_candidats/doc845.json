@@ -3,7 +3,25 @@
  "titre": "Cour des comptes - L’entretien des voies navigables : l’exemple de VNF (2025)",
  "pages": [
   {
+   "page_no": 1,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
    "page_no": 2,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 3,
    "organismes": [
     {
      "slug": "vnf",
@@ -31,6 +49,15 @@
   },
   {
    "page_no": 6,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 7,
    "organismes": [
     {
      "slug": "vnf",
@@ -67,6 +94,15 @@
   },
   {
    "page_no": 11,
+   "organismes": [
+    {
+     "slug": "vnf",
+     "nom": "VNF - Voies navigables de France"
+    }
+   ]
+  },
+  {
+   "page_no": 12,
    "organismes": [
     {
      "slug": "vnf",
@@ -238,6 +274,10 @@
   {
    "page_no": 42,
    "organismes": [
+    {
+     "slug": "cerema",
+     "nom": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement"
+    },
     {
      "slug": "vnf",
      "nom": "VNF - Voies navigables de France"
@@ -569,6 +609,10 @@
   {
    "page_no": 87,
    "organismes": [
+    {
+     "slug": "cerema",
+     "nom": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement"
+    },
     {
      "slug": "vnf",
      "nom": "VNF - Voies navigables de France"

@@ -3,6 +3,15 @@
  "titre": "Cour des comptes - L’Agence nationale de la recherche (ANR) : une trajectoire budgétaire devenue insoutenable, une réponse indispensable de l’État (2026)",
  "pages": [
   {
+   "page_no": 1,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
    "page_no": 2,
    "organismes": [
     {
@@ -13,6 +22,15 @@
   },
   {
    "page_no": 3,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 4,
    "organismes": [
     {
      "slug": "anr",
@@ -39,7 +57,25 @@
    ]
   },
   {
+   "page_no": 7,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
    "page_no": 8,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    }
+   ]
+  },
+  {
+   "page_no": 9,
    "organismes": [
     {
      "slug": "anr",

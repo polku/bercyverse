@@ -3,6 +3,15 @@
  "titre": "Cour des comptes - Le Centre national de la recherche scientifique (CNRS) (2025)",
  "pages": [
   {
+   "page_no": 1,
+   "organismes": [
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    }
+   ]
+  },
+  {
    "page_no": 2,
    "organismes": [
     {
@@ -30,7 +39,25 @@
    ]
   },
   {
+   "page_no": 5,
+   "organismes": [
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    }
+   ]
+  },
+  {
    "page_no": 6,
+   "organismes": [
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    }
+   ]
+  },
+  {
+   "page_no": 7,
    "organismes": [
     {
      "slug": "cnrs",
@@ -68,6 +95,19 @@
   {
    "page_no": 11,
    "organismes": [
+    {
+     "slug": "cnrs",
+     "nom": "CNRS - Centre national de la recherche scientifique"
+    }
+   ]
+  },
+  {
+   "page_no": 12,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
     {
      "slug": "cnrs",
      "nom": "CNRS - Centre national de la recherche scientifique"
@@ -142,6 +182,10 @@
     {
      "slug": "cnrs",
      "nom": "CNRS - Centre national de la recherche scientifique"
+    },
+    {
+     "slug": "inserm",
+     "nom": "INSERM - Institut national de la santé et de la recherche médicale"
     }
    ]
   },

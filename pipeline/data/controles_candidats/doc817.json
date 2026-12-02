@@ -3,7 +3,25 @@
  "titre": "Cour des comptes - Le Centre d’études et de recherches sur les qualifications (Céreq) (2023)",
  "pages": [
   {
+   "page_no": 1,
+   "organismes": [
+    {
+     "slug": "cereq",
+     "nom": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications"
+    }
+   ]
+  },
+  {
    "page_no": 2,
+   "organismes": [
+    {
+     "slug": "cereq",
+     "nom": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications"
+    }
+   ]
+  },
+  {
+   "page_no": 3,
    "organismes": [
     {
      "slug": "cereq",
@@ -21,7 +39,42 @@
    ]
   },
   {
+   "page_no": 5,
+   "organismes": [
+    {
+     "slug": "cereq",
+     "nom": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications"
+    }
+   ]
+  },
+  {
    "page_no": 6,
+   "organismes": [
+    {
+     "slug": "cereq",
+     "nom": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications"
+    },
+    {
+     "slug": "onisep",
+     "nom": "ONISEP - Office national d'information sur les enseignements et les professions"
+    }
+   ]
+  },
+  {
+   "page_no": 7,
+   "organismes": [
+    {
+     "slug": "anr",
+     "nom": "ANR - Agence nationale de la recherche"
+    },
+    {
+     "slug": "cereq",
+     "nom": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications"
+    }
+   ]
+  },
+  {
+   "page_no": 8,
    "organismes": [
     {
      "slug": "cereq",
@@ -39,6 +92,19 @@
    ]
   },
   {
+   "page_no": 10,
+   "organismes": [
+    {
+     "slug": "cereq",
+     "nom": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications"
+    },
+    {
+     "slug": "onisep",
+     "nom": "ONISEP - Office national d'information sur les enseignements et les professions"
+    }
+   ]
+  },
+  {
    "page_no": 11,
    "organismes": [
     {
@@ -52,6 +118,10 @@
     {
      "slug": "cnrs",
      "nom": "CNRS - Centre national de la recherche scientifique"
+    },
+    {
+     "slug": "afpa",
+     "nom": "AFPA - Agence nationale pour la formation professionnelle des adultes"
     }
    ]
   },
@@ -70,6 +140,10 @@
     {
      "slug": "cereq",
      "nom": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications"
+    },
+    {
+     "slug": "onisep",
+     "nom": "ONISEP - Office national d'information sur les enseignements et les professions"
     }
    ]
   },

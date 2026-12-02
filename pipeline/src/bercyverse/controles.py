@@ -99,10 +99,12 @@ def prepare(conn: psycopg.Connection, out_dir: Path) -> dict[int, int]:
     """Écrit un fichier de pages candidates par document (organisme cité + vocabulaire évaluatif)."""
     pats = org_patterns(conn)
     cand: dict[int, list[dict]] = defaultdict(list)
-    for doc, pg, tx in conn.execute(
-            """select p.document_id, p.page_no, p.text from pages p join documents d on d.id=p.document_id
+    for doc, pg, tx, typ in conn.execute(
+            """select p.document_id, p.page_no, p.text, d.doc_type from pages p join documents d on d.id=p.document_id
                where d.doc_type in ('NEB','SENAT_SYN','CC_ORGANISME') order by 1,2""").fetchall():
-        if not _EVAL.search(tx):
+        # rapport consacré à un organisme : la synthèse et les recommandations (premières pages) l'évaluent
+        # d'un bout à l'autre, même sans le vocabulaire de `_EVAL`
+        if not _EVAL.search(tx) and not (typ == "CC_ORGANISME" and pg <= 12):
             continue
         ms = [{"slug": s, "nom": n} for s, (n, rx) in pats.items()
               if rx.search(tx) and (s not in CONTEXTE_REQUIS or CONTEXTE_REQUIS[s].search(tx))]

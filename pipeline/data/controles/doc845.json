@@ -68,7 +68,8 @@
    "excerpt": "Recommandation n° 9. (VNF, 2025) : Réaliser et actualiser régulièrement un plan de prévention des risques liés à la défaillance d’ouvrages."},
   {"page_no": 8, "organisme": "vnf", "kind": "recommandation",
    "summary": "Déployer une GMAO unique disposant de l'intégralité des données historiques nécessaires au suivi des opérations de maintenance.",
-   "excerpt": "Recommandation n° 10. (VNF, 2026) : Assurer le déploiement de la GMAO unique, disposant de l'intégralité des données historiques nécessaires à la continuité du suivi des opérations de maintenance effectuées sur les ouvrages."}
+   "excerpt": "Recommandation n° 10. (VNF, 2026) : Assurer le déploiement de la GMAO unique, disposant de l'intégralité des données historiques nécessaires à la continuité du suivi des opérations de maintenance effectuées sur les ouvrages."},
+  {"page_no": 12, "organisme": "vnf", "kind": "constat", "summary": "La Cour constate qu'une grande partie du réseau des voies navigables, essentiellement confiée à VNF, est aujourd'hui en mauvais état.", "excerpt": "Vaste, il se caractérise par la très grande hétérogénéité de sa consistance, de ses gestionnaires, mais aussi de ses usages, ce qui en fait une infrastructure de transport unique en son genre qui prend une part croissante dans la transition écologique. Toutefois une grande partie de ce réseau, essentiellement confiée à l’établissement public VNF, est aujourd’hui en mauvais état."}
  ],
  "notes": ["Observations tirées de la synthèse (p. 4-6) et de la liste des recommandations (p. 8) ; les pages du corps du rapport reprennent ces constats et n'ont pas été dupliquées.",
            "Pages mentionnant ADEME, AFITF, CEREMA, BRGM : aucune évaluation explicite de ces organismes par la Cour, rien n'a été rattaché.",
