@@ -58,6 +58,11 @@ def importer(retenues: Path, sorties: list[Path]) -> dict[str, dict]:
     with ThreadPoolExecutor(8) as ex:
         ok = list(ex.map(lambda kv: contenu_dans_page(kv[1]["texte"], kv[1]["page"]), cand.items()))
     res = {k: v for (k, v), o in zip(cand.items(), ok) if o and len(v["texte"]) <= 600}  # au-delà : trop long pour une fiche
+    # une citation déjà vérifiée, inchangée, n'est pas perdue parce que le site ne répond pas ce jour-là
+    avant = json.loads(SORTIE.read_text(encoding="utf-8")) if SORTIE.exists() else {}
+    for k, v in avant.items():
+        if k not in res and k in cand and cand[k]["texte"] == v["texte"] and cand[k]["page"] == v["page"]:
+            res[k] = v
     SORTIE.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(cand)} candidates, {len(res)} vérifiées mot pour mot dans la page, {len(cand) - len(res)} refusées")
     return res

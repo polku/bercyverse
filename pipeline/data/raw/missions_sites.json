@@ -104,14 +104,14 @@
   "page": "https://www.vet-alfort.fr/",
   "origine": "balise description"
  },
+ "ecole-normale-superieure": {
+  "texte": "Grande école par son recrutement sélectif et université de formation par la recherche, l’École normale supérieure est un établissement singulier qui joue un rôle central, depuis plus de deux siècles, dans la formation des élites françaises.",
+  "page": "https://www.ens.psl.eu/l-ecole-normale-superieure-psl",
+  "origine": "page du site"
+ },
  "ecole-normale-superieure-paris-saclay": {
   "texte": "Grande École de formation aux métiers de la recherche et de l’enseignement supérieur, membre de l'Université Paris-Saclay, située sur le plateau de Saclay. Seul établissement d’enseignement supérieur à associer et faire dialoguer entre elles les sciences fondamentales, les sciences pour l’ingénieur et les sciences humaines et sociales.",
   "page": "https://ens-paris-saclay.fr/",
-  "origine": "balise description"
- },
- "ecole-nationale-superieure-de-la-photographie": {
-  "texte": "Fondée à Arles en 1982, l'École nationale supérieure de la photographie (ENSP Arles) est la seule école d'art en France dédiée à la photographie. De la formation, à la recherche et à l'expérimentation à la fois artistique, scientifique et technique des créateurs et des créatrices des images contemporaines, l'ENSP Arles est également un espace de rencontres et de partage entre étudiant·e·s, artistes, chercheur·cheuse·s et citoyen·ne·s.",
-  "page": "https://ensp-arles.com/",
   "origine": "balise description"
  },
  "epa-villa-arson": {
@@ -204,21 +204,6 @@
   "page": "https://www.minesparis.psl.eu/",
   "origine": "balise description"
  },
- "museum-national-d-histoire-naturelle": {
-  "texte": "À la fois établissement de recherche, d’enseignement et musée, le Muséum est un carrefour de savoirs comprenant des collections, des laboratoires et divers sites ouverts au public à Paris, en Île-de-France et en région.",
-  "page": "https://www.mnhn.fr/fr",
-  "origine": "balise description"
- },
- "parc-national-de-la-reunion": {
-  "texte": "Inscrit à l'UNESCO, le Parc national de La Réunion est reconnu pour la beauté de ses paysages et la richesse de sa biodiversité. Des patrimoines fragiles, à préserver.",
-  "page": "https://reunion-parcnational.fr/",
-  "origine": "balise description"
- },
- "parc-national-du-mercantour": {
-  "texte": "Site officiel du Parc national du Mercantour. Tout savoir sur ce territoire des Alpes du Sud, ses patrimoines naturels et culturels, l'actualité et les actions de l'établissement.",
-  "page": "https://mercantour-parcnational.fr/",
-  "origine": "balise description"
- },
  "universite-bourgogne-franche-comte": {
   "texte": "COMUE Université Bourgogne-Franche-Comté : Établissement national d'enseignement supérieur et de recherche",
   "page": "https://www.ubfc.fr/",
@@ -257,11 +242,6 @@
  "universite-de-chambery": {
   "texte": "Université Savoie Mont Blanc, Annecy, Chambéry, Le Bourget du Lac, 3 campus pluridisciplinaires au coeur des alpes, France",
   "page": "https://www.univ-smb.fr/",
-  "origine": "balise description"
- },
- "universite-de-corse-p-paoli": {
-  "texte": "Pluridisciplinaire et ancrée dans son territoire, l’Université de Corse Pasquale Paoli propose plus de 100 diplômes du niveau bac au doctorat.",
-  "page": "https://www.universita.corsica/fr/",
   "origine": "balise description"
  },
  "universite-de-lorraine": {
@@ -534,6 +514,136 @@
   "page": "https://www.crous-versailles.fr/",
   "origine": "page du site"
  },
+ "communaute-d-universites-et-etablissements-normandie-univers": {
+  "texte": "Normandie Université vise à renforcer l’attractivité et la visibilité de ses établissements membres, notamment à l’international.",
+  "page": "https://www.normandie-univ.fr/presentation-2/missions-et-activites/",
+  "origine": "page du site"
+ },
+ "ecole-centrale-de-marseille": {
+  "texte": "Développer la recherche et sa valorisation à l’échelle internationale et diffuser la culture scientifique.",
+  "page": "https://www.centrale-mediterranee.fr/fr/centrale-mediterranee/organization-and-strategy/vision-mission-valeurs",
+  "origine": "page du site"
+ },
+ "ecole-nationale-d-ingenieurs-tarbes": {
+  "texte": "L’ENIT est une école publique en 5 ans qui forme depuis 60 ans des ingénieurs généralistes dans les domaines du Génie Mécanique et du Génie Industriel.",
+  "page": "https://www.enit.fr/fr/accueil.html",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-d-architecture-de-grenoble": {
+  "texte": "Elle veille au respect de la diversité architecturale, paysagère et culturelle et a pour mission d’assurer la formation initiale et continue tout au long de la vie des professionnels de l’architecture, de la ville, des territoires et du paysage.",
+  "page": "https://www.grenoble.archi.fr/presentation/",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-d-architecture-de-strasbourg": {
+  "texte": "L’ENSAS aspire à former des architectes ancrés dans le réel et aptes à l’écoute, acteurs de la nécessaire adaptation du cadre de vie.",
+  "page": "https://www.strasbourg.archi.fr/lecole/nos-valeurs-pourquoi-choisir-lensas",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-des-arts-et-industries-textiles": {
+  "texte": "L’ENSAIT est une Ecole ouverte sur le Monde, en évolution constante, elle forme des ingénieurs dynamiques et polyvalents, au fait des techniques les plus innovantes, connaissant les secteurs de pointe, capables de conseiller au mieux les acteurs de l’industrie textile.",
+  "page": "https://www.ensait.fr/lensait/",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-mecanique-et-aerotechnique": {
+  "texte": "Dans le cadre de ses missions de service public, l’ISAE-ENSMA développe des activités de recherche et de formation, fortement connectées, qui s’appuient sur de nombreux partenariats académiques et industriels.",
+  "page": "https://www.ensma.fr/",
+  "origine": "page du site"
+ },
+ "ecole-normale-superieure-de-rennes": {
+  "texte": "L’École normale supérieure de Rennes, est un établissement public à caractère scientifique, culturel et professionnel dont la mission est de former les hauts cadres scientifiques de la fonction publique.",
+  "page": "https://www.ens-rennes.fr/ecole",
+  "origine": "page du site"
+ },
+ "institut-d-etudes-politiques-aix-en-provence": {
+  "texte": "Établissement public d’enseignement supérieur créé en 1956, Sciences Po Aix a pour vocation de former les cadres des secteurs public et privé de demain.",
+  "page": "https://www.sciencespo-aix.fr/ecole/a-propos/une-grande-ecole/",
+  "origine": "page du site"
+ },
+ "institut-d-etudes-politiques-de-lyon": {
+  "texte": "Fondé en 1948, Sciences Po Lyon est un établissement public d’enseignement supérieur ayant pour vocation de former des cadres des secteurs public et privé.",
+  "page": "https://www.sciencespo-lyon.fr/a-propos/",
+  "origine": "page du site"
+ },
+ "institut-national-polytechnique-de-toulouse": {
+  "texte": "Créé en 1969, Toulouse INP est un acteur majeur de la formation en ingénierie et de la recherche, ainsi qu’un élément fondateur du paysage universitaire toulousain.",
+  "page": "https://www.inp-toulouse.fr/fr/toulouse-inp/choisir-toulouse-inp.html",
+  "origine": "page du site"
+ },
+ "agence-de-mutualisation-des-universites-et-des-etablissement": {
+  "texte": "Nous organisons la coopération entre nos membres et servons de support à leurs actions communes en vue d’améliorer la qualité de leur gestion.",
+  "page": "https://www.amue.fr/",
+  "origine": "page du site"
+ },
+ "agence-regionale-de-sante-de-guyane": {
+  "texte": "L’Agence Régionale de Santé est un interlocuteur unique chargé du pilotage du système de santé et de la mise en œuvre de la politique de santé publique dans la région.",
+  "page": "https://www.guyane.ars.sante.fr/index.php/presentation-de-l-ars?parent=4624",
+  "origine": "page du site"
+ },
+ "universite-lyon-3-jean-moulin": {
+  "texte": "Riche de ses coopérations, l’Université Jean Moulin Lyon 3 promeut les recherches en sciences humaines et sociales (SHS) dans leur spécificité et leur diversité, des plus fondamentales aux plus impliquées dans la cité.",
+  "page": "https://www.univ-lyon3.fr/l-universite-jean-moulin",
+  "origine": "page du site"
+ },
+ "universite-de-reims-champagne-ardenne": {
+  "texte": "Université pluridisciplinaire de formation et de recherche, l’université de Reims Champagne-Ardenne est positionnée et reconnue au national comme à l'international dans le domaine de la bioéconomie.",
+  "page": "https://www.univ-reims.fr/universite/presentation/l-universite-de-reims-champagne-ardenne/l-universite-de-reims-champagne-ardenne,7726,13917.html",
+  "origine": "page du site"
+ },
+ "universite-rennes-ii-haute-bretagne": {
+  "texte": "L’Université Rennes 2 est le plus important centre de recherche et d’enseignement supérieur en arts, lettres, langues, sciences humaines et sociales de l’Ouest de la France.",
+  "page": "https://www.univ-rennes2.fr/universite",
+  "origine": "page du site"
+ },
+ "centre-regional-oeuvres-univ-scolaires-rennes": {
+  "texte": "Notre mission est d’améliorer les conditions de vie et d’études : bourse, logement, restauration, aides sociales, vie de campus, jobs étudiants.",
+  "page": "https://www.crous-rennes.fr/",
+  "origine": "page du site"
+ },
+ "conservatoire-national-des-arts-et-metiers": {
+  "texte": "Porté par l’héritage de l’abbé Grégoire, son fondateur, le Cnam accompagne tous ceux qui souhaitent actualiser ou compléter leurs connaissances et leurs compétences : salariés, travailleurs indépendants, créateurs d’entreprise, demandeurs d’emploi, fonctionnaires.",
+  "page": "https://presentation.cnam.fr/nos-missions/",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-d-architecture-de-toulouse": {
+  "texte": "L’École Nationale Supérieure d'Architecture de Toulouse forme les architectes de demain.",
+  "page": "https://www.toulouse.archi.fr/fr/lecole/qui-sommes-nous",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-des-arts-et-metiers-ensam": {
+  "texte": "Depuis sa création en 1780, Arts et Métiers s’attache à répondre aux défis industriels et aux enjeux sociétaux, en constante évolution.",
+  "page": "https://artsetmetiers.fr/fr/lecole",
+  "origine": "page du site"
+ },
+ "ecole-nationale-veterinaire-de-toulouse": {
+  "texte": "L’école vétérinaire de Toulouse forme les vétérinaires de demain",
+  "page": "https://envt.fr/",
+  "origine": "page du site"
+ },
+ "ecole-pratique-des-hautes-etudes": {
+  "texte": "Fondée en 1868, l'École Pratique des Hautes Études occupe une place singulière dans le paysage de l'enseignement supérieur et de la recherche français. Elle se démarque par son très haut niveau d'érudition et sa pédagogie de formation à la recherche par la pratique de la recherche.",
+  "page": "https://www.ephe.psl.eu/",
+  "origine": "page du site"
+ },
+ "institut-denseignement-superieur-et-de-recherche-en-alimenta": {
+  "texte": "VetAgro Sup est la seule structure française à former à la fois des vétérinaires, des ingénieurs agronomes et des inspecteurs de santé publique vétérinaire dans une approche globale des questions de santé.",
+  "page": "https://www.vetagro-sup.fr/vetagro-sup/nos-missions/",
+  "origine": "page du site"
+ },
+ "institut-national-universitaire-jean-francois-champollion": {
+  "texte": "L’Institut National Universitaire Champollion est un jeune établissement public d’enseignement supérieur, membre associé de l’Université de Toulouse.",
+  "page": "https://www.univ-jfc.fr/universite/decouvrir-champollion",
+  "origine": "page du site"
+ },
+ "universite-de-la-guyane": {
+  "texte": "Nous nous engageons à promouvoir l’excellence académique, la recherche innovante et la valorisation de la biodiversité amazonienne.",
+  "page": "https://www.univ-guyane.fr/universite/notre-vision/",
+  "origine": "page du site"
+ },
+ "universite-lyon-ii-lumiere": {
+  "texte": "Avec une offre de formation variée, s’adressant à tous les publics, l’Université Lumière Lyon 2 conjugue ouverture et réussite du plus grand nombre.",
+  "page": "https://www.univ-lyon2.fr/universite/decouvrir-l-universite",
+  "origine": "page du site"
+ },
  "centre-technique-du-livre-de-l-enseignement-superieur-ctles": {
   "texte": "Le Centre Technique du Livre de l’enseignement supérieur (CTLes) est un établissement public administratif qui propose aux bibliothèques de l’enseignement supérieur d’Île-de-France un service de stockage à distance et de communication pour des collections à faible taux de rotation.",
   "page": "https://www.ctles.fr/",
@@ -694,51 +804,6 @@
   "page": "https://observatoiredeparis.psl.eu/",
   "origine": "page du site"
  },
- "parc-amazonien-de-guyane": {
-  "texte": "Les missions confiées par l’Etat au Parc amazonien de Guyane sont celles qui incombent aux parcs nationaux de France, avec quelques adaptations liées aux contextes géographique et socioculturel guyanais.",
-  "page": "https://parc-amazonien-guyane.fr/missions-caractere",
-  "origine": "page du site"
- },
- "parc-national-de-forets": {
-  "texte": "Le Parc national de forêts est l'un des 11 parcs nationaux de France.",
-  "page": "https://forets-parcnational.fr/",
-  "origine": "page du site"
- },
- "parc-national-de-la-guadeloupe": {
-  "texte": "Le Parc national de la Guadeloupe est l'un des 11 parcs nationaux de France.",
-  "page": "https://www.guadeloupe-parcnational.fr/",
-  "origine": "page du site"
- },
- "parc-national-de-port-cros": {
-  "texte": "Le Parc national de Port-Cros est l'un des 11 parcs nationaux de France.",
-  "page": "https://portcros-parcnational.fr/",
-  "origine": "page du site"
- },
- "parc-national-des-cevennes": {
-  "texte": "L'Etat a fixé trois missions principales au Parc national : connaître et surveiller le territoire ; accompagner le territoire dans un développement durable ; accueillir et sensibiliser les publics.",
-  "page": "https://www.cevennes-parcnational.fr/qui-sommes-nous/letablissement-public/missions-et-organisation",
-  "origine": "page du site"
- },
- "parc-national-des-ecrins": {
-  "texte": "Le Parc national des Ecrins est l'un des 11 parcs nationaux de France.",
-  "page": "https://www.ecrins-parcnational.fr/",
-  "origine": "page du site"
- },
- "parc-national-des-pyrenees": {
-  "texte": "Le Parc national des Pyrénées est l'un des 11 parcs nationaux de France.",
-  "page": "https://pyrenees-parcnational.fr/",
-  "origine": "page du site"
- },
- "parc-national-la-vanoise": {
-  "texte": "Le Parc national de la Vanoise est l'un des 11 parcs nationaux de France.",
-  "page": "https://vanoise-parcnational.fr/",
-  "origine": "page du site"
- },
- "parc-national-les-calanques": {
-  "texte": "Le Parc national des Calanques est l'un des 11 parcs nationaux de France.",
-  "page": "https://calanques-parcnational.fr/",
-  "origine": "page du site"
- },
  "reseau-national-de-telecommunication-pour-la-technologie-d-e": {
   "texte": "Constitué en 1993, RENATER est un groupement d’intérêt public (GIP) qui assure la maîtrise d’ouvrage du réseau national de communications électroniques pour la technologie, l’éducation et la recherche.",
   "page": "https://www.renater.fr/a-propos-le-gip-renater-lhistoire/",
@@ -754,9 +819,19 @@
   "page": "https://univ-avignon.fr/universite/presentation/",
   "origine": "page du site"
  },
+ "universite-bordeaux-montaigne-bordeaux-iii": {
+  "texte": "Elle fait de l'égalité des chances une de ses missions prioritaires et travaille en permanence à perfectionner ses dispositifs de formation et à accompagner tous ses étudiants vers la réussite.",
+  "page": "https://www.u-bordeaux-montaigne.fr/fr/universite/decouvrir-bordeaux-montaigne.html",
+  "origine": "page du site"
+ },
  "universite-claude-bernard-lyon-1": {
   "texte": "Université à la pointe de l’innovation, Lyon 1 allie formation de qualité et recherche d’excellence au coeur d’un environnement attractif et bénéficie d’un rayonnement international dans les domaines des sciences, des technologies, de la santé et du sport.",
   "page": "https://www.univ-lyon1.fr/universite/identite-et-chiffres-cles",
+  "origine": "page du site"
+ },
+ "universite-d-artois": {
+  "texte": "C’est une université moderne et dynamique qui répond à l'évolution du système éducatif en proposant une pédagogie innovante alliant savoir et professionnalisation.",
+  "page": "https://www.univ-artois.fr/luniversite/informations-generales",
   "origine": "page du site"
  },
  "universite-d-orleans": {
@@ -872,6 +947,171 @@
  "universite-versailles-st-quentin-yveline": {
   "texte": "Etablissement public national à caractère scientifique, culturel et professionnel",
   "page": "https://www.uvsq.fr/fiche-didentite",
+  "origine": "page du site"
+ },
+ "association-de-coordination-technique-pour-l-industrie-agro": {
+  "texte": "L’Actia dynamise et catalyse ce réseau unique de développement, de transfert, d’information et de formation en faisant jouer en synergie les savoir-faire et les complémentarités de chacun.",
+  "page": "https://www.actia-asso.eu/presentation/",
+  "origine": "page du site"
+ },
+ "chancellerie-des-universites-de-paris": {
+  "texte": "Le chancelier assure le contrôle de la légalité et le dialogue de gestion avec les universités parisiennes.",
+  "page": "https://www.sorbonne.fr/la-chancellerie-des-universites-de-paris/les-missions-de-la-chancellerie-et-son-role-dans-lenseignement-superieur-francilien/",
+  "origine": "page du site"
+ },
+ "cy-cergy-paris-universite-etablissement-public-experimental": {
+  "texte": "Grand établissement pluridisciplinaire, CY Cergy Paris Université conjugue excellence académique, innovation scientifique et engagement territorial pour répondre aux grands enjeux contemporains.",
+  "page": "https://www.cyu.fr/universite/ambitions-valeurs",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-d-architecture-de-paris-la-villet": {
+  "texte": "L’École nationale supérieure d’architecture de Paris-la Villette (ENSAPLV) forme des acteurs professionnels de l’architecture et de l’aménagement, aptes à relever les enjeux sociétaux et environnementaux, avec une attention particulière portée aux mondes urbains.",
+  "page": "https://paris-lavillette.archi.fr/lecole-en-un-clic/",
+  "origine": "page du site"
+ },
+ "fondation-maison-des-sciences-de-l-homme": {
+  "texte": "Soutenir la recherche et diffuser les connaissances en sciences humaines et sociales",
+  "page": "https://www.fmsh.fr/notre-mission",
+  "origine": "page du site"
+ },
+ "universite-paris-sciences-et-lettres-psl-etablissement-exper": {
+  "texte": "Tournée tout entière vers la formation et la recherche au plus haut niveau, l’Université PSL est une université globale qui ambitionne de représenter et d’influencer la société et le monde à venir dans sa diversité.",
+  "page": "https://www.psl.eu/luniversite-psl/",
+  "origine": "page du site"
+ },
+ "communaute-d-universites-et-d-etablissements-universite-fede": {
+  "texte": "Les établissements s'engagent à servir la science et la société en tant qu'institution d'enseignement supérieur et de recherche de premier plan.",
+  "page": "https://www.univ-toulouse.fr/communaute-d-universites-etablissements-de-toulouse",
+  "origine": "page du site"
+ },
+ "ecole-centrale-de-lyon": {
+  "texte": "Centrale Lyon s’appuie sur ses deux principales missions, la formation et la recherche, pour répondre aux défis de demain.",
+  "page": "https://www.ec-lyon.fr/centrale-lyon/letablissement/la-strategie-centrale-lyon",
+  "origine": "page du site"
+ },
+ "ecole-francaise-d-athenes": {
+  "texte": "Fondée en 1846, premier institut étranger établi en Grèce, l’École française d’Athènes est un centre de recherche en sciences humaines et sociales spécialisé dans l’étude de la Grèce et de son environnement balkanique et méditerranéen à toutes les périodes de l’histoire.",
+  "page": "https://www.efa.gr/qui-sommes-nous/",
+  "origine": "page du site"
+ },
+ "ecole-nationale-du-genie-de-l-eau-et-de-l-environnement-de-s": {
+  "texte": "Elle est engagée dans la formation et la recherche en faveur de la lutte contre le changement climatique et pour la protection de l'environnement.",
+  "page": "https://engees.unistra.fr",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-d-architecture-de-paris-malaquais": {
+  "texte": "À l’École d’architecture Paris-Malaquais – PSL, la pédagogie est centrée sur l’enseignement du projet architectural.",
+  "page": "https://paris-malaquais.archi.fr/etudes/p/presentation/",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-de-mecanique-et-des-microtechniqu": {
+  "texte": "SUPMICROTECH est une école publique d’enseignement supérieur et de recherche, qui assure une formation d’ingénieurs pluridisciplinaires, fortement axée sur les systèmes mécatroniques et les microsystèmes.",
+  "page": "https://www.supmicrotech.fr/fr/une-ecole-d-ingenieur-d-envergure",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-ingenieurs-de-caen": {
+  "texte": "Elle forme des ingénieurs dans trois domaines – informatique, génie physique et systèmes embarqués, matériaux-chimie – et développe des activités de recherche et d’innovation en lien avec les laboratoires et les entreprises.",
+  "page": "https://www.ensicaen.fr/ensicaen/",
+  "origine": "page du site"
+ },
+ "fondation-nationale-sciences-politiques": {
+  "texte": "Sciences Po est une université de recherche internationale, sélective, ouverte sur le monde, qui se place parmi les meilleures en sciences humaines et sociales.",
+  "page": "https://www.sciencespo.fr/fr/a-propos/qui-sommes-nous/",
+  "origine": "page du site"
+ },
+ "institut-d-etudes-politiques-toulouse": {
+  "texte": "Créé en 1948, Sciences Po Toulouse est un établissement public administratif d'enseignement supérieur qui accueille chaque année plus de 1700 étudiants et stagiaires.",
+  "page": "https://www.sciencespo-toulouse.fr/fr/presentation",
+  "origine": "page du site"
+ },
+ "agence-regionale-de-sante-normandie": {
+  "texte": "Notre mission consiste à piloter et mettre en œuvre la politique de santé dans la région, en coordination avec les différents partenaires et en tenant compte des spécificités de notre territoire.",
+  "page": "https://www.normandie.ars.sante.fr/qui-sommes-nous-22",
+  "origine": "page du site"
+ },
+ "universite-de-perpignan": {
+  "texte": "Établissement d'enseignement supérieur et de recherche, elle est un acteur majeur et incontournable dans le développement et l'attractivité de ses territoires, notamment dans la grande Région Occitanie.",
+  "page": "https://www.univ-perp.fr/upvd/decouvrir-lupvd-1",
+  "origine": "page du site"
+ },
+ "universite-de-technologie-de-troyes": {
+  "texte": "La recherche, la formation et le transfert de technologie sont les trois missions de l’Université de Technologie de Troyes (UTT).",
+  "page": "https://www.utt.fr/l-utt-en-bref/presentation-de-l-utt-et-ses-missions",
+  "origine": "page du site"
+ },
+ "universite-polytechnique-hauts-de-france-etablissement-exper": {
+  "texte": "L’UPHF construit son projet autour d’un modèle d’université polytechnique fondé sur la pluridisciplinarité et les interactions entre les sciences, les technologies et les humanités.",
+  "page": "https://www.uphf.fr/actualites/presentation-luniversite",
+  "origine": "page du site"
+ },
+ "ecole-nationale-superieure-de-la-photographie": {
+  "texte": "Fondée à Arles en 1982, l'École nationale supérieure de la photographie (ENSP Arles) est la seule école d'art en France dédiée à la photographie. De la formation, à la recherche et à l'expérimentation à la fois artistique, scientifique et technique des créateurs et des créatrices des images contemporaines, l'ENSP Arles est également un espace de rencontres et de partage entre étudiant·e·s, artistes, chercheur·cheuse·s et citoyen·ne·s.",
+  "page": "https://ensp-arles.com/",
+  "origine": "balise description"
+ },
+ "museum-national-d-histoire-naturelle": {
+  "texte": "À la fois établissement de recherche, d’enseignement et musée, le Muséum est un carrefour de savoirs comprenant des collections, des laboratoires et divers sites ouverts au public à Paris, en Île-de-France et en région.",
+  "page": "https://www.mnhn.fr/fr",
+  "origine": "balise description"
+ },
+ "parc-national-de-la-reunion": {
+  "texte": "Inscrit à l'UNESCO, le Parc national de La Réunion est reconnu pour la beauté de ses paysages et la richesse de sa biodiversité. Des patrimoines fragiles, à préserver.",
+  "page": "https://reunion-parcnational.fr/",
+  "origine": "balise description"
+ },
+ "parc-national-du-mercantour": {
+  "texte": "Site officiel du Parc national du Mercantour. Tout savoir sur ce territoire des Alpes du Sud, ses patrimoines naturels et culturels, l'actualité et les actions de l'établissement.",
+  "page": "https://mercantour-parcnational.fr/",
+  "origine": "balise description"
+ },
+ "universite-de-corse-p-paoli": {
+  "texte": "Pluridisciplinaire et ancrée dans son territoire, l’Université de Corse Pasquale Paoli propose plus de 100 diplômes du niveau bac au doctorat.",
+  "page": "https://www.universita.corsica/fr/",
+  "origine": "balise description"
+ },
+ "parc-amazonien-de-guyane": {
+  "texte": "Les missions confiées par l’Etat au Parc amazonien de Guyane sont celles qui incombent aux parcs nationaux de France, avec quelques adaptations liées aux contextes géographique et socioculturel guyanais.",
+  "page": "https://parc-amazonien-guyane.fr/missions-caractere",
+  "origine": "page du site"
+ },
+ "parc-national-de-forets": {
+  "texte": "Le Parc national de forêts est l'un des 11 parcs nationaux de France.",
+  "page": "https://forets-parcnational.fr/",
+  "origine": "page du site"
+ },
+ "parc-national-de-la-guadeloupe": {
+  "texte": "Le Parc national de la Guadeloupe est l'un des 11 parcs nationaux de France.",
+  "page": "https://www.guadeloupe-parcnational.fr/",
+  "origine": "page du site"
+ },
+ "parc-national-de-port-cros": {
+  "texte": "Le Parc national de Port-Cros est l'un des 11 parcs nationaux de France.",
+  "page": "https://portcros-parcnational.fr/",
+  "origine": "page du site"
+ },
+ "parc-national-des-cevennes": {
+  "texte": "L'Etat a fixé trois missions principales au Parc national : connaître et surveiller le territoire ; accompagner le territoire dans un développement durable ; accueillir et sensibiliser les publics.",
+  "page": "https://www.cevennes-parcnational.fr/qui-sommes-nous/letablissement-public/missions-et-organisation",
+  "origine": "page du site"
+ },
+ "parc-national-des-ecrins": {
+  "texte": "Le Parc national des Ecrins est l'un des 11 parcs nationaux de France.",
+  "page": "https://www.ecrins-parcnational.fr/",
+  "origine": "page du site"
+ },
+ "parc-national-des-pyrenees": {
+  "texte": "Le Parc national des Pyrénées est l'un des 11 parcs nationaux de France.",
+  "page": "https://pyrenees-parcnational.fr/",
+  "origine": "page du site"
+ },
+ "parc-national-la-vanoise": {
+  "texte": "Le Parc national de la Vanoise est l'un des 11 parcs nationaux de France.",
+  "page": "https://vanoise-parcnational.fr/",
+  "origine": "page du site"
+ },
+ "parc-national-les-calanques": {
+  "texte": "Le Parc national des Calanques est l'un des 11 parcs nationaux de France.",
+  "page": "https://calanques-parcnational.fr/",
   "origine": "page du site"
  }
 }

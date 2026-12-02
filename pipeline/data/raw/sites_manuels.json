@@ -596,8 +596,8 @@
 },
 "campus-france": {
 "url": "https://www.campusfrance.org/fr",
-"label": "CAMPUS France",
-"source": "saisie manuelle"
+"label": "Campus France",
+"source": "saisie manuelle (correction d'une homonymie Wikidata, 2026-12-02)"
 },
 "cnac-gp": {
 "url": "https://www.centrepompidou.fr/fr",
@@ -778,5 +778,15 @@
 "url": "https://www.polytechnique.edu/",
 "label": "X - Ecole polytechnique",
 "source": "saisie manuelle"
+},
+"universite-du-littoral": {
+"url": "https://www.univ-littoral.fr/",
+"label": "Université du Littoral Côte d’Opale",
+"source": "saisie manuelle (correction d'une homonymie Wikidata, 2026-12-02)"
+},
+"musee-national-de-la-marine": {
+"url": "https://www.musee-marine.fr/",
+"label": "Musée national de la Marine",
+"source": "saisie manuelle (correction d'une homonymie Wikidata, 2026-12-02)"
 }
 }
