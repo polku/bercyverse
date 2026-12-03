@@ -130,8 +130,13 @@ export class CarteCouche {
     const ile = this.c.ileDe
     const flux = ds.edges.filter((e) => e.kind === 'flux' && this.byId.has(e.s) && this.byId.has(e.t))
     const nature = (n?: string[]): Nature => (n && n.includes('Transferts') && !n.includes(SCSP) ? 'transfert' : 'scsp')
-    for (const n of ds.nodes) if (n.kind === 'programme' && n.parent && this.byId.get(n.parent)?.kind === 'mission')
-      this.routes.push({ a: this.byId.get(n.parent)!, b: n })
+    // routes terrestres : tout rattachement (mission -> programme, programme -> catégorie, catégorie -> membre…),
+    // sauf ceux qu'une rivière ou une route de flux montre déjà
+    const avecFlux = new Set(flux.map((e) => `${e.s}|${e.t}`))
+    for (const e of ds.edges) if (e.kind === 'hier' && e.s !== ds.root && !avecFlux.has(`${e.s}|${e.t}`)) {
+      const a = this.byId.get(e.s), b = this.byId.get(e.t)
+      if (a && b) this.routes.push({ a, b })
+    }
     for (const p of ds.nodes.filter((n) => n.kind === 'programme')) {
       const centre = this.byId.get(ile.get(p.id)!)!
       for (const nat of ['scsp', 'transfert'] as const) {
@@ -351,7 +356,7 @@ export class CarteCouche {
     }
     ctx.globalAlpha = 1; ctx.setLineDash([])
 
-    // routes terrestres (mission -> programmes), puis routes et rivières en arbre
+    // routes terrestres (rattachements), puis routes et rivières en arbre
     ctx.strokeStyle = 'rgba(230,214,172,0.55)'; ctx.lineWidth = px(1.3)
     for (const ro of this.routes) if (vu(ro.a.id) && (vu(ro.b.id) || this.frontier.has(ro.b.id))) {
       ctx.beginPath(); ctx.moveTo(ro.a.x, ro.a.y); ctx.lineTo(ro.b.x, ro.b.y); ctx.stroke()
