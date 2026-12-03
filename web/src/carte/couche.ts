@@ -91,6 +91,10 @@ export class CarteCouche {
   private idZone = 0
   private idEnsemble = 0
   private zoneVue = ''
+  // une seule demande de zone à la fois au worker ; la plus récente attend son tour, les intermédiaires sont oubliées
+  private zoneEnCours = false
+  private zoneAttente: Record<string, unknown> | null = null
+  private zoneMasque = -1 // version du masque de la zone affichée
   private versionMasque = 0
   private ensembleEnvoye = -1
   private dpr = Math.min(window.devicePixelRatio || 1, 1.5)
@@ -225,14 +229,21 @@ export class CarteCouche {
     this.peindre()
   }
 
-  private async recevoir(m: { type: string; id: number; blob: Blob; cote?: string; coteBrouillard?: string; niveaux?: string; x0?: number; y0?: number; x1?: number; y1?: number }) {
+  private recevoir(m: { type: string; id: number; img: ImageBitmap; cote?: string; coteBrouillard?: string; niveaux?: string; x0?: number; y0?: number; x1?: number; y1?: number }) {
     if (this.mort) return
-    if (m.type === 'ensemble' && m.id === this.idEnsemble) {
-      this.fond = await createImageBitmap(m.blob)
+    if (m.type === 'ensemble') {
+      if (m.id !== this.idEnsemble) { m.img.close(); return } // dépassée par une demande plus récente
+      this.fond?.close()
+      this.fond = m.img
       this.peindre()
     }
-    if (m.type === 'zone' && m.id === this.idZone) {
-      this.zone = { img: await createImageBitmap(m.blob), x0: m.x0!, y0: m.y0!, x1: m.x1!, y1: m.y1!, cote: new Path2D(m.cote!), coteB: new Path2D(m.coteBrouillard!), niv: new Path2D(m.niveaux!) }
+    if (m.type === 'zone') {
+      this.zoneEnCours = false
+      if (this.zoneAttente) { this.worker.postMessage(this.zoneAttente); this.zoneEnCours = true; this.zoneAttente = null }
+      // même dépassée, une zone reste juste là où elle est (elle porte ses coordonnées) : mieux que rien en attendant
+      this.zoneMasque = (m as { masque?: number }).masque ?? -1
+      this.zone?.img.close()
+      this.zone = { img: m.img, x0: m.x0!, y0: m.y0!, x1: m.x1!, y1: m.y1!, cote: new Path2D(m.cote!), coteB: new Path2D(m.coteBrouillard!), niv: new Path2D(m.niveaux!) }
       this.peindre()
     }
   }
@@ -248,22 +259,22 @@ export class CarteCouche {
     const cam = this.camera()
     const { width: W, height: H } = this.s.getDimensions()
     // Taille d'écran changée (rotation, barre d'adresse mobile) : le canvas étiré serait déformé.
-    if (!this.ref || W !== this.dimW || H !== this.dimH) { this.peindre(); return }
+    if (!this.ref || W !== this.dimW || H !== this.dimH) { this.peindre(false); return }
     const r = this.ref
     const k = cam.kx / r.kx
     if (Math.abs(k - 1) < 1e-6 && Math.abs(cam.ax - r.ax) < 0.01 && Math.abs(cam.ay - r.ay) < 0.01) return
     // Geste continu (pincement mobile) : on ne laisse pas l'image s'étirer trop loin avant de repeindre.
     const tx = cam.ax - k * r.ax, ty = cam.ay - k * r.ay
     if ((k > 1.35 || k < 0.74 || Math.abs(tx) > W * MARGE * 0.8 || Math.abs(ty) > H * MARGE * 0.8) && performance.now() - this.dernierePeinture > 60) {
-      this.peindre(); return
+      this.peindre(false); return // en plein geste : pas de demande de relief détaillé
     }
     this.hote.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`
     clearTimeout(this.minuterie)
     this.minuterie = window.setTimeout(() => this.peindre(), REPOS_MS)
   }
 
-  /** Peint toute la carte pour la caméra courante. */
-  private peindre() {
+  /** Peint toute la carte pour la caméra courante ; `repos` : caméra arrêtée (on peut demander le relief détaillé). */
+  private peindre(repos = true) {
     if (this.mort) return
     clearTimeout(this.minuterie)
     const cam = this.camera()
@@ -306,15 +317,21 @@ export class CarteCouche {
         ctx.setLineDash([px(5), px(5)]); ctx.strokeStyle = '#56627f'; ctx.lineWidth = px(1.2); ctx.stroke(zn.coteB); ctx.setLineDash([])
       }
       const vue = `${cam.ax.toFixed(1)},${cam.ay.toFixed(1)},${cam.kx.toFixed(5)},${this.versionMasque}`
-      if (vue !== this.zoneVue) {
+      if (repos && vue !== this.zoneVue) {
         this.zoneVue = vue
         const p0 = this.s.viewportToGraph({ x: -ox, y: -oy }), p1 = this.s.viewportToGraph({ x: W + ox, y: H + oy })
-        const f = Math.min(1, 1000 / CW)
-        this.worker.postMessage({
-          type: 'zone', id: ++this.idZone, tampons: this.tampons,
-          x0: Math.min(p0.x, p1.x), x1: Math.max(p0.x, p1.x), y0: Math.min(p0.y, p1.y), y1: Math.max(p0.y, p1.y),
-          w: Math.round(CW * f), h: Math.round(CH * f),
-        })
+        const f = Math.min(1, 640 / CW) // relief adouci de toute façon : 640 px de large suffisent (≈ 2,5 fois moins de calcul)
+        const x0 = Math.min(p0.x, p1.x), x1 = Math.max(p0.x, p1.x), y0 = Math.min(p0.y, p1.y), y1 = Math.max(p0.y, p1.y)
+        const req = { type: 'zone', id: ++this.idZone, tampons: this.tampons, masque: this.versionMasque, x0, x1, y0, y1, w: Math.round(CW * f), h: Math.round(CH * f) }
+        // une zone déjà calculée couvre l'écran visible avec assez de détail : rien à redemander
+        const mx = ((x1 - x0) * MARGE) / (1 + 2 * MARGE), my = ((y1 - y0) * MARGE) / (1 + 2 * MARGE)
+        const couvre = zn !== null && this.zoneMasque === this.versionMasque
+          && zn.x0 <= x0 + mx && zn.x1 >= x1 - mx && zn.y0 <= y0 + my && zn.y1 >= y1 - my
+          && zn.img.width / (zn.x1 - zn.x0) >= 0.75 * (req.w / (x1 - x0))
+        if (!couvre) {
+          if (this.zoneEnCours) this.zoneAttente = req
+          else { this.worker.postMessage(req); this.zoneEnCours = true }
+        }
       }
     } else this.zoneVue = ''
 

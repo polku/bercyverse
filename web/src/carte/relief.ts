@@ -15,7 +15,7 @@ export interface Champ {
   ileDe: Map<string, string> // nœud -> île
   recu: Map<string, number> // M€ reçus (flux)
   sources: Source[] // collines et plaines, pour le rendu détaillé
-  grilleSrc: Map<string, number[]> // index spatial des sources (cases de PAS_SRC)
+  grilleSrc: Map<number, number[]> // index spatial des sources (cases de PAS_SRC)
 }
 export interface Source { x: number; y: number; r: number; base: number; sb: number; a: number; sa: number }
 const PAS_SRC = 50
@@ -31,7 +31,8 @@ export function deformer(x: number, y: number): [number, number] {
     y + 7 * Math.sin(0.047 * x + 2.3) + 4.5 * Math.sin(0.12 * x - 0.08 * y + 0.4) + 3 * Math.sin(0.29 * y - 0.23 * x + 1.7),
   ]
 }
-const cle = (i: number, j: number) => `${i},${j}`
+// clé numérique de case (une clé texte par pixel coûtait plus cher que le calcul du relief lui-même)
+const cle = (i: number, j: number) => (i + 32768) * 65536 + (j + 32768)
 
 export function ileDe(ds: Dataset): Map<string, string> {
   const par = new Map(ds.nodes.map((n) => [n.id, n.parent]))
@@ -107,7 +108,7 @@ export function champ(ds: Dataset, res = 520): Champ {
   for (const n of ds.nodes) src(n)
   const H = new Float32Array(res * res)
   for (let k = 0; k < res * res; k++) H[k] = Math.min(B[k], COTE + 0.08) + (B[k] > COTE ? M[k] : M[k] * (B[k] / COTE) ** 4)
-  const grilleSrc = new Map<string, number[]>()
+  const grilleSrc = new Map<number, number[]>()
   sources.forEach((q, k) => {
     const rad = Math.max(q.sb, q.sa) * 3
     for (let i = Math.floor((q.x - rad) / PAS_SRC); i <= Math.floor((q.x + rad) / PAS_SRC); i++)
@@ -261,7 +262,7 @@ function iso(H: Float32Array, w: number, h: number, x0: number, y0: number, px: 
 }
 
 /** Données transmises une fois au worker du rendu détaillé. */
-export interface DonneesZone { sources: Source[]; grilleSrc: Map<string, number[]>; couleurs: string[] }
+export interface DonneesZone { sources: Source[]; grilleSrc: Map<number, number[]>; couleurs: string[] }
 
 /**
  * Rendu détaillé d'une zone (coordonnées du graphe), calculé directement à partir des sources : net à tout zoom.
@@ -270,7 +271,7 @@ export interface DonneesZone { sources: Source[]; grilleSrc: Map<string, number[
 export function calculerZone(dz: DonneesZone, tampons: Tampon[], x0: number, y0: number, x1: number, y1: number, w: number, h: number) {
   const px = (x1 - x0) / (w - 1), py = (y1 - y0) / (h - 1)
   const H = new Float32Array(w * h), D = new Int16Array(w * h), V = new Float32Array(w * h)
-  const gT = new Map<string, Tampon[]>()
+  const gT = new Map<number, Tampon[]>()
   for (const t of tampons) for (let i = Math.floor((t.x - t.r) / PAS_SRC); i <= Math.floor((t.x + t.r) / PAS_SRC); i++)
     for (let j = Math.floor((t.y - t.r) / PAS_SRC); j <= Math.floor((t.y + t.r) / PAS_SRC); j++) {
       const l = gT.get(cle(i, j)) ?? []

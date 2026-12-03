@@ -271,6 +271,12 @@ function Explorer({ ds }: { ds: Dataset }) {
       },
     })
     sigmaRef.current = s
+    // Nos reducers ne lisent que l'état de l'application (exploration, sélection, filtres), et l'application appelle
+    // refresh() quand il change. Sigma, par prudence, les suppose dépendants de son propre état (zoom, déplacement) et
+    // retraitait tous les nœuds et liens au début et à la fin de chaque cran de zoom. On lui dit qu'ils n'en dépendent pas.
+    const interne = s as unknown as { internals?: { nodeStyleAnalysis?: { dependency: string } }; edgeStyleAnalysis?: { dependency: string } }
+    if (interne.internals?.nodeStyleAnalysis) interne.internals.nodeStyleAnalysis.dependency = 'static'
+    if (interne.edgeStyleAnalysis) interne.edgeStyleAnalysis.dependency = 'static'
     if (carteRef.current && carteHote.current) {
       coucheRef.current = new CarteCouche(s, dsVue, carteHote.current)
       coucheRef.current.maj(revealedRef.current, frontierRef.current, selectedRef.current, estMasque)
