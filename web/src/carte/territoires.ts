@@ -21,7 +21,13 @@ export interface Territoire {
   centre: Pt
   /** Largeur de la région (unités du graphe). */
   largeur: number
+  /** Points du contour : une rivière qui finance la catégorie s'arrête au plus proche (elle se jette dans le territoire). */
+  bord: Pt[]
 }
+
+/** Point du bord du territoire le plus proche de `de` (embouchure d'une rivière venant de là). */
+export const embouchure = (t: Territoire, de: Pt): Pt =>
+  t.bord.reduce((m, b) => ((b[0] - de[0]) ** 2 + (b[1] - de[1]) ** 2 < (m[0] - de[0]) ** 2 + (m[1] - de[1]) ** 2 ? b : m), t.bord[0])
 
 /** « ARS - Agences régionales de santé » -> « ARS » ; sinon le nom, en lignes d'environ 22 caractères. */
 const lignesNom = (nom: string): string[] => {
@@ -158,7 +164,7 @@ export function territoires(nodes: DNode[]): Map<string, Territoire> {
       if (d > meilleur) { meilleur = d; centre = [x, y] }
     }
     const bx = bord.map((b) => b[0])
-    out.set(id, { id, lignes: lignesNom(byId.get(id)!.name), path: lisser(anneaux), centre, largeur: Math.max(...bx) - Math.min(...bx) })
+    out.set(id, { id, lignes: lignesNom(byId.get(id)!.name), path: lisser(anneaux), centre, largeur: Math.max(...bx) - Math.min(...bx), bord })
   }
   return out
 }

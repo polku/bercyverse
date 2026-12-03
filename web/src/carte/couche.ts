@@ -11,7 +11,7 @@ import type { Dataset, DNode } from '../dataset'
 import { fmtM } from '../dataset'
 import { champ, masqueVide, R_BERCY, tamponner, type Champ, type Tampon } from './relief'
 import { arbre, type Nature, type Pt, type Segment } from './reseau'
-import type { Territoire } from './territoires'
+import { embouchure, type Territoire } from './territoires'
 
 const SVGNS = 'http://www.w3.org/2000/svg'
 const SCSP = 'Subvention pour charges de service public'
@@ -141,7 +141,7 @@ export class CarteCouche {
       const centre = this.byId.get(ile.get(p.id)!)!
       for (const nat of ['scsp', 'transfert'] as const) {
         const cibles = flux.filter((e) => e.s === p.id && ile.get(e.t) === ile.get(p.id) && nature(e.natures) === nat)
-          .map((e) => { const t = this.byId.get(e.t)!; return { id: t.id, x: t.x, y: t.y, meur: e.amount ?? 0 } })
+          .map((e) => { const [x, y] = this.arrivee(e.t, [p.x, p.y]); return { id: e.t, x, y, meur: e.amount ?? 0 } })
         if (!cibles.length) continue
         for (const sg of arbre(p.id, [p.x, p.y], cibles, nat, [centre.x, centre.y])) {
           const d = ptsD(sg.pts)
@@ -163,7 +163,7 @@ export class CarteCouche {
       l.meur += e.amount ?? 0; l.n += 1
       paires.set(k, l)
       const S = this.byId.get(e.s)!, T = this.byId.get(e.t)!
-      this.croises.push({ s: S, t: T, d: arcAuLarge([S.x, S.y], [T.x, T.y], 0.12, bercy, auLarge).d })
+      this.croises.push({ s: S, t: T, d: arcAuLarge([S.x, S.y], this.arrivee(T.id, [S.x, S.y]), 0.12, bercy, auLarge).d })
     }
     for (const l of paires.values()) {
       const A = this.byId.get(l.a)!, B = this.byId.get(l.b)!
@@ -507,6 +507,14 @@ export class CarteCouche {
       p.setAttribute('stroke-dasharray', `${(1.5 / z).toFixed(3)} ${(9 / z).toFixed(3)}`)
       p.setAttribute('style', `--pas:${(10.5 / z).toFixed(3)}`)
     }
+  }
+
+  /** Point d'arrivée d'un flux venant de `de` : le nœud, ou pour une catégorie le bord de son territoire. */
+  private arrivee(id: string, de: Pt): Pt {
+    const t = this.terr.get(id)
+    if (t) return embouchure(t, de)
+    const n = this.byId.get(id)!
+    return [n.x, n.y]
   }
 
   /** Territoire dont le nom est sous le point (coordonnées de la vue), sinon null. */
