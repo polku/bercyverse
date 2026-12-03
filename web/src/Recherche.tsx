@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Actions, Dataset, Kind } from './dataset'
+import { loadTextesActions } from './dataset'
 import { KIND_LABEL, fmtM } from './dataset'
 import { colorOf } from './graph'
 
@@ -129,6 +130,11 @@ export default function Recherche({ ds, actions, revealed, onPickNode, onPickAct
   const [seulementDecouverts, setSeulementDecouverts] = useState(false)
   const [actif, setActif] = useState(0)
   const champ = useRef<HTMLInputElement>(null)
+  // texte complet des actions : chargé dès qu'on se sert de la recherche
+  const [textes, setTextes] = useState<Record<string, string> | null>(null)
+  useEffect(() => {
+    if (ouvert && !textes) loadTextesActions().then((t) => t && setTextes(t))
+  }, [ouvert, textes])
   const boite = useRef<HTMLDivElement>(null)
 
   const index = useMemo<Entree[]>(() => {
@@ -172,22 +178,23 @@ export default function Recherche({ ds, actions, revealed, onPickNode, onPickAct
       const p = byId.get(prog)
       if (!p) continue
       for (const a of liste) {
+        const texte = textes?.[`${prog}#${a.code}`] ?? a.description
         const parent = a.code.includes('.') ? liste.find((x) => x.code === a.code.split('.')[0]) : undefined
         const champs = [
           { poids: 3, texte: a.libelle },
           { poids: 2, texte: parent?.libelle ?? '' },
           { poids: 1, texte: `${p.name} ${p.detail.code ? `p${p.detail.code}` : ''}` },
-          { poids: 0.8, texte: a.description ?? '' },
+          { poids: 0.8, texte: texte ?? '' },
         ].map((c) => ({ ...c, mots: mots(c.texte) }))
         res.push({
           id: `${prog}#${a.code}`, ministere: false, kind: 'action', nom: a.libelle, champs, budget: a.cp,
           contexte: `${a.code.includes('.') ? 'sous-action' : 'action'} ${a.code} · ${p.name}`,
-          couleur: colorOf(ds, p), taille: 0, action: { prog, code: a.code, texte: a.description },
+          couleur: colorOf(ds, p), taille: 0, action: { prog, code: a.code, texte },
         })
       }
     }
     return res
-  }, [ds, actions])
+  }, [ds, actions, textes])
 
   const resultats = useMemo(() => {
     const jetons = mots(q)

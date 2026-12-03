@@ -520,19 +520,27 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
     used_docs.update(r["doc"] for r in reds)
 
     # Actions et sous-actions : fichier à part (chargé après la carte), indexé par la recherche
+    from .actions import couper
+
     actions: dict[str, list] = {}
-    for prog, code, lib, ae, cp, cp_t2, doc, page, desc, dpage, tronque in conn.execute(
-            "select programme_code, code, libelle, ae, cp, cp_t2, document_id, page_no, description, description_page, "
-            "description_tronquee from actions_programmes order by programme_code, code"):
+    textes: dict[str, str] = {}  # texte complet des passages coupés : chargé à la demande (recherche, « Lire la suite »)
+    for prog, code, lib, ae, cp, cp_t2, doc, page, desc, dpage in conn.execute(
+            "select programme_code, code, libelle, ae, cp, cp_t2, document_id, page_no, description, description_page "
+            "from actions_programmes order by programme_code, code"):
         if f"p{prog}" not in nodes:
             continue
         a = dict(code=code, libelle=lib, ae=_meur(ae), cp=_meur(cp), cp_t2=_meur(cp_t2), doc=doc, page=page)
         if desc:
-            a.update(description=desc, description_page=dpage, tronque=bool(tronque))
+            court, tronque = couper(desc)
+            a.update(description=court, description_page=dpage, tronque=tronque)
+            if tronque:
+                textes[f"p{prog}#{code}"] = desc
         actions.setdefault(f"p{prog}", []).append(a)
         used_docs.add(doc)
     (out_path.parent / "actions.json").write_text(
         json.dumps(actions, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (out_path.parent / "actions_textes.json").write_text(
+        json.dumps(textes, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     data = dict(
         root=ROOT_ID,

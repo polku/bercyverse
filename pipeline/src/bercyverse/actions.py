@@ -8,8 +8,8 @@ Contrôles : les actions somment la ligne « Total » ; ce total égale les CP 2
 les sous-actions somment leur action (sinon elles sont écartées, l'action reste).
 
 Texte : pages « Justification par action », passage qui suit le tableau de l'action ou « Contenu de la sous-action »,
-jusqu'au premier intertitre en capitales. Recopié tel quel (seuls les sauts de ligne sont recollés), tronqué à une fin
-de phrase au-delà de `LONGUEUR_MAX` caractères.
+jusqu'au premier intertitre en capitales. Recopié tel quel et en entier (seuls les sauts de ligne sont recollés) ;
+l'export n'en met que le début dans la fiche (`couper`), le texte complet sert à la recherche.
 """
 from __future__ import annotations
 
@@ -18,7 +18,6 @@ from dataclasses import dataclass
 
 import psycopg
 
-LONGUEUR_MAX = 1000
 
 _ENTETE_PAGE = re.compile(r"^\s*(\d+\s+)?PLF\s+–\s+PAP\b.*$|^\s*\d+\s*$")
 _CODE = r"\d{2}(?:\.\d{2})?"
@@ -188,7 +187,7 @@ def _texte(segment: str) -> tuple[str | None, bool]:
     for p in lignes:
         t = p[0]
         for s in p[1:]:
-            t = t + s if t.endswith("-") and s[:1].islower() else t + " " + s
+            t = t + s if t.endswith("-") and t[-2:-1].isalpha() and s[:1].isalpha() else t + " " + s  # « Île-de-⏎France »
         t = re.sub(r"\s+", " ", t).strip()
         lettres = [ch for ch in t if ch.isalpha()]
         if re.match(r"^\d+(\.\d+)+ – ", t) or (lettres and sum(ch.isupper() for ch in lettres) > 0.5 * len(lettres)):
@@ -197,10 +196,7 @@ def _texte(segment: str) -> tuple[str | None, bool]:
     texte = "\n".join(paras).strip()
     if len(texte) < 40:
         return None, False
-    if len(texte) <= LONGUEUR_MAX:
-        return texte, False
-    coupe = max(texte.rfind(". ", 0, LONGUEUR_MAX), texte.rfind(".\n", 0, LONGUEUR_MAX))
-    return (texte[:coupe + 1] if coupe > 200 else texte[:LONGUEUR_MAX]).strip(), True
+    return texte, False
 
 
 def _descriptions(conn, doc: int, debut: int, fin: int) -> dict[str, tuple[str, int, bool]]:
@@ -255,3 +251,11 @@ def charger(conn: psycopg.Connection, actions: list[Action]) -> int:
             (a.programme, a.code, a.libelle, a.ae_t2, a.ae_autres, a.ae, a.cp_t2, a.cp_autres, a.cp, a.doc, a.page,
              a.description, a.description_page, a.tronque))
     return len(actions)
+
+
+def couper(texte: str, longueur: int = 1000) -> tuple[str, bool]:
+    """Début du texte, arrêté à une fin de phrase avant `longueur` caractères ; True s'il a été coupé."""
+    if len(texte) <= longueur:
+        return texte, False
+    coupe = max(texte.rfind(". ", 0, longueur), texte.rfind(".\n", 0, longueur))
+    return (texte[:coupe + 1] if coupe > 200 else texte[:longueur]).strip(), True

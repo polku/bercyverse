@@ -204,6 +204,15 @@ export function loadActions(): Promise<Actions | null> {
   return actionsP
 }
 
+let textesP: Promise<Record<string, string> | null> | null = null
+/** Texte complet des actions dont la fiche ne montre que le début, par « p216#05 » ; chargé à la demande (≈ 1 Mo). */
+export function loadTextesActions(): Promise<Record<string, string> | null> {
+  textesP ??= fetch(`${import.meta.env.BASE_URL}data/actions_textes.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<Record<string, string>>) : null))
+    .catch(() => null)
+  return textesP
+}
+
 export const CONTROLE_LABEL: Record<Controle['kind'], string> = {
   dysfonctionnement: 'Dysfonctionnement',
   redondance: 'Redondance',

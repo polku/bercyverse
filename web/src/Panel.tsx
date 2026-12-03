@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ActionProg, Dataset, DNode, Detail } from './dataset'
-import { CONTROLE_LABEL, KIND_LABEL, TITRE_COLOR, CATEGORIE_COLOR, TITRE_LABEL, fmtM, sourceUrl } from './dataset'
+import { loadTextesActions, CONTROLE_LABEL, KIND_LABEL, TITRE_COLOR, CATEGORIE_COLOR, TITRE_LABEL, fmtM, sourceUrl } from './dataset'
 import { colorOf, coordLabel } from './graph'
 import { Gl } from './Lexique'
 
@@ -252,7 +252,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
       )}
 
       {node.kind === 'programme' && actions && actions.length > 0 && (
-        <ActionsProgramme ds={ds} actions={actions} cible={actionCible} />
+        <ActionsProgramme key={node.id} ds={ds} prog={node.id} actions={actions} cible={actionCible} />
       )}
 
       {isOrg && d.taxes_affectees && (
@@ -802,12 +802,20 @@ function FragmentRow({ label, children }: { label: React.ReactNode; children: Re
 }
 
 /** Actions et sous-actions du programme : montant (CP 2026) et, au clic, le texte de présentation du PAP. */
-function ActionsProgramme({ ds, actions, cible }: { ds: Dataset; actions: ActionProg[]; cible: string | null }) {
+function ActionsProgramme({ ds, prog, actions, cible }: { ds: Dataset; prog: string; actions: ActionProg[]; cible: string | null }) {
   const [ouvertes, setOuvertes] = useState<Set<string>>(() => new Set(cible ? [cible] : []))
   const refCible = useRef<HTMLLIElement>(null)
+  // texte complet (« Lire la suite ») ; l'action ciblée depuis la recherche est montrée en entier
+  const [complets, setComplets] = useState<Record<string, string>>({})
+  const lireSuite = (code: string) =>
+    loadTextesActions().then((t) => {
+      const x = t?.[`${prog}#${code}`]
+      if (x) setComplets((c) => ({ ...c, [code]: x }))
+    })
   useEffect(() => {
     if (!cible) return
     setOuvertes((o) => new Set(o).add(cible))
+    if (actions.find((a) => a.code === cible)?.tronque) lireSuite(cible)
     const t = setTimeout(() => refCible.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 100)
     return () => clearTimeout(t)
   }, [cible])
@@ -836,8 +844,10 @@ function ActionsProgramme({ ds, actions, cible }: { ds: Dataset; actions: Action
         {!sous && <div className="action-barre"><i style={{ width: `${Math.min(100, part)}%` }} /></div>}
         {ouverte && a.description && (
           <blockquote className="action-texte">
-            {a.description.split('\n').map((p, i) => <p key={i}>{p}</p>)}
-            {a.tronque && <p className="muted small">… (suite dans le PAP)</p>}
+            {(complets[a.code] ?? a.description).split('\n').map((p, i) => <p key={i}>{p}</p>)}
+            {a.tronque && !complets[a.code] && (
+              <button className="lienBouton" onClick={() => lireSuite(a.code)}>Lire la suite…</button>
+            )}
             <Src ds={ds} doc={a.doc} page={a.description_page ?? a.page} />
           </blockquote>
         )}
