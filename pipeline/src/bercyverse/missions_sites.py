@@ -30,6 +30,8 @@ def normaliser(t: str) -> str:
     # une balise HTML remplacée par une espace sépare le mot de sa ponctuation : « responsable . », « l' institut »
     t = re.sub(r" (?=[.,)])", "", t)
     t = re.sub(r"(?<=') ", "", t)
+    # mot composé coupé en fin de ligne dans un PDF : « socio-⏎économiques »
+    t = re.sub(r"(?<=\w)- (?=\w)", "-", t)
     return t.strip().lower()
 
 

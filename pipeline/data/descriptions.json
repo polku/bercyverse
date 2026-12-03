@@ -59,6 +59,12 @@
   "page": 8,
   "resume": "Finance la direction générale de l'aviation civile, chargée de la sûreté et de la sécurité du transport aérien, des services de navigation aérienne et de la transition écologique de l'aviation civile."
  },
+ "mission:Crédits non répartis": {
+  "doc": 13,
+  "extrait": "une dotation pour dépenses accidentelles, destinée à faire face à des calamités, et pour dépenses imprévisibles",
+  "page": 20,
+  "resume": "Mission prévue par la loi organique (LOLF) pour inscrire des crédits sans destinataire fixé à l'avance, répartis en cours d'année, notamment pour faire face aux calamités et aux dépenses imprévisibles."
+ },
  "mission:Culture": {
   "doc": 14,
   "extrait": "aux politiques publiques en matière de patrimoine, de création artistique, de transmission des savoirs et démocratisation culturelle, de recherche culturelle et culture scientifique, pilotées par le ministère de la Culture, ainsi que les fonctions support du ministère.",
@@ -148,6 +154,12 @@
   "extrait": "Le ministère des outre-mer coordonne, sous l’autorité du Premier ministre, l’action du Gouvernement en faveur des territoires ultramarins et de leurs habitants. A cet effet, il met en œuvre des moyens budgétaires en faveur de l’emploi en outre-mer (programme 138) et des conditions de vie dans les outre-mer (programme 123).",
   "page": 8,
   "resume": "Finance l'emploi et les conditions de vie dans les outre-mer : exonérations de cotisations sociales, service militaire adapté, continuité territoriale, logement social et aide aux collectivités."
+ },
+ "mission:Participations financières de l'État": {
+  "doc": 43,
+  "extrait": "a) tout produit des cessions par l’État de titres, parts ou droits de sociétés qu’il détient directement",
+  "page": 8,
+  "resume": "Compte spécial qui retrace les opérations de l'État actionnaire : il reçoit le produit des ventes de ses parts dans des entreprises et finance augmentations de capital, prises de participation et achats de titres."
  },
  "mission:Pensions": {
   "doc": 44,
@@ -743,6 +755,12 @@
   "page": 18,
   "resume": "Finance la politique du sport : haut niveau et grands événements internationaux, développement de la pratique pour tous (Pass’Sport, sport-santé, handicap), équipements sportifs et emploi dans le sport."
  },
+ "p220": {
+  "doc": 17,
+  "extrait": "Afin d’éclairer le débat économique et social, l’Insee collecte, produit, analyse et diffuse des informations socio-économiques issues du recensement de la population, d’enquêtes auprès des ménages et des entreprises ou de l’exploitation de fichiers administratifs.",
+  "page": 94,
+  "resume": "Finance l'Insee, qui produit et diffuse les statistiques et études économiques et sociales (recensement, enquêtes) et tient des registres nationaux comme le répertoire Sirene et le répertoire électoral unique."
+ },
  "p224": {
   "doc": 14,
   "extrait": "Le programme 224 « Soutien aux politiques du ministère de la Culture » regroupe les crédits dévolus à l’action culturelle internationale et aux fonctions de soutien du ministère de la Culture dont la masse salariale en titre 2.",
@@ -970,6 +988,18 @@
   "extrait": "Lors du lancement du quatrième programme d’investissements d’avenir (PIA 4) en LFI pour 2021, un volet dédié au « financement structurel des écosystèmes d’innovation » avait pour objectif d’assurer une contribution pérenne aux acteurs et structures de l’enseignement et de la formation, de la recherche et de l’innovation dans la continuité des précédents PIA.",
   "page": 100,
   "resume": "Finance durablement, dans le cadre de France 2030, les acteurs de l'enseignement, de la recherche et de l'innovation, ainsi que des projets de R&D risqués et la croissance des start-ups."
+ },
+ "p551": {
+  "doc": 13,
+  "extrait": "La « dotation pour mesures générales en matière de rémunération » assure le financement de mesures « dont la répartition par programme ne peut être déterminée avec précision au moment du vote des crédits »",
+  "page": 14,
+  "resume": "Réserve pour les mesures générales de rémunération des agents publics qu'on ne sait pas répartir entre programmes au moment du vote ; elle est répartie en cours d'année par arrêté du ministre des finances."
+ },
+ "p552": {
+  "doc": 13,
+  "extrait": "Cette provision permet le financement, en cours de gestion, de dépenses urgentes, par exemple des catastrophes naturelles en France ou touchant des intérêts français (comme le rapatriement de Français d’un pays étranger).",
+  "page": 20,
+  "resume": "Réserve de dernier recours pour les dépenses urgentes et imprévues (catastrophes naturelles, rapatriement de Français), utilisée seulement quand les marges des autres programmes sont épuisées."
  },
  "p612": {
   "doc": 37,

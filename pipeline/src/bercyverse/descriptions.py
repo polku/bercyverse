@@ -27,12 +27,14 @@ def _page(conn, doc: int, p: int) -> str | None:
 
 
 def _pages_presentation(conn, doc: int, debut: int, titre: str, jusqua: int = 25) -> list[dict]:
-    """La page portant `titre` (à partir de `debut`) et la suivante."""
+    """La page portant `titre` (à partir de `debut`) et la suivante. Une page réduite à son titre est ignorée
+    (« Présentation stratégique de la mission » vide pour Participations financières de l'État)."""
     for p in range(debut, debut + jusqua):
         t = _page(conn, doc, p)
         if t is None:
             break
-        if re.search(titre, t, re.I) and not re.search(r"\bSommaire\b", t):  # le sommaire cite aussi le titre
+        if (re.search(titre, t, re.I) and not re.search(r"\bSommaire\b", t)  # le sommaire cite aussi le titre
+                and len(re.sub(r"\s+", " ", t)) > 300):
             out = [dict(page=p, texte=t)]
             suiv = _page(conn, doc, p + 1)
             if suiv:
@@ -48,11 +50,17 @@ def preparer(conn: psycopg.Connection) -> int:
     for code, titre, mission, doc, debut in conn.execute(
             "select code, title, mission, document_id, start_page from programmes order by mission, code"):
         missions.setdefault(mission, doc)
-        pages = _pages_presentation(conn, doc, debut, r"Présentation stratégique du projet annuel")
+        pages = (_pages_presentation(conn, doc, debut, r"Présentation stratégique du projet annuel")
+                 # provisions (P551, P552) : pas de présentation stratégique, le texte est sous la justification
+                 or _pages_presentation(conn, doc, debut, r"Justification au premier euro", jusqua=12))
         if pages:
             items.append(dict(id=f"p{code}", nom=f"Programme {code} : {titre} (mission {mission})", doc=doc, pages=pages))
     for mission, doc in missions.items():
-        pages = _pages_presentation(conn, doc, 5, r"Présentation stratégique de la mission")
+        pages = (_pages_presentation(conn, doc, 5, r"Présentation stratégique de la mission")
+                 # compte spécial : l'objet du compte est décrit dans « Présentation du compte »
+                 or _pages_presentation(conn, doc, 5, r"Présentation du compte")
+                 # sinon, première page qui parle de la mission (Crédits non répartis : LOLF art. 7 cité en P552)
+                 or _pages_presentation(conn, doc, 5, r"mission\s+«\s*" + r"\s+".join(map(re.escape, mission.split())), jusqua=60))
         if pages:
             items.append(dict(id=f"mission:{mission}", nom=f"Mission {mission}", doc=doc, pages=pages))
     LOTS.mkdir(parents=True, exist_ok=True)

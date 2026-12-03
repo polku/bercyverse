@@ -6,6 +6,11 @@ def test_balise_avant_ponctuation():
     assert normaliser("écologique responsable. Dans un cadre, l'institut") in page
 
 
+def test_mot_compose_coupe_en_fin_de_ligne():
+    assert normaliser("informations socio-économiques") in normaliser("informations socio-\néconomiques")
+    assert normaliser("10 - 20") == "10 - 20"  # tiret isolé intact
+
+
 def test_mots_distincts_restent_separes():
     assert normaliser("<b>un</b> deux") != normaliser("undeux")
     assert "un deux" in texte_page("<b>un</b> deux")
