@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Sigma from 'sigma'
 import { sdfCircle, sdfDiamond, sdfSquare, layerFill, pathLine, pathCurved } from 'sigma/rendering'
 import type Graph from 'graphology'
-import { loadDataset, fmtM, type Dataset, type DNode, type Kind } from './dataset'
+import { loadActions, loadDataset, fmtM, type Actions, type Dataset, type DNode, type Kind } from './dataset'
 import { buildGraph, pathFromRoot } from './graph'
 import Panel from './Panel'
 import Lexique, { LexiqueContext } from './Lexique'
@@ -89,6 +89,12 @@ function Explorer({ ds }: { ds: Dataset }) {
     return id && byId.has(id) ? id : null
   })
   const [toast, setToast] = useState<string | null>(null)
+  // actions et sous-actions des programmes (fichier chargé après la carte) ; action à montrer dans la fiche
+  const [actions, setActions] = useState<Actions | null>(null)
+  useEffect(() => {
+    loadActions().then(setActions)
+  }, [])
+  const [actionCible, setActionCible] = useState<{ prog: string; code: string } | null>(null)
   const [min, setMin] = useState<{ focus?: string } | null>(null)
   const [lexique, setLexique] = useState<{ focus?: string } | null>(null)
   const ouvrirLexique = useCallback((id?: string) => {
@@ -339,6 +345,10 @@ function Explorer({ ds }: { ds: Dataset }) {
     setRevealed((prev) => new Set([...prev, ...chemin]))
     jump(id)
   }
+  const decouvrirAction = (prog: string, code: string) => {
+    decouvrir(prog)
+    setActionCible({ prog, code })
+  }
 
   // Dépenses de l'État révélées : crédits de paiement 2026 des programmes découverts (les programmes sont disjoints :
   // aucun montant n'est compté deux fois). Les opérateurs, flux et ensembles hors État ne s'y ajoutent pas.
@@ -355,7 +365,7 @@ function Explorer({ ds }: { ds: Dataset }) {
       {carte && <div ref={carteHote} className="carte-couche" />}
       <div ref={containerRef} className="canvas" />
 
-      <Recherche ds={ds} revealed={revealed} onPickNode={decouvrir} onPickMinistere={(id) => setMin({ focus: id })} />
+      <Recherche ds={ds} actions={actions} revealed={revealed} onPickNode={decouvrir} onPickAction={decouvrirAction} onPickMinistere={(id) => setMin({ focus: id })} />
 
       <header className="hud">
         <h1>Bercyverse</h1>
@@ -413,7 +423,7 @@ function Explorer({ ds }: { ds: Dataset }) {
       </header>
 
       {node && (
-        <Panel ds={ds} node={node} byId={byId} onJump={jump} onMinistere={(id) => setMin({ focus: id })} onShare={share} onClose={() => select(null)} />
+        <Panel ds={ds} node={node} byId={byId} actions={actions?.[node.id] ?? null} actionCible={actionCible?.prog === node.id ? actionCible.code : null} onJump={jump} onMinistere={(id) => setMin({ focus: id })} onShare={share} onClose={() => select(null)} />
       )}
       {min && <Ministeres key={min.focus ?? 'liste'} ds={ds} byId={byId} revealed={revealed} focus={min.focus} onJump={jump} onClose={() => setMin(null)} />}
       {dysf && <Dysfonctionnements ds={ds} byId={byId} revealed={revealed} surligne={surligne} onSurligne={setSurligne} onJump={decouvrir} onClose={() => setDysf(false)} />}

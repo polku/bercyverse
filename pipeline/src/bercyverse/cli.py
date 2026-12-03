@@ -257,6 +257,21 @@ def load_interventions() -> None:
         typer.echo(f"  ? P{c} : {why}")
 
 
+@app.command("load-actions")
+def load_actions() -> None:
+    """Actions et sous-actions des programmes : montants (tableau de synthèse) et texte de présentation."""
+    from . import actions as ac
+
+    with db.connect() as conn:
+        lst, refus = ac.extraire(conn)
+        n = ac.charger(conn, lst)
+    sans = sum(1 for a in lst if not a.description)
+    typer.echo(f"{n} actions et sous-actions ({len({a.programme for a in lst})} programmes, {sans} sans texte) ; "
+               f"{len(refus)} programmes écartés")
+    for c, why in sorted(refus.items()):
+        typer.echo(f"  ? P{c} : {why}")
+
+
 @app.command("load-ensembles")
 def load_ensembles() -> None:
     """Sécurité sociale (PLFSS 2026) et collectivités (rapport finances locales) : lignes validées par leurs sommes."""

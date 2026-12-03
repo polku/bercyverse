@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import type { Dataset, DNode, Detail } from './dataset'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { ActionProg, Dataset, DNode, Detail } from './dataset'
 import { CONTROLE_LABEL, KIND_LABEL, TITRE_COLOR, CATEGORIE_COLOR, TITRE_LABEL, fmtM, sourceUrl } from './dataset'
 import { colorOf, coordLabel } from './graph'
 import { Gl } from './Lexique'
@@ -12,6 +12,8 @@ interface Props {
   onMinistere: (id: string) => void
   onShare: () => void
   onClose: () => void
+  actions: ActionProg[] | null
+  actionCible: string | null
 }
 
 function Src({ ds, doc, page }: { ds: Dataset; doc: number; page: number }) {
@@ -23,7 +25,7 @@ function Src({ ds, doc, page }: { ds: Dataset; doc: number; page: number }) {
   )
 }
 
-export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, onClose }: Props) {
+export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, onClose, actions, actionCible }: Props) {
   const d = node.detail
   const children = useMemo(() => ds.nodes.filter((n) => n.parent === node.id), [ds, node.id])
   const parent = node.parent ? byId.get(node.parent) : undefined
@@ -247,6 +249,10 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
             </>
           )}
         </>
+      )}
+
+      {node.kind === 'programme' && actions && actions.length > 0 && (
+        <ActionsProgramme ds={ds} actions={actions} cible={actionCible} />
       )}
 
       {isOrg && d.taxes_affectees && (
@@ -791,6 +797,63 @@ function FragmentRow({ label, children }: { label: React.ReactNode; children: Re
     <>
       <dt>{label}</dt>
       <dd>{children}</dd>
+    </>
+  )
+}
+
+/** Actions et sous-actions du programme : montant (CP 2026) et, au clic, le texte de présentation du PAP. */
+function ActionsProgramme({ ds, actions, cible }: { ds: Dataset; actions: ActionProg[]; cible: string | null }) {
+  const [ouvertes, setOuvertes] = useState<Set<string>>(() => new Set(cible ? [cible] : []))
+  const refCible = useRef<HTMLLIElement>(null)
+  useEffect(() => {
+    if (!cible) return
+    setOuvertes((o) => new Set(o).add(cible))
+    const t = setTimeout(() => refCible.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 100)
+    return () => clearTimeout(t)
+  }, [cible])
+  const racines = actions.filter((a) => !a.code.includes('.'))
+  const total = racines.reduce((s, a) => s + (a.cp ?? 0), 0)
+  const basculer = (code: string) =>
+    setOuvertes((o) => {
+      const n = new Set(o)
+      if (n.has(code)) n.delete(code)
+      else n.add(code)
+      return n
+    })
+  const ligne = (a: ActionProg, sous: boolean) => {
+    const part = total > 0 && a.cp ? (100 * a.cp) / total : 0
+    const ouverte = ouvertes.has(a.code)
+    return (
+      <li key={a.code} ref={a.code === cible ? refCible : undefined}
+          className={`action ${sous ? 'sous' : ''} ${a.code === cible ? 'cible' : ''}`}>
+        <div className="action-tete" onClick={() => a.description && basculer(a.code)}
+             role={a.description ? 'button' : undefined} aria-expanded={a.description ? ouverte : undefined}>
+          <span className="action-code">{a.code}</span>
+          <span className="action-nom">{a.libelle}</span>
+          <b className="action-montant">{fmtM(a.cp)}</b>
+          {a.description && <span className="action-plus" aria-hidden>{ouverte ? '−' : '+'}</span>}
+        </div>
+        {!sous && <div className="action-barre"><i style={{ width: `${Math.min(100, part)}%` }} /></div>}
+        {ouverte && a.description && (
+          <blockquote className="action-texte">
+            {a.description.split('\n').map((p, i) => <p key={i}>{p}</p>)}
+            {a.tronque && <p className="muted small">… (suite dans le PAP)</p>}
+            <Src ds={ds} doc={a.doc} page={a.description_page ?? a.page} />
+          </blockquote>
+        )}
+      </li>
+    )
+  }
+  return (
+    <>
+      <h3><Gl id="action">Actions</Gl> du programme</h3>
+      <ul className="actions">
+        {racines.map((r) => [ligne(r, false), ...actions.filter((a) => a.code.startsWith(`${r.code}.`)).map((a) => ligne(a, true))])}
+      </ul>
+      <p className="muted small">
+        Crédits de paiement 2026 par action (tableau « Éléments de synthèse du programme »{' '}
+        <Src ds={ds} doc={actions[0].doc} page={actions[0].page} />), personnel compris. Le texte est recopié du PAP.
+      </p>
     </>
   )
 }

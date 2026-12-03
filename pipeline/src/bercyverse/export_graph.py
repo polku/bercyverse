@@ -518,6 +518,22 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
     reds = json.loads(_red.SORTIE.read_text(encoding="utf-8")) if _red.SORTIE.exists() else []
     reds = [r for r in reds if all(o in nodes for o in r["organismes"])]
     used_docs.update(r["doc"] for r in reds)
+
+    # Actions et sous-actions : fichier à part (chargé après la carte), indexé par la recherche
+    actions: dict[str, list] = {}
+    for prog, code, lib, ae, cp, cp_t2, doc, page, desc, dpage, tronque in conn.execute(
+            "select programme_code, code, libelle, ae, cp, cp_t2, document_id, page_no, description, description_page, "
+            "description_tronquee from actions_programmes order by programme_code, code"):
+        if f"p{prog}" not in nodes:
+            continue
+        a = dict(code=code, libelle=lib, ae=_meur(ae), cp=_meur(cp), cp_t2=_meur(cp_t2), doc=doc, page=page)
+        if desc:
+            a.update(description=desc, description_page=dpage, tronque=bool(tronque))
+        actions.setdefault(f"p{prog}", []).append(a)
+        used_docs.add(doc)
+    (out_path.parent / "actions.json").write_text(
+        json.dumps(actions, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
     data = dict(
         root=ROOT_ID,
         redondances=reds,

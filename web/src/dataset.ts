@@ -179,6 +179,31 @@ export async function loadDataset(): Promise<Dataset> {
   return (await res.json()) as Dataset
 }
 
+/** Action (« 03 ») ou sous-action (« 03.31 ») d'un programme : montants du tableau de synthèse du PAP, en M€. */
+export interface ActionProg {
+  code: string
+  libelle: string
+  ae: number | null
+  cp: number | null
+  cp_t2: number | null
+  doc: number
+  page: number
+  description?: string
+  description_page?: number
+  tronque?: boolean
+}
+/** Par identifiant de programme (« p144 »). */
+export type Actions = Record<string, ActionProg[]>
+
+let actionsP: Promise<Actions | null> | null = null
+/** Fichier à part, chargé après la carte ; null s'il manque (la fiche et la recherche s'en passent). */
+export function loadActions(): Promise<Actions | null> {
+  actionsP ??= fetch(`${import.meta.env.BASE_URL}data/actions.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<Actions>) : null))
+    .catch(() => null)
+  return actionsP
+}
+
 export const CONTROLE_LABEL: Record<Controle['kind'], string> = {
   dysfonctionnement: 'Dysfonctionnement',
   redondance: 'Redondance',

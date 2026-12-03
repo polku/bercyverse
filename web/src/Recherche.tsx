@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Dataset, Kind } from './dataset'
+import type { Actions, Dataset, Kind } from './dataset'
 import { KIND_LABEL, fmtM } from './dataset'
 import { colorOf } from './graph'
 
@@ -8,10 +8,14 @@ const norm = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/gi, 'oe').replace(/æ/gi, 'ae').toLowerCase()
 const mots = (s: string) => norm(s).split(/[^a-z0-9]+/).filter(Boolean)
 
+type Genre = Kind | 'ministere' | 'action'
+
 interface Entree {
   id: string
   ministere: boolean
-  kind: Kind | 'ministere'
+  kind: Genre
+  /** action : programme (« p144 ») et code (« 03.31 ») ; texte du PAP pour l'extrait affiché sous le résultat */
+  action?: { prog: string; code: string; texte?: string }
   nom: string
   champs: { poids: number; mots: string[]; texte: string }[]
   budget: number | null
@@ -20,9 +24,10 @@ interface Entree {
   taille: number
 }
 
-const TYPES: { kind: Kind | 'ministere' | 'tous'; label: string }[] = [
+const TYPES: { kind: Genre | 'tous'; label: string }[] = [
   { kind: 'tous', label: 'Tout' },
   { kind: 'programme', label: 'Programmes' },
+  { kind: 'action', label: 'Actions' },
   { kind: 'operateur', label: 'Opérateurs' },
   { kind: 'mission', label: 'Missions' },
   { kind: 'categorie', label: 'Catégories' },
@@ -92,17 +97,35 @@ function surligner(nom: string, jetons: string[]) {
   return out
 }
 
+/** Passage du texte autour du premier mot cherché (« …la sécurité extérieure (DGSE), dont… »). */
+function extraitAutour(texte: string, jetons: string[]): string | null {
+  const n = norm(texte)
+  if (n.length !== texte.length) return null
+  let i = -1
+  for (const t of jetons) {
+    const re = new RegExp(`(^|[^a-z0-9])${t}`) // les jetons ne contiennent que [a-z0-9]
+    const m = re.exec(n)
+    if (m) { i = m.index + m[1].length; break }
+  }
+  if (i < 0) return null
+  const a = Math.max(0, texte.lastIndexOf(' ', Math.max(0, i - 60)) + 1)
+  const b = texte.indexOf(' ', Math.min(texte.length, i + 90))
+  return `${a > 0 ? '…' : ''}${texte.slice(a, b < 0 ? texte.length : b).replace(/\n/g, ' ')}${b < 0 ? '' : '…'}`
+}
+
 interface Props {
   ds: Dataset
+  actions: Actions | null
   revealed: Set<string>
   onPickNode: (id: string) => void
+  onPickAction: (prog: string, code: string) => void
   onPickMinistere: (id: string) => void
 }
 
-export default function Recherche({ ds, revealed, onPickNode, onPickMinistere }: Props) {
+export default function Recherche({ ds, actions, revealed, onPickNode, onPickAction, onPickMinistere }: Props) {
   const [q, setQ] = useState('')
   const [ouvert, setOuvert] = useState(false)
-  const [type, setType] = useState<Kind | 'ministere' | 'tous'>('tous')
+  const [type, setType] = useState<Genre | 'tous'>('tous')
   const [seulementDecouverts, setSeulementDecouverts] = useState(false)
   const [actif, setActif] = useState(0)
   const champ = useRef<HTMLInputElement>(null)
@@ -144,14 +167,33 @@ export default function Recherche({ ds, revealed, onPickNode, onPickMinistere }:
         contexte: `${m.organismes.length} organisme${m.organismes.length > 1 ? 's' : ''} sous tutelle`, couleur: '#8b95ad', taille: 0,
       })
     }
+    // actions et sous-actions : libellé, code, puis texte du PAP (poids faible : un mot du texte ne passe pas devant un nom)
+    for (const [prog, liste] of Object.entries(actions ?? {})) {
+      const p = byId.get(prog)
+      if (!p) continue
+      for (const a of liste) {
+        const parent = a.code.includes('.') ? liste.find((x) => x.code === a.code.split('.')[0]) : undefined
+        const champs = [
+          { poids: 3, texte: a.libelle },
+          { poids: 2, texte: parent?.libelle ?? '' },
+          { poids: 1, texte: `${p.name} ${p.detail.code ? `p${p.detail.code}` : ''}` },
+          { poids: 0.8, texte: a.description ?? '' },
+        ].map((c) => ({ ...c, mots: mots(c.texte) }))
+        res.push({
+          id: `${prog}#${a.code}`, ministere: false, kind: 'action', nom: a.libelle, champs, budget: a.cp,
+          contexte: `${a.code.includes('.') ? 'sous-action' : 'action'} ${a.code} · ${p.name}`,
+          couleur: colorOf(ds, p), taille: 0, action: { prog, code: a.code, texte: a.description },
+        })
+      }
+    }
     return res
-  }, [ds])
+  }, [ds, actions])
 
   const resultats = useMemo(() => {
     const jetons = mots(q)
     if (jetons.length === 0) return { liste: [] as Entree[], jetons, total: 0 }
     const tous = index
-      .filter((e) => (type === 'tous' || e.kind === type) && (!seulementDecouverts || e.ministere || revealed.has(e.id)))
+      .filter((e) => (type === 'tous' || e.kind === type) && (!seulementDecouverts || e.ministere || revealed.has(e.action?.prog ?? e.id)))
       .map((e) => ({ e, s: scorer(e, jetons) }))
       .filter((x) => x.s > 0)
       .sort((a, b) => b.s - a.s || (b.e.budget ?? 0) - (a.e.budget ?? 0))
@@ -186,6 +228,7 @@ export default function Recherche({ ds, revealed, onPickNode, onPickMinistere }:
     setOuvert(false)
     champ.current?.blur()
     if (e.ministere) onPickMinistere(e.id)
+    else if (e.action) onPickAction(e.action.prog, e.action.code)
     else onPickNode(e.id)
   }
 
@@ -236,12 +279,16 @@ export default function Recherche({ ds, revealed, onPickNode, onPickMinistere }:
                     <div>
                       <div className="res-nom">{surligner(e.nom, resultats.jetons)}</div>
                       <div className="res-ctx small muted">
-                        {e.ministere ? 'Ministère' : KIND_LABEL[e.kind as Kind]}
+                        {e.ministere ? 'Ministère' : e.action ? 'Action' : KIND_LABEL[e.kind as Kind]}
                         {e.budget !== null && ` · ${fmtM(e.budget)}`}
                         {e.contexte && ` · ${e.contexte}`}
                       </div>
+                      {e.action?.texte && !mots(e.nom).some((m) => resultats.jetons.some((t) => m.startsWith(t))) && (() => {
+                        const x = extraitAutour(e.action.texte, resultats.jetons)
+                        return x ? <div className="res-extrait small">{surligner(x, resultats.jetons)}</div> : null
+                      })()}
                     </div>
-                    {!e.ministere && !revealed.has(e.id) && <span className="aDecouvrir">à découvrir</span>}
+                    {!e.ministere && !revealed.has(e.action?.prog ?? e.id) && <span className="aDecouvrir">à découvrir</span>}
                   </li>
                 ))}
               </ul>

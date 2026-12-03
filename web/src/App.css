@@ -177,3 +177,22 @@ a:hover { text-decoration: underline; }
 .carte-bercy-sous { font-family: Georgia, serif; font-style: italic; font-size: 13px; fill: #d9c99c; paint-order: stroke; stroke: #070b16; stroke-width: 4px; }
 .carte-liaison { font-size: 10.5px; fill: #f0dca3; font-style: italic; paint-order: stroke; stroke: #070b16; stroke-width: 3px; }
 .carte-inconnu { font-family: Georgia, serif; font-size: 11px; font-weight: 700; fill: #e8dcb8; }
+
+/* Actions et sous-actions d'un programme */
+.actions { list-style: none; padding: 0; margin: 0.3rem 0 0.4rem; }
+.actions .action { padding: 0.3rem 0.35rem; border-radius: 6px; }
+.actions .action.sous { padding-left: 1.4rem; }
+.actions .action.cible { background: rgba(240, 200, 90, 0.12); outline: 1px solid rgba(240, 200, 90, 0.45); }
+.action-tete { display: flex; gap: 0.45rem; align-items: baseline; }
+.action-tete[role='button'] { cursor: pointer; }
+.action-tete[role='button']:hover .action-nom { text-decoration: underline; }
+.action-code { color: #8b95ad; font-variant-numeric: tabular-nums; font-size: 0.82em; min-width: 2.6em; }
+.action-nom { flex: 1; }
+.action.sous .action-nom { font-size: 0.92em; }
+.action-montant { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.action-plus { color: #8b95ad; width: 0.8em; text-align: center; }
+.action-barre { height: 3px; background: rgba(255, 255, 255, 0.06); border-radius: 2px; margin: 0.25rem 0 0 3.05em; }
+.action-barre i { display: block; height: 100%; background: #6aa3e8; border-radius: 2px; }
+.action-texte { margin: 0.4rem 0 0.2rem 3.05em; font-size: 0.9em; }
+.action-texte p { margin: 0 0 0.35rem; }
+.res-extrait { color: #b9c2d6; margin-top: 0.15rem; line-height: 1.35; }

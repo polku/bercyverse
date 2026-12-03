@@ -259,3 +259,16 @@ create table if not exists ensemble_lignes (
   extrait text not null,
   primary key (ensemble, section, libelle, annee)
 );
+
+-- Actions et sous-actions des programmes (PAP 2026, tableau « Éléments de synthèse du programme »), en euros,
+-- avec le passage de présentation tiré de « Justification par action ».
+create table if not exists actions_programmes (
+    programme_code integer not null references programmes(code),
+    code text not null,               -- « 03 » (action) ou « 03.31 » (sous-action)
+    libelle text not null,
+    ae_t2 numeric, ae_autres numeric, ae numeric,
+    cp_t2 numeric, cp_autres numeric, cp numeric,
+    document_id bigint not null, page_no integer not null,
+    description text, description_page integer, description_tronquee boolean not null default false,
+    primary key (programme_code, code)
+);

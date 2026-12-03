@@ -106,7 +106,17 @@ export const GLOSSAIRE: Entree[] = [
     detail:
       'Les programmes sont découpés en actions. Un programme finance des opérateurs, mais aussi des dépenses de personnel ' +
       'de l’État, des aides directes aux particuliers, etc. : la part versée aux opérateurs n’est donc qu’une fraction de ses crédits.',
-    voir: ['mission', 'operateur'],
+    voir: ['mission', 'operateur', 'action'],
+  },
+  {
+    id: 'action',
+    terme: 'Action, sous-action',
+    court: 'Subdivision d’un programme qui dit à quoi servent ses crédits (ex. « Renseignement extérieur » dans le programme 144).',
+    detail:
+      'Le Parlement vote les crédits par programme ; la répartition entre actions est indicative et le responsable du ' +
+      'programme peut la modifier en cours d’année. Certaines actions sont elles-mêmes découpées en sous-actions. ' +
+      'Les montants affichés sont ceux du projet annuel de performances, personnel compris.',
+    voir: ['programme', 'pap'],
   },
   {
     id: 'operateur',
