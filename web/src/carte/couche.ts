@@ -11,6 +11,7 @@ import type { Dataset, DNode } from '../dataset'
 import { fmtM } from '../dataset'
 import { champ, masqueVide, R_BERCY, tamponner, type Champ, type Tampon } from './relief'
 import { arbre, type Nature, type Pt, type Segment } from './reseau'
+import type { Territoire } from './territoires'
 
 const SVGNS = 'http://www.w3.org/2000/svg'
 const SCSP = 'Subvention pour charges de service public'
@@ -71,6 +72,9 @@ export class CarteCouche {
   private amarres: { ile: DNode; a: Pt }[] = []
   private noms: { ile: DNode; taille: number }[] = []
   private rayonSym = new Map<string, number>()
+  private terr: Map<string, Territoire>
+  /** Cadres des noms de territoires peints (coordonnées de la vue), pour le clic. */
+  private cadresNoms: { id: string; x0: number; y0: number; x1: number; y1: number }[] = []
   private devisesPos: Pt[] = []
   private dimW = 0
   private dimH = 0
@@ -99,8 +103,9 @@ export class CarteCouche {
   private ensembleEnvoye = -1
   private dpr = Math.min(window.devicePixelRatio || 1, 1.5)
 
-  constructor(s: Sigma, ds: Dataset, hote: HTMLElement) {
+  constructor(s: Sigma, ds: Dataset, hote: HTMLElement, terr: Map<string, Territoire> = new Map()) {
     this.s = s
+    this.terr = terr
     this.ds = ds
     this.hote = hote
     this.c = champ(ds)
@@ -130,13 +135,8 @@ export class CarteCouche {
     const ile = this.c.ileDe
     const flux = ds.edges.filter((e) => e.kind === 'flux' && this.byId.has(e.s) && this.byId.has(e.t))
     const nature = (n?: string[]): Nature => (n && n.includes('Transferts') && !n.includes(SCSP) ? 'transfert' : 'scsp')
-    // routes terrestres : tout rattachement (mission -> programme, programme -> catégorie, catégorie -> membre…),
-    // sauf ceux qu'une rivière ou une route de flux montre déjà
-    const avecFlux = new Set(flux.map((e) => `${e.s}|${e.t}`))
-    for (const e of ds.edges) if (e.kind === 'hier' && e.s !== ds.root && !avecFlux.has(`${e.s}|${e.t}`)) {
-      const a = this.byId.get(e.s), b = this.byId.get(e.t)
-      if (a && b) this.routes.push({ a, b })
-    }
+    for (const n of ds.nodes) if (n.kind === 'programme' && n.parent && this.byId.get(n.parent)?.kind === 'mission')
+      this.routes.push({ a: this.byId.get(n.parent)!, b: n })
     for (const p of ds.nodes.filter((n) => n.kind === 'programme')) {
       const centre = this.byId.get(ile.get(p.id)!)!
       for (const nat of ['scsp', 'transfert'] as const) {
@@ -356,7 +356,20 @@ export class CarteCouche {
     }
     ctx.globalAlpha = 1; ctx.setLineDash([])
 
-    // routes terrestres (rattachements), puis routes et rivières en arbre
+    // territoires des catégories d'opérateurs : une région tintée, bordée d'un trait mixte comme une limite de département
+    ctx.setLineDash([px(5), px(2.5), px(1), px(2.5)]); ctx.lineWidth = px(1.1)
+    for (const t of this.terr.values()) {
+      if (!vu(t.id) || this.masqueType(t.id)) continue
+      const choisi = a !== null && (a === t.id || this.byId.get(a)?.parent === t.id)
+      ctx.globalAlpha = a && !choisi ? 0.45 : 1
+      ctx.fillStyle = choisi ? 'rgba(240,210,122,0.10)' : 'rgba(241,232,207,0.06)'
+      ctx.fill(t.path)
+      ctx.strokeStyle = choisi ? 'rgba(240,210,122,0.9)' : 'rgba(217,203,164,0.55)'
+      ctx.stroke(t.path)
+    }
+    ctx.globalAlpha = 1; ctx.setLineDash([])
+
+    // routes terrestres (mission -> programmes), puis routes et rivières en arbre
     ctx.strokeStyle = 'rgba(230,214,172,0.55)'; ctx.lineWidth = px(1.3)
     for (const ro of this.routes) if (vu(ro.a.id) && (vu(ro.b.id) || this.frontier.has(ro.b.id))) {
       ctx.beginPath(); ctx.moveTo(ro.a.x, ro.a.y); ctx.lineTo(ro.b.x, ro.b.y); ctx.stroke()
@@ -384,7 +397,7 @@ export class CarteCouche {
       if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke() }
     }
     for (const n of this.ds.nodes) {
-      if (n.kind === 'root' || this.masqueType(n.id)) continue
+      if (n.kind === 'root' || this.masqueType(n.id) || this.terr.has(n.id)) continue // territoire : pas de symbole, son nom suffit
       const connu = vu(n.id), rumeur = !connu && this.frontier.has(n.id)
       if (!connu && !rumeur) continue
       const [x, y] = ecran(n.x, n.y)
@@ -437,6 +450,26 @@ export class CarteCouche {
       const [x, y] = ecran(l.mid[0], l.mid[1])
       texte(`${fmtM(l.meur)} · ${l.n} flux`, x, y - 4, 'italic 10.5px Georgia, serif', '#f0dca3', 3)
     }
+    // noms des territoires, en petites capitales espacées, quand la région est assez grande à l'écran
+    this.cadresNoms = []
+    for (const t of this.terr.values()) {
+      if (!vu(t.id) || this.masqueType(t.id) || t.largeur * z < 70) continue
+      const choisi = a !== null && (a === t.id || this.byId.get(a)?.parent === t.id)
+      const fs = Math.max(8.5, Math.min(13, t.largeur * z / 14))
+      const [x, y] = ecran(t.centre[0], t.centre[1])
+      ctx.save(); ctx.letterSpacing = `${(fs * 0.18).toFixed(1)}px`
+      ctx.font = `600 ${fs}px Georgia, 'Times New Roman', serif`
+      const lh = fs * 1.25, y0 = y - ((t.lignes.length - 1) * lh) / 2 + fs * 0.35
+      let w = 0
+      t.lignes.forEach((l, i) => {
+        const s = l.toUpperCase()
+        w = Math.max(w, ctx.measureText(s).width)
+        texte(s, x, y0 + i * lh, ctx.font, choisi ? '#f0d27a' : '#d9cba4', 3, a && !choisi ? 0.4 : 0.85)
+      })
+      ctx.restore()
+      this.cadresNoms.push({ id: t.id, x0: x - ox - w / 2, x1: x - ox + w / 2, y0: y0 - oy - fs, y1: y0 - oy + (t.lignes.length - 1) * lh + fs * 0.3 })
+    }
+
     const racine = this.byId.get(this.ds.root)!
     const [sx, sy] = ecran(racine.x, racine.y - R_BERCY * 0.55)
     texte(racine.name, sx, sy + 14, 'italic 13px Georgia, serif', '#d9c99c', 4)
@@ -474,6 +507,13 @@ export class CarteCouche {
       p.setAttribute('stroke-dasharray', `${(1.5 / z).toFixed(3)} ${(9 / z).toFixed(3)}`)
       p.setAttribute('style', `--pas:${(10.5 / z).toFixed(3)}`)
     }
+  }
+
+  /** Territoire dont le nom est sous le point (coordonnées de la vue), sinon null. */
+  nomSous(x: number, y: number): string | null {
+    if (this.hote.style.transform) return null // image en cours de déplacement : cadres périmés
+    const c = this.cadresNoms.find((c) => x >= c.x0 && x <= c.x1 && y >= c.y0 && y <= c.y1)
+    return c ? c.id : null
   }
 
   detruire() {

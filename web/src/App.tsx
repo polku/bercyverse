@@ -10,6 +10,7 @@ import Ministeres from './Ministeres'
 import Dysfonctionnements from './Dysfonctionnements'
 import Recherche from './Recherche'
 import { CarteCouche } from './carte/couche'
+import { territoires, type Territoire } from './carte/territoires'
 import './App.css'
 
 const STORAGE_KEY = 'bercyverse:revealed:v2'
@@ -66,10 +67,18 @@ function Explorer({ ds }: { ds: Dataset }) {
     try { return localStorage.getItem('bercyverse:carte') !== '0' } catch { return true }
   })
   // chaque vue a sa disposition : îles (cx, cy) pour la carte, disques imbriqués (x, y) pour le graphe
-  const dsVue: Dataset = useMemo(
-    () => (carte ? { ...ds, nodes: ds.nodes.map((n) => ({ ...n, x: n.cx ?? n.x, y: n.cy ?? n.y })) } : ds),
-    [ds, carte],
-  )
+  // sur la carte, chaque catégorie d'opérateurs est un territoire autour de ses membres ; son nœud se place au cœur
+  // du territoire, là où son nom est écrit
+  const { dsVue, terr } = useMemo(() => {
+    if (!carte) return { dsVue: ds, terr: new Map<string, Territoire>() }
+    const nodes = ds.nodes.map((n) => ({ ...n, x: n.cx ?? n.x, y: n.cy ?? n.y }))
+    const terr = territoires(nodes)
+    for (const n of nodes) {
+      const t = terr.get(n.id)
+      if (t) [n.x, n.y] = t.centre
+    }
+    return { dsVue: { ...ds, nodes }, terr }
+  }, [ds, carte])
   const graph: Graph = useMemo(() => buildGraph(dsVue), [dsVue])
   const byId = useMemo(() => new Map<string, DNode>(ds.nodes.map((n) => [n.id, n])), [ds])
 
@@ -259,7 +268,7 @@ function Explorer({ ds }: { ds: Dataset }) {
         if (carteRef.current) {
           // la carte dessine ses propres symboles ; le nœud Sigma reste pour le clic et l'étiquette
           res.color = '#00000000'
-          if (!revealedRef.current.has(id) || iles.has(id)) res.label = ''
+          if (!revealedRef.current.has(id) || iles.has(id) || terr.has(id)) res.label = '' // nom des territoires écrit par la carte
         }
         return res
       },
@@ -278,7 +287,7 @@ function Explorer({ ds }: { ds: Dataset }) {
     if (interne.internals?.nodeStyleAnalysis) interne.internals.nodeStyleAnalysis.dependency = 'static'
     if (interne.edgeStyleAnalysis) interne.edgeStyleAnalysis.dependency = 'static'
     if (carteRef.current && carteHote.current) {
-      coucheRef.current = new CarteCouche(s, dsVue, carteHote.current)
+      coucheRef.current = new CarteCouche(s, dsVue, carteHote.current, terr)
       coucheRef.current.maj(revealedRef.current, frontierRef.current, selectedRef.current, estMasque)
     }
     // Zone de clic élargie : les marqueurs font quelques pixels, un clic à côté prend le point visible le plus proche.
@@ -301,10 +310,10 @@ function Explorer({ ds }: { ds: Dataset }) {
     }
     const rayonClic = (e: MouseEvent | TouchEvent) => ('touches' in e || (e as PointerEvent).pointerType === 'touch' ? 32 : 22)
     s.on('clickNode', ({ node }) => select(node))
-    s.on('clickStage', ({ event }) => select(pointProche(event.x, event.y, rayonClic(event.original))))
+    s.on('clickStage', ({ event }) => select(coucheRef.current?.nomSous(event.x, event.y) ?? pointProche(event.x, event.y, rayonClic(event.original))))
     s.on('moveBody', ({ event }) => {
       const conteneur = s.getContainer()
-      conteneur.style.cursor = pointProche(event.x, event.y, 22) ? 'pointer' : ''
+      conteneur.style.cursor = coucheRef.current?.nomSous(event.x, event.y) || pointProche(event.x, event.y, 22) ? 'pointer' : ''
     })
     const sel = selectedRef.current
     const t = setTimeout(
@@ -318,7 +327,7 @@ function Explorer({ ds }: { ds: Dataset }) {
       s.kill()
       sigmaRef.current = null
     }
-  }, [graph, select, focusNode, fitView, estMasque, controles, carte, dsVue, kindOf])
+  }, [graph, select, focusNode, fitView, estMasque, controles, carte, dsVue, terr, kindOf])
 
   const node = selected ? byId.get(selected) : null
 
