@@ -803,9 +803,9 @@ function FragmentRow({ label, children }: { label: React.ReactNode; children: Re
 
 /** Actions et sous-actions du programme : montant (CP 2026) et, au clic, le texte de présentation du PAP. */
 function ActionsProgramme({ ds, prog, actions, cible }: { ds: Dataset; prog: string; actions: ActionProg[]; cible: string | null }) {
-  const [ouvertes, setOuvertes] = useState<Set<string>>(() => new Set(cible ? [cible] : []))
+  const [ouvertes, setOuvertes] = useState<Set<string>>(() => new Set())
   const refCible = useRef<HTMLLIElement>(null)
-  // texte complet (« Lire la suite ») ; l'action ciblée depuis la recherche est montrée en entier
+  // texte complet, seulement sur demande (« Lire la suite »)
   const [complets, setComplets] = useState<Record<string, string>>({})
   const lireSuite = (code: string) =>
     loadTextesActions().then((t) => {
@@ -814,8 +814,6 @@ function ActionsProgramme({ ds, prog, actions, cible }: { ds: Dataset; prog: str
     })
   useEffect(() => {
     if (!cible) return
-    setOuvertes((o) => new Set(o).add(cible))
-    if (actions.find((a) => a.code === cible)?.tronque) lireSuite(cible)
     const t = setTimeout(() => refCible.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 100)
     return () => clearTimeout(t)
   }, [cible])
