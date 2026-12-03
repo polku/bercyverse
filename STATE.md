@@ -217,3 +217,12 @@ Mesuré (profil CDP, 60 crans de zoom) avant/après : rendu Sigma 833 → 84 ms 
 - Relief détaillé (worker) : une seule demande à la fois, la plus récente attend son tour (les intermédiaires sont oubliées) ; aucune demande en plein geste ; pas de nouvelle demande si la zone déjà calculée couvre l'écran avec assez de détail ; 640 px de large au lieu de 1 000 ; clés numériques dans l'index spatial.
 - Images du worker transférées en `ImageBitmap` (plus de compression JPEG aussitôt décompressée : c'était l'essentiel du coût).
 - Sigma : nos reducers sont déclarés indépendants de l'état interne de Sigma (`dependency = 'static'`, `App.tsx`) ; sinon il retraitait tous les nœuds et liens au début et à la fin de chaque cran de zoom. L'application appelle `refresh()` elle-même quand l'exploration, la sélection ou les filtres changent.
+
+## Territoires des catégories (2026-12-04)
+- Carte : chaque catégorie d'opérateurs est un territoire (réunion des « communes » de ses membres, rayon 19, bords
+  adoucis), nom en petites capitales au point le plus intérieur ; le nœud de la catégorie y est placé (clic sur le nom).
+- Placement (`pipeline/src/bercyverse/carte.py`) : zones compactes par catégorie (croissance depuis le point face au
+  programme), puis échanges d'organismes tant qu'ils rapprochent chacun de son ancre ; emplacements en surnombre
+  (n/2 + 4), pas d'emplacement pour les catégories. Résultat : 0 territoire coupé sur 16.
+- Contrôle : script de comptage des morceaux (même calcul que `web/src/carte/territoires.ts`), à refaire si le
+  placement ou le calcul des territoires change.

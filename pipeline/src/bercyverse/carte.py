@@ -3,8 +3,8 @@
 - Une île par enfant de la racine (missions, Sécurité sociale, collectivités) ; sa taille dépend du nombre de nœuds.
 - Les îles sont posées en spirale autour de Bercy, les plus gros budgets au plus près.
 - Dans une île : la mission (capitale) au centre, les programmes en couronne serrée, les organismes et catégories
-  répartis au hasard (graine fixe, donc coordonnées stables) avec un écart minimal garanti, puis attribués par angle
-  pour que les organismes d'un même programme, et d'une même catégorie, restent voisins.
+  répartis au hasard (graine fixe, donc coordonnées stables) avec un écart minimal garanti ; chaque catégorie y occupe
+  une zone compacte face à son programme, les organismes isolés se placent au plus près de leur programme.
 """
 
 from __future__ import annotations
@@ -54,7 +54,10 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str]) ->
     bord = lambda t: R * (1 + 0.16 * math.sin(2 * t + ph1) + 0.09 * math.sin(3 * t + ph2))  # noqa: E731
     slots: list[tuple[float, float, float]] = []
     ec, essais = ECART, 0
-    while len(slots) < n:
+    # les catégories n'ont pas d'emplacement (sur la carte, leur nœud est au cœur de leur territoire) ; des emplacements
+    # en surnombre laissent à chaque catégorie la place de se regrouper (les vides sont de la respiration sur l'île)
+    cats = {cat for _, cat, _ in feuilles_prog if cat}
+    while len(slots) < n - len(cats) + n // 2 + 4:
         essais += 1
         if essais > 5000:
             ec *= 0.92
@@ -65,10 +68,79 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str]) ->
         if all((x - a) ** 2 + (y - b) ** 2 >= ec * ec for a, b, _ in slots):
             slots.append((x, y, t))
     slots.sort(key=lambda s: s[2])
-    # angle voulu : celui du programme, puis voisinage par catégorie ; tri stable -> attribution monotone
-    voulu = sorted((angle_prog[p], p, cat or k, i, k) for i, (p, cat, k) in enumerate(feuilles_prog))
-    for (*_, k), s in zip(voulu, slots):
-        pos[k] = (s[0], s[1])
+    # Chaque catégorie occupe une zone compacte (un seul territoire sur la carte) : les plus grosses d'abord, chacune
+    # part de l'emplacement libre le plus proche du point de l'île situé face à son programme, puis croît en prenant
+    # toujours l'emplacement libre le plus proche de son centre. Les organismes isolés prennent ensuite l'emplacement
+    # libre le plus proche de ce même point.
+    def cible(p: str) -> tuple[float, float]:
+        return (math.cos(angle_prog[p]) * R * 0.7, math.sin(angle_prog[p]) * R * 0.7)
+
+    libres = list(range(len(slots)))
+
+    def prendre(x: float, y: float) -> int:
+        j = min(range(len(libres)), key=lambda j: (slots[libres[j]][0] - x) ** 2 + (slots[libres[j]][1] - y) ** 2)
+        return libres.pop(j)
+
+    membres: dict[str, tuple[str, list[str]]] = {}
+    isoles: list[tuple[str, str]] = []
+    for p, cat, k in feuilles_prog:
+        if cat:
+            membres.setdefault(cat, (p, []))[1].append(k)
+        elif k not in cats:
+            isoles.append((p, k))
+    for cat in sorted(membres, key=lambda c: (-len(membres[c][1]), c)):
+        p, ks = membres[cat]
+        zone = [prendre(*cible(p))]
+        for _ in ks[1:]:
+            zone.append(prendre(sum(slots[z][0] for z in zone) / len(zone), sum(slots[z][1] for z in zone) / len(zone)))
+        for k, z in zip(sorted(ks), zone):
+            pos[k] = (slots[z][0], slots[z][1])
+    for p, k in sorted(isoles, key=lambda x: (angle_prog[x[0]], x[1])):
+        z = prendre(*cible(p))
+        pos[k] = (slots[z][0], slots[z][1])
+
+    # Amélioration : une catégorie placée tard peut se retrouver coincée et éparpillée. On échange deux organismes de
+    # groupes différents tant que l'échange rapproche l'ensemble de leurs ancres (centre de leur catégorie ; pour un
+    # organisme isolé, le point face à son programme, avec un poids moindre).
+    groupe = {k: cat for cat, (_, ks) in membres.items() for k in ks}
+    prog_de = {k: p for p, k in isoles}
+    for i, z in enumerate(libres):  # emplacements vides : un membre peut s'y déplacer
+        pos[f"\0vide{i}"] = (slots[z][0], slots[z][1])
+    ks_tous = sorted(groupe) + sorted(prog_de) + [f"\0vide{i}" for i in range(len(libres))]
+    centres = {cat: (sum(pos[k][0] for k in ks) / len(ks), sum(pos[k][1] for k in ks) / len(ks)) for cat, (_, ks) in membres.items()}
+
+    def cout(k: str, xy: tuple[float, float]) -> float:
+        if k in groupe:
+            c = centres[groupe[k]]
+            return (xy[0] - c[0]) ** 2 + (xy[1] - c[1]) ** 2
+        if k not in prog_de:
+            return 0.0  # emplacement vide
+        c = cible(prog_de[k])
+        return 0.15 * ((xy[0] - c[0]) ** 2 + (xy[1] - c[1]) ** 2)
+
+    for _ in range(30):
+        change = False
+        for i, a in enumerate(ks_tous):
+            for b in ks_tous[i + 1:]:
+                if groupe.get(a) == groupe.get(b) and (a in groupe or b in groupe):
+                    continue
+                if a not in groupe and b not in groupe:
+                    continue  # deux isolés : sans effet sur les territoires
+                pa, pb = pos[a], pos[b]
+                if cout(a, pb) + cout(b, pa) < cout(a, pa) + cout(b, pb) - 1e-6:
+                    pos[a], pos[b] = pb, pa
+                    for cat in {groupe.get(a), groupe.get(b)}:
+                        if cat is None:
+                            continue
+                        ks = membres[cat][1]
+                        centres[cat] = (sum(pos[k][0] for k in ks) / len(ks), sum(pos[k][1] for k in ks) / len(ks))
+                    change = True
+        if not change:
+            break
+    for k in [k for k in pos if k.startswith("\0vide")]:
+        del pos[k]
+    for cat, (_, ks) in membres.items():
+        pos[cat] = centres[cat]
     return pos, R
 
 
