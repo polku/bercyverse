@@ -72,6 +72,15 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         {node.kind === 'operateur' ? <Gl id="operateur">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'categorie' ? <Gl id="categorie">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'programme' ? <Gl id="programme">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'mission' ? <Gl id="mission">{KIND_LABEL[node.kind]}</Gl> : KIND_LABEL[node.kind]}
         {d.statut ? ` · ${d.statut}` : ''}
         {d.categorie ? ` · membre de « ${d.categorie} »` : ''}
+        {d.rattachement_corrige && (
+          <>
+            {' · '}
+            <a href={sourceUrl(ds, d.rattachement_corrige.doc, d.rattachement_corrige.page)} target="_blank" rel="noopener noreferrer"
+              title="Le fichier CSV de la liste des opérateurs se trompe sur ce rattachement ; corrigé d'après la version PDF du même document">
+              rattachement corrigé (p.{d.rattachement_corrige.page})
+            </a>
+          </>
+        )}
       </p>
       {d.site && (
         <p className="site">

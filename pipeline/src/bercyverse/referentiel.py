@@ -59,12 +59,41 @@ class Report:
     unmatched: list = field(default_factory=list)
 
 
-def build_organismes(conn: psycopg.Connection) -> int:
+def corriger(conn: psycopg.Connection, rows: list[tuple], corrections: list[dict]) -> list[tuple]:
+    """Applique les corrections documentées (referentiel/corrections_operateurs.json) aux lignes du CSV.
+
+    « rattachement » : les membres d'une catégorie mal libellée passent dans la bonne (et son programme) ;
+    « ajout » : opérateur absent du CSV, présent dans le jaune PDF. Une correction sans effet est une erreur.
+    """
+    out = list(rows)
+    for c in corrections:
+        if c["type"] == "rattachement":
+            n = 0
+            for i, (doc, row, name, member_of, statut, mission, pcode, plabel) in enumerate(out):
+                if member_of == c["categorie_csv"]:
+                    out[i] = (doc, row, name, c["categorie"], statut, mission, c["programme"], c["programme_libelle"])
+                    n += 1
+            if not n:
+                raise ValueError(f"correction sans effet : aucun membre de {c['categorie_csv']!r}")
+        elif c["type"] == "ajout":
+            if any(key(r[2]) == key(c["nom"]) and not r[3] for r in out):
+                raise ValueError(f"correction sans objet : {c['nom']!r} figure déjà dans la liste")
+            doc = conn.execute("select id from documents where url = %s", (c["source"],)).fetchone()
+            if not doc:
+                raise ValueError(f"document source absent du corpus : {c['source']}")
+            out.append((doc[0], None, c["nom"], None, c["statut"], c["mission"], c["programme"], c["programme_libelle"]))
+        else:
+            raise ValueError(f"type de correction inconnu : {c['type']!r}")
+    return sorted(out, key=lambda r: (r[2], r[1] or 0))
+
+
+def build_organismes(conn: psycopg.Connection, corrections: list[dict] | None = None) -> int:
     """(Re)construit organismes depuis operateurs_plf (dernier PLF). Idempotent : upsert par slug."""
     rows = conn.execute(
         """select document_id, row_no, name, member_of, statut, mission, programme_code, programme_label
            from operateurs_plf where plf_year = (select max(plf_year) from operateurs_plf)
            order by name, row_no""").fetchall()
+    rows = corriger(conn, rows, corrections or [])
     cats = sorted({r[3] for r in rows if r[3]})
     cat_keys = {key(c): c for c in cats}
     used: set[str] = set()
@@ -90,7 +119,10 @@ def build_organismes(conn: psycopg.Connection) -> int:
                 """insert into organismes (slug,name,short_name,kind,statut,mission,programme_code,
                        programme_label,source_document_id,source_row)
                    values (%s,%s,%s,'categorie',%s,%s,%s,%s,%s,%s)
-                   on conflict (slug) do update set name=excluded.name returning id""",
+                   on conflict (slug) do update set name=excluded.name, kind=excluded.kind, parent_id=null,
+                       statut=excluded.statut, mission=excluded.mission, programme_code=excluded.programme_code,
+                       programme_label=excluded.programme_label, source_document_id=excluded.source_document_id,
+                       source_row=excluded.source_row returning id""",
                 (slug, c, split_sigle(c)[0], r[4] if r else None, r[5] if r else None,
                  r[6] if r else None, r[7] if r else None, r[0] if r else None, r[1] if r else None),
             ).fetchone()[0]
@@ -104,7 +136,10 @@ def build_organismes(conn: psycopg.Connection) -> int:
                 """insert into organismes (slug,name,short_name,kind,statut,parent_id,mission,
                        programme_code,programme_label,source_document_id,source_row)
                    values (%s,%s,%s,'operateur',%s,%s,%s,%s,%s,%s,%s)
-                   on conflict (slug) do update set name=excluded.name, parent_id=excluded.parent_id
+                   on conflict (slug) do update set name=excluded.name, kind=excluded.kind,
+                       parent_id=excluded.parent_id, statut=excluded.statut, mission=excluded.mission,
+                       programme_code=excluded.programme_code, programme_label=excluded.programme_label,
+                       source_document_id=excluded.source_document_id, source_row=excluded.source_row
                    returning id""",
                 (slug, name, split_sigle(name)[0], statut, parent, mission, pcode, plabel, doc, row),
             ).fetchone()[0]

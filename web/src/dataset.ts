@@ -44,6 +44,8 @@ export interface Detail {
   /** missions et programmes : résumé rédigé automatiquement + extrait mot pour mot du PAP */
   description?: { resume: string; extrait: string; doc: number; page: number } | null
   sigle?: string | null
+  /** Rattachement corrigé : le CSV de la liste des opérateurs se trompe, le jaune PDF (doc, page) fait foi. */
+  rattachement_corrige?: { doc: number; page: number } | null
   programme?: number | null
   categorie?: string | null
   nb_membres?: number

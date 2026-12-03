@@ -301,10 +301,20 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
     from . import missions_sites as _ms
 
     miss_sites = json.loads(_ms.SORTIE.read_text(encoding="utf-8")) if _ms.SORTIE.exists() else {}
+    # organismes touchés par une correction documentée de la liste CSV (referentiel/corrections_operateurs.json)
+    corrige: dict[int, dict] = {}
+    f_corr = Path(__file__).resolve().parents[2] / "referentiel" / "corrections_operateurs.json"
+    for c in json.loads(f_corr.read_text(encoding="utf-8"))["corrections"] if f_corr.exists() else []:
+        doc = conn.execute("select id from documents where url = %s", (c["source"],)).fetchone()
+        ref = dict(doc=doc[0], page=c["page"]) if doc else None
+        nom = c["categorie"] if c["type"] == "rattachement" else c["nom"]
+        for o in orgs.values():
+            if o["name"] == nom or (c["type"] == "rattachement" and o["parent"] and orgs[o["parent"]]["name"] == nom):
+                corrige[o["id"]] = ref
     for o in orgs.values():
         d = dict(site=sites_wd.get(o["slug"]),
                  mission_site=None if mission_txt.get(o["id"]) else miss_sites.get(o["slug"]), statut=o["statut"], sigle=o["sigle"], programme=o["pcode"],
-                 categorie=orgs[o["parent"]]["name"] if o["parent"] else None,
+                 categorie=orgs[o["parent"]]["name"] if o["parent"] else None, rattachement_corrige=corrige.get(o["id"]),
                  nb_membres=len(members.get(o["id"], [])), liste_plf=o["kind"] != "hors_liste_plf",
                  mission=mission_txt.get(o["id"]), personnel=etpt.get(o["id"]),
                  remuneration=remun.get(o["id"]), controles=obs.get(o["id"]), taxes_affectees=taxes.get(o["id"]), tutelles=tut.get(o["id"]),
@@ -491,6 +501,8 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             used_docs.add(t.get("doc"))
         if d.get("taxes_affectees"):
             used_docs.add(d["taxes_affectees"].get("doc"))
+        if d.get("rattachement_corrige"):
+            used_docs.add(d["rattachement_corrige"]["doc"])
         if d.get("credits"):
             used_docs.add(d["credits"].get("doc"))
         if d.get("description"):

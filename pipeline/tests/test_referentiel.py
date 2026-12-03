@@ -32,3 +32,18 @@ def test_never_merges_on_weak_similarity():
 def test_slug_is_stable_and_uses_sigle():
     assert slugify("ADEME - Agence de l'environnement et de la maîtrise de l'énergie") == "ademe"
     assert slugify("UNIVERSITE DE PERPIGNAN") == "universite-de-perpignan"
+
+
+def test_correction_rattachement_et_correction_sans_effet():
+    import pytest
+
+    from bercyverse.referentiel import corriger
+
+    rows = [(3, 322, "CNOUS", "Réseau Canopé", "EPA", "Enseignement scolaire", 214, "Soutien"),
+            (3, 349, "Réseau des œuvres", None, "EPA", "Recherche", 231, "Vie étudiante")]
+    c = dict(type="rattachement", categorie_csv="Réseau Canopé", categorie="Réseau des œuvres",
+             programme=231, programme_libelle="Vie étudiante")
+    out = corriger(None, rows, [c])
+    assert out[0][3] == "Réseau des œuvres" and out[0][6] == 231
+    with pytest.raises(ValueError):  # une correction qui ne s'applique plus doit se voir
+        corriger(None, out, [c])

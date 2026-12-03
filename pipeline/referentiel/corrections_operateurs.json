@@ -1,0 +1,26 @@
+{
+  "_note": "Corrections de la liste CSV des opérateurs (operateurs_plf reste une copie fidèle du CSV). Chaque correction cite le document officiel qui la justifie ; elles sont appliquées à la construction du référentiel (build-referentiel).",
+  "corrections": [
+    {
+      "type": "rattachement",
+      "categorie_csv": "Réseau Canopé",
+      "categorie": "Réseau des œuvres universitaires et scolaires",
+      "programme": 231,
+      "programme_libelle": "Vie étudiante",
+      "source": "https://www.budget.gouv.fr/documentation/file-download/31510",
+      "page": 44,
+      "justification": "Dans le CSV, les 27 lignes du CNOUS et des CROUS portent la catégorie « Réseau Canopé » (programme 214). Le même jaune en PDF les liste sous « CATÉGORIE : Réseau des œuvres universitaires et scolaires (rattachée au programme 231 « Vie étudiante ») », catégorie de 27 opérateurs (p. 38)."
+    },
+    {
+      "type": "ajout",
+      "nom": "Réseau Canopé",
+      "statut": "EPA",
+      "mission": "Enseignement scolaire",
+      "programme": 214,
+      "programme_libelle": "Soutien de la politique de l'éducation nationale",
+      "source": "https://www.budget.gouv.fr/documentation/file-download/31510",
+      "page": 37,
+      "justification": "Le CSV n'a pas de ligne propre pour Réseau Canopé ; le jaune en PDF le liste comme opérateur isolé (EPA, programme 214, 1 opérateur)."
+    }
+  ]
+}

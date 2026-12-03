@@ -118,9 +118,14 @@ def build_referentiel() -> None:
 
     from .referentiel import build_organismes, link_aliases, load_manual_aliases
 
-    manual = Path(__file__).resolve().parents[2] / "referentiel" / "alias_manuels.csv"
+    import json
+
+    ref = Path(__file__).resolve().parents[2] / "referentiel"
+    manual = ref / "alias_manuels.csv"
+    corrections = json.loads((ref / "corrections_operateurs.json").read_text(encoding="utf-8"))["corrections"]
     with db.connect() as conn:
-        n = build_organismes(conn)
+        n = build_organismes(conn, corrections)
+        typer.echo(f"corrections de la liste appliquées : {len(corrections)}")
         nm, errs = load_manual_aliases(conn, manual)
         typer.echo(f"alias manuels chargés : {nm}" + (f" | ERREURS : {errs}" if errs else ""))
         rep = link_aliases(conn)
