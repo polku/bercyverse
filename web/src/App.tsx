@@ -269,8 +269,31 @@ function Explorer({ ds }: { ds: Dataset }) {
       coucheRef.current = new CarteCouche(s, dsVue, carteHote.current)
       coucheRef.current.maj(revealedRef.current, frontierRef.current, selectedRef.current, estMasque)
     }
+    // Zone de clic élargie : les marqueurs font quelques pixels, un clic à côté prend le point visible le plus proche.
+    const pointProche = (x: number, y: number, rayon: number): string | null => {
+      let best: string | null = null
+      let bestD = rayon * rayon
+      graph.forEachNode((id) => {
+        if (estMasque(id)) return
+        if (carteRef.current && !revealedRef.current.has(id) && !frontierRef.current.has(id)) return
+        const d = s.getNodeDisplayData(id)
+        if (!d) return
+        const p = s.framedGraphToViewport(d)
+        const dist = (p.x - x) ** 2 + (p.y - y) ** 2
+        if (dist < bestD) {
+          bestD = dist
+          best = id
+        }
+      })
+      return best
+    }
+    const rayonClic = (e: MouseEvent | TouchEvent) => ('touches' in e || (e as PointerEvent).pointerType === 'touch' ? 32 : 22)
     s.on('clickNode', ({ node }) => select(node))
-    s.on('clickStage', () => select(null))
+    s.on('clickStage', ({ event }) => select(pointProche(event.x, event.y, rayonClic(event.original))))
+    s.on('moveBody', ({ event }) => {
+      const conteneur = s.getContainer()
+      conteneur.style.cursor = pointProche(event.x, event.y, 22) ? 'pointer' : ''
+    })
     const sel = selectedRef.current
     const t = setTimeout(
       () => (sel ? focusNode(sel) : fitView(carteRef.current ? new Set([...revealedRef.current, ...frontierRef.current]) : new Set(graph.nodes()))),
