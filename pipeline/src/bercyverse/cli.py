@@ -462,6 +462,31 @@ def load_controles() -> None:
         typer.echo(f"règles de relecture sans effet : {st['regles_inutilisees']}")
 
 
+@app.command("prepare-controles-budget")
+def prepare_controles_budget(out: str = "data/controles_budget_candidats") -> None:
+    """Écrit, par note d'exécution budgétaire, les pages de synthèse et de recommandations à lire."""
+    from pathlib import Path
+
+    from .controles_budget import prepare
+
+    with db.connect() as conn:
+        typer.echo(prepare(conn, Path(out)))
+
+
+@app.command("load-controles-budget")
+def load_controles_budget(dossier: str = "data/controles_budget") -> None:
+    """Valide les observations sur missions et programmes (mot pour mot) et les charge si aucune n'est rejetée."""
+    from pathlib import Path
+
+    from .controles_budget import load_all
+
+    with db.connect() as conn:
+        st = load_all(conn, Path(dossier))
+    typer.echo(f"fichiers : {st['fichiers']} | valides : {st['valides']} | chargées : {st['chargees']}")
+    for e in st["rejetees"][:30]:
+        typer.echo("  ✗ " + e)
+
+
 @app.command("stats")
 def stats() -> None:
     """Résumé du corpus."""

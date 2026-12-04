@@ -11,3 +11,6 @@ wheels/
 
 # lots de pages des PAP à résumer : régénérés par prepare-descriptions
 data/descriptions_lots/
+
+# pages des notes de la Cour à lire : régénérées par prepare-controles-budget
+data/controles_budget_candidats/

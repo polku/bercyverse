@@ -294,3 +294,20 @@ create table if not exists indicateurs_performance (
     page_no integer,
     primary key (annee, indicateur_code, sous_indicateur)
 );
+
+-- Observations des notes d'exécution budgétaire de la Cour des comptes sur une mission ou un programme (même règle que
+-- `observations_controle` : extrait mot pour mot, résumé sans chiffre nouveau). Une seule cible par ligne.
+create table if not exists observations_budget (
+    id             bigserial primary key,
+    mission        text,               -- nom de la mission, tel que dans `programmes.mission`
+    programme_code integer references programmes (code),
+    document_id    bigint not null,
+    page_no        integer not null,
+    kind           text not null check (kind in ('dysfonctionnement','redondance','recommandation','alerte','constat')),
+    summary        text not null,
+    excerpt        text not null,
+    foreign key (document_id, page_no) references pages (document_id, page_no) on delete cascade,
+    check ((mission is null) <> (programme_code is null))
+);
+create unique index if not exists observations_budget_unique
+    on observations_budget (document_id, page_no, md5(excerpt), coalesce(mission, ''), coalesce(programme_code, 0));
