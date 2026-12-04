@@ -17,22 +17,30 @@ import psycopg
 
 from .controles import KINDS
 from .extract_validate import norm
+from .performance import norm as norm_mots  # minuscules, sans accents ni ponctuation
 
 _PROG = re.compile(r"(?:programmes?|prog\.?|\bP)\s*(?:n°\s*)?(\d{3})\b", re.I)
-_STOP = set("de des du la le les l et a au aux en pour ou d etat".split())
+# « programme 150 », « P150 », « programme budgétaire 141 », « les programmes 380 et 113 », « programmes 751, 752 et 753 »
+_PROGS = re.compile(r"(?:\bprogrammes?(?:\s+budg[ée]taires?)?|\bprog\.?|\bP)\s*(?:n°\s*)?(\d{3}(?:\s*(?:,|et|ou)\s*\d{3})*)\b", re.I)
+_STOP = set("de des du la le les l et a au aux en pour ou d sur etat".split())
+
+
+def programmes_nommes(texte: str) -> set[int]:
+    return {int(n) for g in _PROGS.findall(texte) for n in re.findall(r"\d{3}", g)}
 
 
 def _mots(s: str) -> set[str]:
-    return {w[:6] for w in re.sub(r"[^a-z0-9]+", " ", norm(s)).split() if w not in _STOP and len(w) > 1}
+    return {w[:6] for w in norm_mots(s).split() if w not in _STOP and len(w) > 1}
 
 
 def mission_de(titre: str, texte: str, missions: list[str], prog_mission: dict[int, str]) -> str | None:
-    """Mission analysée par une NEB : nom proche de celui du titre, sinon mission dont relèvent au moins 80 % des
-    programmes cités (30 citations au moins). None pour les notes hors graphe (comptes de commerce, recettes…)."""
+    """Mission analysée par une NEB : nom très proche de celui du titre (au moins la moitié des mots en commun), sinon
+    mission dont relèvent au moins 80 % des programmes cités (30 citations au moins). None pour les notes hors graphe
+    (comptes de commerce, recettes…)."""
     a = _mots(titre.split(" - ")[-1])
     if a and missions:
         best = max(missions, key=lambda m: len(a & _mots(m)) / len(a | _mots(m)))
-        if len(a & _mots(best)) / len(a | _mots(best)) >= 0.3:
+        if len(a & _mots(best)) / len(a | _mots(best)) >= 0.5:
             return best
     cites = Counter(prog_mission[int(k)] for k in _PROG.findall(texte) if int(k) in prog_mission)
     total = sum(cites.values())
@@ -131,7 +139,7 @@ def validate(conn: psycopg.Connection, data: dict) -> tuple[list[dict], list[str
                 if pm[prog] != mission:
                     raise ValueError("programme d'une autre mission")
                 pos = page.index(ex)
-                if str(prog) not in {k for k in _PROG.findall(page[max(0, pos - 500): pos + len(ex)])}:
+                if prog not in programmes_nommes(page[max(0, pos - 500): pos + len(ex)]):
                     raise ValueError("le programme n'est pas nommé dans l'extrait ni juste avant")
             k = (cible, o["page_no"], ex)
             if k in vus:
