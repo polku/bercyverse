@@ -237,6 +237,8 @@ Mesuré (profil CDP, 60 crans de zoom) avant/après : rendu Sigma 833 → 84 ms 
   tableau retrouvée dans le RAP pour 1 557 lignes (contrôle sur échantillon : ≈ 94 % stricts, le reste = nombres
   écrits autrement) ; sinon source = jeu de données. Le CSV a des colonnes décalées sur quelques lignes (ex. P139-1-1).
 - Fiche programme : section « Performance 2025 », `performance.json` chargé à l'ouverture.
-- Suite possible : programme par programme dans les NEB de la Cour (60 en base, peu exploitées : la table
-  `observations_controle` n'accepte que des organismes) ; cibles manquées plusieurs années (RAP 2024) ; crédits
-  votés / consommés (RAP).
+- NEB de la Cour sur missions et programmes : table `observations_budget` ; `prepare-controles-budget` (synthèse et
+  recommandations, 42 notes rattachées à une mission, 17 hors graphe), lecture par sous-agents,
+  `load-controles-budget` (refuse tout si un rejet). 544 observations : 42 missions, 66 programmes (un programme
+  seulement s'il est nommé près de l'extrait). Relecture d'un échantillon de 15 : fidèles.
+- Suite possible : cibles manquées plusieurs années (RAP 2024) ; crédits votés / consommés (RAP).
