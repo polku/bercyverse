@@ -28,20 +28,45 @@ def _safe_name(url: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "_", url.split("//", 1)[-1])[-120:]
 
 
-def download(url: str) -> tuple[Path, str]:
-    """Télécharge `url` dans data/raw/ et renvoie (chemin, sha256)."""
+def _est_pdf(path: Path) -> bool:
+    with path.open("rb") as f:
+        return f.read(5) == b"%PDF-"
+
+
+def _complet(path: Path) -> bool:
+    """Un PDF se termine par « %%EOF » (à quelques octets près) ; sinon le serveur a coupé la transmission."""
+    with path.open("rb") as f:
+        f.seek(max(0, path.stat().st_size - 1024))
+        return b"%%EOF" in f.read()
+
+
+def download(url: str, essais: int = 6) -> tuple[Path, str]:
+    """Télécharge `url` dans data/raw/ et renvoie (chemin, sha256).
+
+    Certains serveurs coupent les gros fichiers en cours de route : on reprend là où le flux s'est arrêté (requête
+    partielle) jusqu'à obtenir un PDF complet, sinon on lève une erreur plutôt que d'indexer un document tronqué."""
     raw = DATA_DIR / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     dest = raw / _safe_name(url)
-    h = hashlib.sha256()
-    with httpx.stream("GET", url, follow_redirects=True, timeout=60,
-                      headers={"User-Agent": USER_AGENT}) as r:
-        r.raise_for_status()
-        with dest.open("wb") as f:
-            for chunk in r.iter_bytes():
-                h.update(chunk)
-                f.write(chunk)
-    return dest, h.hexdigest()
+    dest.unlink(missing_ok=True)
+    for _ in range(essais):
+        deja = dest.stat().st_size if dest.exists() else 0
+        headers = {"User-Agent": USER_AGENT} | ({"Range": f"bytes={deja}-"} if deja else {})
+        try:
+            with httpx.stream("GET", url, follow_redirects=True, timeout=60, headers=headers) as r:
+                r.raise_for_status()
+                if deja and r.status_code != 206:  # reprise refusée : on repart de zéro
+                    deja = 0
+                with dest.open("ab" if deja else "wb") as f:
+                    for chunk in r.iter_bytes():
+                        f.write(chunk)
+        except httpx.TransportError:
+            pass
+        if dest.exists() and dest.stat().st_size and (not _est_pdf(dest) or _complet(dest)):
+            break
+    if _est_pdf(dest) and not _complet(dest):
+        raise OSError(f"téléchargement incomplet après {essais} essais : {url}")
+    return dest, hashlib.sha256(dest.read_bytes()).hexdigest()
 
 
 def extract_pages(path: Path) -> list[str]:
