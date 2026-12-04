@@ -1,0 +1,14 @@
+{"document_id": 234,
+ "observations": [
+  {"page_no": 4, "cible": "mission", "kind": "dysfonctionnement", "summary": "La Cour relève que le dispositif d'amortissement de la dette covid nuisait à la lisibilité budgétaire de la mission en décorrélant AE et CP et en induisant des restes à payer considérables.", "excerpt": "Le dispositif, qui ne modifiait pas la trajectoire de remboursement de la dette publique, nuisait à la lisibilité budgétaire de la mission en décorrélant de manière radicale les autorisations d’engagement et les crédits de paiement et en induisant ainsi des restes à payer considérables."},
+  {"page_no": 4, "cible": "mission", "kind": "dysfonctionnement", "summary": "La Cour relève que cette inscription dégradait le solde budgétaire et confondait opérations budgétaires et opérations de financement, en infraction avec les règles de la LOLF.", "excerpt": "Enfin, l’inscription avait pour effet de dégrader le solde budgétaire et entretenait la confusion, signalée dès la création du programme par la Cour, entre opérations budgétaires et opérations de financement en infraction avec les règles fixées par la LOLF."},
+  {"page_no": 4, "cible": "mission", "kind": "constat", "summary": "La Cour juge bienvenue la suppression du programme d'amortissement de la dette covid, qui a conduit à l'annulation des autorisations d'engagement non couvertes.", "excerpt": "La suppression de ce programme en LFI 2025, bienvenue, a conduit à l’annulation des autorisations d’engagement non couvertes, soit 150,05 Md€."},
+  {"page_no": 4, "cible": "P145", "kind": "dysfonctionnement", "summary": "La Cour relève une sous-consommation des crédits du programme Épargne, due principalement aux primes d'épargne-logement.", "excerpt": "Les crédits budgétaires ont été exécutés à hauteur de 75 M€ en AE et CP. Cette sous-consommation provient principalement des primes d’épargne-logement versées aux titulaires ayant clôturé leurs livrets éligibles à la prime."},
+  {"page_no": 7, "cible": "P114", "kind": "recommandation", "summary": "La Cour reconduit sa recommandation d'introduire, au titre du budget vert, une cotation des crédits exécutés d'appel en garantie sur le programme 114.", "excerpt": "(Recommandation reconduite) Introduire, au titre du « budget vert », une cotation des crédits exécutés d’appel en garantie sur le programme 114 (direction générale du Trésor, direction du budget)."}
+ ],
+ "notes": [
+  "p3 : présentation des sept programmes et des crédits, descriptive ; suppression du programme 369 conforme à la recommandation de la Cour, reprise p4.",
+  "p4 : programme 369 hors liste des programmes du fichier, observations ciblées sur la mission ; P355, P114 et P344 décrits sans appréciation ; poids des dépenses fiscales du P145, chiffre sans jugement explicite.",
+  "p5 : P336 et P338 inutilisés, descriptif ; passage sur la cotation environnementale redondant avec la recommandation p7.",
+  "p6 et p8 : pages vides."
+ ]}

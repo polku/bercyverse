@@ -1,0 +1,18 @@
+{"document_id": 231,
+ "observations": [
+  {"page_no": 5, "cible": "mission", "kind": "dysfonctionnement", "summary": "La Cour relève que, contrairement à la LOLF, la mission ne comprend pas ses crédits de support, notamment les dépenses de personnel des services.", "excerpt": "En contradiction avec la LOLF, elle ne comprend néanmoins pas les crédits de support, dont les dépenses des personnels des services centraux et déconcentrés"},
+  {"page_no": 6, "cible": "mission", "kind": "alerte", "summary": "La Cour relève que le compte d'engagement citoyen, sous-exécuté, voit ses bénéficiaires croître sans caducité des droits, générant une dette hors bilan de l'État.", "excerpt": "Le compte d’engagement citoyen (CEC), toujours en sous-exécution (68 % des crédits ouverts en LFI) voit son nombre de bénéficiaires croître comme à chaque exercice, sans caducité des droits acquis, générant de ce fait une dette hors bilan de l’État estimée à 193 M€."},
+  {"page_no": 7, "cible": "P219", "kind": "alerte", "summary": "La Cour estime nécessaire un pilotage fin de la trésorerie de l'Agence nationale du sport pour faire face à ses engagements.", "excerpt": "Un pilotage fin de la trésorerie de l’opérateur sera nécessaire pour faire face à ses engagements auprès des porteurs de projets."},
+  {"page_no": 7, "cible": "mission", "kind": "dysfonctionnement", "summary": "La Cour relève que l'État n'a pas mis en place de solution pérenne pour le dispositif d'aide aux arbitres ni régularisé sa dette envers l'ACOSS.", "excerpt": "Concernant la compensation à l’agence centrale des organismes de sécurité sociale (ACOSS) du dispositif d’aide aux arbitres français, l’État n’a pas mis en œuvre de solution pérenne et financée de déclaration des activités des arbitres et de régularisation de sa dette à l’égard de l’agence."},
+  {"page_no": 7, "cible": "mission", "kind": "alerte", "summary": "La Cour alerte sur l'épuisement prochain de l'enveloppe finançant le dispositif d'aide aux arbitres.", "excerpt": "L’enveloppe disponible a franchi une cote d’alerte qui ne lui permettra plus de financer le dispositif à brève échéance."},
+  {"page_no": 7, "cible": "P163", "kind": "dysfonctionnement", "summary": "La Cour relève qu'aucune démarche d'évaluation des dépenses fiscales rattachées au programme n'a été menée à ce jour.", "excerpt": "L’administration fiscale et le ministère pourraient opportunément se saisir de ces éléments pour mener des travaux conjoints et ainsi initier une démarche d’évaluation qui n’a pas été menée à ce jour."},
+  {"page_no": 9, "cible": "mission", "kind": "recommandation", "summary": "La Cour recommande de prévoir un mécanisme de caducité des droits acquis au titre du compte d'engagement citoyen.", "excerpt": "Prévoir dès que possible un mécanisme de caducité des droits acquis pour le compte d’engagement citoyen"},
+  {"page_no": 9, "cible": "mission", "kind": "recommandation", "summary": "La Cour recommande d'ajuster d'ici 2028 les paramètres des dépenses fiscales rattachées à la mission.", "excerpt": "D’ici 2028, ajuster les paramètres des dépenses fiscales rattachées à la mission"}
+ ],
+ "notes": [
+  "p.5-6 : évolution des crédits, annulations et taux d'exécution sans appréciation, écartés.",
+  "p.6 : service civique et SNU décrits sans jugement, écartés (phrase SNU contenant un appel de note collé au chiffre).",
+  "p.7 : observations sur le programme 350 (JOP 2024) écartées car ce programme ne figure pas dans la liste du fichier ; Pass'Sport décrit sans appréciation.",
+  "p.7 : réitération d'une recommandation sur l'efficience des dépenses fiscales, non numérotée dans la liste, non retenue comme recommandation distincte.",
+  "p.8 et p.10 : pages vides."
+ ]}

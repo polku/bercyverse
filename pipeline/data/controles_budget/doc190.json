@@ -1,0 +1,23 @@
+{"document_id": 190,
+ "observations": [
+  {"page_no": 5, "cible": "mission", "kind": "dysfonctionnement",
+   "summary": "La Cour relève qu'aucune des dépenses financées par la mission cette année ne correspond précisément à ses conditions d'utilisation.",
+   "excerpt": "Toutefois aucune des dépenses ainsi financées ne correspond précisément aux conditions d’utilisation des crédits de la mission."},
+  {"page_no": 5, "cible": "P551", "kind": "dysfonctionnement",
+   "summary": "La Cour relève que les crédits de la provision pour rémunérations publiques ont servi à pallier des sous-budgétisations ou des impasses de fin de gestion.",
+   "excerpt": "C’est le cas des crédits du programme 551 - Provision relative aux rémunérations publiques qui ont été utilisés, pour 20,3 M€, afin de pallier des sous-budgétisations ou des impasses de fin de gestion."},
+  {"page_no": 5, "cible": "P552", "kind": "dysfonctionnement",
+   "summary": "La Cour relève que la condition de dépense accidentelle ou imprévisible n'est pas avérée pour l'utilisation de la dotation, notamment au profit du SGDSN.",
+   "excerpt": "La condition de dépense accidentelle ou imprévisible (article 7 I 1°de la LOLF) n’est pas avérée, particulièrement concernant l’ouverture de crédits (44 M€ en AE et 12,4 M€ en CP) au profit du secrétariat général de la défense et de la sécurité nationale."},
+  {"page_no": 5, "cible": "mission", "kind": "alerte",
+   "summary": "La Cour estime que la dotation pour dépenses accidentelles et imprévisibles ne doit pas pallier une sous-budgétisation récurrente des fonds spéciaux.",
+   "excerpt": "La dotation pour dépenses accidentelles et imprévisibles ne doit en effet pas pallier une sous-budgétisation récurrente des fonds spéciaux."},
+  {"page_no": 7, "cible": "P551", "kind": "recommandation",
+   "summary": "La Cour réitère sa recommandation de préciser, en annexe du projet de loi de finances, les mesures de rémunération susceptibles d'être financées par la provision.",
+   "excerpt": "Préciser, en annexe du projet de loi de finances, les objectifs et les enjeux budgétaires des mesures de rémunération susceptibles d’être financées par le programme 551 (direction du budget)."},
+  {"page_no": 7, "cible": "mission", "kind": "recommandation",
+   "summary": "La Cour recommande d'aligner le niveau du programme de coordination du travail gouvernemental en LFI sur la consommation constatée des fonds spéciaux.",
+   "excerpt": "Mettre en cohérence le niveau du programme 129 - Coordination du travail gouvernemental en LFI avec les niveaux de consommation constatés des fonds spéciaux (direction du budget)."}
+ ],
+ "notes": ["p5 : programmation et exécution chiffrées sans jugement non reprises ; la recommandation réitérée p5 est reprise une seule fois (liste p7).",
+           "Recommandation 2 : vise le programme 129 (autre mission), rattachée à la mission Crédits non répartis."]}
