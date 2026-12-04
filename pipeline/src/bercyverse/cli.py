@@ -70,6 +70,16 @@ def collect_pap(year: int = 2026) -> None:
     typer.echo(f"Terminé : {ok} documents OK, {failed} échecs.")
 
 
+@app.command("collect-rap")
+def collect_rap(annee: int = 2025) -> None:
+    """Collecte les RAP d'un exercice (annexes du projet de loi de résultats, dossier de l'Assemblée nationale)."""
+    from .collect_rap import collect
+
+    with db.connect() as conn:
+        ok, echecs = collect(conn, annee, log=typer.echo)
+    typer.echo(f"Terminé : {ok} documents OK, {echecs} échecs.")
+
+
 @app.command("validate-extraction")
 def validate_extraction(path: str, load: bool = typer.Option(False, help="Charger les faits valides")) -> None:
     """Valide mécaniquement un JSON d'extraction (et le charge si --load)."""
