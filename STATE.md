@@ -226,3 +226,17 @@ Mesuré (profil CDP, 60 crans de zoom) avant/après : rendu Sigma 833 → 84 ms 
   (n/2 + 4), pas d'emplacement pour les catégories. Résultat : 0 territoire coupé sur 16.
 - Contrôle : script de comptage des morceaux (même calcul que `web/src/carte/territoires.ts`), à refaire si le
   placement ou le calcul des territoires change.
+
+## Performance des programmes (RAP 2025) (2026-12-04)
+- But : repérer les dépenses peu utiles par des signaux sourcés (jamais un verdict). Premier signal : indicateurs de
+  performance. Avant : signaux (contrôles) sur les seuls opérateurs, ≈ 4 % de la dépense.
+- `collect-rap` : 43 RAP 2025 (dossier du projet de loi de résultats n° 2694, Assemblée), 6 630 pages. Manquent sur
+  cette page : Défense, Écologie, France 2030, Développement agricole et rural (et quelques missions closes).
+- `load-performance` : jeu de données « Performance de la dépense (RAP) 2025 » (data.gouv.fr, CSV versionné),
+  1 820 lignes « Programme » (les lignes « Mission » dupliquent). Appréciation reprise telle que publiée. Page du
+  tableau retrouvée dans le RAP pour 1 557 lignes (contrôle sur échantillon : ≈ 94 % stricts, le reste = nombres
+  écrits autrement) ; sinon source = jeu de données. Le CSV a des colonnes décalées sur quelques lignes (ex. P139-1-1).
+- Fiche programme : section « Performance 2025 », `performance.json` chargé à l'ouverture.
+- Suite possible : programme par programme dans les NEB de la Cour (60 en base, peu exploitées : la table
+  `observations_controle` n'accepte que des organismes) ; cibles manquées plusieurs années (RAP 2024) ; crédits
+  votés / consommés (RAP).
