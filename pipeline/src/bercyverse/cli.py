@@ -473,6 +473,21 @@ def prepare_controles_budget(out: str = "data/controles_budget_candidats") -> No
         typer.echo(prepare(conn, Path(out)))
 
 
+@app.command("validate-controles-budget")
+def validate_controles_budget(path: str) -> None:
+    """Valide un fichier d'observations sur missions et programmes, sans rien charger."""
+    import json as _json
+    from pathlib import Path
+
+    from .controles_budget import validate
+
+    with db.connect() as conn:
+        ok, err = validate(conn, _json.loads(Path(path).read_text(encoding="utf-8")))
+    typer.echo(f"valides : {len(ok)} | rejetées : {len(err)}")
+    for e in err:
+        typer.echo("  ✗ " + e)
+
+
 @app.command("load-controles-budget")
 def load_controles_budget(dossier: str = "data/controles_budget") -> None:
     """Valide les observations sur missions et programmes (mot pour mot) et les charge si aucune n'est rejetée."""
