@@ -409,7 +409,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         )}
       </ul>
 
-      {isOrg && (
+      {(isOrg || node.kind === 'mission' || node.kind === 'programme') && (
         <>
           <h3>Contrôles</h3>
           {d.controles && d.controles.length > 0 ? (
@@ -435,9 +435,10 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
             </>
           ) : (
             <p className="muted">
-              Aucune observation retenue dans les documents collectés (notes d’exécution 2025 de la Cour des comptes, rapports de la Cour consacrés à certains organismes,
-              synthèses des rapports spéciaux du Sénat sur le PLF 2026). Cela ne signifie pas l’absence de critique
-              ailleurs.
+              {isOrg
+                ? 'Aucune observation retenue dans les documents collectés (notes d’exécution 2025 de la Cour des comptes, rapports de la Cour consacrés à certains organismes, synthèses des rapports spéciaux du Sénat sur le PLF 2026).'
+                : 'Aucune observation retenue dans la synthèse et les recommandations de la note d’exécution budgétaire 2025 de la Cour des comptes (un programme n’y figure que s’il est nommé).'}{' '}
+              Cela ne signifie pas l’absence de critique ailleurs.
             </p>
           )}
         </>

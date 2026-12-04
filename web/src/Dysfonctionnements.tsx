@@ -67,12 +67,12 @@ export default function Dysfonctionnements({ ds, byId, revealed, surligne, onSur
       <button className="close" onClick={onClose} aria-label="Fermer">×</button>
       <h2>Contrôles et constats</h2>
       <p className="muted small">
-        {lignes.length} constats de la Cour des comptes et du Sénat sur {nbOrganismes} organismes, recopiés mot pour mot
-        avec leur page. Cette liste n’est pas un état de santé de l’administration : elle ne couvre que les organismes
-        ayant fait l’objet d’un rapport. Un organisme absent n’est pas « sans problème ».
+        {lignes.length} constats de la Cour des comptes et du Sénat sur {nbOrganismes} organismes, missions et programmes,
+        recopiés mot pour mot avec leur page. Cette liste n’est pas un état de santé de l’administration : elle ne couvre
+        que ce qui a fait l’objet d’un rapport. Un élément absent n’est pas « sans problème ».
       </p>
       <label className="surligne">
-        <input type="checkbox" checked={surligne} onChange={(e) => onSurligne(e.target.checked)} /> Surligner ces organismes sur la carte
+        <input type="checkbox" checked={surligne} onChange={(e) => onSurligne(e.target.checked)} /> Surligner sur la carte
       </label>
       <div className="onglets">
         <button className={onglet === 'constats' ? 'actif' : ''} onClick={() => setOnglet('constats')}>Constats ({lignes.length})</button>

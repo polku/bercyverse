@@ -366,6 +366,14 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
         n["detail"]["beneficiaires"] = [
             dict(organisme=slug_of[f["organisme"]], nature=f["nature"], cp26=f["cp26"], page=f["page"], doc=f["doc"])
             for f in sorted(outflow.get(code, []), key=lambda f: -(f["cp26"] or 0))]
+    # observations de la Cour sur une mission ou un programme (notes d'exécution budgétaire)
+    for mission, prog, kind, summary, excerpt, doc, page in conn.execute(
+            """select mission, programme_code, kind, summary, excerpt, document_id, page_no from observations_budget
+               order by document_id, page_no, id"""):
+        nid = f"p{prog}" if prog else mid.get(mission)
+        if nid in nodes:
+            nodes[nid]["detail"].setdefault("controles", []).append(
+                dict(kind=kind, summary=summary, excerpt=excerpt, doc=doc, page=page))
     for m in mission_names + [None]:
         if mid[m] in nodes:
             ps = [c for c, p in progs.items() if p["mission"] == m]
