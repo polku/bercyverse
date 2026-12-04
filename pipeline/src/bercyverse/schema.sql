@@ -272,3 +272,25 @@ create table if not exists actions_programmes (
     description text, description_page integer, description_tronquee boolean not null default false,
     primary key (programme_code, code)
 );
+
+-- Indicateurs de performance des programmes (RAP : objectif, indicateur, sous-indicateur ; réalisations, cible et
+-- appréciation telles que publiées par le ministère). Source : page du tableau dans le RAP si on la retrouve, sinon
+-- le jeu de données lui-même (page_no nulle).
+create table if not exists indicateurs_performance (
+    annee integer not null,             -- exercice du RAP
+    programme_code integer not null,
+    objectif_code text not null,        -- « P105-1 »
+    objectif text not null,
+    indicateur_code text not null,      -- « P105-1-2 »
+    indicateur text not null,
+    sous_indicateur text not null default '',
+    unite text,
+    sens text,                          -- « Hausse », « Baisse », « Stabilité » (évolution souhaitée)
+    realise_n2 text, realise_n1 text,   -- réalisations des deux exercices précédents
+    cible text, realise text,           -- cible et réalisation de l'exercice
+    atteinte text,                      -- appréciation publiée : « cible atteinte », « amélioration », …
+    cible_suivante text,
+    document_id bigint not null references documents(id),
+    page_no integer,
+    primary key (annee, indicateur_code, sous_indicateur)
+);

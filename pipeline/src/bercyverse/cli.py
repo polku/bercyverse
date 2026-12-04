@@ -80,6 +80,19 @@ def collect_rap(annee: int = 2025) -> None:
     typer.echo(f"Terminé : {ok} documents OK, {echecs} échecs.")
 
 
+@app.command("load-performance")
+def load_performance(path: str = "data/raw/rap2025_csv/performance-de-la-depense-rap-2025.csv",
+                     annee: int = 2025) -> None:
+    """Charge les indicateurs de performance des programmes (jeu de données RAP), rattachés à leur page du RAP."""
+    from pathlib import Path
+
+    from .performance import charger
+
+    with db.connect() as conn:
+        stats = charger(conn, Path(path).resolve(), annee)
+    typer.echo(", ".join(f"{k} : {v}" for k, v in stats.most_common()))
+
+
 @app.command("validate-extraction")
 def validate_extraction(path: str, load: bool = typer.Option(False, help="Charger les faits valides")) -> None:
     """Valide mécaniquement un JSON d'extraction (et le charge si --load)."""
