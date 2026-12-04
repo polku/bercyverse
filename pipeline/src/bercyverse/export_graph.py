@@ -551,6 +551,26 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
         used_docs.add(doc)
     (out_path.parent / "actions.json").write_text(
         json.dumps(actions, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # Performance (RAP) : la fiche du programme porte le décompte des appréciations publiées ; la liste des
+    # indicateurs est dans un fichier à part, chargé à l'ouverture de la fiche.
+    perf: dict[str, list] = {}
+    for (annee, prog, obj, ind, ss, unite, sens, n2, n1, cible, real, att, cible_s, doc, page) in conn.execute(
+            "select annee, programme_code, objectif, indicateur, sous_indicateur, unite, sens, realise_n2, realise_n1,"
+            " cible, realise, atteinte, cible_suivante, document_id, page_no from indicateurs_performance"
+            " order by programme_code, objectif_code, indicateur_code, sous_indicateur"):
+        if f"p{prog}" not in nodes:
+            continue
+        perf.setdefault(f"p{prog}", []).append(dict(
+            annee=annee, objectif=obj, indicateur=ind, sous_indicateur=ss or None, unite=unite, sens=sens,
+            realise_n2=n2, realise_n1=n1, cible=cible, realise=real, atteinte=att, cible_suivante=cible_s,
+            doc=doc, page=page))
+        used_docs.add(doc)
+    for pid, lst in perf.items():
+        nodes[pid]["detail"]["performance"] = dict(annee=lst[0]["annee"], n=len(lst),
+                                                   atteinte=dict(Counter(x["atteinte"] or "" for x in lst)))
+    (out_path.parent / "performance.json").write_text(
+        json.dumps(perf, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out_path.parent / "actions_textes.json").write_text(
         json.dumps(textes, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

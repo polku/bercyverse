@@ -82,6 +82,8 @@ export interface Detail {
     soldes_cn?: { libelle: string; meur: number; doc: number; page: number; extrait: string }[] | null
     depenses_apul?: { meur: number; annee: number; doc: number; page: number; extrait: string }
   } | null
+  /** Programme : nombre d'indicateurs du RAP et décompte des appréciations publiées (« cible atteinte »…). */
+  performance?: { annee: number; n: number; atteinte: Record<string, number> } | null
   /** Programme : crédits totaux (récapitulation du PAP), en M€. Absent = non extrait. */
   credits?: { ae26: number | null; cp26: number | null; ae25: number | null; cp25: number | null; doc: number; page: number } | null
   /** Programme : part versée aux opérateurs documentés (somme des flux), en M€. */
@@ -204,6 +206,33 @@ export function loadActions(): Promise<Actions | null> {
     .then((r) => (r.ok ? (r.json() as Promise<Actions>) : null))
     .catch(() => null)
   return actionsP
+}
+
+/** Indicateur de performance d'un programme (RAP), tel que publié par le ministère. page nulle = source : le jeu de données. */
+export interface IndicateurPerf {
+  annee: number
+  objectif: string
+  indicateur: string
+  sous_indicateur: string | null
+  unite: string | null
+  sens: string | null
+  realise_n2: string | null
+  realise_n1: string | null
+  cible: string | null
+  realise: string | null
+  atteinte: string | null
+  cible_suivante: string | null
+  doc: number
+  page: number | null
+}
+
+let perfP: Promise<Record<string, IndicateurPerf[]> | null> | null = null
+/** Indicateurs par programme (« p105 ») ; chargé à l'ouverture d'une fiche de programme. */
+export function loadPerformance(): Promise<Record<string, IndicateurPerf[]> | null> {
+  perfP ??= fetch(`${import.meta.env.BASE_URL}data/performance.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<Record<string, IndicateurPerf[]>>) : null))
+    .catch(() => null)
+  return perfP
 }
 
 let textesP: Promise<Record<string, string> | null> | null = null

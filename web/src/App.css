@@ -178,6 +178,23 @@ a:hover { text-decoration: underline; }
 .carte-liaison { font-size: 10.5px; fill: #f0dca3; font-style: italic; paint-order: stroke; stroke: #070b16; stroke-width: 3px; }
 .carte-inconnu { font-family: Georgia, serif; font-size: 11px; font-weight: 700; fill: #e8dcb8; }
 
+/* Performance d'un programme (RAP) */
+.perf-barre { display: flex; height: 6px; border-radius: 3px; overflow: hidden; gap: 1px; margin: 0.3rem 0 0.4rem; }
+.perf-barre i { display: block; }
+.perf-bilan { list-style: none; padding: 0; margin: 0 0 0.35rem; font-size: 0.92em; }
+.perf-bilan li { display: flex; align-items: center; gap: 0.4rem; }
+.perf-pastille { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+:is(.perf-barre, .perf-bilan, .perf-liste) .ok { background: #7fd1a0; }
+:is(.perf-barre, .perf-bilan, .perf-liste) .mieux { background: #e0b84c; }
+:is(.perf-barre, .perf-bilan, .perf-liste) .non { background: #e5645a; }
+:is(.perf-barre, .perf-bilan, .perf-liste) .vide { background: #59627a; }
+.perf-objectif h4 { margin: 0.7rem 0 0.25rem; font-size: 0.9em; font-weight: 600; }
+.perf-liste { list-style: none; padding: 0; margin: 0; }
+.perf-liste li { padding: 0.25rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.9em; }
+.perf-nom { display: flex; gap: 0.45rem; align-items: baseline; }
+.perf-nom .perf-pastille { transform: translateY(-1px); }
+.perf-chiffres { margin-left: calc(8px + 0.45rem); font-variant-numeric: tabular-nums; }
+
 /* Actions et sous-actions d'un programme */
 .actions { list-style: none; padding: 0; margin: 0.3rem 0 0.4rem; }
 .actions .action { padding: 0.3rem 0.35rem; border-radius: 6px; }

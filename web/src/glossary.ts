@@ -353,6 +353,27 @@ export const GLOSSAIRE: Entree[] = [
     court: 'Prêts, avances, dotations en capital et prises de participation.',
   },
   {
+    id: 'rap',
+    terme: 'RAP — rapport annuel de performances',
+    court: 'Bilan d’un programme pour l’année écoulée : crédits réellement dépensés, objectifs, indicateurs et résultats obtenus.',
+    detail:
+      'Il est annexé au projet de loi relatif aux résultats de la gestion (ancienne « loi de règlement »), voté au ' +
+      'printemps de l’année suivante. C’est le pendant du PAP : le PAP annonce les objectifs et les cibles, le RAP dit ' +
+      'si elles ont été atteintes.',
+    voir: ['indicateur_performance'],
+  },
+  {
+    id: 'indicateur_performance',
+    terme: 'Indicateur de performance',
+    court: 'Mesure chiffrée associée à un objectif du programme, avec une cible fixée à l’avance et un résultat constaté.',
+    detail:
+      'Les objectifs et indicateurs sont choisis par le ministère responsable du programme. Le ministère publie aussi son ' +
+      'appréciation de chaque résultat : « cible atteinte », « amélioration » (progrès par rapport à l’année précédente ' +
+      'sans atteindre la cible), « absence d’amélioration », ou donnée non renseignée ou non retenue. Un indicateur mesure ' +
+      'une partie de l’action, pas toute son utilité.',
+    voir: ['rap'],
+  },
+  {
     id: 'titre_1',
     terme: 'Titre 1 — dotations des pouvoirs publics',
     court: 'Crédits de la Présidence de la République, des assemblées parlementaires et d’autres institutions.',

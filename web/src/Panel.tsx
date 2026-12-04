@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { ActionProg, Dataset, DNode, Detail } from './dataset'
-import { loadTextesActions, CONTROLE_LABEL, KIND_LABEL, TITRE_COLOR, CATEGORIE_COLOR, TITRE_LABEL, fmtM, sourceUrl } from './dataset'
+import type { ActionProg, Dataset, DNode, Detail, IndicateurPerf } from './dataset'
+import { loadPerformance, loadTextesActions,CONTROLE_LABEL, KIND_LABEL, TITRE_COLOR, CATEGORIE_COLOR, TITRE_LABEL, fmtM, sourceUrl } from './dataset'
 import { colorOf, coordLabel } from './graph'
 import { Gl } from './Lexique'
 
@@ -262,6 +262,10 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
 
       {node.kind === 'programme' && actions && actions.length > 0 && (
         <ActionsProgramme key={node.id} ds={ds} prog={node.id} actions={actions} cible={actionCible} />
+      )}
+
+      {node.kind === 'programme' && d.performance && (
+        <PerformanceProgramme key={`perf-${node.id}`} ds={ds} prog={node.id} bilan={d.performance} />
       )}
 
       {isOrg && d.taxes_affectees && (
@@ -806,6 +810,92 @@ function FragmentRow({ label, children }: { label: React.ReactNode; children: Re
     <>
       <dt>{label}</dt>
       <dd>{children}</dd>
+    </>
+  )
+}
+
+/** Appréciations publiées par le ministère dans le jeu de données RAP, dans l'ordre d'affichage. */
+const ATTEINTES: { cle: string; libelle: string; classe: string }[] = [
+  { cle: 'cible atteinte', libelle: 'cible atteinte', classe: 'ok' },
+  { cle: 'amélioration', libelle: 'amélioration sans atteindre la cible', classe: 'mieux' },
+  { cle: 'absence amélioration', libelle: 'ni cible atteinte ni amélioration', classe: 'non' },
+  { cle: 'donnée non renseignée', libelle: 'donnée non renseignée', classe: 'vide' },
+  { cle: 'donnée non retenue', libelle: 'donnée non retenue', classe: 'vide' },
+  { cle: '', libelle: 'sans appréciation', classe: 'vide' },
+]
+
+/** Indicateurs de performance du programme (RAP) : décompte des appréciations, puis liste par objectif. */
+function PerformanceProgramme({ ds, prog, bilan }: {
+  ds: Dataset; prog: string; bilan: { annee: number; n: number; atteinte: Record<string, number> }
+}) {
+  const [liste, setListe] = useState<IndicateurPerf[] | null>(null)
+  const [ouvert, setOuvert] = useState(false)
+  useEffect(() => {
+    let vivant = true
+    loadPerformance().then((p) => vivant && setListe(p?.[prog] ?? []))
+    return () => { vivant = false }
+  }, [prog])
+  const objectifs = useMemo(() => {
+    const m = new Map<string, IndicateurPerf[]>()
+    for (const x of liste ?? []) m.set(x.objectif, [...(m.get(x.objectif) ?? []), x])
+    return [...m]
+  }, [liste])
+  const source = (x: IndicateurPerf) =>
+    x.page !== null ? <Src ds={ds} doc={x.doc} page={x.page} /> : (
+      <a className="src" href={ds.documents[String(x.doc)]?.url} target="_blank" rel="noreferrer"
+         title="RAP absent du corpus ou tableau introuvable : la source est le jeu de données du ministère">données</a>
+    )
+  // unité ajoutée aux seules valeurs chiffrées (« Non déterminé », « Sans objet » restent tels quels)
+  const val = (v: string | null, u: string | null) => (v ? `${v}${u && /\d/.test(v) && !/^nb$/i.test(u) ? ` ${u}` : ''}` : '—')
+  return (
+    <>
+      <h3><Gl id="indicateur_performance">Performance</Gl> {bilan.annee} (<Gl id="rap">RAP</Gl>)</h3>
+      <div className="perf-barre" aria-hidden>
+        {ATTEINTES.map((a) => bilan.atteinte[a.cle] ? (
+          <i key={a.cle} className={a.classe} style={{ flex: bilan.atteinte[a.cle] }} />
+        ) : null)}
+      </div>
+      <ul className="perf-bilan">
+        {ATTEINTES.map((a) => bilan.atteinte[a.cle] ? (
+          <li key={a.cle}>
+            <span className={`perf-pastille ${a.classe}`} /> {a.libelle[0].toUpperCase() + a.libelle.slice(1)} : <b>{bilan.atteinte[a.cle]}</b>
+          </li>
+        ) : null)}
+      </ul>
+      <button className="lienBouton" onClick={() => setOuvert((o) => !o)}>
+        {ouvert ? 'Masquer' : 'Voir'} les {bilan.n} indicateur{bilan.n > 1 ? 's' : ''}
+      </button>
+      {ouvert && liste && objectifs.map(([obj, xs]) => (
+        <div key={obj} className="perf-objectif">
+          <h4>{obj}</h4>
+          <ul className="perf-liste">
+            {xs.map((x, i) => {
+              const a = ATTEINTES.find((t) => t.cle === (x.atteinte ?? '')) ?? ATTEINTES[ATTEINTES.length - 1]
+              return (
+                <li key={i}>
+                  <div className="perf-nom">
+                    <span className={`perf-pastille ${a.classe}`} title={a.libelle} />
+                    <span>{x.indicateur}{x.sous_indicateur && <span className="muted"> — {x.sous_indicateur}</span>}</span>
+                  </div>
+                  <div className="perf-chiffres">
+                    {x.annee} : <b>{val(x.realise, x.unite)}</b> pour une cible de {val(x.cible, x.unite)}
+                    {x.sens && <span className="muted"> (évolution souhaitée : {x.sens.toLowerCase()})</span>}
+                    {(x.realise_n1 || x.realise_n2) && (
+                      <span className="muted"> · {x.annee - 2} : {val(x.realise_n2, x.unite)} · {x.annee - 1} : {val(x.realise_n1, x.unite)}</span>
+                    )}{' '}
+                    {source(x)}
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
+      <p className="muted small">
+        Objectifs et indicateurs choisis par le ministère ; l’appréciation de chaque résultat est celle qu’il publie
+        (jeu de données « Performance de la dépense »), elle n’est pas recalculée ici. Un indicateur ne mesure qu’une
+        partie de l’action du programme.
+      </p>
     </>
   )
 }
