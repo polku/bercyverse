@@ -14,6 +14,7 @@ from pathlib import Path
 
 import psycopg
 
+from .controles import organismes_nommes
 from .referentiel import key, slugify
 
 ROOT_ID = "etat"
@@ -370,10 +371,15 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
     for mission, prog, kind, summary, excerpt, doc, page in conn.execute(
             """select mission, programme_code, kind, summary, excerpt, document_id, page_no from observations_budget
                order by document_id, page_no, id"""):
+        c = dict(kind=kind, summary=summary, excerpt=excerpt, doc=doc, page=page)
         nid = f"p{prog}" if prog else mid.get(mission)
         if nid in nodes:
-            nodes[nid]["detail"].setdefault("controles", []).append(
-                dict(kind=kind, summary=summary, excerpt=excerpt, doc=doc, page=page))
+            nodes[nid]["detail"].setdefault("controles", []).append(c)
+        # aussi sur chaque organisme nommé dans l'extrait (même règle de mention que pour les contrôles d'organismes)
+        for slug in organismes_nommes(conn, excerpt, doc, page):
+            cs = nodes[slug]["detail"].setdefault("controles", []) if slug in nodes else None
+            if cs is not None and not any(x["doc"] == doc and x["excerpt"] == excerpt for x in cs):
+                cs.append(c)
     for m in mission_names + [None]:
         if mid[m] in nodes:
             ps = [c for c, p in progs.items() if p["mission"] == m]

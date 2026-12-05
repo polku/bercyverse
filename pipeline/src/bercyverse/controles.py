@@ -95,6 +95,24 @@ def org_patterns(conn: psycopg.Connection) -> dict[str, tuple[str, re.Pattern]]:
     return out
 
 
+_PATS: dict[int, dict] = {}
+
+
+def organismes_nommes(conn: psycopg.Connection, extrait: str, doc: int, page: int) -> list[str]:
+    """Slugs des organismes nommés dans un extrait (motifs de `org_patterns`) ; pour un sigle homonyme
+    (`CONTEXTE_REQUIS`), la page citée doit contenir l'indice de l'organisme visé."""
+    pats = _PATS.setdefault(id(conn), org_patterns(conn))
+    out = []
+    for s, (_, rx) in pats.items():
+        if rx.search(extrait):
+            if s in CONTEXTE_REQUIS:
+                tx = conn.execute("select text from pages where document_id=%s and page_no=%s", (doc, page)).fetchone()
+                if not tx or not CONTEXTE_REQUIS[s].search(tx[0]):
+                    continue
+            out.append(s)
+    return out
+
+
 def prepare(conn: psycopg.Connection, out_dir: Path) -> dict[int, int]:
     """Écrit un fichier de pages candidates par document (organisme cité + vocabulaire évaluatif)."""
     pats = org_patterns(conn)
