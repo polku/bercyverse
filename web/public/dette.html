@@ -50,7 +50,10 @@ table.titres { width: 100%; border-collapse: collapse; margin: 14px 0 4px; font-
 table.titres th, table.titres td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top; }
 table.titres th { color: var(--muted); font-weight: 600; font-size: 13px; }
 table.titres td:first-child { color: var(--gold); font-weight: 700; white-space: nowrap; }
-@media (max-width: 560px) { table.titres th:nth-child(3), table.titres td:nth-child(3) { display: none; } }
+@media (max-width: 560px) { table.titres:not(.couv) th:nth-child(3), table.titres:not(.couv) td:nth-child(3) { display: none; } }
+table.couv { margin: 10px 0; }
+table.couv th:not(:first-child), table.couv td:not(:first-child) { text-align: right; white-space: nowrap; }
+table.couv td:last-child { color: var(--muted); }
 
 /* frise */
 .frise { position: relative; margin: 24px 0 0; padding-left: 34px; }
@@ -212,10 +215,23 @@ Les barres sont proportionnelles au besoin total.</p>
   <div class="etape parl">
     <div class="quand">Le jour J</div>
     <h3>La mise en concurrence</h3>
-    <p>Une quantité de titres fixée à l'avance est mise en vente. Les SVT font leurs offres ; les titres vont aux meilleurs prix proposés, jusqu'à épuisement de la quantité. Si les offres dépassent largement ce qui est vendu, l'adjudication est « bien couverte ».</p>
+    <p>Une quantité de titres fixée à l'avance est mise en vente. Les SVT font leurs offres ; les titres vont aux meilleurs prix proposés, jusqu'à épuisement de la quantité.</p>
+    <p>Le <b>taux de couverture</b> mesure la sécurité de l'opération : c'est le volume des offres divisé par le volume vendu.
+    Un taux de 267 % veut dire que la demande a été 2,67 fois supérieure aux titres émis. L'AFT considère une adjudication
+    comme bien couverte au-dessus de <b>150 %</b> pour les OAT et de <b>200 %</b> pour les BTF ; ces seuils sont les cibles de
+    l'indicateur de performance du programme 117.</p>
+    <table class="titres couv">
+      <tr><th>Taux de couverture moyen</th><th>2023</th><th>2024</th><th>2025</th><th>Cible</th></tr>
+      <tr><td>OAT</td><td>230 %</td><td>245 %</td><td>297 %</td><td>150 %</td></tr>
+      <tr><td>BTF</td><td>267 %</td><td>319 %</td><td>340 %</td><td>200 %</td></tr>
+    </table>
+    <p>En 2025, le taux le plus bas a été de 231 % pour les OAT (le 9 janvier, titres à long terme) et de 236 % pour les BTF (le 1<sup>er</sup> décembre). Selon le PAP, l'AFT a toujours couvert ses adjudications.</p>
     <p>L'AFT peut aussi rouvrir d'anciens emprunts pour suivre la demande, et recourt ponctuellement à une autre technique de vente, la <b>syndication</b>.</p>
     <p class="src">Sources : <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=16">PAP 2026, p. 16</a> ·
-      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=29">p. 29</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=17">p. 17</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1109846/file/Engagements_financiers_Etat_EB.pdf#page=20">RAP 2025, p. 20</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1109846/file/Engagements_financiers_Etat_EB.pdf#page=21">p. 21</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=29">PAP 2026, p. 29</a> ·
       <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=30">p. 30</a></p>
   </div>
 
@@ -223,8 +239,8 @@ Les barres sont proportionnelles au besoin total.</p>
     <h3>L'année 2025 en chiffres</h3>
     <div class="chiffres">
       <div><b>0</b><span>adjudication non couverte</span></div>
-      <div><b>34</b><span>adjudications d'OAT, demande moyenne égale à 297 % du montant vendu</span></div>
-      <div><b>51</b><span>adjudications de BTF, demande moyenne de 340 %</span></div>
+      <div><b>34</b><span>adjudications d'OAT, taux de couverture moyen de 297 %</span></div>
+      <div><b>51</b><span>adjudications de BTF, taux de couverture moyen de 340 %</span></div>
       <div><b>300 Md€</b><span>d'OAT émises net : 347,7 Md€ émis, 47,7 Md€ rachetés avant échéance</span></div>
       <div><b>3,14 %</b><span>taux moyen des emprunts à moyen et long terme (2,91 % en 2024)</span></div>
       <div><b>398 Md€</b><span>de BTF émis dans l'année</span></div>
