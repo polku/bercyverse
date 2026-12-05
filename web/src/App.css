@@ -20,7 +20,7 @@
 button { background: #1d2438; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
 button:hover { border-color: var(--gold); }
 .demo { margin: 10px 0 0; font-size: 11px; color: #e08a4c; }
-.budgetLien { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--gold); text-decoration: none; }
+.budgetLien { display: block; width: fit-content; margin-top: 8px; font-size: 12px; color: var(--gold); text-decoration: none; }
 .budgetLien:hover { text-decoration: underline; }
 
 .panel { position: absolute; top: 12px; right: 12px; bottom: 12px; width: 340px; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; backdrop-filter: blur(6px); font-size: 13px; line-height: 1.45; }

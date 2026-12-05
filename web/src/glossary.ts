@@ -363,6 +363,47 @@ export const GLOSSAIRE: Entree[] = [
     voir: ['indicateur_performance'],
   },
   {
+    id: 'aft',
+    terme: 'AFT — Agence France Trésor',
+    court: 'Service de la direction générale du Trésor chargé d’emprunter pour l’État et de gérer sa trésorerie.',
+    detail:
+      'Elle émet les titres de dette de l’État, surtout par adjudication, et veille à ce que le compte du Trésor à la ' +
+      'Banque de France reste créditeur chaque soir. Elle met en œuvre le programme 117 « Charge de la dette et ' +
+      'trésorerie de l’État ».',
+    voir: ['adjudication', 'oat', 'btf'],
+  },
+  {
+    id: 'adjudication',
+    terme: 'Adjudication',
+    court: 'Vente aux enchères de titres de dette : une quantité fixée à l’avance est vendue aux meilleurs prix proposés.',
+    detail:
+      'C’est le principal moyen de financement de l’État. Seules les banques agréées comme spécialistes en valeurs du ' +
+      'Trésor (SVT) peuvent faire des offres. Le taux de couverture compare la demande au montant vendu : 300 % signifie ' +
+      'que les offres représentaient trois fois ce qui a été vendu.',
+    voir: ['aft', 'svt'],
+  },
+  {
+    id: 'svt',
+    terme: 'SVT — spécialistes en valeurs du Trésor',
+    court: 'Banques seules autorisées à faire des offres lors des adjudications de titres de l’État.',
+    voir: ['adjudication'],
+  },
+  {
+    id: 'oat',
+    terme: 'OAT — obligation assimilable du Trésor',
+    court: 'Emprunt de l’État à moyen ou long terme (de 3 à 50 ans), à taux fixe ou indexé sur l’inflation.',
+    detail:
+      '« Assimilable » : l’État peut émettre de nouveaux titres d’un emprunt déjà existant, aux mêmes conditions, ' +
+      'au lieu d’en créer un nouveau.',
+    voir: ['btf', 'adjudication'],
+  },
+  {
+    id: 'btf',
+    terme: 'BTF — bon du Trésor à taux fixe',
+    court: 'Emprunt de l’État à court terme (3, 6 ou 12 mois), utilisé pour faire face aux échéances de paiement.',
+    voir: ['oat'],
+  },
+  {
     id: 'indicateur_performance',
     terme: 'Indicateur de performance',
     court: 'Mesure chiffrée associée à un objectif du programme, avec une cible fixée à l’avance et un résultat constaté.',

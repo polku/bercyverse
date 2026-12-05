@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment l'État finance sa dette</title>
+<link rel="icon" href="favicon.svg">
+<style>
+:root { --bg: #0b0e16; --panel: #131827; --line: #262d42; --text: #e8ecf4; --muted: #8b95ad; --gold: #e0b84c;
+  --gouv: #5aa9e6; --parl: #c77dff; --exec: #63c174; --ctrl: #e0696a; }
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: radial-gradient(circle at 50% 0, #121830, var(--bg) 900px) no-repeat, var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, sans-serif; }
+a { color: var(--gold); }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+header.top a.retour { font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; background: #1d2438; color: var(--text); }
+header.top a.retour:hover { border-color: var(--gold); }
+h1 { font-size: clamp(26px, 5vw, 40px); line-height: 1.15; margin: 28px 0 8px; }
+h1 em { color: var(--gold); font-style: normal; }
+.chapo { color: var(--muted); font-size: 18px; max-width: 640px; }
+h2 { font-size: 22px; margin: 56px 0 6px; }
+h2 small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 18px 0 0; }
+.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.src { font-size: 12px; color: var(--muted); }
+.src a { color: var(--muted); }
+
+/* besoin et ressources */
+.balance { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 6px; }
+@media (max-width: 560px) { .balance { grid-template-columns: 1fr; } }
+.colonne { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.colonne h3 { margin: 0 0 8px; font-size: 15px; color: var(--muted); font-weight: 600; }
+.colonne h3 b { color: var(--gold); font-size: 20px; margin-left: 4px; }
+.barre { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin: 6px 0 10px; background: #0f1320; }
+.barre span { display: block; height: 100%; }
+.poste { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 3px 0; }
+.poste i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.poste b { white-space: nowrap; }
+
+/* acteurs */
+.acteurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 16px 0; }
+.acteur { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 10px; padding: 12px 14px; }
+.acteur h3 { margin: 0 0 4px; font-size: 16px; }
+.acteur p { margin: 4px 0; font-size: 14px; }
+
+/* titres */
+table.titres { width: 100%; border-collapse: collapse; margin: 14px 0 4px; font-size: 14px; }
+table.titres th, table.titres td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+table.titres th { color: var(--muted); font-weight: 600; font-size: 13px; }
+table.titres td:first-child { color: var(--gold); font-weight: 700; white-space: nowrap; }
+@media (max-width: 560px) { table.titres th:nth-child(3), table.titres td:nth-child(3) { display: none; } }
+
+/* frise */
+.frise { position: relative; margin: 24px 0 0; padding-left: 34px; }
+.frise::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px;
+  background: linear-gradient(var(--gouv), var(--gouv) 30%, var(--parl) 30%, var(--parl) 72%, var(--exec) 72%, var(--exec)); }
+.etape { position: relative; margin: 0 0 18px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+.etape.vu { opacity: 1; transform: none; }
+.etape::before { content: ""; position: absolute; left: -29px; top: 18px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--c, var(--gold)); }
+.etape .quand { font-size: 13px; font-weight: 700; color: var(--c); letter-spacing: .03em; }
+.etape h3 { margin: 2px 0 4px; font-size: 18px; }
+.etape p { margin: 4px 0; }
+.etape .lien { display: inline-block; margin-top: 6px; font-size: 13px; }
+.gouv { --c: var(--gouv); } .parl { --c: var(--parl); } .exec { --c: var(--exec); } .ctrl { --c: var(--ctrl); }
+.phase { margin: 30px 0 12px -34px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.phase b { color: var(--text); }
+
+/* calendrier */
+.semaine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 4px; }
+@media (max-width: 560px) { .semaine { grid-template-columns: 1fr; } }
+.semaine div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #182036; font-size: 14px; }
+.semaine b { display: block; color: var(--gold); }
+
+/* encadrés */
+.encadre { margin: 22px 0; padding: 16px 18px; border: 1px solid var(--gold); border-radius: 10px; background: #1a1d24; }
+.encadre h3 { margin: 0 0 6px; color: var(--gold); font-size: 17px; }
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0 6px; }
+.chiffres div { border-top: 1px solid var(--line); padding-top: 8px; }
+.chiffres b { display: block; font-size: 24px; color: var(--gold); line-height: 1.2; }
+.chiffres span { font-size: 13px; color: var(--muted); }
+.chrono { list-style: none; padding: 0; margin: 10px 0 0; }
+.chrono li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.chrono li b { color: var(--gold); font-weight: 600; }
+@media (max-width: 560px) { .chrono li { grid-template-columns: 1fr; gap: 0; } }
+.cour { border-left: 3px solid var(--ctrl); padding: 4px 0 4px 14px; margin: 14px 0; }
+.cour blockquote { margin: 6px 0; font-style: italic; color: #c8cfdf; }
+.sources { font-size: 13px; color: var(--muted); }
+.sources li { margin: 4px 0; }
+footer { margin-top: 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .etape { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <a class="retour" href="./">← Retour à la carte</a>
+  <span class="src" style="font-size:13px">Bercyverse · financement de l'État 2026</span>
+</header>
+
+<h1>Comment l'État <em>finance sa dette</em>&nbsp;?</h1>
+<p class="chapo">Chaque année, l'État dépense plus qu'il ne perçoit et doit rembourser les emprunts qui arrivent à échéance.
+Pour trouver cet argent, il emprunte sur les marchés financiers, presque toujours par des ventes aux enchères appelées
+<b>adjudications</b>. Voici qui s'en charge, comment, et ce que cela coûte.</p>
+
+<h2><small>Avant de commencer</small>Combien l'État doit trouver en 2026</h2>
+<p>Le « besoin de financement » additionne le déficit de l'année et les emprunts passés à rembourser. Il est couvert
+surtout par de nouveaux emprunts à moyen et long terme.</p>
+<div class="balance">
+  <div class="colonne">
+    <h3>Besoin de financement <b>305,7 Md€</b></h3>
+    <div class="barre" aria-hidden="true">
+      <span style="width:57.5%;background:var(--ctrl)"></span>
+      <span style="width:40.7%;background:var(--parl)"></span>
+    </div>
+    <div class="poste"><span><i style="background:var(--ctrl)"></i>Emprunts à moyen et long terme arrivant à échéance</span><b>175,8 Md€</b></div>
+    <div class="poste"><span><i style="background:var(--parl)"></i>Déficit à financer</span><b>124,4 Md€</b></div>
+  </div>
+  <div class="colonne">
+    <h3>Principale ressource</h3>
+    <div class="barre" aria-hidden="true"><span style="width:100%;background:var(--exec)"></span></div>
+    <div class="poste"><span><i style="background:var(--exec)"></i>Nouveaux emprunts à moyen et long terme (OAT)</span><b>310,0 Md€</b></div>
+    <p class="src" style="margin:8px 0 0">Les autres lignes du tableau de financement (titres de court terme, trésorerie…) ajustent l'équilibre.</p>
+  </div>
+</div>
+<p class="src">Source : projet de loi de finances 2026, <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=24">PAP « Engagements financiers de l'État », p. 24</a>.
+Les barres sont proportionnelles au besoin total.</p>
+
+<h2><small>Les acteurs</small>Qui emprunte pour l'État</h2>
+<div class="acteurs">
+  <div class="acteur" style="--c:var(--gouv)">
+    <h3>Agence France Trésor (AFT)</h3>
+    <p>Service à compétence nationale rattaché au directeur général du Trésor. Elle émet la dette de l'État et gère sa trésorerie.</p>
+    <p class="src"><a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=14">PAP 2026, p. 14</a></p>
+  </div>
+  <div class="acteur" style="--c:var(--parl)">
+    <h3>Spécialistes en valeurs du Trésor (SVT)</h3>
+    <p>Des banques, seules autorisées à faire des offres lors des adjudications : elles achètent les titres à leur émission. Il y en a 15 sur la période 2025-2027.</p>
+    <p class="src"><a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=16">PAP 2026, p. 16</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=30">p. 30</a></p>
+  </div>
+  <div class="acteur" style="--c:var(--exec)">
+    <h3>Banque de France</h3>
+    <p>Elle tient le compte unique du Trésor et fournit des services pour les adjudications. Les traités européens lui interdisent de prêter à l'État : ce compte doit donc rester créditeur chaque soir.</p>
+    <p class="src"><a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=14">PAP 2026, p. 14</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=33">p. 33</a></p>
+  </div>
+</div>
+
+<h2><small>Ce que l'État vend</small>Les titres de dette</h2>
+<table class="titres">
+  <tr><th>Titre</th><th>Ce que c'est</th><th>À quoi il sert</th></tr>
+  <tr><td>BTF</td><td>Bon du Trésor à court terme : 3, 6 ou 12 mois.</td><td>Faire face aux échéances de paiement entre deux grandes rentrées d'argent.</td></tr>
+  <tr><td>OAT</td><td>Obligation assimilable du Trésor, de 3 à 50 ans, le plus souvent à taux fixe.</td><td>L'essentiel du financement : chaque année, de nouveaux emprunts de référence à 3, 5 et 10 ans, parfois plus longs.</td></tr>
+  <tr><td>OAT indexées</td><td>Leur capital suit l'inflation française (OATi) ou européenne (OAT€i).</td><td>Environ 10 % des émissions, pour des investisseurs qui veulent se protéger de l'inflation.</td></tr>
+  <tr><td>OAT vertes</td><td>OAT dont les fonds sont rattachés à des dépenses favorables à l'environnement.</td><td>Attirer d'autres investisseurs ; trois à taux fixe (2017, 2021, 2024) et une indexée (2022).</td></tr>
+</table>
+<p class="src">Sources : <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=29">PAP 2026, p. 29</a> ·
+  <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=30">p. 30</a> ·
+  <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=34">p. 34</a></p>
+
+<h2><small>Le parcours</small>Une adjudication, étape par étape</h2>
+<div class="legende">
+  <span><i style="background:var(--gouv)"></i>Programmation</span>
+  <span><i style="background:var(--parl)"></i>Marché</span>
+  <span><i style="background:var(--exec)"></i>Paiement</span>
+</div>
+<div class="frise">
+  <p class="phase"><b>Avant l'année</b> · on annonce le programme</p>
+
+  <div class="etape gouv">
+    <div class="quand">Automne</div>
+    <h3>La loi de finances fixe le besoin</h3>
+    <p>Le projet de loi de finances présente le tableau de financement et le volume d'emprunts à moyen et long terme prévu : 310 Md€ pour 2026.</p>
+    <p class="src">Source : <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=24">PAP 2026, p. 24</a></p>
+    <a class="lien" href="budget.html">Comment se fait le budget de l'État →</a>
+  </div>
+
+  <div class="etape gouv">
+    <div class="quand">Décembre</div>
+    <h3>Le programme indicatif de financement</h3>
+    <p>L'AFT publie son programme pour l'année suivante, avec le calendrier des adjudications fixé à l'avance. Être régulier et prévisible fait partie de la stratégie : en 2025, ce calendrier a été respecté.</p>
+    <p class="src">Sources : <a href="https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Gestion-dette-et-tresorerie-Etat.pdf#page=25">Cour des comptes, note sur la dette et la trésorerie, p. 25</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1109846/file/Engagements_financiers_Etat_EB.pdf#page=18">RAP 2025, p. 18</a></p>
+  </div>
+
+  <p class="phase"><b>Toute l'année</b> · on vend aux enchères</p>
+
+  <div class="etape parl">
+    <div class="quand">Un calendrier fixe</div>
+    <h3>Les jours d'adjudication</h3>
+    <div class="semaine">
+      <div><b>Chaque lundi</b>BTF (3, 6 et 12 mois)</div>
+      <div><b>1<sup>er</sup> jeudi du mois</b>OAT à long terme</div>
+      <div><b>3<sup>e</sup> jeudi du mois</b>OAT à moyen terme et indexées</div>
+    </div>
+    <p>Pas d'adjudication d'OAT en décembre, sauf une date optionnelle le premier jeudi si les investisseurs le demandent.</p>
+    <p class="src">Source : <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=30">PAP 2026, p. 30</a></p>
+  </div>
+
+  <div class="etape parl">
+    <div class="quand">Les jours précédents</div>
+    <h3>On sonde la demande</h3>
+    <p>L'AFT recueille l'avis des investisseurs sur les titres qu'ils aimeraient acheter et réunit les SVT. Elle choisit alors les titres mis en vente et annonce une fourchette indicative de volume.</p>
+    <p class="src">Sources : <a href="https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Gestion-dette-et-tresorerie-Etat.pdf#page=25">Cour des comptes, p. 25</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=30">PAP 2026, p. 30</a></p>
+  </div>
+
+  <div class="etape parl">
+    <div class="quand">Le jour J</div>
+    <h3>La mise en concurrence</h3>
+    <p>Une quantité de titres fixée à l'avance est mise en vente. Les SVT font leurs offres ; les titres vont aux meilleurs prix proposés, jusqu'à épuisement de la quantité. Si les offres dépassent largement ce qui est vendu, l'adjudication est « bien couverte ».</p>
+    <p>L'AFT peut aussi rouvrir d'anciens emprunts pour suivre la demande, et recourt ponctuellement à une autre technique de vente, la <b>syndication</b>.</p>
+    <p class="src">Sources : <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=16">PAP 2026, p. 16</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=29">p. 29</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=30">p. 30</a></p>
+  </div>
+
+  <div class="encadre">
+    <h3>L'année 2025 en chiffres</h3>
+    <div class="chiffres">
+      <div><b>0</b><span>adjudication non couverte</span></div>
+      <div><b>34</b><span>adjudications d'OAT, demande moyenne égale à 297 % du montant vendu</span></div>
+      <div><b>51</b><span>adjudications de BTF, demande moyenne de 340 %</span></div>
+      <div><b>300 Md€</b><span>d'OAT émises net : 347,7 Md€ émis, 47,7 Md€ rachetés avant échéance</span></div>
+      <div><b>3,14 %</b><span>taux moyen des emprunts à moyen et long terme (2,91 % en 2024)</span></div>
+      <div><b>398 Md€</b><span>de BTF émis dans l'année</span></div>
+    </div>
+    <p class="src">Sources : <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1109846/file/Engagements_financiers_Etat_EB.pdf#page=18">RAP 2025, p. 18</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1109846/file/Engagements_financiers_Etat_EB.pdf#page=20">p. 20</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1109846/file/Engagements_financiers_Etat_EB.pdf#page=21">p. 21</a> ·
+      <a href="https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Gestion-dette-et-tresorerie-Etat.pdf#page=6">Cour des comptes, p. 6</a></p>
+  </div>
+
+  <p class="phase"><b>Ensuite</b> · on paie</p>
+
+  <div class="etape exec">
+    <div class="quand">Chaque jour</div>
+    <h3>La trésorerie</h3>
+    <p>L'argent levé arrive sur le compte unique du Trésor, où presque toutes les entités publiques doivent aussi déposer leurs fonds. L'AFT veille à ce qu'il reste créditeur chaque soir et place les excédents du jour auprès de banques ou d'autres Trésors de la zone euro : 1,1 Md€ d'intérêts perçus en 2025.</p>
+    <p class="src">Sources : <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=33">PAP 2026, p. 33</a> ·
+      <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1109846/file/Engagements_financiers_Etat_EB.pdf#page=18">RAP 2025, p. 18</a></p>
+  </div>
+
+  <div class="etape exec">
+    <div class="quand">Chaque année</div>
+    <h3>Les intérêts : le programme 117</h3>
+    <p>Rembourser le capital est une opération de trésorerie. Les intérêts, eux, sont des dépenses du budget, inscrites au programme 117 « Charge de la dette et trésorerie de l'État ». Ses crédits sont évaluatifs : ils suivent les taux et l'inflation, que l'administration ne contrôle pas.</p>
+    <p class="src">Sources : <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=80">PAP 2026, p. 80</a> ·
+      <a href="https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Gestion-dette-et-tresorerie-Etat.pdf#page=11">Cour des comptes, p. 11</a></p>
+    <a class="lien" href="./#/o/p117">Voir le programme 117 sur la carte →</a>
+  </div>
+</div>
+
+<h2><small>Ce que ça coûte</small>La charge de la dette</h2>
+<div class="chiffres">
+  <div><b>2 737 Md€</b><span>de dette de l'État fin 2025 (1 823 Md€ fin 2019)</span></div>
+  <div><b>51,58 Md€</b><span>de charge de la dette en 2025</span></div>
+  <div><b>58,0 Md€</b><span>prévus en 2026, soit 7,2 Md€ de plus qu'en 2025</span></div>
+</div>
+<p>D'après le PAP, la hausse prévue pour 2026 vient surtout d'une dette plus grosse (+4,1 Md€), puis de taux plus élevés (+2,8 Md€) et de l'inflation (+0,6 Md€).
+Si tous les taux montaient d'un point au 1<sup>er</sup> janvier 2026, il en coûterait 3,1 Md€ de plus la première année et environ 18 Md€ la cinquième, car la dette se refinance peu à peu aux nouveaux taux.</p>
+<p class="src">Sources : <a href="https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Gestion-dette-et-tresorerie-Etat.pdf#page=5">Cour des comptes, p. 5</a> ·
+  <a href="https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Gestion-dette-et-tresorerie-Etat.pdf#page=6">p. 6</a> ·
+  <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=30">PAP 2026, p. 30</a> ·
+  <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=31">p. 31</a> ·
+  <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=32">p. 32</a></p>
+
+<h2><small>Le contrôle</small>Ce qu'en dit la Cour des comptes</h2>
+<div class="cour">
+  <p>Les titres de court terme, d'ordinaire utilisés entre deux émissions, servent depuis 2020 à financer une partie du déficit. Ils coûtent désormais plusieurs milliards par an.</p>
+  <blockquote>« Ces titres continuent toutefois de peser sur la charge de la dette »</blockquote>
+  <p class="src"><a href="https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Gestion-dette-et-tresorerie-Etat.pdf#page=6">Note d'exécution budgétaire 2025, p. 6</a></p>
+</div>
+<div class="cour">
+  <p>La Cour recommande de supprimer, dès 2027, la provision pour l'indexation des OAT indexées : elle inscrit au budget une dépense qui n'est pas encore payée, contrairement à la règle de la LOLF.</p>
+  <p class="src"><a href="https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Gestion-dette-et-tresorerie-Etat.pdf#page=9">Note d'exécution budgétaire 2025, p. 9</a></p>
+</div>
+<div class="cour">
+  <p>Elle relève aussi que la charge de la dette a été retirée de l'agrégat qui sert à piloter les dépenses de l'État au moment même où elle augmentait vite.</p>
+  <p class="src"><a href="https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Gestion-dette-et-tresorerie-Etat.pdf#page=8">Note d'exécution budgétaire 2025, p. 8</a></p>
+</div>
+
+<h2><small>Pour aller plus loin</small>Sources</h2>
+<ul class="sources">
+  <li><a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf">Projet annuel de performances 2026, mission « Engagements financiers de l'État »</a> (Assemblée nationale)</li>
+  <li><a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1109846/file/Engagements_financiers_Etat_EB.pdf">Rapport annuel de performances 2025, même mission</a> (Assemblée nationale)</li>
+  <li><a href="https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Gestion-dette-et-tresorerie-Etat.pdf">Cour des comptes, analyse de l'exécution budgétaire 2025 : gestion de la dette et de la trésorerie de l'État</a> (avril 2026)</li>
+</ul>
+<footer>Page explicative de Bercyverse. Chaque chiffre vient des documents cités, page par page ; aucun n'est estimé.</footer>
+</main>
+<script>
+// les étapes apparaissent quand on les atteint en défilant
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target) }
+}), { threshold: 0.15 }) : null
+document.querySelectorAll('.etape').forEach((el) => io ? io.observe(el) : el.classList.add('vu'))
+</script>
+</body>
+</html>
