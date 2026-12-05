@@ -25,6 +25,9 @@ function Src({ ds, doc, page }: { ds: Dataset; doc: number; page: number }) {
   )
 }
 
+type Onglet = 'missions' | 'finances' | 'actions' | 'performance' | 'personnel' | 'relations' | 'controles' | 'sources'
+let dernierOnglet: Onglet = 'finances'
+
 export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, onClose, actions, actionCible }: Props) {
   const d = node.detail
   const children = useMemo(() => ds.nodes.filter((n) => n.parent === node.id), [ds, node.id])
@@ -60,6 +63,30 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   d.controles?.forEach((c) => track(c.doc, c.page))
   if (d.taxes_affectees) track(d.taxes_affectees.doc, d.taxes_affectees.page)
   if (d.remuneration) Object.values(d.remuneration.annees).forEach((a) => track(d.remuneration!.doc, a.page))
+
+  // Onglets : chaque section de la fiche, affichée une à la fois. Seules existent celles qui ont un sens pour ce type
+  // de nœud ; l'onglet choisi est conservé d'une fiche à l'autre quand il existe.
+  const aMissions = !!(mission || d.mission_site || d.titre || (node.kind === 'programme' && !d.documente))
+  const nbActions = node.kind === 'programme' ? (actions?.length ?? 0) : 0
+  const onglets = ([
+    aMissions && { id: 'missions', label: 'Missions' },
+    { id: 'finances', label: 'Finances 2026' },
+    nbActions > 0 && { id: 'actions', label: 'Actions', n: nbActions },
+    node.kind === 'programme' && d.performance && { id: 'performance', label: 'Performance', n: d.performance.n },
+    isOrg && { id: 'personnel', label: 'Personnel' },
+    { id: 'relations', label: 'Relations' },
+    (isOrg || node.kind === 'mission' || node.kind === 'programme') && { id: 'controles', label: 'Contrôles', n: d.controles?.length ?? 0 },
+    { id: 'sources', label: 'Sources', n: sources.size },
+  ].filter(Boolean)) as { id: Onglet; label: string; n?: number }[]
+  const [choix, setChoix] = useState<Onglet>(dernierOnglet)
+  useEffect(() => {
+    if (actionCible) setChoix('actions')
+  }, [actionCible])
+  const onglet = onglets.some((o) => o.id === choix) ? choix : onglets[0].id
+  const choisir = (o: Onglet) => {
+    dernierOnglet = o
+    setChoix(o)
+  }
 
   return (
     <aside className="panel">
@@ -110,7 +137,17 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         </div>
       )}
 
-      {(mission || d.mission_site || d.titre || (node.kind === 'programme' && !d.documente)) && <h3>Missions</h3>}
+      <nav className="onglets-fiche" role="tablist">
+        {onglets.map((o) => (
+          <button key={o.id} role="tab" aria-selected={onglet === o.id} className={onglet === o.id ? 'actif' : ''}
+            onClick={() => choisir(o.id)}>
+            {o.label}
+            {o.n !== undefined && <span className="n">{o.n}</span>}
+          </button>
+        ))}
+      </nav>
+
+      {onglet === 'missions' && <>
       {mission && (
         <p>{mission.texte} <Src ds={ds} doc={mission.doc} page={mission.page} /></p>
       )}
@@ -130,8 +167,9 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
           )}
         </p>
       )}
+      </>}
 
-      <h3>Finances 2026</h3>
+      {onglet === 'finances' && <>
       {isOrg ? (
         (d.financements?.length ?? 0) > 0 ? (
           <>
@@ -260,14 +298,6 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         </>
       )}
 
-      {node.kind === 'programme' && actions && actions.length > 0 && (
-        <ActionsProgramme key={node.id} ds={ds} prog={node.id} actions={actions} cible={actionCible} />
-      )}
-
-      {node.kind === 'programme' && d.performance && (
-        <PerformanceProgramme key={`perf-${node.id}`} ds={ds} prog={node.id} bilan={d.performance} />
-      )}
-
       {isOrg && d.taxes_affectees && (
         <>
           <dl>
@@ -285,10 +315,18 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
           </p>
         </>
       )}
+      </>}
 
-      {isOrg && (
+      {onglet === 'actions' && actions && (
+        <ActionsProgramme key={node.id} ds={ds} prog={node.id} actions={actions} cible={actionCible} />
+      )}
+
+      {onglet === 'performance' && d.performance && (
+        <PerformanceProgramme key={`perf-${node.id}`} ds={ds} prog={node.id} bilan={d.performance} />
+      )}
+
+      {onglet === 'personnel' && (
         <>
-          <h3>Personnel</h3>
           {d.personnel && Object.keys(d.personnel).length > 0 ? (
             <dl>
               {(['sous_plafond', 'hors_plafond'] as const).map((k) => {
@@ -358,8 +396,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         </>
       )}
 
-      <h3>Relations</h3>
-      <ul className="rel">
+      {onglet === 'relations' && <ul className="rel">
         {isOrg && (d.tutelles?.length ?? 0) > 0 && (
           <li>
             <Gl id="tutelle">Tutelle</Gl> :{' '}
@@ -407,11 +444,10 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         {node.kind !== 'programme' && children.length > 25 && (
           <li className="muted">… et {children.length - 25} autres</li>
         )}
-      </ul>
+      </ul>}
 
-      {(isOrg || node.kind === 'mission' || node.kind === 'programme') && (
+      {onglet === 'controles' && (
         <>
-          <h3>Contrôles</h3>
           {d.controles && d.controles.length > 0 ? (
             <>
               <ul className="obs">
@@ -444,8 +480,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         </>
       )}
 
-      <h3>Sources</h3>
-      {sources.size > 0 ? (
+      {onglet === 'sources' && (sources.size > 0 ? (
         <ul className="rel">
           {[...sources.values()].map((s) => (
             <li key={`${s.doc}:${s.page}`}>
@@ -461,7 +496,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
             ? 'Organisme cité dans les PAP mais absent de la liste officielle des opérateurs PLF 2026.'
             : 'Liste officielle des opérateurs de l’État (jaune budgétaire, PLF 2026, data.gouv.fr).'}
         </p>
-      )}
+      ))}
     </aside>
   )
 }
