@@ -25,7 +25,7 @@ function Src({ ds, doc, page }: { ds: Dataset; doc: number; page: number }) {
   )
 }
 
-type Onglet = 'missions' | 'finances' | 'actions' | 'performance' | 'personnel' | 'relations' | 'controles' | 'sources'
+type Onglet = 'finances' | 'actions' | 'performance' | 'personnel' | 'relations' | 'controles' | 'sources'
 let dernierOnglet: Onglet = 'finances'
 
 export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, onClose, actions, actionCible }: Props) {
@@ -69,7 +69,6 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   const aMissions = !!(mission || d.mission_site || d.titre || (node.kind === 'programme' && !d.documente))
   const nbActions = node.kind === 'programme' ? (actions?.length ?? 0) : 0
   const onglets = ([
-    aMissions && { id: 'missions', label: 'Missions' },
     { id: 'finances', label: 'Finances 2026' },
     nbActions > 0 && { id: 'actions', label: 'Actions', n: nbActions },
     node.kind === 'programme' && d.performance && { id: 'performance', label: 'Performance', n: d.performance.n },
@@ -137,17 +136,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         </div>
       )}
 
-      <nav className="onglets-fiche" role="tablist">
-        {onglets.map((o) => (
-          <button key={o.id} role="tab" aria-selected={onglet === o.id} className={onglet === o.id ? 'actif' : ''}
-            onClick={() => choisir(o.id)}>
-            {o.label}
-            {o.n !== undefined && <span className="n">{o.n}</span>}
-          </button>
-        ))}
-      </nav>
-
-      {onglet === 'missions' && <>
+      {aMissions && <h3>Missions</h3>}
       {mission && (
         <p>{mission.texte} <Src ds={ds} doc={mission.doc} page={mission.page} /></p>
       )}
@@ -167,7 +156,16 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
           )}
         </p>
       )}
-      </>}
+
+      <nav className="onglets-fiche" role="tablist">
+        {onglets.map((o) => (
+          <button key={o.id} role="tab" aria-selected={onglet === o.id} className={onglet === o.id ? 'actif' : ''}
+            onClick={() => choisir(o.id)}>
+            {o.label}
+            {o.n !== undefined && <span className="n">{o.n}</span>}
+          </button>
+        ))}
+      </nav>
 
       {onglet === 'finances' && <>
       {isOrg ? (
