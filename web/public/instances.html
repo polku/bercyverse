@@ -57,6 +57,7 @@ tr.detail b { color: var(--text); font-weight: 600; }
 h2 { font-size: 22px; margin: 34px 0 4px; }
 #evo td button { background: none; border: 0; color: var(--gold); font: inherit; cursor: pointer; text-decoration: underline dotted; padding: 0; }
 #evo td button.actif { text-decoration: underline; font-weight: 700; }
+#evo tr.senat td { color: var(--muted); padding-top: 3px; padding-bottom: 3px; }
 #evoDetail { font-size: 14px; margin: 8px 0 0; }
 #evoDetail ul { margin: 6px 0; padding-left: 20px; }
 #evoDetail li { margin: 3px 0; }
@@ -81,9 +82,13 @@ h2 { font-size: 22px; margin: 34px 0 4px; }
 
   <div class="chiffres" id="chiffres"></div>
 
-  <h2>Évolution depuis le PLF 2021</h2>
+  <h2>Évolution depuis 2008</h2>
   <p class="src">Un jaune par projet de loi de finances ; chacun donne les coûts des trois années précédentes. Cliquer
-    sur un nombre de la colonne « nouvelles », « disparues » ou « renommées » en affiche la liste.</p>
+    sur un nombre de la colonne « nouvelles », « disparues » ou « renommées » en affiche la liste. Avant le PLF 2021,
+    seul le nombre est donné, lu sur un graphique du
+    <a href="https://www.senat.fr/rap/l23-634/l23-6344.html" target="_blank" rel="noreferrer">rapport de la commission
+    spéciale du Sénat</a> sur le projet de loi de simplification (2024), établi « à partir des données publiques » :
+    les jaunes de ces années ne sont pas lus ici.</p>
   <div class="tableau"><table id="evo"></table></div>
   <div id="evoDetail"></div>
 
@@ -162,6 +167,7 @@ const COLS = [
 
 const FILTRES = [
   { id: 'jamais', label: 'Aucune réunion de 2022 à 2024', f: (x) => x.reunions.every((r) => num(r) === 0) },
+  { id: 'deuxans', label: 'Aucune réunion en 2023 ni en 2024', titre: 'Une circulaire du Premier ministre du 24 octobre 2017 prévoit la suppression des commissions consultatives qui ne se sont pas réunies au cours des deux dernières années.', f: (x) => num(x.reunions[1]) === 0 && num(x.reunions[2]) === 0 },
   { id: 'r2024', label: 'Aucune réunion en 2024', f: (x) => num(x.reunions[2]) === 0 },
   { id: 'cout0', label: 'Coût déclaré en 2024 sans réunion en 2024', f: (x) => num(x.reunions[2]) === 0 && num(x.couts[2]) > 0 },
   { id: 'gratuit', label: 'Coût nul en 2024', f: (x) => num(x.couts[2]) === 0 },
@@ -178,24 +184,38 @@ let data, doc, tri = { col: 'c2', asc: false }, filtre = null
 const ouverts = new Set()
 const lienPage = (p) => `${doc.url}#page=${p}`
 
+const F = (id) => FILTRES.find((f) => f.id === id).f
+
 function chiffres() {
   const total = data.reduce((s, x) => s + (num(x.couts[2]) ?? 0), 0)
   const bloc = (b, s) => h('div', null, h('b', null, b), h('span', null, s))
   vider('chiffres',
     bloc(String(data.length), 'instances lues dans le tableau'),
     bloc(`${(total / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} M€`, 'somme des coûts déclarés pour 2024'),
-    bloc(String(data.filter(FILTRES[1].f).length), 'ne se sont pas réunies en 2024'),
-    bloc(String(data.filter(FILTRES[0].f).length), 'ne se sont réunies ni en 2022, ni en 2023, ni en 2024'),
-    bloc(String(data.filter(FILTRES[4].f).length), 'ne citent que des textes réglementaires (décrets, arrêtés, articles R./D. d’un code) : le Gouvernement peut les supprimer sans vote'))
+    bloc(String(data.filter(F('deuxans')).length), 'ne se sont réunies ni en 2023 ni en 2024, alors qu’une circulaire de 2017 prévoit de supprimer les commissions sans réunion depuis deux ans'),
+    bloc(String(data.filter(F('jamais')).length), 'ne se sont réunies ni en 2022, ni en 2023, ni en 2024'),
+    bloc(String(data.filter(F('regl')).length),'ne citent que des textes réglementaires (décrets, arrêtés, articles R./D. d’un code) : le Gouvernement peut les supprimer sans vote'))
 }
 
 let evolution = [], evoOuvert = null
 const lien = (url, p, texte) => h('a', { class: 'src', href: `${url}#page=${p}`, target: '_blank', rel: 'noreferrer' }, texte)
 const keur = (v) => `${(v / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} M€`
 
+/* Nombre de commissions consultatives 2008-2019, lu sur le graphique « Évolution du nombre de commissions
+   consultatives depuis 2008 » du rapport n° 634 (2023-2024) de la commission spéciale du Sénat (« à partir des données
+   publiques »). L'année du graphique est celle de la publication du jaune : ses valeurs 2020 à 2023 (340, 317, 314,
+   313) sont celles des jaunes PLF 2021 à 2024. */
+const SENAT = { url: 'https://www.senat.fr/rap/l23-634/l23-6344.html',
+  n: { 2008: 799, 2009: 719, 2010: 691, 2011: 680, 2012: 668, 2013: 594, 2014: 536, 2015: 504, 2016: 443, 2017: 410, 2018: 387, 2019: 394 } }
+
 function evo() {
   const t = h('tbody')
   const bouton = (e, cle, n) => n ? h('button', { 'data-evo': `${e.plf}:${cle}`, class: evoOuvert === `${e.plf}:${cle}` ? 'actif' : null }, String(n)) : '0'
+  for (const [an, n] of Object.entries(SENAT.n)) {
+    t.append(h('tr', { class: 'senat' },
+      h('td', null, `PLF ${+an + 1} `, h('a', { class: 'src', href: SENAT.url, target: '_blank', rel: 'noreferrer' }, 'Sénat')),
+      h('td', { class: 'n' }, String(n)), ...Array.from({ length: 6 }, () => h('td', { class: 'n vide' }, '–'))))
+  }
   for (const e of evolution) {
     const d = e.disparues || []
     t.append(h('tr', null,
@@ -253,7 +273,7 @@ function historique(x) {
 
 function filtres() {
   vider('filtres', ...FILTRES.map((f) =>
-    h('button', { 'data-f': f.id, class: filtre === f.id ? 'actif' : null }, f.label, h('b', null, String(data.filter(f.f).length)))))
+    h('button', { 'data-f': f.id, class: filtre === f.id ? 'actif' : null, title: f.titre }, f.label, h('b', null, String(data.filter(f.f).length)))))
 }
 
 function rendre() {
