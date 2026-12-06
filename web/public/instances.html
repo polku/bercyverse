@@ -69,6 +69,9 @@ figure.graphe figcaption { font-size: 14px; font-weight: 600; }
 #graphe line { stroke: var(--line); }
 #graphe rect.barre:hover, #graphe rect.barre.survol { opacity: .8; }
 #bulle { position: absolute; pointer-events: none; background: #1d2438; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 12px; white-space: nowrap; }
+details.loi { margin: 26px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }
+details.loi summary { cursor: pointer; }
+details.loi summary .titre { font-size: 20px; font-weight: 700; }
 ul.loi { font-size: 14px; padding-left: 20px; }
 ul.loi li { margin: 4px 0; }
 ul.loi .min, #lois .min { color: var(--muted); font-size: 13px; }
@@ -325,8 +328,9 @@ function lois(ls) {
   vider('lois', ...ls.map((l) => {
     const xs = data.filter((x) => x.supprimee_par?.loi === l.numero)
     const fantomes = xs.filter((x) => x.reunions.every((r) => num(r) === 0)).length
-    return h('section', null,
-      h('h2', null, `Supprimées par la loi n° ${l.numero}`),
+    return h('details', { class: 'loi' },
+      h('summary', null, h('span', { class: 'titre' }, `Supprimées par la loi n° ${l.numero}`),
+        h('span', { class: 'min' }, ` ${xs.length} instances du jaune, dont ${fantomes} sans aucune réunion de 2022 à 2024`)),
       h('p', { class: 'src' }, 'Loi ', l.titre, ' : ', ext(l.texte, 'texte adopté'),
         l.decision && [' · ', ext(l.decision, 'décision du Conseil constitutionnel')],
         l.application && [' · ', ext(l.application, 'suivi de son application (Sénat)')], '.'),
