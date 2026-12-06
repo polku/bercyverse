@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ActionProg, Dataset, DNode, Detail, IndicateurPerf } from './dataset'
+import { manquee } from './dataset'
 import { loadPerformance, loadTextesActions,CONTROLE_LABEL, KIND_LABEL, TITRE_COLOR, CATEGORIE_COLOR, TITRE_LABEL, fmtM, sourceUrl } from './dataset'
 import { colorOf, coordLabel } from './graph'
 import { Gl } from './Lexique'
@@ -860,10 +861,12 @@ const ATTEINTES: { cle: string; libelle: string; classe: string }[] = [
 
 /** Indicateurs de performance du programme (RAP) : décompte des appréciations, puis liste par objectif. */
 function PerformanceProgramme({ ds, prog, bilan }: {
-  ds: Dataset; prog: string; bilan: { annee: number; n: number; atteinte: Record<string, number> }
+  ds: Dataset; prog: string; bilan: { annee: number; n: number; atteinte: Record<string, number>; manquee_deux_ans: number }
 }) {
   const [liste, setListe] = useState<IndicateurPerf[] | null>(null)
   const [ouvert, setOuvert] = useState(false)
+  const [seulsManques, setSeulsManques] = useState(false)
+  const deuxAns = (x: IndicateurPerf) => manquee(x.atteinte) && manquee(x.precedent?.atteinte)
   useEffect(() => {
     let vivant = true
     loadPerformance().then((p) => vivant && setListe(p?.[prog] ?? []))
@@ -871,10 +874,10 @@ function PerformanceProgramme({ ds, prog, bilan }: {
   }, [prog])
   const objectifs = useMemo(() => {
     const m = new Map<string, IndicateurPerf[]>()
-    for (const x of liste ?? []) m.set(x.objectif, [...(m.get(x.objectif) ?? []), x])
+    for (const x of liste ?? []) if (!seulsManques || deuxAns(x)) m.set(x.objectif, [...(m.get(x.objectif) ?? []), x])
     return [...m]
-  }, [liste])
-  const source = (x: IndicateurPerf) =>
+  }, [liste, seulsManques])
+  const source = (x: { doc: number; page: number | null }) =>
     x.page !== null ? <Src ds={ds} doc={x.doc} page={x.page} /> : (
       <a className="src" href={ds.documents[String(x.doc)]?.url} target="_blank" rel="noreferrer"
          title="RAP absent du corpus ou tableau introuvable : la source est le jeu de données du ministère">données</a>
@@ -896,8 +899,14 @@ function PerformanceProgramme({ ds, prog, bilan }: {
           </li>
         ) : null)}
       </ul>
-      <button className="lienBouton" onClick={() => setOuvert((o) => !o)}>
-        {ouvert ? 'Masquer' : 'Voir'} les {bilan.n} indicateur{bilan.n > 1 ? 's' : ''}
+      {bilan.manquee_deux_ans > 0 && (
+        <p className="perf-deux-ans">
+          Cible manquée en {bilan.annee - 1} <b>et</b> en {bilan.annee} : <b>{bilan.manquee_deux_ans}</b>{' '}
+          <button className="lienBouton" onClick={() => { setSeulsManques(true); setOuvert(true) }}>voir lesquels</button>
+        </p>
+      )}
+      <button className="lienBouton" onClick={() => { setSeulsManques(false); setOuvert((o) => seulsManques || !o) }}>
+        {ouvert && !seulsManques ? 'Masquer' : 'Voir'} les {bilan.n} indicateur{bilan.n > 1 ? 's' : ''}
       </button>
       {ouvert && liste && objectifs.map(([obj, xs]) => (
         <div key={obj} className="perf-objectif">
@@ -919,6 +928,14 @@ function PerformanceProgramme({ ds, prog, bilan }: {
                     )}{' '}
                     {source(x)}
                   </div>
+                  {x.precedent && (
+                    <div className="perf-chiffres muted">
+                      {deuxAns(x) && <span className="perf-badge">manquée 2 ans de suite</span>}
+                      {x.annee - 1} : {val(x.precedent.realise, x.unite)} pour une cible de {val(x.precedent.cible, x.unite)}
+                      {x.precedent.atteinte && <> ({x.precedent.atteinte})</>}{' '}
+                      {source(x.precedent)}
+                    </div>
+                  )}
                 </li>
               )
             })}
@@ -928,7 +945,9 @@ function PerformanceProgramme({ ds, prog, bilan }: {
       <p className="muted small">
         Objectifs et indicateurs choisis par le ministère ; l’appréciation de chaque résultat est celle qu’il publie
         (jeu de données « Performance de la dépense »), elle n’est pas recalculée ici. Un indicateur ne mesure qu’une
-        partie de l’action du programme.
+        partie de l’action du programme. L’année précédente est rapprochée par programme et libellés identiques
+        (indicateur et sous-indicateur) ; un indicateur renommé ou nouveau n’a donc pas d’historique. Les chiffres de l’année précédente sont ceux publiés
+        alors : le ministère a pu les réviser depuis.
       </p>
     </>
   )

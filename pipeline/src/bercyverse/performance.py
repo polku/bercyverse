@@ -21,7 +21,30 @@ import psycopg
 
 from . import ingest
 
-DATASETS = {2025: "https://www.data.gouv.fr/datasets/performance-de-la-depense-rap-2025"}
+DATASETS = {2024: "https://www.data.gouv.fr/datasets/performance-de-la-depense-rap-2024",
+            2025: "https://www.data.gouv.fr/datasets/performance-de-la-depense-rap-2025"}
+
+# Colonnes de chaque millésime (le format du jeu a changé entre 2024 et 2025). Une valeur absente peut être portée par
+# une colonne « abs… » (« Sans objet », « Non déterminé »…), qui n'existe qu'à partir de 2025.
+COLONNES = {
+    2024: dict(code_obj="Code Objectif", code_ind="Code Indicateur", sens=None,
+               n2=("Exec 2022", ""), n1=("Exec 2023", ""), cible=("2024 Cible", ""), realise=("Exec 2024", ""),
+               atteinte="Atteinte de la cible 2024", cible_s=("2025 Cible", "")),
+    2025: dict(code_obj="Code Externe Objectif", code_ind="Code Externe Indicateur", sens="Évolution ?",
+               n2=("Exec 2023", "absExec 2023"), n1=("Exec 2024", "absExec 2024"),
+               cible=("2025 Cible", "abs 2025 Cible"), realise=("Exec 2025", "abs Exec 2025"),
+               atteinte="Atteinte de la cible 2025", cible_s=("2026 Cible", "abs 2026 Cible")),
+}
+
+
+def manquee(atteinte: str | None) -> bool:
+    """Cible non atteinte selon l'appréciation publiée par le ministère (avec ou sans amélioration)."""
+    return atteinte in ("amélioration", "absence amélioration")
+
+
+def cle_indicateur(programme: int, indicateur: str, sous_indicateur: str | None) -> tuple[int, str, str]:
+    """Identité d'un indicateur d'une année sur l'autre : les codes sont parfois renumérotés, pas les libellés."""
+    return programme, norm(indicateur), norm(sous_indicateur)
 
 
 def norm(s: str | None) -> str:
@@ -68,13 +91,15 @@ def trouver_page(pages: list[tuple[int, str]], indicateur: str, sous_indicateur:
     return None
 
 
-def _valeur(r: dict[str, str], col: str, col_abs: str) -> str | None:
-    return r.get(col) or r.get(col_abs) or None  # « Sans objet », « Non déterminé »… quand il n'y a pas de chiffre
+def _valeur(r: dict[str, str], cols: tuple[str, str]) -> str | None:
+    col, col_abs = cols
+    return r.get(col) or (r.get(col_abs) if col_abs else None) or None
 
 
 def charger(conn: psycopg.Connection, path: Path, annee: int) -> Counter:
-    if annee not in DATASETS:  # les noms de colonnes (« Exec 2025 »…) sont ceux du RAP 2025
+    if annee not in DATASETS:
         raise ValueError(f"jeu de données RAP {annee} inconnu")
+    c = COLONNES[annee]
     data = path.read_bytes()
     with conn.transaction():
         csv_doc = conn.execute(
@@ -103,29 +128,29 @@ def charger(conn: psycopg.Connection, path: Path, annee: int) -> Counter:
         return cache[doc_id]
 
     stats: Counter = Counter()
-    vus: set[tuple[str, str]] = set()
+    rows = [r for r in lire(path) if r.get("Type de secteur") == "Programme"]
+    # Un même indicateur ne doit porter qu'une fois un libellé de sous-indicateur. Le jeu 2024 en contient quelques-uns
+    # en double, distingués par un seul code interne : indiscernables pour le lecteur, ils sont écartés.
+    occurrences = Counter((r[c["code_ind"]], r["Libellé Sous Indicateur"]) for r in rows)
     lignes = []
-    for r in lire(path):
-        if r.get("Type de secteur") != "Programme":
-            continue
-        m = re.match(r"P(\d+)-\d+-\d+$", r["Code Externe Indicateur"])
+    for r in rows:
+        m = re.match(r"P(\d+)-\d+-\d+$", r[c["code_ind"]])
         if not m:
             stats["code d'indicateur illisible"] += 1
             continue
-        cle = (r["Code Externe Indicateur"], r["Libellé Sous Indicateur"])
-        if cle in vus:
-            raise ValueError(f"indicateur en double dans le jeu de données : {cle}")
-        vus.add(cle)
+        if occurrences[(r[c["code_ind"]], r["Libellé Sous Indicateur"])] > 1:
+            stats["libellé de sous-indicateur en double, écarté"] += 1
+            continue
         rap = raps.get(r["Code Mission"]) or titres.get(norm(r["Mission"]))
         page = trouver_page(pages_de(rap), r["Libellé Indicateur"], r["Libellé Sous Indicateur"],
-                            r.get("Exec 2025")) if rap else None
+                            r.get(c["realise"][0])) if rap else None
         stats["page du RAP" if page else ("RAP absent du corpus" if not rap else "tableau introuvable")] += 1
         lignes.append((
-            annee, int(m.group(1)), r["Code Externe Objectif"], r["Libellé Objectif"], r["Code Externe Indicateur"],
-            r["Libellé Indicateur"], r["Libellé Sous Indicateur"], r.get("Unité") or None, r.get("Évolution ?") or None,
-            _valeur(r, "Exec 2023", "absExec 2023"), _valeur(r, "Exec 2024", "absExec 2024"),
-            _valeur(r, "2025 Cible", "abs 2025 Cible"), _valeur(r, "Exec 2025", "abs Exec 2025"),
-            r.get("Atteinte de la cible 2025") or None, _valeur(r, "2026 Cible", "abs 2026 Cible"),
+            annee, int(m.group(1)), r[c["code_obj"]], r["Libellé Objectif"], r[c["code_ind"]],
+            r["Libellé Indicateur"], r["Libellé Sous Indicateur"], r.get("Unité") or None,
+            (r.get(c["sens"]) if c["sens"] else None) or None,
+            _valeur(r, c["n2"]), _valeur(r, c["n1"]), _valeur(r, c["cible"]), _valeur(r, c["realise"]),
+            r.get(c["atteinte"]) or None, _valeur(r, c["cible_s"]),
             rap if page else csv_doc, page,
         ))
     with conn.transaction():

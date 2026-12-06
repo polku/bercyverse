@@ -15,6 +15,7 @@ from pathlib import Path
 import psycopg
 
 from .controles import organismes_nommes
+from .performance import cle_indicateur, manquee
 from .referentiel import key, slugify
 
 ROOT_ID = "etat"
@@ -568,21 +569,38 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
 
     # Performance (RAP) : la fiche du programme porte le décompte des appréciations publiées ; la liste des
     # indicateurs est dans un fichier à part, chargé à l'ouverture de la fiche.
+    # Chaque indicateur de la dernière année reçoit l'appréciation publiée l'année précédente pour le même indicateur
+    # (même programme, mêmes libellés d'indicateur et de sous-indicateur), avec sa source. Un libellé partagé par
+    # plusieurs lignes n'est pas rapproché.
     perf: dict[str, list] = {}
+    derniere = conn.execute("select max(annee) from indicateurs_performance").fetchone()[0]
+    prec: dict[tuple, list] = {}
+    for prog, ind, ss, cible, real, att, doc, page in conn.execute(
+            "select programme_code, indicateur, sous_indicateur, cible, realise, atteinte, document_id, page_no"
+            " from indicateurs_performance where annee = %s", (derniere - 1 if derniere else None,)):
+        prec.setdefault(cle_indicateur(prog, ind, ss), []).append(
+            dict(cible=cible, realise=real, atteinte=att, doc=doc, page=page))
     for (annee, prog, obj, ind, ss, unite, sens, n2, n1, cible, real, att, cible_s, doc, page) in conn.execute(
             "select annee, programme_code, objectif, indicateur, sous_indicateur, unite, sens, realise_n2, realise_n1,"
             " cible, realise, atteinte, cible_suivante, document_id, page_no from indicateurs_performance"
-            " order by programme_code, objectif_code, indicateur_code, sous_indicateur"):
+            " where annee = %s order by programme_code, objectif_code, indicateur_code, sous_indicateur", (derniere,)):
         if f"p{prog}" not in nodes:
             continue
-        perf.setdefault(f"p{prog}", []).append(dict(
+        x = dict(
             annee=annee, objectif=obj, indicateur=ind, sous_indicateur=ss or None, unite=unite, sens=sens,
             realise_n2=n2, realise_n1=n1, cible=cible, realise=real, atteinte=att, cible_suivante=cible_s,
-            doc=doc, page=page))
+            doc=doc, page=page)
+        p = prec.get(cle_indicateur(prog, ind, ss), [])
+        if len(p) == 1:
+            x["precedent"] = p[0]
+            used_docs.add(p[0]["doc"])
+        perf.setdefault(f"p{prog}", []).append(x)
         used_docs.add(doc)
     for pid, lst in perf.items():
-        nodes[pid]["detail"]["performance"] = dict(annee=lst[0]["annee"], n=len(lst),
-                                                   atteinte=dict(Counter(x["atteinte"] or "" for x in lst)))
+        nodes[pid]["detail"]["performance"] = dict(
+            annee=lst[0]["annee"], n=len(lst), atteinte=dict(Counter(x["atteinte"] or "" for x in lst)),
+            manquee_deux_ans=sum(manquee(x["atteinte"]) and manquee(x.get("precedent", {}).get("atteinte"))
+                                 for x in lst))
     (out_path.parent / "performance.json").write_text(
         json.dumps(perf, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out_path.parent / "actions_textes.json").write_text(

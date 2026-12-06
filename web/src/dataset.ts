@@ -83,7 +83,7 @@ export interface Detail {
     depenses_apul?: { meur: number; annee: number; doc: number; page: number; extrait: string }
   } | null
   /** Programme : nombre d'indicateurs du RAP et décompte des appréciations publiées (« cible atteinte »…). */
-  performance?: { annee: number; n: number; atteinte: Record<string, number> } | null
+  performance?: { annee: number; n: number; atteinte: Record<string, number>; manquee_deux_ans: number } | null
   /** Programme : crédits totaux (récapitulation du PAP), en M€. Absent = non extrait. */
   credits?: { ae26: number | null; cp26: number | null; ae25: number | null; cp25: number | null; doc: number; page: number } | null
   /** Programme : part versée aux opérateurs documentés (somme des flux), en M€. */
@@ -224,7 +224,12 @@ export interface IndicateurPerf {
   cible_suivante: string | null
   doc: number
   page: number | null
+  /** même indicateur l'année précédente (absent si non rapproché) */
+  precedent?: { cible: string | null; realise: string | null; atteinte: string | null; doc: number; page: number | null }
 }
+
+/** Cible non atteinte selon l'appréciation publiée (avec ou sans amélioration). */
+export const manquee = (a: string | null | undefined) => a === 'amélioration' || a === 'absence amélioration'
 
 let perfP: Promise<Record<string, IndicateurPerf[]> | null> | null = null
 /** Indicateurs par programme (« p105 ») ; chargé à l'ouverture d'une fiche de programme. */
