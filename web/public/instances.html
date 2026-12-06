@@ -100,7 +100,8 @@ span.supp { color: var(--rouge); font-size: 12px; border: 1px solid var(--rouge)
 
   <div class="chiffres" id="chiffres"></div>
 
-  <h2>Évolution</h2>
+  <details class="loi">
+  <summary><span class="titre">Évolution</span><span class="min" id="evoResume"></span></summary>
   <p class="src">Un jaune par projet de loi de finances ; chacun donne les coûts des trois années précédentes. Cliquer
     sur un nombre de la colonne « nouvelles », « disparues » ou « renommées » en affiche la liste.</p>
   <figure class="graphe">
@@ -112,6 +113,7 @@ span.supp { color: var(--rouge); font-size: 12px; border: 1px solid var(--rouge)
   </figure>
   <div class="tableau"><table id="evo"></table></div>
   <div id="evoDetail"></div>
+  </details>
 
   <div id="lois"></div>
 
@@ -290,6 +292,8 @@ function evo() {
     h('a', { href: SENAT.url, target: '_blank', rel: 'noreferrer' }, 'rapport de la commission spéciale du Sénat'),
     ' sur le projet de loi de simplification (2024), établi « à partir des données publiques » ; ensuite, nombre annoncé par chaque jaune (PLF de l’année suivante).')
   graphe()
+  const [premier, dernier] = [evolution[0], evolution.at(-1)]
+  if (premier) vider('evoResume', ` ${Object.values(SENAT.n)[0]} instances en ${Object.keys(SENAT.n)[0]}, ${dernier.annoncees} en ${dernier.plf - 1} ; coût déclaré ${keur(premier.cout_total)} en ${premier.annee_cout}, ${keur(dernier.cout_total)} en ${dernier.annee_cout}`)
   for (const e of evolution) {
     const d = e.disparues || []
     t.append(h('tr', null,
