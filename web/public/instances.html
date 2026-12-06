@@ -61,7 +61,6 @@ ul.loi { font-size: 14px; padding-left: 20px; }
 ul.loi li { margin: 4px 0; }
 ul.loi .min, #lois .min { color: var(--muted); font-size: 13px; }
 span.supp { color: var(--rouge); font-size: 12px; border: 1px solid var(--rouge); border-radius: 4px; padding: 0 4px; margin-left: 4px; }
-#evo tr.senat td { color: var(--muted); padding-top: 3px; padding-bottom: 3px; }
 #evoDetail { font-size: 14px; margin: 8px 0 0; }
 #evoDetail ul { margin: 6px 0; padding-left: 20px; }
 #evoDetail li { margin: 3px 0; }
@@ -86,13 +85,10 @@ span.supp { color: var(--rouge); font-size: 12px; border: 1px solid var(--rouge)
 
   <div class="chiffres" id="chiffres"></div>
 
-  <h2>Évolution depuis 2008</h2>
+  <h2>Évolution</h2>
   <p class="src">Un jaune par projet de loi de finances ; chacun donne les coûts des trois années précédentes. Cliquer
-    sur un nombre de la colonne « nouvelles », « disparues » ou « renommées » en affiche la liste. Avant le PLF 2021,
-    seul le nombre est donné, lu sur un graphique du
-    <a href="https://www.senat.fr/rap/l23-634/l23-6344.html" target="_blank" rel="noreferrer">rapport de la commission
-    spéciale du Sénat</a> sur le projet de loi de simplification (2024), établi « à partir des données publiques » :
-    les jaunes de ces années ne sont pas lus ici.</p>
+    sur un nombre de la colonne « nouvelles », « disparues » ou « renommées » en affiche la liste.</p>
+  <p class="src" id="senat"></p>
   <div class="tableau"><table id="evo"></table></div>
   <div id="evoDetail"></div>
 
@@ -226,11 +222,10 @@ const SENAT = { url: 'https://www.senat.fr/rap/l23-634/l23-6344.html',
 function evo() {
   const t = h('tbody')
   const bouton = (e, cle, n) => n ? h('button', { 'data-evo': `${e.plf}:${cle}`, class: evoOuvert === `${e.plf}:${cle}` ? 'actif' : null }, String(n)) : '0'
-  for (const [an, n] of Object.entries(SENAT.n)) {
-    t.append(h('tr', { class: 'senat' },
-      h('td', null, `PLF ${+an + 1} `, h('a', { class: 'src', href: SENAT.url, target: '_blank', rel: 'noreferrer' }, 'Sénat')),
-      h('td', { class: 'n' }, String(n)), ...Array.from({ length: 6 }, () => h('td', { class: 'n vide' }, '–'))))
-  }
+  vider('senat', 'Avant : ', Object.entries(SENAT.n).map(([an, n]) => `${n} en ${an}`).join(', '),
+    ' (année de publication du jaune), d’après un graphique du ',
+    h('a', { href: SENAT.url, target: '_blank', rel: 'noreferrer' }, 'rapport de la commission spéciale du Sénat'),
+    ' sur le projet de loi de simplification (2024), établi « à partir des données publiques ».')
   for (const e of evolution) {
     const d = e.disparues || []
     t.append(h('tr', null,
