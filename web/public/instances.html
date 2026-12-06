@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commissions et instances consultatives</title>
+<link rel="icon" href="favicon.svg">
+<style>
+:root { --bg: #0b0e16; --panel: #131827; --line: #262d42; --text: #e8ecf4; --muted: #8b95ad; --gold: #e0b84c; --rouge: #e5645a; }
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: radial-gradient(circle at 50% 0, #121830, var(--bg) 900px) no-repeat, var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, sans-serif; }
+a { color: var(--gold); }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 16px 80px; }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+header.top a.retour { font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; background: #1d2438; color: var(--text); }
+header.top a.retour:hover { border-color: var(--gold); }
+h1 { font-size: clamp(26px, 5vw, 40px); line-height: 1.15; margin: 28px 0 8px; }
+h1 em { color: var(--gold); font-style: normal; }
+.chapo { color: var(--muted); font-size: 18px; max-width: 760px; }
+.src { font-size: 12px; color: var(--muted); }
+.src a, a.src { color: var(--muted); }
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 22px 0 6px; }
+.chiffres div { border-top: 1px solid var(--line); padding-top: 8px; }
+.chiffres b { display: block; font-size: 26px; color: var(--gold); line-height: 1.2; }
+.chiffres span { font-size: 13px; color: var(--muted); }
+.outils { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 26px 0 10px; }
+.outils input, .outils select { background: #182036; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 14px; }
+.outils input { flex: 1 1 240px; }
+.outils select { max-width: 100%; }
+.filtres { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.filtres button { background: #182036; color: var(--muted); border: 1px solid var(--line); border-radius: 14px; padding: 4px 11px; font-size: 13px; cursor: pointer; }
+.filtres button.actif { color: var(--text); border-color: var(--gold); background: #2a2f45; }
+.filtres button b { color: var(--gold); margin-left: 4px; }
+.compte { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.tableau { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 7px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+th { position: sticky; top: 0; background: var(--bg); color: var(--muted); font-weight: 600; font-size: 12px; text-align: left; cursor: pointer; user-select: none; white-space: nowrap; }
+th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.tri::after { content: " ▾"; color: var(--gold); }
+th.tri.asc::after { content: " ▴"; }
+th .an { display: block; font-weight: 400; }
+tr.ligne { cursor: pointer; }
+tr.ligne:hover td.nom span { color: var(--gold); }
+td.nom { min-width: 260px; }
+td.min { color: var(--muted); font-size: 13px; min-width: 150px; }
+td.zero { color: var(--rouge); }
+td.vide { color: #59627a; }
+tr.detail td { border-top: 0; padding: 0 8px 12px; color: var(--muted); font-size: 13px; }
+tr.detail p { margin: 4px 0; max-width: 900px; }
+tr.detail b { color: var(--text); font-weight: 600; }
+.note { color: var(--muted); font-size: 13px; max-width: 860px; margin-top: 26px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <a class="retour" href="./">← Retour à la carte</a>
+    <span class="src" id="source"></span>
+  </header>
+
+  <h1>Commissions, comités, hauts conseils : <em>les instances consultatives de l’État</em></h1>
+  <p class="chapo">
+    Chaque année, le Gouvernement annexe au projet de loi de finances la liste des commissions et instances
+    consultatives ou délibératives placées auprès du Premier ministre, des ministres ou de la Banque de France :
+    nombre de membres, coût de fonctionnement et nombre de réunions des trois dernières années. La voici, triable.
+  </p>
+
+  <div class="chiffres" id="chiffres"></div>
+
+  <div class="outils">
+    <input id="q" type="search" placeholder="Chercher une instance, un texte, une observation…" aria-label="Chercher">
+    <select id="min" aria-label="Ministère"><option value="">Tous les ministères</option></select>
+  </div>
+  <div class="filtres" id="filtres"></div>
+  <p class="compte" id="compte"></p>
+
+  <div class="tableau">
+    <table>
+      <thead><tr id="tete"></tr></thead>
+      <tbody id="corps"></tbody>
+    </table>
+  </div>
+
+  <p class="note">
+    Chiffres recopiés tels que le Gouvernement les publie, en milliers d’euros ; un tiret signale une case vide dans le
+    document. Le coût déclaré couvre le fonctionnement de l’instance (indemnités, déplacements, frais d’organisation…)
+    et souvent pas le temps des agents qui en assurent le secrétariat, comme le précisent plusieurs observations. Le
+    lien « p. » renvoie à la page du document ; cliquer sur une ligne affiche le texte institutif et les observations du
+    ministère. Le document annonce 318 instances ; 316 lignes ont pu être lues dans son tableau.
+  </p>
+</main>
+
+<script>
+const AN = ['2022', '2023', '2024']
+const num = (s) => (s == null ? null : parseFloat(s.replace(/\s/g, '').replace(',', '.')))
+const sansAccent = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+
+/** Élément DOM : h('td', { class: 'n' }, 'texte', autreElement) — le texte n'est jamais interprété comme du HTML. */
+function h(tag, attrs, ...enfants) {
+  const e = document.createElement(tag)
+  for (const [k, v] of Object.entries(attrs || {})) if (v != null && v !== false) e.setAttribute(k, v)
+  for (const c of enfants.flat()) if (c != null && c !== false) e.append(c)
+  return e
+}
+const vider = (id, ...enfants) => document.getElementById(id).replaceChildren(...enfants)
+
+const COLS = [
+  { id: 'nom', label: 'Instance', val: (x) => sansAccent(x.nom) },
+  { id: 'ministere', label: 'Ministère', val: (x) => sansAccent(x.ministere) },
+  { id: 'membres', label: 'Membres', n: true, val: (x) => num(x.membres), cell: (x) => x.membres },
+  ...AN.map((a, i) => ({ id: 'c' + i, label: 'Coût', an: a + ' (k€)', n: true, val: (x) => num(x.couts[i]), cell: (x) => x.couts[i] })),
+  ...AN.map((a, i) => ({ id: 'r' + i, label: 'Réunions', an: a, n: true, reunion: true, val: (x) => num(x.reunions[i]), cell: (x) => x.reunions[i] })),
+]
+
+const FILTRES = [
+  { id: 'jamais', label: 'Aucune réunion de 2022 à 2024', f: (x) => x.reunions.every((r) => num(r) === 0) },
+  { id: 'r2024', label: 'Aucune réunion en 2024', f: (x) => num(x.reunions[2]) === 0 },
+  { id: 'cout0', label: 'Coût déclaré en 2024 sans réunion en 2024', f: (x) => num(x.reunions[2]) === 0 && num(x.couts[2]) > 0 },
+  { id: 'gratuit', label: 'Coût nul en 2024', f: (x) => num(x.couts[2]) === 0 },
+]
+
+let data, doc, tri = { col: 'c2', asc: false }, filtre = null
+const ouverts = new Set()
+const lienPage = (p) => `${doc.url}#page=${p}`
+
+function chiffres() {
+  const total = data.reduce((s, x) => s + (num(x.couts[2]) ?? 0), 0)
+  const bloc = (b, s) => h('div', null, h('b', null, b), h('span', null, s))
+  vider('chiffres',
+    bloc(String(data.length), 'instances lues dans le tableau'),
+    bloc(`${(total / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} M€`, 'somme des coûts déclarés pour 2024'),
+    bloc(String(data.filter(FILTRES[1].f).length), 'ne se sont pas réunies en 2024'),
+    bloc(String(data.filter(FILTRES[0].f).length), 'ne se sont réunies ni en 2022, ni en 2023, ni en 2024'))
+}
+
+function filtres() {
+  vider('filtres', ...FILTRES.map((f) =>
+    h('button', { 'data-f': f.id, class: filtre === f.id ? 'actif' : null }, f.label, h('b', null, String(data.filter(f.f).length)))))
+}
+
+function rendre() {
+  const q = sansAccent(document.getElementById('q').value.trim())
+  const m = document.getElementById('min').value
+  const f = FILTRES.find((x) => x.id === filtre)
+  let xs = data.filter((x) => (!m || x.ministere === m) && (!f || f.f(x)) &&
+    (!q || sansAccent(`${x.nom} ${x.texte} ${x.observations}`).includes(q)))
+  const col = COLS.find((c) => c.id === tri.col)
+  xs = xs.slice().sort((a, b) => {
+    const va = col.val(a), vb = col.val(b)
+    if (va == null && vb == null) return 0
+    if (va == null) return 1
+    if (vb == null) return -1
+    return (va < vb ? -1 : va > vb ? 1 : 0) * (tri.asc ? 1 : -1)
+  })
+  document.getElementById('compte').textContent = `${xs.length} instance${xs.length > 1 ? 's' : ''} affichée${xs.length > 1 ? 's' : ''}`
+  vider('tete', ...COLS.map((c) => h('th', {
+    'data-col': c.id,
+    class: [c.n && 'n', tri.col === c.id && 'tri', tri.col === c.id && tri.asc && 'asc'].filter(Boolean).join(' ') || null,
+  }, c.label, c.an && h('span', { class: 'an' }, c.an))))
+  const lignes = []
+  for (const x of xs) {
+    const k = data.indexOf(x)
+    lignes.push(h('tr', { class: 'ligne', 'data-k': k },
+      h('td', { class: 'nom' }, h('span', null, x.nom), ' ',
+        h('a', { class: 'src', href: lienPage(x.page), target: '_blank', rel: 'noreferrer' }, `p.${x.page}`)),
+      h('td', { class: 'min' }, x.ministere),
+      COLS.slice(2).map((c) => {
+        const v = c.cell(x)
+        return h('td', { class: ['n', v == null && 'vide', c.reunion && num(v) === 0 && 'zero'].filter(Boolean).join(' ') }, v ?? '–')
+      })))
+    if (ouverts.has(k)) {
+      lignes.push(h('tr', { class: 'detail' }, h('td', { colspan: COLS.length },
+        x.texte && h('p', null, h('b', null, 'Texte institutif : '), x.texte),
+        h('p', null, h('b', null, 'Observations : '), x.observations || 'aucune.'))))
+    }
+  }
+  vider('corps', ...lignes)
+}
+
+document.getElementById('tete').addEventListener('click', (e) => {
+  const th = e.target.closest('th'); if (!th) return
+  const c = th.dataset.col
+  tri = tri.col === c ? { col: c, asc: !tri.asc } : { col: c, asc: !COLS.find((x) => x.id === c).n }
+  rendre()
+})
+document.getElementById('corps').addEventListener('click', (e) => {
+  if (e.target.closest('a')) return
+  const tr = e.target.closest('tr.ligne'); if (!tr) return
+  const k = +tr.dataset.k
+  if (ouverts.has(k)) ouverts.delete(k); else ouverts.add(k)
+  rendre()
+})
+document.getElementById('filtres').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  filtre = filtre === b.dataset.f ? null : b.dataset.f
+  filtres(); rendre()
+})
+document.getElementById('q').addEventListener('input', rendre)
+document.getElementById('min').addEventListener('change', rendre)
+
+fetch('data/instances.json').then((r) => r.json()).then((j) => {
+  data = j.instances; doc = j.document
+  vider('source', 'Source : ', h('a', { href: doc.url, target: '_blank', rel: 'noreferrer' }, doc.titre))
+  document.getElementById('min').append(...[...new Set(data.map((x) => x.ministere))].map((m) => h('option', null, m)))
+  chiffres(); filtres(); rendre()
+})
+</script>
+</body>
+</html>

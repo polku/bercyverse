@@ -366,6 +366,30 @@ def export_graph(out: str = "../web/public/data/graph.json") -> None:
     typer.echo(f"exporté : {info}")
 
 
+@app.command("export-instances")
+def export_instances(out: str = "../web/public/data/instances.json") -> None:
+    """Exporte les commissions et instances consultatives du jaune budgétaire (page instances.html)."""
+    import json
+    from dataclasses import asdict
+    from pathlib import Path
+
+    from .ingest import DATA_DIR
+    from .instances import lire
+
+    with db.connect() as conn:
+        row = conn.execute("select id, url, title, local_path, n_pages from documents"
+                           " where doc_type = 'JAUNE_COMMISSIONS' order by id desc limit 1").fetchone()
+    if not row:
+        raise typer.Exit("Jaune des commissions absent : faites d'abord add-pdf.")
+    doc, url, titre, chemin, n_pages = row
+    # tableau à partir de la page 4 ; les pages d'un autre tableau (instances supprimées) sont écartées d'elles-mêmes
+    instances, stats = lire(DATA_DIR / chemin, 4, n_pages)
+    Path(out).write_text(json.dumps(dict(document=dict(id=doc, url=url, titre=titre),
+                                         instances=[asdict(i) for i in instances]),
+                                    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    typer.echo(", ".join(f"{k} : {v}" for k, v in stats.most_common()))
+
+
 @app.command("load-remunerations")
 def load_remunerations() -> None:
     """Charge les rémunérations (somme des dix plus élevées) depuis le jaune des opérateurs."""
