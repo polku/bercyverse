@@ -54,6 +54,15 @@ tr.detail td { border-top: 0; padding: 0 8px 12px; color: var(--muted); font-siz
 tr.detail p { margin: 4px 0; max-width: 900px; }
 tr.detail b { color: var(--text); font-weight: 600; }
 .note { color: var(--muted); font-size: 13px; max-width: 860px; margin-top: 26px; }
+h2 { font-size: 22px; margin: 34px 0 4px; }
+#evo td button { background: none; border: 0; color: var(--gold); font: inherit; cursor: pointer; text-decoration: underline dotted; padding: 0; }
+#evo td button.actif { text-decoration: underline; font-weight: 700; }
+#evoDetail { font-size: 14px; margin: 8px 0 0; }
+#evoDetail ul { margin: 6px 0; padding-left: 20px; }
+#evoDetail li { margin: 3px 0; }
+#evoDetail .min, .hist .min, #evo .min { color: var(--muted); font-size: 13px; }
+.hist { border-collapse: collapse; width: auto; margin: 6px 0; font-size: 13px; }
+.hist th, .hist td { padding: 3px 10px 3px 0; border-top: 1px solid var(--line); position: static; cursor: default; }
 </style>
 </head>
 <body>
@@ -71,6 +80,12 @@ tr.detail b { color: var(--text); font-weight: 600; }
   </p>
 
   <div class="chiffres" id="chiffres"></div>
+
+  <h2>Évolution depuis le PLF 2021</h2>
+  <p class="src">Un jaune par projet de loi de finances ; chacun donne les coûts des trois années précédentes. Cliquer
+    sur un nombre de la colonne « nouvelles », « disparues » ou « renommées » en affiche la liste.</p>
+  <div class="tableau"><table id="evo"></table></div>
+  <div id="evoDetail"></div>
 
   <div class="outils">
     <input id="q" type="search" placeholder="Chercher une instance, un texte, une observation…" aria-label="Chercher">
@@ -100,6 +115,14 @@ tr.detail b { color: var(--text); font-weight: 600; }
     réglementaires (R., D.). Une loi nommée dans l’intitulé d’un décret (« décret pris pour l’application de la
     loi… ») ou dans ses visas ne compte pas. Citer une loi ne prouve pas qu’elle crée l’instance : elle peut seulement
     l’autoriser, et le décret qui la compose reste modifiable par le Gouvernement.
+  </p>
+  <p class="note">
+    <b>D’un jaune à l’autre.</b> Une instance est retrouvée dans le jaune précédent sous le même nom (à la ponctuation,
+    aux accents et à la casse près), sinon sous un nom proche : ressemblance d’au moins 85 %, ou nom qui commence
+    l’autre. Ces rapprochements par nom proche sont listés dans la colonne « renommées » pour être vérifiés. Une instance
+    disparue est rapprochée, de la même façon, des listes d’instances supprimées publiées en fin de jaune, cette année
+    ou les suivantes. Le coût déclaré total additionne les coûts de la dernière année de chaque jaune ; une année
+    donnée peut être révisée d’un jaune à l’autre, et l’historique d’une instance retient le jaune le plus récent.
   </p>
   <p class="note">
     <b>Texte cité le plus ancien.</b> Année du plus ancien texte daté (« du 31 août 1945 ») que cite le texte
@@ -162,6 +185,68 @@ function chiffres() {
     bloc(String(data.filter(FILTRES[4].f).length), 'reposent sur des décrets ou arrêtés seulement : le Gouvernement peut les supprimer sans vote'))
 }
 
+let evolution = [], evoOuvert = null
+const lien = (url, p, texte) => h('a', { class: 'src', href: `${url}#page=${p}`, target: '_blank', rel: 'noreferrer' }, texte)
+const keur = (v) => `${(v / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} M€`
+
+function evo() {
+  const t = h('tbody')
+  const bouton = (e, cle, n) => n ? h('button', { 'data-evo': `${e.plf}:${cle}`, class: evoOuvert === `${e.plf}:${cle}` ? 'actif' : null }, String(n)) : '0'
+  for (const e of evolution) {
+    const d = e.disparues || []
+    t.append(h('tr', null,
+      h('td', null, `PLF ${e.plf} `, lien(e.doc.url, 1, 'pdf')),
+      h('td', { class: 'n' }, e.annoncees != null ? String(e.annoncees) : '–'),
+      h('td', { class: 'n' }, String(e.lues)),
+      h('td', { class: 'n' }, keur(e.cout_total), ' ', h('span', { class: 'min' }, `en ${e.annee_cout}`)),
+      h('td', { class: 'n' }, e.nouvelles ? bouton(e, 'nouvelles', e.nouvelles.length) : '–'),
+      h('td', { class: 'n' }, e.disparues ? bouton(e, 'disparues', d.length) : '–'),
+      h('td', { class: 'n' }, e.disparues ? String(d.filter((x) => x.suppression).length) : '–'),
+      h('td', { class: 'n' }, e.renommees ? bouton(e, 'renommees', e.renommees.length) : '–')))
+  }
+  document.getElementById('evo').replaceChildren(
+    h('thead', null, h('tr', null, ...['Jaune', 'Instances annoncées', 'lues', 'Coût déclaré total', 'Nouvelles', 'Disparues',
+      'dont suppression mentionnée', 'Renommées (nom proche)'].map((x, i) => h('th', { class: i ? 'n' : null }, x)))), t)
+  const box = document.getElementById('evoDetail')
+  if (!evoOuvert) return box.replaceChildren()
+  const [plf, cle] = evoOuvert.split(':')
+  const e = evolution.find((x) => String(x.plf) === plf)
+  const prec = evolution[evolution.indexOf(e) - 1]
+  const items = {
+    nouvelles: () => e.nouvelles.map((x) => h('li', null, x.nom, ' ', h('span', { class: 'min' }, x.ministere, ' · '), lien(e.doc.url, x.page, `p.${x.page}`))),
+    disparues: () => e.disparues.map((x) => h('li', null, x.nom, ' ', h('span', { class: 'min' }, x.ministere, ' · dernière mention : '),
+      lien(prec.doc.url, x.page, `PLF ${prec.plf} p.${x.page}`),
+      h('br'), x.suppression
+        ? h('span', { class: 'min' }, `Suppression mentionnée dans le jaune PLF ${x.suppression.plf} : ${x.suppression.mode} `, lien(x.suppression.doc, x.suppression.page, `p.${x.suppression.page}`))
+        : h('span', { class: 'min' }, 'Absente de ce jaune sans mention de suppression (peut-être renommée au-delà du rapprochement automatique, ou fusionnée).'))),
+    renommees: () => e.renommees.map((x) => h('li', null, `« ${x.avant} » → « ${x.apres} » `, lien(e.doc.url, x.page, `p.${x.page}`))),
+  }[cle]()
+  const titres = { nouvelles: `absentes du jaune PLF ${prec.plf}`, disparues: `présentes dans le jaune PLF ${prec.plf}, absentes de celui-ci`, renommees: 'rapprochées par un nom proche : à vérifier' }
+  box.replaceChildren(h('b', null, `PLF ${plf} — ${items.length} instance${items.length > 1 ? 's' : ''} ${titres[cle]}`), h('ul', null, items))
+}
+
+/** Coûts et réunions par année d'exécution : pour chaque année, le jaune le plus récent qui la donne. */
+function historique(x) {
+  const sources = [{ plf: doc.plf, doc: doc.url, page: x.page, nom: x.nom, couts: x.couts, reunions: x.reunions, membres: x.membres }, ...x.historique]
+  const parAn = new Map()
+  for (const s of sources) for (let i = 0; i < 3; i++) {
+    const an = s.plf - 4 + i
+    if (!parAn.has(an) && (s.couts[i] != null || s.reunions[i] != null)) parAn.set(an, { cout: s.couts[i], reunions: s.reunions[i], s })
+  }
+  const ans = [...parAn.keys()].sort()
+  const noms = [...new Set(x.historique.filter((s) => s.nom !== x.nom).map((s) => s.nom))]
+  return [
+    h('table', { class: 'hist' },
+      h('tr', null, h('th', null, 'Année'), h('th', { class: 'n' }, 'Coût (k€)'), h('th', { class: 'n' }, 'Réunions'), h('th', null, 'Source')),
+      ans.map((an) => { const v = parAn.get(an); return h('tr', null, h('td', null, String(an)), h('td', { class: 'n' }, v.cout ?? '–'),
+        h('td', { class: 'n' + (num(v.reunions) === 0 ? ' zero' : '') }, v.reunions ?? '–'), h('td', null, lien(v.s.doc, v.s.page, `jaune PLF ${v.s.plf}, p.${v.s.page}`))) })),
+    x.historique.length < evolution.length - 1 && h('p', null, x.historique.length
+      ? `Suivie jusqu’au jaune PLF ${x.historique.at(-1).plf} ; absente du précédent sous un nom identique ou proche.`
+      : `Absente du jaune PLF ${doc.plf - 1} sous un nom identique ou proche : nouvelle, ou renommée.`),
+    noms.length > 0 && h('p', null, h('b', null, 'Autres noms dans les jaunes précédents : '), noms.map((n) => `« ${n} »`).join(', ')),
+  ]
+}
+
 function filtres() {
   vider('filtres', ...FILTRES.map((f) =>
     h('button', { 'data-f': f.id, class: filtre === f.id ? 'actif' : null }, f.label, h('b', null, String(data.filter(f.f).length)))))
@@ -203,7 +288,8 @@ function rendre() {
       lignes.push(h('tr', { class: 'detail' }, h('td', { colspan: COLS.length },
         x.texte && h('p', null, h('b', null, 'Texte institutif : '), x.texte),
         h('p', null, h('b', null, 'Base : '), BASE[x.base][1]),
-        h('p', null, h('b', null, 'Observations : '), x.observations || 'aucune.'))))
+        h('p', null, h('b', null, 'Observations : '), x.observations || 'aucune.'),
+        historique(x))))
     }
   }
   vider('corps', ...lignes)
@@ -227,11 +313,18 @@ document.getElementById('filtres').addEventListener('click', (e) => {
   filtre = filtre === b.dataset.f ? null : b.dataset.f
   filtres(); rendre()
 })
+document.getElementById('evo').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  evoOuvert = evoOuvert === b.dataset.evo ? null : b.dataset.evo
+  evo()
+})
 document.getElementById('q').addEventListener('input', rendre)
 document.getElementById('min').addEventListener('change', rendre)
 
 fetch('data/instances.json').then((r) => r.json()).then((j) => {
-  data = j.instances; doc = j.document
+  data = j.instances; doc = j.document; evolution = j.evolution || []
+  doc.plf = evolution.length ? evolution.at(-1).plf : null
+  evo()
   vider('source', 'Source : ', h('a', { href: doc.url, target: '_blank', rel: 'noreferrer' }, doc.titre))
   document.getElementById('min').append(...[...new Set(data.map((x) => x.ministere))].map((m) => h('option', null, m)))
   chiffres(); filtres(); rendre()

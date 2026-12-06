@@ -1,4 +1,12 @@
-from bercyverse.instances import base_legale, plus_ancien_texte
+from bercyverse.instances import base_legale, plus_ancien_texte, rapprocher
+
+
+def test_rapprocher():
+    anciens = ["Conseil national du bruit", "Comité éthique et scientifique de la plateforme Parcoursup",
+               "Commission disparue"]
+    nouveaux = ["Comité éthique et scientifique de la plateforme Parcoursup et Mon Master",
+                "Conseil National du Bruit", "Haut conseil tout neuf"]
+    assert rapprocher(anciens, nouveaux) == {1: (0, "nom identique"), 0: (1, "nom proche")}
 
 
 def test_plus_ancien_texte():

@@ -373,22 +373,73 @@ def export_instances(out: str = "../web/public/data/instances.json") -> None:
     from dataclasses import asdict
     from pathlib import Path
 
+    import re
+
     from .ingest import DATA_DIR
-    from .instances import lire
+    from .instances import annoncees, lire, lire_supprimees, rapprocher
 
     with db.connect() as conn:
-        row = conn.execute("select id, url, title, local_path, n_pages from documents"
-                           " where doc_type = 'JAUNE_COMMISSIONS'"
-                           " order by substring(title from 'PLF (\\d{4})') desc limit 1").fetchone()
-    if not row:
+        rows = conn.execute("select id, url, title, local_path, n_pages from documents"
+                            " where doc_type = 'JAUNE_COMMISSIONS'"
+                            " order by substring(title from 'PLF (\\d{4})')").fetchall()
+    if not rows:
         raise typer.Exit("Jaune des commissions absent : faites d'abord add-pdf.")
-    doc, url, titre, chemin, n_pages = row
-    # tableau à partir de la page 4 ; les pages d'un autre tableau (instances supprimées) sont écartées d'elles-mêmes
-    instances, stats = lire(DATA_DIR / chemin, 4, n_pages)
-    Path(out).write_text(json.dumps(dict(document=dict(id=doc, url=url, titre=titre),
-                                         instances=[asdict(i) for i in instances]),
+
+    def k_euros(v: str | None) -> float:
+        return float(v.replace(" ", "").replace(",", ".")) if v else 0.0
+
+    jaunes = []
+    for doc, url, titre, chemin, n_pages in rows:
+        pdf = DATA_DIR / chemin
+        # tableau principal à partir de la page 4 ; le tableau des instances supprimées (4 colonnes) est lu à part
+        instances, stats = lire(pdf, 4, n_pages)
+        jaunes.append(dict(plf=int(re.search(r"PLF (\d{4})", titre).group(1)), doc=dict(id=doc, url=url, titre=titre),
+                           annoncees=annoncees(pdf), instances=instances, supprimees=lire_supprimees(pdf, 4, n_pages)))
+        typer.echo(f"PLF {jaunes[-1]['plf']} : " + ", ".join(f"{k} : {v}" for k, v in stats.most_common()))
+    liens = [None] + [rapprocher([x.nom for x in a["instances"]], [x.nom for x in b["instances"]])
+                      for a, b in zip(jaunes, jaunes[1:])]
+
+    evolution = []
+    for k, j in enumerate(jaunes):
+        e = dict(plf=j["plf"], doc=j["doc"], annoncees=j["annoncees"], lues=len(j["instances"]),
+                 annee_cout=j["plf"] - 2, cout_total=round(sum(k_euros(x.couts[2]) for x in j["instances"]), 2),
+                 supprimees_listees=[asdict(s) for s in j["supprimees"]])
+        if k:
+            prec, m = jaunes[k - 1], liens[k]
+            pris = {i for i, _ in m.values()}
+            e["nouvelles"] = [dict(nom=x.nom, page=x.page, ministere=x.ministere)
+                              for n, x in enumerate(j["instances"]) if n not in m]
+            e["renommees"] = [dict(avant=prec["instances"][i].nom, apres=j["instances"][n].nom,
+                                   page=j["instances"][n].page) for n, (i, mode) in m.items() if mode == "nom proche"]
+            disparues = [x for i, x in enumerate(prec["instances"]) if i not in pris]
+            # suppression mentionnée dans ce jaune ou un suivant (la liste paraît parfois un an plus tard)
+            listees = [(jj, s) for jj in jaunes[k:] for s in jj["supprimees"]]
+            ms = rapprocher([s.nom for _, s in listees], [x.nom for x in disparues])
+            e["disparues"] = [dict(nom=x.nom, page=x.page, ministere=x.ministere,
+                                   suppression=(dict(plf=listees[ms[n][0]][0]["plf"],
+                                                     doc=listees[ms[n][0]][0]["doc"]["url"],
+                                                     page=listees[ms[n][0]][1].page,
+                                                     mode=listees[ms[n][0]][1].suppression) if n in ms else None))
+                              for n, x in enumerate(disparues)]
+        evolution.append(e)
+
+    dernier = jaunes[-1]
+    sortie = []
+    for n, x in enumerate(dernier["instances"]):
+        d = asdict(x)
+        d["historique"] = []
+        cur = n
+        for k in range(len(jaunes) - 1, 0, -1):
+            if cur not in liens[k]:
+                break
+            cur, mode = liens[k][cur]
+            a = jaunes[k - 1]["instances"][cur]
+            d["historique"].append(dict(plf=jaunes[k - 1]["plf"], doc=jaunes[k - 1]["doc"]["url"], page=a.page,
+                                        nom=a.nom, membres=a.membres, couts=a.couts, reunions=a.reunions,
+                                        rapprochement=mode))
+        sortie.append(d)
+    Path(out).write_text(json.dumps(dict(document=dernier["doc"], instances=sortie, evolution=evolution),
                                     ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    typer.echo(", ".join(f"{k} : {v}" for k, v in stats.most_common()))
 
 
 @app.command("load-remunerations")

@@ -62,12 +62,13 @@ def _fusion(vals: list[float], tol: float) -> list[float]:
     return out
 
 
-def bordures(pdf: Path, page: int, ms: list[Mot]) -> tuple[list[float], list[float]]:
+def bordures(pdf: Path, page: int, ms: list[Mot], nb_colonnes: int = NB_COLONNES,
+             col_nom: int = 0) -> tuple[list[float], list[float]]:
     """Ordonnées des séparations de lignes et abscisses des séparations de colonnes du tableau de la page.
 
     Les traits doublés (quelques points d'écart) comptent pour un ; un trait vertical à gauche de tout texte (cadre de
-    page) est écarté. Seuls les traits horizontaux qui traversent la colonne du nom séparent deux lignes : les autres
-    subdivisent une cellule."""
+    page) est écarté. Seuls les traits horizontaux qui traversent la colonne du nom (`col_nom`) séparent deux lignes :
+    les autres subdivisent une cellule."""
     with tempfile.TemporaryDirectory() as d:
         svg = Path(d) / "p.svg"
         subprocess.run(["pdftocairo", "-svg", "-f", str(page), "-l", str(page), str(pdf), str(svg)], check=True)
@@ -83,11 +84,11 @@ def bordures(pdf: Path, page: int, ms: list[Mot]) -> tuple[list[float], list[flo
             vs.append((min(xs) + max(xs)) / 2)
     vs = _fusion(vs, 10)
     gauche = min(((m.x0 + m.x1) / 2 for m in ms), default=0)
-    while len(vs) > NB_COLONNES + 1 and vs[1] < gauche:
+    while len(vs) > nb_colonnes + 1 and vs[1] < gauche:
         vs = vs[1:]
-    if len(vs) < 2:
+    if len(vs) < col_nom + 2:
         return [], vs
-    milieu = (vs[0] + vs[1]) / 2
+    milieu = (vs[col_nom] + vs[col_nom + 1]) / 2
     return _fusion([y for y, x0, x1 in hs if x0 - 1 <= milieu <= x1 + 1], 2), vs
 
 
@@ -220,6 +221,102 @@ def base_legale(texte: str) -> str:
 
 _DATE = re.compile(r"\b(?:1er|\d{1,2}) (?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre"
                    r"|novembre|d[ée]cembre) ((?:1[89]|20)\d\d)\b", re.I)
+
+
+def annoncees(pdf: Path) -> int | None:
+    """Nombre d'instances annoncé par l'introduction du jaune (« … s'élève actuellement à 318 »)."""
+    txt = " ".join(subprocess.run(["pdftotext", "-l", "3", str(pdf), "-"], capture_output=True, text=True,
+                                  check=True).stdout.split())
+    m = re.search(r"s['’]él[eè]ve (?:actuellement )?à (\d+)", txt)
+    return int(m.group(1)) if m else None
+
+
+@dataclass
+class Supprimee:
+    page: int
+    ministere: str = ""
+    nom: str = ""
+    texte: str = ""
+    suppression: str = ""
+
+
+NB_COLONNES_SUPPR = 4  # ministère, intitulé, texte(s) institutif(s), texte ou mode de suppression
+
+
+def lire_supprimees(pdf: Path, premiere: int, derniere: int) -> list[Supprimee]:
+    """Liste des instances supprimées, en fin de jaune : tableau à quatre colonnes, reconnu à ses bordures.
+
+    Le ministère n'est souvent écrit qu'une fois pour plusieurs lignes (cellule fusionnée) : une ligne sans ministère
+    reprend celui de la précédente. La première ligne d'une page dont l'intitulé est vide ou commence par une minuscule
+    complète la dernière ligne de la page précédente."""
+    toutes = mots(pdf)
+    out: list[Supprimee] = []
+    for no in range(premiere, derniere + 1):
+        hs, vs = bordures(pdf, no, toutes[no - 1], NB_COLONNES_SUPPR, col_nom=1)
+        if len(vs) != NB_COLONNES_SUPPR + 1 or len(hs) < 2:
+            continue
+        cellules: dict[tuple[int, int], list[Mot]] = {}
+        for m in toutes[no - 1]:
+            r = bisect_right(hs, (m.y0 + m.y1) / 2) - 1
+            c = bisect_right(vs, (m.x0 + m.x1) / 2) - 1
+            if 0 <= r < len(hs) - 1 and 0 <= c < NB_COLONNES_SUPPR:
+                cellules.setdefault((r, c), []).append(m)
+        debut_page = True
+        for r in range(len(hs) - 1):
+            c = [_texte(cellules.get((r, k), [])) for k in range(NB_COLONNES_SUPPR)]
+            if not any(c) or "Intitulé" in c[1] or c[0] == "Ministère" or "supprimées depuis" in " ".join(c):
+                continue  # en-tête ou titre du tableau
+            premiere_ligne, debut_page = debut_page, False
+            if out and premiere_ligne and (not c[1] or not c[1][:1].isupper()):
+                p = out[-1]
+                p.nom, p.texte, p.suppression = _joindre(p.nom, c[1]), _joindre(p.texte, c[2]), \
+                    _joindre(p.suppression, c[3])
+                continue
+            ministere = c[0] or (out[-1].ministere if out else "")
+            out.append(Supprimee(page=no, ministere=ministere, nom=c[1], texte=c[2], suppression=c[3]))
+    return out
+
+
+def cle_nom(nom: str) -> str:
+    """Nom réduit à ses lettres et chiffres, sans accents ni casse ni apostrophes typographiques."""
+    import unicodedata
+    s = unicodedata.normalize("NFD", nom.lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def rapprocher(anciens: list[str], nouveaux: list[str], seuil: float = 0.85) -> dict[int, tuple[int, str]]:
+    """Associe chaque nouveau nom à un ancien : {indice nouveau: (indice ancien, « nom identique » | « nom proche »)}.
+
+    D'abord les noms identiques (à la ponctuation, aux accents et à la casse près) ; puis, parmi les restants, la paire
+    la plus ressemblante tant que la ressemblance (difflib) atteint `seuil`, ou que l'un des noms (25 caractères au
+    moins) commence l'autre (« Comité éthique de la plateforme Parcoursup » → « … Parcoursup et Mon Master »)."""
+    from difflib import SequenceMatcher
+    ka, kn = [cle_nom(x) for x in anciens], [cle_nom(x) for x in nouveaux]
+    out: dict[int, tuple[int, str]] = {}
+    libres: dict[str, list[int]] = {}
+    for i, k in enumerate(ka):
+        libres.setdefault(k, []).append(i)
+    for j, k in enumerate(kn):
+        if libres.get(k):
+            out[j] = (libres[k].pop(0), "nom identique")
+    pris = {i for i, _ in out.values()}
+    paires = []
+    for j, b in enumerate(kn):
+        if j in out or not b:
+            continue
+        for i, a in enumerate(ka):
+            if i in pris or not a:
+                continue
+            court, long_ = sorted((a, b), key=len)
+            prefixe = len(court) >= 25 and long_.startswith(court)
+            r = SequenceMatcher(None, a, b, autojunk=False).ratio()
+            if prefixe or r >= seuil:
+                paires.append((1.0 if prefixe else r, j, i))
+    for _, j, i in sorted(paires, reverse=True):
+        if j not in out and i not in pris:
+            out[j] = (i, "nom proche")
+            pris.add(i)
+    return out
 
 
 def plus_ancien_texte(texte: str) -> int | None:
