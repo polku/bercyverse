@@ -109,12 +109,16 @@ h2 { font-size: 22px; margin: 34px 0 4px; }
     ministère. Le document annonce 318 instances ; 316 lignes ont pu être lues dans son tableau.
   </p>
   <p class="note">
-    <b>Base « loi » ou « décret ».</b> Classement automatique du texte institutif, découpé en références (« Loi n°… »,
-    « Décret n°… », « Articles L. … du code… ») : « loi » si l’une d’elles est une loi, une ordonnance ou un article
-    législatif (L., LO.) d’un code ; « décret » si toutes sont des décrets, arrêtés, circulaires ou articles
-    réglementaires (R., D.). Une loi nommée dans l’intitulé d’un décret (« décret pris pour l’application de la
-    loi… ») ou dans ses visas ne compte pas. Citer une loi ne prouve pas qu’elle crée l’instance : elle peut seulement
-    l’autoriser, et le décret qui la compose reste modifiable par le Gouvernement.
+    <b>Base « loi » ou « textes réglementaires seulement ».</b> Un code mélange deux sortes d’articles : les articles
+    L. (partie législative), votés par le Parlement et modifiables seulement par une loi, et les articles R. et D.
+    (partie réglementaire), qui sont des décrets rangés dans le code (R. : décret en Conseil d’État ; D. : décret
+    simple) et que le Gouvernement modifie par un nouveau décret. Figurer dans un code ne dit donc rien en soi.
+    Le texte institutif est découpé en références (« Loi n°… », « Décret n°… », « Articles L. … du code… ») : « loi »
+    si l’une d’elles est une loi, une ordonnance ou un article L. ou LO. d’un code ; « textes réglementaires seulement »
+    si toutes sont des décrets, arrêtés, circulaires ou articles R. et D. Une loi nommée dans l’intitulé d’un décret
+    (« décret pris pour l’application de la loi… ») ou dans ses visas ne compte pas. Deux limites : seuls les textes
+    que le ministère cite dans le jaune sont lus, et une loi qui mentionne l’instance sans y être citée échappe au
+    classement ; à l’inverse, citer une loi ne prouve pas qu’elle crée l’instance, elle peut seulement l’autoriser.
   </p>
   <p class="note">
     <b>D’un jaune à l’autre.</b> Une instance est retrouvée dans le jaune précédent sous le même nom (à la ponctuation,
@@ -149,7 +153,7 @@ const vider = (id, ...enfants) => document.getElementById(id).replaceChildren(..
 const COLS = [
   { id: 'nom', label: 'Instance', val: (x) => sansAccent(x.nom) },
   { id: 'ministere', label: 'Ministère', val: (x) => sansAccent(x.ministere) },
-  { id: 'base', label: 'Base', an: 'loi ou décret', val: (x) => x.base },
+  { id: 'base', label: 'Base', an: 'textes cités', val: (x) => x.base },
   { id: 'ancien', label: 'Texte cité', an: 'le plus ancien', n: true, val: (x) => x.plus_ancien },
   { id: 'membres', label: 'Membres', n: true, val: (x) => num(x.membres), cell: (x) => x.membres },
   ...AN.map((a, i) => ({ id: 'c' + i, label: 'Coût', an: a + ' (k€)', n: true, val: (x) => num(x.couts[i]), cell: (x) => x.couts[i] })),
@@ -161,12 +165,12 @@ const FILTRES = [
   { id: 'r2024', label: 'Aucune réunion en 2024', f: (x) => num(x.reunions[2]) === 0 },
   { id: 'cout0', label: 'Coût déclaré en 2024 sans réunion en 2024', f: (x) => num(x.reunions[2]) === 0 && num(x.couts[2]) > 0 },
   { id: 'gratuit', label: 'Coût nul en 2024', f: (x) => num(x.couts[2]) === 0 },
-  { id: 'regl', label: 'Créée par décret ou arrêté seulement', f: (x) => x.base === 'réglementaire' },
+  { id: 'regl', label: 'Textes réglementaires seulement (décrets, arrêtés, articles R./D.)', f: (x) => x.base === 'réglementaire' },
   { id: 'leg', label: 'Le texte institutif cite une loi', f: (x) => x.base === 'législative' },
 ]
 const BASE = {
   'législative': ['loi', 'Le texte institutif cite une loi, une ordonnance ou un article législatif (L.) d’un code : sa suppression passe en principe par le Parlement.'],
-  'réglementaire': ['décret', 'Le texte institutif ne cite que des décrets, des arrêtés ou des articles réglementaires (R., D.) d’un code : le Gouvernement peut la supprimer par décret.'],
+  'réglementaire': ['réglementaire','Le texte institutif ne cite que des textes réglementaires : décrets, arrêtés ou articles R. et D. d’un code, qui sont des décrets rangés dans le code. Le Gouvernement peut la supprimer par décret, sauf si une loi que le texte institutif ne cite pas la mentionne.'],
   'indéterminée': ['?', 'Le texte institutif ne permet pas de dire s’il est législatif ou réglementaire.'],
 }
 
@@ -182,7 +186,7 @@ function chiffres() {
     bloc(`${(total / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} M€`, 'somme des coûts déclarés pour 2024'),
     bloc(String(data.filter(FILTRES[1].f).length), 'ne se sont pas réunies en 2024'),
     bloc(String(data.filter(FILTRES[0].f).length), 'ne se sont réunies ni en 2022, ni en 2023, ni en 2024'),
-    bloc(String(data.filter(FILTRES[4].f).length), 'reposent sur des décrets ou arrêtés seulement : le Gouvernement peut les supprimer sans vote'))
+    bloc(String(data.filter(FILTRES[4].f).length), 'ne citent que des textes réglementaires (décrets, arrêtés, articles R./D. d’un code) : le Gouvernement peut les supprimer sans vote'))
 }
 
 let evolution = [], evoOuvert = null
