@@ -57,6 +57,17 @@ tr.detail b { color: var(--text); font-weight: 600; }
 h2 { font-size: 22px; margin: 34px 0 4px; }
 #evo td button { background: none; border: 0; color: var(--gold); font: inherit; cursor: pointer; text-decoration: underline dotted; padding: 0; }
 #evo td button.actif { text-decoration: underline; font-weight: 700; }
+:root { --serie-senat: #5f7fd0; --serie-jaune: #b8892a; }
+figure.graphe { margin: 14px 0 18px; position: relative; max-width: 760px; }
+figure.graphe figcaption { font-size: 14px; font-weight: 600; }
+.legende { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin: 4px 0; }
+.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+#graphe svg { width: 100%; height: auto; display: block; }
+#graphe text { fill: var(--muted); font: 11px system-ui, sans-serif; }
+#graphe text.val { fill: var(--text); font-weight: 600; }
+#graphe line { stroke: var(--line); }
+#graphe rect.barre:hover, #graphe rect.barre.survol { opacity: .8; }
+#bulle { position: absolute; pointer-events: none; background: #1d2438; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 12px; white-space: nowrap; }
 ul.loi { font-size: 14px; padding-left: 20px; }
 ul.loi li { margin: 4px 0; }
 ul.loi .min, #lois .min { color: var(--muted); font-size: 13px; }
@@ -88,7 +99,13 @@ span.supp { color: var(--rouge); font-size: 12px; border: 1px solid var(--rouge)
   <h2>Évolution</h2>
   <p class="src">Un jaune par projet de loi de finances ; chacun donne les coûts des trois années précédentes. Cliquer
     sur un nombre de la colonne « nouvelles », « disparues » ou « renommées » en affiche la liste.</p>
-  <p class="src" id="senat"></p>
+  <figure class="graphe">
+    <figcaption>Nombre de commissions et instances consultatives, par année de publication du jaune</figcaption>
+    <div class="legende"><span><i style="background: var(--serie-senat)"></i>d’après le Sénat</span><span><i style="background: var(--serie-jaune)"></i>lu dans le jaune</span></div>
+    <div id="graphe"></div>
+    <div id="bulle" hidden></div>
+    <p class="src" id="senat"></p>
+  </figure>
   <div class="tableau"><table id="evo"></table></div>
   <div id="evoDetail"></div>
 
@@ -219,13 +236,56 @@ const keur = (v) => `${(v / 1000).toLocaleString('fr-FR', { maximumFractionDigit
 const SENAT = { url: 'https://www.senat.fr/rap/l23-634/l23-6344.html',
   n: { 2008: 799, 2009: 719, 2010: 691, 2011: 680, 2012: 668, 2013: 594, 2014: 536, 2015: 504, 2016: 443, 2017: 410, 2018: 387, 2019: 394 } }
 
+/** Diagramme en barres du nombre d'instances par année de publication du jaune (Sénat jusqu'en 2019, puis jaunes lus). */
+function graphe() {
+  const pts = [
+    ...Object.entries(SENAT.n).map(([an, n]) => ({ an: +an, n, src: 'senat', titre: 'd’après le Sénat' })),
+    ...evolution.filter((e) => e.annoncees != null).map((e) => ({ an: e.plf - 1, n: e.annoncees, src: 'jaune', titre: `jaune PLF ${e.plf}`, url: e.doc.url })),
+  ]
+  const W = 760, H = 260, g = 34, d = 8, haut = 22, bas = 22
+  const max = Math.ceil(Math.max(...pts.map((p) => p.n)) / 100) * 100
+  const pas = (W - g - d) / pts.length, larg = pas - 2
+  const y = (v) => haut + (H - haut - bas) * (1 - v / max)
+  const NS = 'http://www.w3.org/2000/svg'
+  const s = (tag, attrs, texte) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (texte != null) e.textContent = texte; return e }
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Nombre d’instances consultatives de 2008 à 2025' })
+  for (let v = 0; v <= max; v += 200) {
+    svg.append(s('line', { x1: g, x2: W - d, y1: y(v), y2: y(v), 'stroke-width': v ? 0.5 : 1 }))
+    svg.append(s('text', { x: g - 6, y: y(v) + 4, 'text-anchor': 'end' }, String(v)))
+  }
+  const etiquetes = new Set([0, pts.length - 1, pts.findIndex((p) => p.src === 'jaune')])
+  const bulle = document.getElementById('bulle')
+  pts.forEach((p, i) => {
+    const x = g + i * pas + 1, yy = y(p.n), hh = y(0) - yy, r = Math.min(4, larg / 2)
+    // barre ancrée à la ligne de base, extrémité arrondie (4 px) en haut
+    const path = s('path', { class: 'barre', fill: `var(--serie-${p.src})`,
+      d: `M${x},${y(0)} V${yy + r} Q${x},${yy} ${x + r},${yy} H${x + larg - r} Q${x + larg},${yy} ${x + larg},${yy + r} V${y(0)} Z` })
+    const cible = s('rect', { x: g + i * pas, y: haut, width: pas, height: H - haut - bas, fill: 'transparent' })
+    const montrer = () => {
+      bulle.replaceChildren(h('b', null, `${p.n} instances`), ` en ${p.an} · ${p.titre}`)
+      bulle.hidden = false
+      const box = svg.getBoundingClientRect(), k = box.width / W
+      bulle.style.left = `${Math.min(box.width - bulle.offsetWidth, Math.max(0, (x + larg / 2) * k - bulle.offsetWidth / 2))}px`
+      bulle.style.top = `${document.getElementById('graphe').offsetTop + yy * k - 34}px`
+      path.setAttribute('opacity', '0.8')
+    }
+    const cacher = () => { bulle.hidden = true; path.removeAttribute('opacity') }
+    cible.addEventListener('mouseenter', montrer); cible.addEventListener('mouseleave', cacher)
+    svg.append(path)
+    if (etiquetes.has(i)) svg.append(s('text', { class: 'val', x: x + larg / 2, y: yy - 5, 'text-anchor': 'middle' }, String(p.n)))
+    if (p.an % 2 === 0 || i === pts.length - 1) svg.append(s('text', { x: x + larg / 2, y: H - 6, 'text-anchor': 'middle' }, String(p.an)))
+    svg.append(cible)
+  })
+  vider('graphe', svg)
+}
+
 function evo() {
   const t = h('tbody')
   const bouton = (e, cle, n) => n ? h('button', { 'data-evo': `${e.plf}:${cle}`, class: evoOuvert === `${e.plf}:${cle}` ? 'actif' : null }, String(n)) : '0'
-  vider('senat', 'Avant : ', Object.entries(SENAT.n).map(([an, n]) => `${n} en ${an}`).join(', '),
-    ' (année de publication du jaune), d’après un graphique du ',
+  vider('senat', 'De 2008 à 2019, nombres lus sur un graphique du ',
     h('a', { href: SENAT.url, target: '_blank', rel: 'noreferrer' }, 'rapport de la commission spéciale du Sénat'),
-    ' sur le projet de loi de simplification (2024), établi « à partir des données publiques ».')
+    ' sur le projet de loi de simplification (2024), établi « à partir des données publiques » ; ensuite, nombre annoncé par chaque jaune (PLF de l’année suivante).')
+  graphe()
   for (const e of evolution) {
     const d = e.disparues || []
     t.append(h('tr', null,
