@@ -48,6 +48,8 @@ td.nom { min-width: 260px; }
 td.min { color: var(--muted); font-size: 13px; min-width: 150px; }
 td.zero { color: var(--rouge); }
 td.vide { color: #59627a; }
+td.base { font-size: 13px; color: var(--muted); }
+td.base.regl { color: var(--gold); }
 tr.detail td { border-top: 0; padding: 0 8px 12px; color: var(--muted); font-size: 13px; }
 tr.detail p { margin: 4px 0; max-width: 900px; }
 tr.detail b { color: var(--text); font-weight: 600; }
@@ -151,6 +153,7 @@ const vider = (id, ...enfants) => document.getElementById(id).replaceChildren(..
 const COLS = [
   { id: 'nom', label: 'Instance', val: (x) => sansAccent(x.nom) },
   { id: 'ministere', label: 'Ministère', val: (x) => sansAccent(x.ministere) },
+  { id: 'base', label: 'Base', an: 'textes cités', val: (x) => x.base },
   { id: 'ancien', label: 'Texte cité', an: 'le plus ancien', n: true, val: (x) => x.plus_ancien },
   { id: 'membres', label: 'Membres', n: true, val: (x) => num(x.membres), cell: (x) => x.membres },
   ...AN.map((a, i) => ({ id: 'c' + i, label: 'Coût', an: a + ' (k€)', n: true, val: (x) => num(x.couts[i]), cell: (x) => x.couts[i] })),
@@ -279,15 +282,15 @@ function rendre() {
       h('td', { class: 'nom' }, h('span', null, x.nom), ' ',
         h('a', { class: 'src', href: lienPage(x.page), target: '_blank', rel: 'noreferrer' }, `p.${x.page}`)),
       h('td', { class: 'min' }, x.ministere),
+      h('td', { class: 'base ' + (x.base === 'réglementaire' ? 'regl' : ''), title: BASE[x.base][1] }, BASE[x.base][0]),
       h('td', { class: 'n' + (x.plus_ancien ? '' : ' vide') }, x.plus_ancien ? String(x.plus_ancien) : '–'),
-      COLS.slice(3).map((c) => {
+      COLS.slice(4).map((c) => {
         const v = c.cell(x)
         return h('td', { class: ['n', v == null && 'vide', c.reunion && num(v) === 0 && 'zero'].filter(Boolean).join(' ') }, v ?? '–')
       })))
     if (ouverts.has(k)) {
       lignes.push(h('tr', { class: 'detail' }, h('td', { colspan: COLS.length },
         x.texte && h('p', null, h('b', null, 'Texte institutif : '), x.texte),
-        h('p', null, h('b', null, 'Base : '), BASE[x.base][1]),
         h('p', null, h('b', null, 'Observations : '), x.observations || 'aucune.'),
         historique(x))))
     }
