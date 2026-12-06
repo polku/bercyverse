@@ -131,6 +131,7 @@ def lire(pdf: Path, premiere: int, derniere: int) -> tuple[list[Instance], Count
                 hors.append(m)
         # titre de section hors tableau (« 7. Économie, finances… »), au-dessus des lignes qu'il annonce
         sections = [(min(m.y0 for m in grp), _texte(grp)) for grp in _lignes(hors)]
+        debut_page = True  # jusqu'à la première ligne de données (l'en-tête répété ne compte pas)
         for r in range(len(hs) - 1):
             c = [_texte(cellules.get((r, k), [])) for k in range(NB_COLONNES)]
             if not any(c):
@@ -146,7 +147,8 @@ def lire(pdf: Path, premiere: int, derniere: int) -> tuple[list[Instance], Count
             if SECTION.match(c[0]) and (s := SECTION.match(joint)) and not any(NOMBRE.match(x) for x in c[2:9]):
                 ministere = s.group(2).strip()  # titre de section dans le tableau, parfois étalé sur ses colonnes
                 continue
-            if not any(c[2:9]) and out and r == min(rr for rr, _ in cellules):
+            premiere_ligne, debut_page = debut_page, False
+            if not any(c[2:9]) and out and premiere_ligne:
                 prec = out[-1]  # suite d'une ligne coupée par le saut de page
                 if c[0][:1].isupper():
                     stats[f"nom en tête de page sans chiffres, p.{no} : {c[0][:50]}"] += 1

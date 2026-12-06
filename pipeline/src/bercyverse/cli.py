@@ -378,7 +378,8 @@ def export_instances(out: str = "../web/public/data/instances.json") -> None:
 
     with db.connect() as conn:
         row = conn.execute("select id, url, title, local_path, n_pages from documents"
-                           " where doc_type = 'JAUNE_COMMISSIONS' order by id desc limit 1").fetchone()
+                           " where doc_type = 'JAUNE_COMMISSIONS'"
+                           " order by substring(title from 'PLF (\\d{4})') desc limit 1").fetchone()
     if not row:
         raise typer.Exit("Jaune des commissions absent : faites d'abord add-pdf.")
     doc, url, titre, chemin, n_pages = row
