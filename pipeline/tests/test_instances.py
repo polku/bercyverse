@@ -1,0 +1,24 @@
+from bercyverse.instances import base_legale
+
+
+def test_loi_citee():
+    assert base_legale("Article 10-1 de la loi n° 2000-614 du 5 juillet 2000 Décret n° 2015-563 du 20 mai 2015") \
+        == "législative"
+    assert base_legale("Articles L. 426-5 et R. 426-3 et suivants du code de l'environnement") == "législative"
+
+
+def test_decret_seul():
+    assert base_legale("Décret n° 2024-463 du 23 mai 2024 portant création du Comité") == "réglementaire"
+    assert base_legale("Articles D*. 1443-1 et D.1443-4 du code de la défense") == "réglementaire"
+
+
+def test_loi_dans_l_intitule_d_un_decret():
+    # la loi n'est que le complément du décret : le texte cité est le décret
+    assert base_legale("Décret n° 2024-11 du 5 janvier 2024 instituant une commission et pris en application de "
+                       "la loi n° 2023-650") == "réglementaire"
+    assert base_legale("Articles D. 144-1 à D. 144-5 du code du patrimoine (codifie le décret n° 2005835 pris en "
+                       "application de l'article 95 de la loi n° 2004-809)") == "réglementaire"
+
+
+def test_indeterminee():
+    assert base_legale("") == "indéterminée"

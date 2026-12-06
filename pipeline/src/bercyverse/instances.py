@@ -44,6 +44,7 @@ class Instance:
     couts: list[str | None] = field(default_factory=lambda: [None] * 3)  # 2022, 2023, 2024 (milliers d'euros)
     reunions: list[str | None] = field(default_factory=lambda: [None] * 3)  # 2022, 2023, 2024
     observations: str = ""
+    base: str = ""  # voir base_legale
 
 
 def mots(pdf: Path) -> list[list[Mot]]:
@@ -160,6 +161,8 @@ def lire(pdf: Path, premiere: int, derniere: int) -> tuple[list[Instance], Count
             out.append(Instance(ministere=ministere, page=no, nom=c[0], texte=c[1], membres=vals[0],
                                 couts=vals[1:4], reunions=vals[4:7], observations=c[9]))
             stats["instances"] += 1
+    for i in out:
+        i.base = base_legale(i.texte)
     return out, stats
 
 
@@ -175,3 +178,37 @@ def _lignes(ms: list[Mot]) -> list[list[Mot]]:
 
 def _joindre(a: str, b: str) -> str:
     return f"{a} {b}".strip() if b else a
+
+
+# Début d'une référence dans un texte institutif. Un décret ou un arrêté en ouvre toujours une ; une loi ou une
+# ordonnance seulement si elle n'est pas complément d'un autre texte (« décret pris pour l'application de la loi… »).
+_DEBUT = re.compile(r"\b(?:d[ée]crets?|arr[êe]t[ée]s?|circulaires?|d[ée]lib[ée]rations?)\b"
+                    r"|(?<!\bla )(?<!\bl')(?<!\bl’)\b(?:lois?|ordonnances?|articles?)\b", re.I)
+_LEGISLATIF = re.compile(r"\bde la loi\b|\bde l['’]ordonnance\b|\bloi organique\b|\bL\.? ?O?\.? ?\*? ?\d"
+                         r"|\bLO\.? ?\d|\bConstitution\b", re.I)
+_REGLEMENTAIRE = re.compile(r"\b[RD]\.? ?\*? ?\d|\bR\*", re.I)
+
+
+def base_legale(texte: str) -> str:
+    """« législative » si le texte institutif cite une loi, une ordonnance ou un article législatif (L., LO.) d'un code ;
+    « réglementaire » s'il ne cite que des décrets, arrêtés ou articles réglementaires (R., D.) ; sinon « indéterminée ».
+
+    Le texte est découpé en références, chacune commençant par son type (« Loi n°… », « Décret n°… », « Articles L. … »).
+    Une loi nommée dans l'intitulé d'un décret (« décret pris pour l'application de la loi… ») ne compte pas : le texte
+    cité est le décret. Citer une loi ne prouve pas qu'elle crée l'instance (elle peut seulement l'autoriser) ; c'est
+    l'indice que sa suppression passerait en principe par le Parlement."""
+    debuts = [m.start() for m in _DEBUT.finditer(texte)]
+    if not debuts or debuts[0] > 0:
+        debuts = [0, *debuts]
+    leg = reg = False
+    for a, b in zip(debuts, [*debuts[1:], len(texte)]):
+        seg = texte[a:b].strip()
+        tete = seg.split(" ", 1)[0].lower()
+        if tete.startswith(("loi", "ordonnance")):
+            leg = True
+        elif tete.startswith(("décret", "decret", "arrêté", "arrete", "circulaire", "délibération", "deliberation")):
+            reg = True
+        else:  # « Articles … du code … » ou fragment
+            leg |= bool(_LEGISLATIF.search(seg))
+            reg |= bool(_REGLEMENTAIRE.search(seg))
+    return "législative" if leg else "réglementaire" if reg else "indéterminée"

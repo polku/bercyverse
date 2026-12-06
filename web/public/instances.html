@@ -48,6 +48,8 @@ td.nom { min-width: 260px; }
 td.min { color: var(--muted); font-size: 13px; min-width: 150px; }
 td.zero { color: var(--rouge); }
 td.vide { color: #59627a; }
+td.base { font-size: 13px; color: var(--muted); }
+td.base.regl { color: var(--gold); }
 tr.detail td { border-top: 0; padding: 0 8px 12px; color: var(--muted); font-size: 13px; }
 tr.detail p { margin: 4px 0; max-width: 900px; }
 tr.detail b { color: var(--text); font-weight: 600; }
@@ -91,6 +93,14 @@ tr.detail b { color: var(--text); font-weight: 600; }
     lien « p. » renvoie à la page du document ; cliquer sur une ligne affiche le texte institutif et les observations du
     ministère. Le document annonce 318 instances ; 316 lignes ont pu être lues dans son tableau.
   </p>
+  <p class="note">
+    <b>Base « loi » ou « décret ».</b> Classement automatique du texte institutif, découpé en références (« Loi n°… »,
+    « Décret n°… », « Articles L. … du code… ») : « loi » si l’une d’elles est une loi, une ordonnance ou un article
+    législatif (L., LO.) d’un code ; « décret » si toutes sont des décrets, arrêtés, circulaires ou articles
+    réglementaires (R., D.). Une loi nommée dans l’intitulé d’un décret (« décret pris pour l’application de la
+    loi… ») ou dans ses visas ne compte pas. Citer une loi ne prouve pas qu’elle crée l’instance : elle peut seulement
+    l’autoriser, et le décret qui la compose reste modifiable par le Gouvernement.
+  </p>
 </main>
 
 <script>
@@ -110,6 +120,7 @@ const vider = (id, ...enfants) => document.getElementById(id).replaceChildren(..
 const COLS = [
   { id: 'nom', label: 'Instance', val: (x) => sansAccent(x.nom) },
   { id: 'ministere', label: 'Ministère', val: (x) => sansAccent(x.ministere) },
+  { id: 'base', label: 'Base', an: 'loi ou décret', val: (x) => x.base },
   { id: 'membres', label: 'Membres', n: true, val: (x) => num(x.membres), cell: (x) => x.membres },
   ...AN.map((a, i) => ({ id: 'c' + i, label: 'Coût', an: a + ' (k€)', n: true, val: (x) => num(x.couts[i]), cell: (x) => x.couts[i] })),
   ...AN.map((a, i) => ({ id: 'r' + i, label: 'Réunions', an: a, n: true, reunion: true, val: (x) => num(x.reunions[i]), cell: (x) => x.reunions[i] })),
@@ -120,7 +131,14 @@ const FILTRES = [
   { id: 'r2024', label: 'Aucune réunion en 2024', f: (x) => num(x.reunions[2]) === 0 },
   { id: 'cout0', label: 'Coût déclaré en 2024 sans réunion en 2024', f: (x) => num(x.reunions[2]) === 0 && num(x.couts[2]) > 0 },
   { id: 'gratuit', label: 'Coût nul en 2024', f: (x) => num(x.couts[2]) === 0 },
+  { id: 'regl', label: 'Créée par décret ou arrêté seulement', f: (x) => x.base === 'réglementaire' },
+  { id: 'leg', label: 'Le texte institutif cite une loi', f: (x) => x.base === 'législative' },
 ]
+const BASE = {
+  'législative': ['loi', 'Le texte institutif cite une loi, une ordonnance ou un article législatif (L.) d’un code : sa suppression passe en principe par le Parlement.'],
+  'réglementaire': ['décret', 'Le texte institutif ne cite que des décrets, des arrêtés ou des articles réglementaires (R., D.) d’un code : le Gouvernement peut la supprimer par décret.'],
+  'indéterminée': ['?', 'Le texte institutif ne permet pas de dire s’il est législatif ou réglementaire.'],
+}
 
 let data, doc, tri = { col: 'c2', asc: false }, filtre = null
 const ouverts = new Set()
@@ -133,7 +151,8 @@ function chiffres() {
     bloc(String(data.length), 'instances lues dans le tableau'),
     bloc(`${(total / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} M€`, 'somme des coûts déclarés pour 2024'),
     bloc(String(data.filter(FILTRES[1].f).length), 'ne se sont pas réunies en 2024'),
-    bloc(String(data.filter(FILTRES[0].f).length), 'ne se sont réunies ni en 2022, ni en 2023, ni en 2024'))
+    bloc(String(data.filter(FILTRES[0].f).length), 'ne se sont réunies ni en 2022, ni en 2023, ni en 2024'),
+    bloc(String(data.filter(FILTRES[4].f).length), 'reposent sur des décrets ou arrêtés seulement : le Gouvernement peut les supprimer sans vote'))
 }
 
 function filtres() {
@@ -167,13 +186,15 @@ function rendre() {
       h('td', { class: 'nom' }, h('span', null, x.nom), ' ',
         h('a', { class: 'src', href: lienPage(x.page), target: '_blank', rel: 'noreferrer' }, `p.${x.page}`)),
       h('td', { class: 'min' }, x.ministere),
-      COLS.slice(2).map((c) => {
+      h('td', { class: 'base ' + (x.base === 'réglementaire' ? 'regl' : ''), title: BASE[x.base][1] }, BASE[x.base][0]),
+      COLS.slice(3).map((c) => {
         const v = c.cell(x)
         return h('td', { class: ['n', v == null && 'vide', c.reunion && num(v) === 0 && 'zero'].filter(Boolean).join(' ') }, v ?? '–')
       })))
     if (ouverts.has(k)) {
       lignes.push(h('tr', { class: 'detail' }, h('td', { colspan: COLS.length },
         x.texte && h('p', null, h('b', null, 'Texte institutif : '), x.texte),
+        h('p', null, h('b', null, 'Base : '), BASE[x.base][1]),
         h('p', null, h('b', null, 'Observations : '), x.observations || 'aucune.'))))
     }
   }
