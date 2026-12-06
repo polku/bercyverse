@@ -57,6 +57,10 @@ tr.detail b { color: var(--text); font-weight: 600; }
 h2 { font-size: 22px; margin: 34px 0 4px; }
 #evo td button { background: none; border: 0; color: var(--gold); font: inherit; cursor: pointer; text-decoration: underline dotted; padding: 0; }
 #evo td button.actif { text-decoration: underline; font-weight: 700; }
+ul.loi { font-size: 14px; padding-left: 20px; }
+ul.loi li { margin: 4px 0; }
+ul.loi .min, #lois .min { color: var(--muted); font-size: 13px; }
+span.supp { color: var(--rouge); font-size: 12px; border: 1px solid var(--rouge); border-radius: 4px; padding: 0 4px; margin-left: 4px; }
 #evo tr.senat td { color: var(--muted); padding-top: 3px; padding-bottom: 3px; }
 #evoDetail { font-size: 14px; margin: 8px 0 0; }
 #evoDetail ul { margin: 6px 0; padding-left: 20px; }
@@ -91,6 +95,8 @@ h2 { font-size: 22px; margin: 34px 0 4px; }
     les jaunes de ces années ne sont pas lus ici.</p>
   <div class="tableau"><table id="evo"></table></div>
   <div id="evoDetail"></div>
+
+  <div id="lois"></div>
 
   <div class="outils">
     <input id="q" type="search" placeholder="Chercher une instance, un texte, une observation…" aria-label="Chercher">
@@ -134,6 +140,14 @@ h2 { font-size: 22px; margin: 34px 0 4px; }
     donnée peut être révisée d’un jaune à l’autre, et l’historique d’une instance retient le jaune le plus récent.
   </p>
   <p class="note">
+    <b>Supprimées par une loi.</b> Le texte adopté de la loi est lu phrase par phrase, sans les paragraphes déclarés
+    contraires à la Constitution. Une phrase qui abroge un article de code, une division de code (titre, chapitre :
+    tous les articles dont le numéro commence par ceux de la partie, du livre, du titre et du chapitre) ou un article
+    d’une loi non codifiée est rapprochée des instances dont le texte institutif cite ce même article, un article de
+    cette division, ou cette loi. Une suppression écrite autrement (mots retirés d’une phrase) n’est pas détectée, et une
+    instance que le jaune ne recense pas ne peut pas apparaître.
+  </p>
+  <p class="note">
     <b>Texte cité le plus ancien.</b> Année du plus ancien texte daté (« du 31 août 1945 ») que cite le texte
     institutif. Ce n’est pas forcément l’année de création : l’instance peut être plus ancienne, quand seuls des articles
     de code (non datés) sont cités, ou plus récente, quand une loi ancienne a seulement permis de la créer. Un tiret :
@@ -173,6 +187,7 @@ const FILTRES = [
   { id: 'gratuit', label: 'Coût nul en 2024', f: (x) => num(x.couts[2]) === 0 },
   { id: 'regl', label: 'Textes réglementaires seulement (décrets, arrêtés, articles R./D.)', f: (x) => x.base === 'réglementaire' },
   { id: 'leg', label: 'Le texte institutif cite une loi', f: (x) => x.base === 'législative' },
+  { id: 'supp', label: 'Supprimée par une loi depuis', f: (x) => !!x.supprimee_par },
 ]
 const BASE = {
   'législative': ['loi', 'Le texte institutif cite une loi, une ordonnance ou un article législatif (L.) d’un code : sa suppression passe en principe par le Parlement.'],
@@ -249,6 +264,29 @@ function evo() {
   box.replaceChildren(h('b', null, `PLF ${plf} — ${items.length} instance${items.length > 1 ? 's' : ''} ${titres[cle]}`), h('ul', null, items))
 }
 
+function lois(ls) {
+  const ext = (href, texte) => h('a', { href, target: '_blank', rel: 'noreferrer' }, texte)
+  vider('lois', ...ls.map((l) => {
+    const xs = data.filter((x) => x.supprimee_par?.loi === l.numero)
+    const fantomes = xs.filter((x) => x.reunions.every((r) => num(r) === 0)).length
+    return h('section', null,
+      h('h2', null, `Supprimées par la loi n° ${l.numero}`),
+      h('p', { class: 'src' }, 'Loi ', l.titre, ' : ', ext(l.texte, 'texte adopté'),
+        l.decision && [' · ', ext(l.decision, 'décision du Conseil constitutionnel')],
+        l.application && [' · ', ext(l.application, 'suivi de son application (Sénat)')], '.'),
+      h('p', null, `${xs.length} instances du jaune sont supprimées par cette loi, dont ${fantomes} ne s’étaient réunies ni en 2022, ni en 2023, ni en 2024. `,
+        'Le jaune PLF 2026, publié avant la loi, les recense encore.'),
+      h('ul', { class: 'loi' }, xs.map((x) => h('li', null, x.nom, ' ',
+        h('span', { class: 'min' }, `réunions 2022-2024 : ${x.reunions.map((r) => r ?? '–').join(' / ')} · article ${x.supprimee_par.article}${x.supprimee_par.paragraphe ? ', ' + x.supprimee_par.paragraphe : ''} : « ${x.supprimee_par.texte.replace(/^[IVXLC]+\. ?[–-] ?|^\d+° ?/, '')} »${x.supprimee_par.objet && !x.supprimee_par.texte.includes(x.supprimee_par.objet.replace('loi ', '')) ? ` (${x.supprimee_par.objet})` : ''}`,
+          x.supprimee_par.rapprochement === 'loi citée' ? ' (rapprochement par la loi citée, sans numéro d’article)' : '')))),
+      l.etat && h('p', null, h('b', null, 'Application : '), `selon le Sénat (mise à jour du ${l.mise_a_jour}), « ${l.etat} » `,
+        `${l.mesures_en_attente} mesures réglementaires prévues restent en attente de publication (articles ${l.articles_en_attente.join(', ')}). `,
+        xs.some((x) => l.articles_en_attente.includes(x.supprimee_par.article))
+          ? 'Certaines portent sur les articles qui suppriment ces instances.'
+          : 'Aucune ne porte sur les articles qui suppriment ces instances : ces suppressions s’appliquent sans décret.'))
+  }))
+}
+
 /** Coûts et réunions par année d'exécution : pour chaque année, le jaune le plus récent qui la donne. */
 function historique(x) {
   const sources = [{ plf: doc.plf, doc: doc.url, page: x.page, nom: x.nom, couts: x.couts, reunions: x.reunions, membres: x.membres }, ...x.historique]
@@ -299,7 +337,7 @@ function rendre() {
   for (const x of xs) {
     const k = data.indexOf(x)
     lignes.push(h('tr', { class: 'ligne', 'data-k': k },
-      h('td', { class: 'nom' }, h('span', null, x.nom), ' ',
+      h('td', { class: 'nom' }, h('span', null, x.nom), x.supprimee_par && h('span', { class: 'supp', title: `Supprimée par la loi n° ${x.supprimee_par.loi}, article ${x.supprimee_par.article} ${x.supprimee_par.paragraphe}` }, `supprimée (loi ${x.supprimee_par.loi})`), ' ',
         h('a', { class: 'src', href: lienPage(x.page), target: '_blank', rel: 'noreferrer' }, `p.${x.page}`)),
       h('td', { class: 'min' }, x.ministere),
       h('td', { class: 'base ' + (x.base === 'réglementaire' ? 'regl' : ''), title: BASE[x.base][1] }, BASE[x.base][0]),
@@ -347,7 +385,7 @@ document.getElementById('min').addEventListener('change', rendre)
 fetch('data/instances.json').then((r) => r.json()).then((j) => {
   data = j.instances; doc = j.document; evolution = j.evolution || []
   doc.plf = evolution.length ? evolution.at(-1).plf : null
-  evo()
+  evo(); lois(j.lois || [])
   vider('source', 'Source : ', h('a', { href: doc.url, target: '_blank', rel: 'noreferrer' }, doc.titre))
   document.getElementById('min').append(...[...new Set(data.map((x) => x.ministere))].map((m) => h('option', null, m)))
   chiffres(); filtres(); rendre()

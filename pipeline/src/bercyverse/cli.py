@@ -48,6 +48,42 @@ def add_local_pdf(
     typer.echo(f"Document {doc_id} : {n} pages.")
 
 
+@app.command("add-loi")
+def add_loi(
+    numero: str = typer.Option(..., help="« 2026-403 »"),
+    titre: str = typer.Option(...),
+    texte: str = typer.Option(..., help="URL du texte adopté (HTML du Sénat)"),
+    decision: str = typer.Option(None, help="URL de la décision du Conseil constitutionnel"),
+    application: str = typer.Option(None, help="URL de la page « Contrôle de l'application de la loi » du Sénat"),
+) -> None:
+    """Enregistre une loi (texte, décision du Conseil constitutionnel, suivi de son application) ; la page de suivi
+    est retéléchargée à chaque appel, puisqu'elle change."""
+    import json
+
+    from .ingest import DATA_DIR, download
+
+    with db.connect() as conn:
+        for url, role, doc_type in ((texte, "texte", "LOI_TEXTE_ADOPTE"), (decision, "decision", "DECISION_CC"),
+                                    (application, "application", "APPLICATION_LOI")):
+            if not url:
+                continue
+            existe = conn.execute("select id from documents where url = %s", (url,)).fetchone()
+            if existe and role != "application":
+                continue
+            chemin, sha = download(url)
+            rel = str(chemin.relative_to(DATA_DIR))
+            meta = json.dumps(dict(loi=numero, role=role))
+            if existe:
+                conn.execute("update documents set sha256 = %s, local_path = %s, fetched_at = now() where id = %s",
+                             (sha, rel, existe[0]))
+            else:
+                conn.execute("insert into documents (url, title, publisher, doc_type, sha256, local_path, meta)"
+                             " values (%s, %s, %s, %s, %s, %s, %s)",
+                             (url, f"Loi n° {numero} {titre} - {role}", "Sénat" if role != "decision"
+                              else "Conseil constitutionnel", doc_type, sha, rel, meta))
+            typer.echo(f"{role} : {rel} ({sha[:8]})")
+
+
 @app.command("load-operateurs")
 def load_operateurs(path: str, url: str, title: str = "Jaune opérateurs de l'État") -> None:
     """Charge le CSV de la liste des opérateurs (PLF)."""
@@ -438,7 +474,35 @@ def export_instances(out: str = "../web/public/data/instances.json") -> None:
                                         nom=a.nom, membres=a.membres, couts=a.couts, reunions=a.reunions,
                                         rapprochement=mode))
         sortie.append(d)
-    Path(out).write_text(json.dumps(dict(document=dernier["doc"], instances=sortie, evolution=evolution),
+    # instances supprimées par une loi enregistrée (add-loi) : articles abrogés rapprochés des textes institutifs
+    from .lois import abrogations, censures, etat_application, rapprocher_abrogations, texte_html
+
+    with db.connect() as conn:
+        docs = conn.execute("select meta->>'loi', meta->>'role', url, title, local_path from documents"
+                            " where meta ? 'loi' order by meta->>'loi'").fetchall()
+    lois: dict[str, dict] = {}
+    for numero, role, url, titre, chemin in docs:
+        lois.setdefault(numero, dict(numero=numero))[role] = dict(url=url, titre=titre,
+                                                                  contenu=(DATA_DIR / chemin).read_text())
+    sortie_lois = []
+    for numero, l in lois.items():
+        if "texte" not in l:
+            continue
+        abrs = abrogations(texte_html(l["texte"]["contenu"]), censures(l["decision"]["contenu"]) if "decision" in l else {})
+        for n, (a, mode) in rapprocher_abrogations(abrs, [x["texte"] for x in sortie]).items():
+            sortie[n]["supprimee_par"] = dict(loi=numero, article=a.article, paragraphe=a.paragraphe, texte=a.texte,
+                                              objet=a.code or (f"loi n° {a.loi}" if a.loi else ""),
+                                              rapprochement=mode, url=l["texte"]["url"])
+        e = dict(numero=numero, titre=re.sub(r"^Loi n° \S+ | - texte$", "", l["texte"]["titre"]),
+                 texte=l["texte"]["url"], decision=l.get("decision", {}).get("url"),
+                 application=l.get("application", {}).get("url"))
+        if "application" in l:
+            e |= etat_application(l["application"]["contenu"])
+        sortie_lois.append(e)
+        typer.echo(f"Loi {numero} : {len(abrs)} abrogations, "
+                   f"{sum(1 for x in sortie if x.get('supprimee_par', {}).get('loi') == numero)} instances rapprochées")
+
+    Path(out).write_text(json.dumps(dict(document=dernier["doc"], instances=sortie, evolution=evolution, lois=sortie_lois),
                                     ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
