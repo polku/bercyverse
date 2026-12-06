@@ -36,7 +36,8 @@ h1 em { color: var(--gold); font-style: normal; }
 .compte { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
 .tableau { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { padding: 7px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+th, td { padding: 6px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+th.groupe { text-align: center; cursor: default; border-bottom: 1px solid var(--line); }
 th { position: sticky; top: 0; background: var(--bg); color: var(--muted); font-weight: 600; font-size: 12px; text-align: left; cursor: pointer; user-select: none; white-space: nowrap; }
 th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 th.tri::after { content: " ▾"; color: var(--gold); }
@@ -44,8 +45,8 @@ th.tri.asc::after { content: " ▴"; }
 th .an { display: block; font-weight: 400; }
 tr.ligne { cursor: pointer; }
 tr.ligne:hover td.nom span { color: var(--gold); }
-td.nom { min-width: 260px; }
-td.min { color: var(--muted); font-size: 13px; min-width: 150px; }
+td.nom { min-width: 200px; }
+td.min { color: var(--muted); font-size: 13px; min-width: 110px; }
 td.zero { color: var(--rouge); }
 td.vide { color: #59627a; }
 td.base { font-size: 13px; color: var(--muted); }
@@ -120,7 +121,7 @@ span.supp { color: var(--rouge); font-size: 12px; border: 1px solid var(--rouge)
 
   <div class="tableau">
     <table>
-      <thead><tr id="tete"></tr></thead>
+      <thead id="tete"></thead>
       <tbody id="corps"></tbody>
     </table>
   </div>
@@ -384,10 +385,17 @@ function rendre() {
     return (va < vb ? -1 : va > vb ? 1 : 0) * (tri.asc ? 1 : -1)
   })
   document.getElementById('compte').textContent = `${xs.length} instance${xs.length > 1 ? 's' : ''} affichée${xs.length > 1 ? 's' : ''}`
-  vider('tete', ...COLS.map((c) => h('th', {
-    'data-col': c.id,
+  // deux lignes d'en-tête : « Coût (k€) » et « Réunions » coiffent leurs trois années
+  const th = (c, attrs, ...contenu) => h('th', {
+    'data-col': c.id, ...attrs,
     class: [c.n && 'n', tri.col === c.id && 'tri', tri.col === c.id && tri.asc && 'asc'].filter(Boolean).join(' ') || null,
-  }, c.label, c.an && h('span', { class: 'an' }, c.an))))
+  }, ...contenu)
+  const simples = COLS.filter((c) => !/^[cr]\d$/.test(c.id))
+  const annees = COLS.filter((c) => /^[cr]\d$/.test(c.id))
+  vider('tete',
+    h('tr', null, simples.map((c) => th(c, { rowspan: 2 }, c.label, c.an && h('span', { class: 'an' }, c.an))),
+      h('th', { colspan: 3, class: 'groupe' }, 'Coût (k€)'), h('th', { colspan: 3, class: 'groupe' }, 'Réunions')),
+    h('tr', null, annees.map((c) => th(c, {}, AN[+c.id[1]]))))
   const lignes = []
   for (const x of xs) {
     const k = data.indexOf(x)
