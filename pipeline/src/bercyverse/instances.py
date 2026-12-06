@@ -45,6 +45,7 @@ class Instance:
     reunions: list[str | None] = field(default_factory=lambda: [None] * 3)  # 2022, 2023, 2024
     observations: str = ""
     base: str = ""  # voir base_legale
+    plus_ancien: int | None = None  # voir plus_ancien_texte
 
 
 def mots(pdf: Path) -> list[list[Mot]]:
@@ -163,6 +164,7 @@ def lire(pdf: Path, premiere: int, derniere: int) -> tuple[list[Instance], Count
             stats["instances"] += 1
     for i in out:
         i.base = base_legale(i.texte)
+        i.plus_ancien = plus_ancien_texte(i.texte)
     return out, stats
 
 
@@ -212,3 +214,14 @@ def base_legale(texte: str) -> str:
             leg |= bool(_LEGISLATIF.search(seg))
             reg |= bool(_REGLEMENTAIRE.search(seg))
     return "législative" if leg else "réglementaire" if reg else "indéterminée"
+
+
+_DATE = re.compile(r"\b(?:1er|\d{1,2}) (?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre"
+                   r"|novembre|d[ée]cembre) ((?:1[89]|20)\d\d)\b", re.I)
+
+
+def plus_ancien_texte(texte: str) -> int | None:
+    """Année du plus ancien texte daté (« du 31 août 1945 ») cité par le texte institutif. Ce n'est pas forcément l'année
+    de création : l'instance peut être plus ancienne (articles de code, non datés) ou plus récente (loi d'habilitation)."""
+    ans = [int(m.group(1)) for m in _DATE.finditer(texte)]
+    return min(ans) if ans else None

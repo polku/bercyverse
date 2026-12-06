@@ -1,4 +1,10 @@
-from bercyverse.instances import base_legale
+from bercyverse.instances import base_legale, plus_ancien_texte
+
+
+def test_plus_ancien_texte():
+    assert plus_ancien_texte("Décret n° 92-70 du 16 janvier 1992 Décret n° 87-31 du 20 janvier 1987") == 1987
+    assert plus_ancien_texte("Loi du 1er août 1905") == 1905
+    assert plus_ancien_texte("Articles L. 1653 C et 1653 D du code général des impôts") is None
 
 
 def test_loi_citee():
