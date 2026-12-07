@@ -13,6 +13,7 @@ pipeline/data/raw/.*.pdf
 
 # Local
 .claude/
+leviathan/
 .env
 .DS_Store
 .idea/
