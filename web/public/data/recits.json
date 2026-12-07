@@ -1,0 +1,113 @@
+{
+  "recits": [
+    {
+      "id": "eleveur",
+      "titre": "Un éleveur et ses autorités",
+      "resume": "Une exploitation, une dizaine d'autorités, et une haie qui relève de treize législations.",
+      "largeur": 900,
+      "hauteur": 610,
+      "noeuds": [
+        { "id": "eleveur", "label": "L'éleveur", "sous": "120 ha, vaches à viande", "x": 450, "y": 310, "type": "personne" },
+        { "id": "ue", "label": "Union européenne", "sous": "règlement de la PAC", "x": 450, "y": 45, "type": "hors" },
+        { "id": "ministere", "label": "Ministère de l'Agriculture", "sous": "plan stratégique national", "x": 700, "y": 110, "graphe": "m-agriculture-alimentation-foret-et-affaires-rurales" },
+        { "id": "ddt", "label": "DDT", "sous": "direction départementale des territoires", "x": 190, "y": 110 },
+        { "id": "prefet", "label": "Préfet", "sous": "coordonne les contrôles", "x": 250, "y": 235 },
+        { "id": "asp", "label": "ASP", "sous": "Télépac, contrôle, paiement", "x": 790, "y": 300, "graphe": "asp" },
+        { "id": "p821", "label": "Programme 821", "sous": "avances à l'ASP pour la PAC", "x": 790, "y": 180, "graphe": "p821" },
+        { "id": "sat", "label": "Satellites Sentinel", "sous": "suivi des parcelles", "x": 590, "y": 200, "type": "hors" },
+        { "id": "ddpp", "label": "Services vétérinaires", "sous": "préfecture (DDPP)", "x": 125, "y": 300, "graphe": "p206" },
+        { "id": "eau", "label": "Police de l'eau", "sous": "DDT", "x": 130, "y": 440 },
+        { "id": "ofb", "label": "OFB", "sous": "Office français de la biodiversité", "x": 250, "y": 535, "graphe": "ofb" },
+        { "id": "phyto", "label": "Certificat et registre", "sous": "produits phytosanitaires", "x": 520, "y": 565, "type": "obligation" },
+        { "id": "guichet", "label": "Guichet unique de la haie", "sous": "une déclaration, à la DDT", "x": 600, "y": 470 },
+        { "id": "l1", "label": "Espèces protégées", "x": 742, "y": 400, "type": "petit" },
+        { "id": "l2", "label": "Natura 2000", "x": 742, "y": 427, "type": "petit" },
+        { "id": "l3", "label": "Sites classés", "x": 742, "y": 454, "type": "petit" },
+        { "id": "l4", "label": "Monuments historiques", "x": 742, "y": 481, "type": "petit" },
+        { "id": "l5", "label": "Réserves naturelles", "x": 742, "y": 508, "type": "petit" },
+        { "id": "l6", "label": "Captages d'eau potable", "x": 742, "y": 535, "type": "petit" },
+        { "id": "l7", "label": "PAC", "x": 742, "y": 562, "type": "petit" },
+        { "id": "l8", "label": "et six autres", "x": 742, "y": 589, "type": "petit" }
+      ],
+      "liens": [
+        { "id": "regles", "s": "ue", "t": "ministere", "label": "fixe les règles", "type": "regle" },
+        { "id": "decline", "s": "ministere", "t": "ddt", "label": "décline", "type": "regle" },
+        { "id": "declare", "s": "eleveur", "t": "asp", "label": "déclare avant le 15 mai", "type": "demarche" },
+        { "id": "instruit", "s": "ddt", "t": "eleveur", "label": "instruit le dossier", "type": "regle" },
+        { "id": "paie", "s": "asp", "t": "eleveur", "label": "paie : avance, puis solde", "type": "argent" },
+        { "id": "avance", "s": "p821", "t": "asp", "label": "avance les fonds", "type": "argent" },
+        { "id": "observe", "s": "sat", "t": "eleveur", "label": "vert, orange ou rouge", "type": "controle" },
+        { "id": "veto", "s": "ddpp", "t": "eleveur", "label": "bien-être et identification des animaux", "type": "controle" },
+        { "id": "fosses", "s": "eau", "t": "eleveur", "label": "fossés, cours d'eau", "type": "controle" },
+        { "id": "envt", "s": "ofb", "t": "eleveur", "label": "police de l'environnement", "type": "controle" },
+        { "id": "registre", "s": "phyto", "t": "eleveur", "label": "à tenir à jour", "type": "obligation" },
+        { "id": "h1", "s": "l1", "t": "guichet", "type": "regle" },
+        { "id": "h2", "s": "l2", "t": "guichet", "type": "regle" },
+        { "id": "h3", "s": "l3", "t": "guichet", "type": "regle" },
+        { "id": "h4", "s": "l4", "t": "guichet", "type": "regle" },
+        { "id": "h5", "s": "l5", "t": "guichet", "type": "regle" },
+        { "id": "h6", "s": "l6", "t": "guichet", "type": "regle" },
+        { "id": "h7", "s": "l7", "t": "guichet", "type": "regle" },
+        { "id": "h8", "s": "l8", "t": "guichet", "type": "regle" },
+        { "id": "haie", "s": "eleveur", "t": "guichet", "label": "veut arracher une haie", "type": "demarche" },
+        { "id": "unique", "s": "prefet", "t": "eleveur", "label": "un passage par an, en principe", "type": "controle" }
+      ],
+      "etapes": [
+        {
+          "texte": "Un éleveur de vaches à viande exploite 120 hectares de prairies et de céréales, bordés de haies.",
+          "noeuds": ["eleveur"],
+          "liens": []
+        },
+        {
+          "texte": "Chaque printemps, il déclare toutes ses parcelles sur Télépac avant le 15 mai : c'est la condition des aides de la PAC. Les règles viennent d'un règlement européen, déclinées par un plan stratégique national. La DDT instruit son dossier. L'ASP, l'Agence de services et de paiement, fournit l'outil, contrôle et paie. L'État lui avance l'argent européen par un programme budgétaire à part.",
+          "noeuds": ["ue", "ministere", "ddt", "asp", "p821"],
+          "liens": ["regles", "decline", "declare", "instruit", "paie", "avance"],
+          "sources": [
+            { "titre": "Notice PAC 2025", "url": "https://www1.telepac.agriculture.gouv.fr/telepac/pdf/tas/2025/Dossier-PAC-2025_notice_generalites.pdf" },
+            { "titre": "Réussir, vérification de la déclaration PAC", "url": "https://www.reussir.fr/chevre/pac-2026-comment-votre-declaration-telepac-sera-verifiee-avant-le-versement-des-aides" }
+          ]
+        },
+        {
+          "texte": "Depuis 2023, des satellites européens observent ses parcelles. Sur Télépac, chacune s'affiche en vert, en orange ou en rouge. Ce qui ne se voit pas depuis l'espace reste contrôlé sur place. Il peut corriger sa déclaration jusqu'au 20 septembre. L'instruction dure plusieurs mois ; un dossier sélectionné pour un contrôle peut attendre son avance jusqu'à la fin de celui-ci.",
+          "noeuds": ["sat", "asp"],
+          "liens": ["observe", "paie"],
+          "sources": [
+            { "titre": "Ministère de l'Agriculture, suivi satellite (3STR)", "url": "https://agriculture.gouv.fr/telecharger/135516" },
+            { "titre": "Réussir, la DDT renommée « maison du papier »", "url": "https://www.reussir.fr/agriculture-massif-central/la-ddt-renommee-maison-du-papier" }
+          ]
+        },
+        {
+          "texte": "Les aides ne sont qu'une partie de l'affaire. Le bien-être et l'identification de ses animaux relèvent des services vétérinaires de la préfecture. Ses fossés et ses cours d'eau, de la police de l'eau et de l'Office français de la biodiversité. Ses traitements, d'un certificat individuel et d'un registre.",
+          "noeuds": ["ddpp", "eau", "ofb", "phyto"],
+          "liens": ["veto", "fosses", "envt", "registre"]
+        },
+        {
+          "texte": "S'il veut arracher une haie pour agrandir une parcelle, treize législations peuvent s'appliquer. La loi du 24 mars 2025 a créé un « régime unique » : depuis le 1er octobre 2026, il dépose une seule déclaration, à un guichet départemental. Les treize législations restent applicables ; seul le guichet est unique. Une sénatrice craint des délais d'instruction pouvant aller jusqu'à un an, et la chambre d'agriculture de la Nièvre s'est retirée du dispositif, qu'elle juge trop complexe.",
+          "noeuds": ["guichet", "l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8"],
+          "liens": ["haie", "h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8"],
+          "sources": [
+            { "titre": "Vie publique, le régime unique de la haie", "url": "https://www.vie-publique.fr/questions-reponses/304462-destruction-des-haies-un-nouveau-regime-unique" },
+            { "titre": "Banque des territoires, le régime unique de la haie", "url": "https://www.banquedesterritoires.fr/le-regime-unique-de-la-haie" },
+            { "titre": "Question de la sénatrice Sollogoub, 18 juin 2026", "url": "https://www.senat.fr/questions/base/2026/qSEQ260609212.html" }
+          ]
+        },
+        {
+          "texte": "Il risque pourtant peu d'être contrôlé : selon un rapport remis au Premier ministre, environ 10 % des exploitations l'ont été en 2023, et 1 % deux fois ou plus. Le poids n'est pas dans le contrôle, mais dans tout ce qu'il faut déclarer, tenir et prouver pour le cas où il viendrait. Une circulaire de novembre 2024 demande aux préfets de limiter les contrôles à un passage par an ; les services d'inspection ont prévenu que des contrôles groupés pourraient accroître la pression ressentie.",
+          "noeuds": ["prefet"],
+          "liens": ["unique"],
+          "sources": [
+            { "titre": "Vie publique, environ 10 % des exploitations contrôlées en 2023", "url": "https://www.vie-publique.fr/en-bref/296532-agriculture-environ-10-des-exploitations-controlees-en-2023" },
+            { "titre": "Réussir, 10 % des exploitations contrôlées", "url": "https://www.reussir.fr/10-des-exploitations-agricoles-ont-ete-controlees-en-2023-selon-un-rapport" },
+            { "titre": "Ministère de l'Agriculture, circulaire de novembre 2024", "url": "https://agriculture.gouv.fr/telecharger/146187" }
+          ]
+        },
+        {
+          "texte": "Une Europe qui fixe les règles, un ministère qui les décline, une direction départementale qui instruit, une agence qui paie, des services vétérinaires, une police de l'environnement. La dernière simplification a ajouté un guichet ; elle n'a retiré aucune règle.",
+          "noeuds": ["*"],
+          "liens": ["*"]
+        }
+      ],
+      "note": "Personnage inventé, qui rassemble des situations courantes. Les cases marquées « dans le graphe » ouvrent la fiche correspondante du budget de l'État ; les cases en pointillés sont hors du budget de l'État."
+    }
+  ]
+}

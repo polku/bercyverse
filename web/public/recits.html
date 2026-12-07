@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’individu face à l’administration</title>
+<link rel="icon" href="favicon.svg">
+<style>
+:root { --bg: #0b0e16; --panel: #131827; --line: #262d42; --text: #e8ecf4; --muted: #8b95ad; --gold: #e0b84c; --rouge: #e5645a;
+  --bleu: #6f8fe0; --case: #182036; --bord: #3a4562; }
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: radial-gradient(circle at 50% 0, #121830, var(--bg) 900px) no-repeat, var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, sans-serif; }
+a { color: var(--gold); }
+main { max-width: 1280px; margin: 0 auto; padding: 32px 16px 80px; }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+header.top a.retour { font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; background: #1d2438; color: var(--text); }
+header.top a.retour:hover { border-color: var(--gold); }
+h1 { font-size: clamp(26px, 5vw, 40px); line-height: 1.15; margin: 28px 0 8px; }
+h1 em { color: var(--gold); font-style: normal; }
+.chapo { color: var(--muted); font-size: 18px; max-width: 760px; }
+.onglets { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 18px; }
+.onglets button { background: #182036; color: var(--muted); border: 1px solid var(--line); border-radius: 14px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.onglets button.actif { color: var(--text); border-color: var(--gold); background: #2a2f45; }
+.recit { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .recit { grid-template-columns: 1fr; } .recit figure { order: -1; } }
+.texte h2 { font-size: 24px; margin: 0 0 4px; }
+.texte .resume { color: var(--muted); margin: 0 0 16px; }
+.compteur { display: flex; gap: 5px; margin: 0 0 12px; }
+.compteur button { width: 22px; height: 6px; border-radius: 3px; border: 0; background: var(--line); cursor: pointer; padding: 0; }
+.compteur button.fait { background: #6b5a2a; }
+.compteur button.actif { background: var(--gold); }
+.etape { font-size: 17px; min-height: 9em; margin: 0; }
+.sources { font-size: 12px; color: var(--muted); margin: 12px 0 0; padding: 0; list-style: none; }
+.sources li { margin: 2px 0; }
+.sources a { color: var(--muted); }
+.nav { display: flex; gap: 8px; margin: 18px 0 0; }
+.nav button { background: #1d2438; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.nav button:hover:not(:disabled) { border-color: var(--gold); }
+.nav button:disabled { opacity: .4; cursor: default; }
+.note { color: var(--muted); font-size: 13px; margin-top: 22px; }
+figure { margin: 0; position: sticky; top: 12px; }
+figure svg { width: 100%; height: auto; display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.legende { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin: 8px 2px 0; }
+.legende i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; margin-right: 6px; vertical-align: 3px; }
+.legende i.pointille { border-top-style: dashed; }
+
+/* graphe */
+svg text { font-family: system-ui, sans-serif; }
+.n rect, .n circle { fill: var(--case); stroke: var(--bord); stroke-width: 1.5; }
+.n.personne rect { fill: #2a2f45; stroke: var(--gold); stroke-width: 2; }
+.n.hors rect { stroke-dasharray: 5 4; }
+.n.obligation rect { fill: #1b1f2c; }
+.n.petit circle { fill: var(--muted); stroke: none; }
+.n .lab { fill: var(--text); font-size: 13px; font-weight: 600; }
+.n .sous { fill: var(--muted); font-size: 11px; }
+.n.petit .lab { font-weight: 400; font-size: 12px; fill: var(--muted); }
+.n .gr { fill: var(--gold); font-size: 10px; }
+.n a { cursor: pointer; }
+.n a:hover rect { stroke: var(--gold); }
+.l line { stroke-width: 1.5; fill: none; }
+.l.regle line { stroke: var(--muted); stroke-dasharray: 5 4; }
+.l.argent line { stroke: var(--gold); stroke-width: 2; }
+.l.controle line { stroke: var(--rouge); }
+.l.demarche line { stroke: var(--bleu); }
+.l.obligation line { stroke: var(--muted); }
+.l .etiq { font-size: 11px; fill: var(--text); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; display: none; }
+.l.actif .etiq { display: block; }
+.futur { opacity: .12; }
+.n, .l { transition: opacity .5s; }
+.n.actif rect, .n.actif circle { animation: pouls 1.1s ease-in-out infinite; }
+.n.actif.petit circle { fill: var(--gold); }
+.l.actif line { animation: flux 1.1s linear infinite; stroke-width: 2.5; }
+.l.actif.regle line, .l.actif line { stroke-dasharray: 8 5; }
+@keyframes pouls { 0%, 100% { stroke: var(--gold); stroke-width: 2; } 50% { stroke: var(--gold); stroke-width: 6; stroke-opacity: .45; } }
+@keyframes flux { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .n.actif rect, .n.actif circle, .l.actif line { animation: none; stroke: var(--gold); } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <a class="retour" href="./">← Retour à la carte</a>
+  </header>
+  <h1>L’individu face à <em>l’administration</em></h1>
+  <p class="chapo">
+    Une personne, un besoin, et la machine administrative qu’elle traverse. Chaque récit avance étape par étape ; le
+    schéma s’allume sur les acteurs dont il est question.
+  </p>
+  <div class="onglets" id="onglets"></div>
+  <section class="recit">
+    <div class="texte">
+      <h2 id="titre"></h2>
+      <p class="resume" id="resume"></p>
+      <div class="compteur" id="compteur"></div>
+      <p class="etape" id="etape"></p>
+      <ul class="sources" id="sources"></ul>
+      <div class="nav">
+        <button id="prec">← Précédent</button>
+        <button id="suiv">Suivant →</button>
+      </div>
+      <p class="note" id="note"></p>
+    </div>
+    <figure>
+      <svg id="schema" role="img"></svg>
+      <div class="legende">
+        <span><i class="pointille" style="border-color: var(--muted)"></i>règle, instruction</span>
+        <span><i style="border-color: var(--gold)"></i>argent</span>
+        <span><i style="border-color: var(--rouge)"></i>contrôle, surveillance</span>
+        <span><i style="border-color: var(--bleu)"></i>démarche de la personne</span>
+        <span><i style="border-color: var(--muted)"></i>obligation</span>
+      </div>
+    </figure>
+  </section>
+</main>
+<script>
+const NS = 'http://www.w3.org/2000/svg'
+const $ = (id) => document.getElementById(id)
+function h(tag, attrs = {}, ...enfants) {
+  const e = document.createElement(tag)
+  for (const [k, v] of Object.entries(attrs)) k === 'class' ? (e.className = v) : e.setAttribute(k, v)
+  for (const c of enfants) e.append(c)
+  return e
+}
+function s(tag, attrs = {}, ...enfants) {
+  const e = document.createElementNS(NS, tag)
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v)
+  for (const c of enfants) e.append(c)
+  return e
+}
+
+let recits = [], recit = null, etape = 0, boites = {}
+
+// taille approximative d'une case : le texte le plus long en fixe la largeur
+function taille(n) {
+  if (n.type === 'petit') return { w: 6, h: 6 }
+  const lg = Math.max(n.label.length * 7.6, (n.sous || '').length * 6.1)
+  return { w: lg / 2 + 14, h: n.sous ? 24 : 16 }
+}
+
+// point où le segment centre → cible sort de la case
+function bord(n, vers) {
+  const b = boites[n.id], dx = vers.x - n.x, dy = vers.y - n.y
+  if (!dx && !dy) return { x: n.x, y: n.y }
+  const t = Math.min(dx ? b.w / Math.abs(dx) : Infinity, dy ? b.h / Math.abs(dy) : Infinity)
+  return { x: n.x + dx * t, y: n.y + dy * t }
+}
+
+function dessiner() {
+  const svg = $('schema')
+  svg.replaceChildren()
+  svg.setAttribute('viewBox', `0 0 ${recit.largeur} ${recit.hauteur}`)
+  svg.setAttribute('aria-label', `Schéma des acteurs : ${recit.titre}`)
+  const defs = s('defs')
+  for (const [t, c] of [['regle', '#8b95ad'], ['argent', '#e0b84c'], ['controle', '#e5645a'], ['demarche', '#6f8fe0'], ['obligation', '#8b95ad']])
+    defs.append(s('marker', { id: `fl-${t}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' },
+      s('path', { d: 'M0,0 L10,5 L0,10 z', fill: c })))
+  svg.append(defs)
+  const parId = Object.fromEntries(recit.noeuds.map((n) => [n.id, n]))
+  boites = Object.fromEntries(recit.noeuds.map((n) => [n.id, taille(n)]))
+  const gl = s('g'), gn = s('g')
+  for (const l of recit.liens) {
+    const a = parId[l.s], b = parId[l.t]
+    let p = bord(a, b), q = bord(b, a)
+    // deux liens en sens opposés entre les mêmes cases : on les écarte de part et d'autre de l'axe
+    let dec = 0
+    if (recit.liens.some((m) => m.s === l.t && m.t === l.s)) {
+      const lg = Math.hypot(q.x - p.x, q.y - p.y) || 1, ox = -(q.y - p.y) / lg * 7, oy = (q.x - p.x) / lg * 7
+      p = { x: p.x + ox, y: p.y + oy }; q = { x: q.x + ox, y: q.y + oy }
+      dec = oy >= 0 ? 16 : -4
+    }
+    const g = s('g', { class: `l ${l.type}`, 'data-id': l.id },
+      s('line', { x1: p.x, y1: p.y, x2: q.x, y2: q.y, 'marker-end': `url(#fl-${l.type})` }))
+    if (l.label) g.append(s('text', { class: 'etiq', x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 + (dec || -4), 'text-anchor': 'middle' }, l.label))
+    gl.append(g)
+  }
+  for (const n of recit.noeuds) {
+    const b = boites[n.id]
+    const g = s('g', { class: `n ${n.type || ''}`, 'data-id': n.id })
+    if (n.type === 'petit') {
+      g.append(s('circle', { cx: n.x, cy: n.y, r: 5 }), s('text', { class: 'lab', x: n.x + 11, y: n.y + 4 }, n.label))
+    } else {
+      const corps = [s('rect', { x: n.x - b.w, y: n.y - b.h, width: 2 * b.w, height: 2 * b.h, rx: 7 }),
+        s('text', { class: 'lab', x: n.x, y: n.y + (n.sous ? -3 : 5), 'text-anchor': 'middle' }, n.label)]
+      if (n.sous) corps.push(s('text', { class: 'sous', x: n.x, y: n.y + 13, 'text-anchor': 'middle' }, n.sous))
+      if (n.graphe) {
+        corps.push(s('text', { class: 'gr', x: n.x, y: n.y + b.h + 12, 'text-anchor': 'middle' }, 'dans le graphe ↗'))
+        const a = s('a', { href: `./#/o/${n.graphe}` }, s('title', {}, 'Ouvrir la fiche dans le graphe du budget'), ...corps)
+        g.append(a)
+      } else g.append(...corps)
+    }
+    gn.append(g)
+  }
+  svg.append(gl, gn)
+}
+
+function afficher() {
+  const etapes = recit.etapes, e = etapes[etape]
+  const vus = new Set(), vusL = new Set()
+  etapes.slice(0, etape).forEach((x) => { x.noeuds.forEach((i) => vus.add(i)); x.liens.forEach((i) => vusL.add(i)) })
+  const tout = e.noeuds.includes('*')
+  const actifs = new Set(tout ? recit.noeuds.map((n) => n.id) : e.noeuds)
+  const actifsL = new Set(e.liens.includes('*') ? recit.liens.map((l) => l.id) : e.liens)
+  for (const g of $('schema').querySelectorAll('.n')) {
+    const id = g.dataset.id
+    g.classList.toggle('actif', actifs.has(id) && !tout)
+    g.classList.toggle('futur', !actifs.has(id) && !vus.has(id))
+  }
+  for (const g of $('schema').querySelectorAll('.l')) {
+    const id = g.dataset.id
+    g.classList.toggle('actif', actifsL.has(id) && !tout)
+    g.classList.toggle('futur', !actifsL.has(id) && !vusL.has(id))
+  }
+  $('etape').textContent = e.texte
+  $('sources').replaceChildren(...(e.sources || []).map((x) => h('li', {}, h('a', { href: x.url, target: '_blank', rel: 'noreferrer' }, x.titre))))
+  $('compteur').replaceChildren(...etapes.map((_, i) => {
+    const b = h('button', { class: i === etape ? 'actif' : i < etape ? 'fait' : '', 'aria-label': `Étape ${i + 1}` })
+    b.onclick = () => aller(i)
+    return b
+  }))
+  $('prec').disabled = etape === 0
+  $('suiv').disabled = etape === etapes.length - 1
+}
+
+function aller(i) {
+  etape = Math.max(0, Math.min(recit.etapes.length - 1, i))
+  afficher()
+}
+
+function choisir(r) {
+  recit = r
+  etape = 0
+  $('titre').textContent = r.titre
+  $('resume').textContent = r.resume
+  $('note').textContent = r.note || ''
+  for (const b of $('onglets').children) b.classList.toggle('actif', b.dataset.id === r.id)
+  history.replaceState(null, '', `#${r.id}`)
+  dessiner()
+  afficher()
+}
+
+$('prec').onclick = () => aller(etape - 1)
+$('suiv').onclick = () => aller(etape + 1)
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') aller(etape + 1)
+  if (e.key === 'ArrowLeft') aller(etape - 1)
+})
+
+fetch('data/recits.json').then((r) => r.json()).then((d) => {
+  recits = d.recits
+  $('onglets').replaceChildren(...recits.map((r) => {
+    const b = h('button', { 'data-id': r.id }, r.titre)
+    b.onclick = () => choisir(r)
+    return b
+  }))
+  choisir(recits.find((r) => `#${r.id}` === location.hash) || recits[0])
+})
+</script>
+</body>
+</html>

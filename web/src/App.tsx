@@ -432,6 +432,7 @@ function Explorer({ ds }: { ds: Dataset }) {
         <a className="budgetLien" href="budget.html">Comment se fait le budget de l’État ? →</a>
         <a className="budgetLien" href="dette.html">Comment l’État finance-t-il sa dette ? →</a>
         <a className="budgetLien" href="instances.html">Commissions, comités, hauts conseils : combien, à quoi bon ? →</a>
+        <a className="budgetLien" href="recits.html">L’individu face à l’administration : des récits →</a>
         <p className="demo">
           Données du PLF 2026 (PAP et liste des opérateurs). Extraction automatisée : en cas de doute, la
           source de chaque montant est liée dans la fiche.
