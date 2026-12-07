@@ -7,4 +7,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: './',
   plugins: [react()],
+  // serveur de développement : accepter les tunnels ngrok (test sur un autre appareil)
+  server: { allowedHosts: ['.ngrok-free.dev', '.ngrok-free.app'] },
 })
