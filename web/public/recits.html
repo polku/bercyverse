@@ -45,6 +45,10 @@ figure svg { width: 100%; height: auto; display: block; background: var(--panel)
 .legende { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin: 8px 2px 0; }
 .legende i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; margin-right: 6px; vertical-align: 3px; }
 .legende i.pointille { border-top-style: dashed; }
+.sigles { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2px 18px; font-size: 13px; color: var(--muted); margin: 14px 2px 0; }
+.sigles div { display: flex; gap: 8px; }
+.sigles dt { color: var(--text); font-weight: 600; min-width: 52px; }
+.sigles dd { margin: 0; }
 
 /* graphe */
 svg text { font-family: system-ui, sans-serif; }
@@ -115,6 +119,7 @@ svg text { font-family: system-ui, sans-serif; }
         <span><i style="border-color: var(--bleu)"></i>démarche de la personne</span>
         <span><i style="border-color: var(--muted)"></i>obligation</span>
       </div>
+      <dl class="sigles" id="sigles"></dl>
     </figure>
   </section>
 </main>
@@ -190,6 +195,10 @@ function dessiner() {
   for (const n of recit.noeuds) {
     const b = boites[n.id]
     const g = s('g', { class: `n ${n.type || ''}`, 'data-id': n.id })
+    // infobulle : développement des sigles présents dans la case
+    const sigles = Object.entries(recit.sigles || {}).filter(([k]) => new RegExp(`\\b${k}\\b`).test(`${n.label} ${n.sous || ''}`))
+    const bulle = [...sigles.map(([k, v]) => `${k} : ${v}`), ...(n.graphe ? ['Cliquer pour ouvrir la fiche dans le graphe du budget'] : [])]
+    if (bulle.length) g.append(s('title', {}, bulle.join('\n')))
     if (n.type === 'petit') {
       const gauche = n.ancre === 'gauche'
       g.append(s('circle', { cx: n.x, cy: n.y, r: 5 }),
@@ -200,7 +209,7 @@ function dessiner() {
       if (n.sous) corps.push(s('text', { class: 'sous', x: n.x, y: n.y + 13, 'text-anchor': 'middle' }, n.sous))
       if (n.graphe) {
         corps.push(s('text', { class: 'gr', x: n.x, y: n.y + b.h + 12, 'text-anchor': 'middle' }, 'dans le graphe ↗'))
-        const a = s('a', { href: `./#/o/${n.graphe}` }, s('title', {}, 'Ouvrir la fiche dans le graphe du budget'), ...corps)
+        const a = s('a', { href: `./#/o/${n.graphe}` }, ...corps)
         g.append(a)
       } else g.append(...corps)
     }
@@ -248,6 +257,8 @@ function choisir(r) {
   $('titre').textContent = r.titre
   $('resume').textContent = r.resume
   $('note').textContent = r.note || ''
+  $('sigles').replaceChildren(...Object.entries(r.sigles || {}).sort(([a], [b]) => a.localeCompare(b))
+    .map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v))))
   for (const b of $('onglets').children) b.classList.toggle('actif', b.dataset.id === r.id)
   history.replaceState(null, '', `#${r.id}`)
   dessiner()

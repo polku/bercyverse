@@ -107,6 +107,13 @@
           "liens": ["*"]
         }
       ],
+      "sigles": {
+        "ASP": "Agence de services et de paiement",
+        "DDPP": "direction départementale de la protection des populations",
+        "DDT": "direction départementale des territoires",
+        "OFB": "Office français de la biodiversité",
+        "PAC": "politique agricole commune"
+      },
       "note": "Personnage inventé, qui rassemble des situations courantes. Les cases marquées « dans le graphe » ouvrent la fiche correspondante du budget de l'État ; les cases en pointillés sont hors du budget de l'État."
     },
     {
@@ -116,23 +123,23 @@
       "largeur": 900,
       "hauteur": 630,
       "noeuds": [
-        { "id": "famille", "label": "La famille", "sous": "un enfant de six ans", "x": 115, "y": 310, "type": "personne" },
-        { "id": "camsp", "label": "CAMSP", "sous": "accès direct, avant six ans", "x": 115, "y": 130, "type": "hors" },
-        { "id": "dep", "label": "Département", "sous": "pilote la MDPH", "x": 320, "y": 130, "type": "hors", "graphe": "collectivites" },
-        { "id": "mdph", "label": "MDPH", "sous": "évalue le dossier", "x": 320, "y": 310, "type": "hors" },
-        { "id": "cdaph", "label": "CDAPH", "sous": "la commission qui décide", "x": 535, "y": 310, "type": "hors" },
-        { "id": "m1", "label": "État", "x": 505, "y": 170, "type": "petit", "ancre": "gauche" },
-        { "id": "m2", "label": "Département", "x": 505, "y": 195, "type": "petit", "ancre": "gauche" },
-        { "id": "m3", "label": "Organismes sociaux", "x": 505, "y": 220, "type": "petit", "ancre": "gauche" },
-        { "id": "m4", "label": "Associations", "x": 505, "y": 245, "type": "petit", "ancre": "gauche" },
-        { "id": "caf", "label": "CAF", "sous": "verse l'allocation (AEEH)", "x": 770, "y": 110, "type": "hors", "graphe": "secu" },
-        { "id": "en", "label": "Éducation nationale", "sous": "recrute l'AESH (PIAL, puis PAS)", "x": 760, "y": 225, "graphe": "p230" },
-        { "id": "ime", "label": "IME, ITEP, SESSAD", "sous": "souvent associatifs", "x": 770, "y": 345, "type": "hors" },
-        { "id": "attente", "label": "Liste d'attente", "sous": "des places tenues par de jeunes adultes", "x": 545, "y": 455, "type": "obligation" },
-        { "id": "ars", "label": "ARS", "sous": "autorise et finance", "x": 770, "y": 520 },
-        { "id": "cnsa", "label": "CNSA", "sous": "branche autonomie de la Sécu", "x": 545, "y": 585, "type": "hors", "graphe": "secu" },
-        { "id": "am", "label": "Assurance maladie", "sous": "crédits médico-sociaux", "x": 300, "y": 585, "type": "hors", "graphe": "secu" },
-        { "id": "vide", "label": "Responsable du résultat", "sous": "aucun lien n'y mène", "x": 300, "y": 445, "type": "vide" }
+        { "id": "famille", "label": "La famille", "sous": "un enfant de six ans", "x": 460, "y": 330, "type": "personne" },
+        { "id": "camsp", "label": "CAMSP", "sous": "accès direct, avant six ans", "x": 200, "y": 330, "type": "hors" },
+        { "id": "dep", "label": "Département", "sous": "pilote la MDPH", "x": 100, "y": 170, "type": "hors", "graphe": "collectivites" },
+        { "id": "mdph", "label": "MDPH", "sous": "évalue le dossier", "x": 300, "y": 170, "type": "hors" },
+        { "id": "cdaph", "label": "CDAPH", "sous": "la commission qui décide", "x": 600, "y": 170, "type": "hors" },
+        { "id": "m1", "label": "État", "x": 480, "y": 45, "type": "petit", "ancre": "gauche" },
+        { "id": "m2", "label": "Département", "x": 480, "y": 70, "type": "petit", "ancre": "gauche" },
+        { "id": "m3", "label": "Organismes sociaux", "x": 480, "y": 95, "type": "petit", "ancre": "gauche" },
+        { "id": "m4", "label": "Associations", "x": 480, "y": 120, "type": "petit", "ancre": "gauche" },
+        { "id": "caf", "label": "CAF", "sous": "verse l'allocation (AEEH)", "x": 840, "y": 110, "type": "hors", "graphe": "secu" },
+        { "id": "en", "label": "Éducation nationale", "sous": "recrute l'AESH (PIAL, puis PAS)", "x": 850, "y": 260, "graphe": "p230" },
+        { "id": "ime", "label": "IME, ITEP, SESSAD", "sous": "souvent associatifs", "x": 780, "y": 420, "type": "hors" },
+        { "id": "attente", "label": "Liste d'attente", "sous": "des places tenues par de jeunes adultes", "x": 460, "y": 490, "type": "obligation" },
+        { "id": "ars", "label": "ARS", "sous": "autorise et finance", "x": 780, "y": 580 },
+        { "id": "cnsa", "label": "CNSA", "sous": "branche autonomie de la Sécu", "x": 430, "y": 600, "type": "hors", "graphe": "secu" },
+        { "id": "am", "label": "Assurance maladie", "sous": "crédits médico-sociaux", "x": 160, "y": 600, "type": "hors", "graphe": "secu" },
+        { "id": "vide", "label": "Responsable du résultat", "sous": "aucun lien n'y mène", "x": 200, "y": 470, "type": "vide" }
       ],
       "liens": [
         { "id": "camsp", "s": "famille", "t": "camsp", "label": "s'il avait moins de six ans", "type": "demarche" },
@@ -212,6 +219,21 @@
           "liens": ["*"]
         }
       ],
+      "sigles": {
+        "AEEH": "allocation d'éducation de l'enfant handicapé",
+        "AESH": "accompagnant des élèves en situation de handicap",
+        "ARS": "agence régionale de santé",
+        "CAF": "caisse d'allocations familiales",
+        "CAMSP": "centre d'action médico-sociale précoce",
+        "CDAPH": "commission des droits et de l'autonomie des personnes handicapées",
+        "CNSA": "Caisse nationale de solidarité pour l'autonomie",
+        "IME": "institut médico-éducatif",
+        "ITEP": "institut thérapeutique, éducatif et pédagogique",
+        "MDPH": "maison départementale des personnes handicapées",
+        "PAS": "pôle d'appui à la scolarité",
+        "PIAL": "pôle inclusif d'accompagnement localisé",
+        "SESSAD": "service d'éducation spéciale et de soins à domicile"
+      },
       "note": "Situation inventée, qui rassemble des cas courants. Les cases en pointillés sont hors du budget de l'État : presque tout le parcours. Les cases marquées « dans le graphe » ouvrent la fiche correspondante ; la CAF, la CNSA et l'Assurance maladie y sont regroupées dans « Sécurité sociale », le département dans « Collectivités territoriales »."
     }
   ]
