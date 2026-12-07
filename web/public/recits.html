@@ -23,10 +23,12 @@ h1 em { color: var(--gold); font-style: normal; }
 .onglets { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 18px; }
 .onglets button { background: #182036; color: var(--muted); border: 1px solid var(--line); border-radius: 14px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer; }
 .onglets button.actif { color: var(--text); border-color: var(--gold); background: #2a2f45; }
-.recit { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 28px; align-items: start; }
-@media (max-width: 860px) { .recit { grid-template-columns: 1fr; } .recit figure { order: -1; } }
-.texte h2 { font-size: 24px; margin: 0 0 4px; }
-.texte .resume { color: var(--muted); margin: 0 0 16px; }
+.recit { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; column-gap: 28px; align-items: start;
+  grid-template-areas: "tete fig" "texte fig" "texte aide"; grid-template-rows: auto auto 1fr; }
+.tete { grid-area: tete; } .texte { grid-area: texte; } figure { grid-area: fig; } .aide { grid-area: aide; }
+.recit > * { min-width: 0; } /* le schéma élargi ne doit pas élargir la colonne */
+.tete h2 { font-size: 24px; margin: 0 0 4px; }
+.tete .resume { color: var(--muted); margin: 0 0 16px; }
 .compteur { display: flex; gap: 5px; margin: 0 0 12px; }
 .compteur button { width: 22px; height: 6px; border-radius: 3px; border: 0; background: var(--line); cursor: pointer; padding: 0; }
 .compteur button.fait { background: #6b5a2a; }
@@ -41,7 +43,20 @@ h1 em { color: var(--gold); font-style: normal; }
 .nav button:disabled { opacity: .4; cursor: default; }
 .note { color: var(--muted); font-size: 13px; margin-top: 22px; }
 figure { margin: 0; position: sticky; top: 12px; }
-figure svg { width: 100%; height: auto; display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.cadre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.cadre svg { width: 100%; height: auto; display: block; }
+.glisser { display: none; font-size: 12px; color: var(--muted); margin: 4px 2px 0; }
+/* écran étroit : titre, schéma à taille lisible (on le fait glisser au doigt), étape, puis légende et sigles */
+@media (max-width: 860px) {
+  .recit { grid-template-columns: 1fr; grid-template-areas: "tete" "fig" "texte" "aide"; grid-template-rows: none; }
+  figure { position: static; }
+  .cadre { overflow: auto; max-height: 56vh; -webkit-overflow-scrolling: touch; }
+  .cadre.zoom svg { width: auto; }
+  .cadre.zoom + .glisser { display: block; }
+  .etape { min-height: 0; font-size: 16px; }
+  .texte { margin-top: 14px; }
+  .nav button { flex: 1; padding: 10px 14px; }
+}
 .legende { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin: 8px 2px 0; }
 .legende i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; margin-right: 6px; vertical-align: 3px; }
 .legende i.pointille { border-top-style: dashed; }
@@ -98,20 +113,25 @@ svg text { font-family: system-ui, sans-serif; }
   </p>
   <div class="onglets" id="onglets"></div>
   <section class="recit">
-    <div class="texte">
+    <div class="tete">
       <h2 id="titre"></h2>
       <p class="resume" id="resume"></p>
+    </div>
+    <div class="texte">
       <div class="compteur" id="compteur"></div>
       <p class="etape" id="etape"></p>
-      <ul class="sources" id="sources"></ul>
       <div class="nav">
         <button id="prec">← Précédent</button>
         <button id="suiv">Suivant →</button>
       </div>
+      <ul class="sources" id="sources"></ul>
       <p class="note" id="note"></p>
     </div>
     <figure>
-      <svg id="schema" role="img"></svg>
+      <div class="cadre" id="cadre"><svg id="schema" role="img"></svg></div>
+      <p class="glisser">Faire glisser le schéma pour voir le reste.</p>
+    </figure>
+    <div class="aide">
       <div class="legende">
         <span><i class="pointille" style="border-color: var(--muted)"></i>règle, instruction</span>
         <span><i style="border-color: var(--gold)"></i>argent</span>
@@ -120,7 +140,7 @@ svg text { font-family: system-ui, sans-serif; }
         <span><i style="border-color: var(--muted)"></i>obligation</span>
       </div>
       <dl class="sigles" id="sigles"></dl>
-    </figure>
+    </div>
   </section>
 </main>
 <script>
@@ -139,7 +159,25 @@ function s(tag, attrs = {}, ...enfants) {
   return e
 }
 
-let recits = [], recit = null, etape = 0, boites = {}
+let recits = [], recit = null, etape = 0, boites = {}, vb = null
+const ECHELLE_ETROIT = 0.85 // écran étroit : 1 unité du schéma = 0,85 px, le texte reste lisible
+
+/** Écran étroit : schéma à taille lisible dans un cadre défilant, centré sur les acteurs de l'étape ;
+ *  vue d'ensemble à l'étape qui montre tout. */
+function cadrer(actifs, tout, depuisBouton) {
+  const cadre = $('cadre'), svg = $('schema')
+  if (!matchMedia('(max-width: 860px)').matches || tout) { cadre.classList.remove('zoom'); svg.style.width = ''; return }
+  cadre.classList.add('zoom')
+  svg.style.width = `${vb.w * ECHELLE_ETROIT}px`
+  const ns = recit.noeuds.filter((n) => actifs.has(n.id))
+  if (!ns.length) return
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
+  for (const n of ns) { const b = taille(n); x0 = Math.min(x0, n.x - b.w); x1 = Math.max(x1, n.x + b.w); y0 = Math.min(y0, n.y - b.h); y1 = Math.max(y1, n.y + b.h) }
+  const px = ((x0 + x1) / 2 - vb.x) * ECHELLE_ETROIT, py = ((y0 + y1) / 2 - vb.y) * ECHELLE_ETROIT
+  cadre.scrollTo({ left: px - cadre.clientWidth / 2, top: py - cadre.clientHeight / 2, behavior: depuisBouton ? 'smooth' : 'auto' })
+  // le schéma est sorti de l'écran (on a lu le texte en dessous) : on le ramène
+  if (depuisBouton && cadre.getBoundingClientRect().top < 0) cadre.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 // taille approximative d'une case : le texte le plus long en fixe la largeur
 function taille(n) {
@@ -167,7 +205,8 @@ function dessiner() {
     y0 = Math.min(y0, n.y - b.h); y1 = Math.max(y1, n.y + b.h + (n.graphe ? 16 : 0))
   }
   const m = 18
-  svg.setAttribute('viewBox', `${x0 - m} ${y0 - m} ${x1 - x0 + 2 * m} ${y1 - y0 + 2 * m}`)
+  vb = { x: x0 - m, y: y0 - m, w: x1 - x0 + 2 * m, h: y1 - y0 + 2 * m }
+  svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`)
   svg.setAttribute('aria-label', `Schéma des acteurs : ${recit.titre}`)
   const defs = s('defs')
   for (const [t, c] of [['regle', '#8b95ad'], ['argent', '#e0b84c'], ['controle', '#e5645a'], ['demarche', '#6f8fe0'], ['obligation', '#8b95ad']])
@@ -218,7 +257,7 @@ function dessiner() {
   svg.append(gl, gn)
 }
 
-function afficher() {
+function afficher(depuisBouton = false) {
   const etapes = recit.etapes, e = etapes[etape]
   const vus = new Set(), vusL = new Set()
   etapes.slice(0, etape).forEach((x) => { x.noeuds.forEach((i) => vus.add(i)); x.liens.forEach((i) => vusL.add(i)) })
@@ -244,11 +283,12 @@ function afficher() {
   }))
   $('prec').disabled = etape === 0
   $('suiv').disabled = etape === etapes.length - 1
+  cadrer(actifs, tout, depuisBouton)
 }
 
 function aller(i) {
   etape = Math.max(0, Math.min(recit.etapes.length - 1, i))
-  afficher()
+  afficher(true)
 }
 
 function choisir(r) {
