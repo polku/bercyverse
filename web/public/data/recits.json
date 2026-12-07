@@ -108,6 +108,111 @@
         }
       ],
       "note": "Personnage inventé, qui rassemble des situations courantes. Les cases marquées « dans le graphe » ouvrent la fiche correspondante du budget de l'État ; les cases en pointillés sont hors du budget de l'État."
+    },
+    {
+      "id": "enfant-handicape",
+      "titre": "Un enfant handicapé cherche une prise en charge",
+      "resume": "Une commission qui décide de tout et n'exécute rien ; des décisions qui partent dans toutes les directions.",
+      "largeur": 900,
+      "hauteur": 630,
+      "noeuds": [
+        { "id": "famille", "label": "La famille", "sous": "un enfant de six ans", "x": 115, "y": 310, "type": "personne" },
+        { "id": "camsp", "label": "CAMSP", "sous": "accès direct, avant six ans", "x": 115, "y": 130, "type": "hors" },
+        { "id": "dep", "label": "Département", "sous": "pilote la MDPH", "x": 320, "y": 130, "type": "hors", "graphe": "collectivites" },
+        { "id": "mdph", "label": "MDPH", "sous": "évalue le dossier", "x": 320, "y": 310, "type": "hors" },
+        { "id": "cdaph", "label": "CDAPH", "sous": "la commission qui décide", "x": 535, "y": 310, "type": "hors" },
+        { "id": "m1", "label": "État", "x": 505, "y": 170, "type": "petit", "ancre": "gauche" },
+        { "id": "m2", "label": "Département", "x": 505, "y": 195, "type": "petit", "ancre": "gauche" },
+        { "id": "m3", "label": "Organismes sociaux", "x": 505, "y": 220, "type": "petit", "ancre": "gauche" },
+        { "id": "m4", "label": "Associations", "x": 505, "y": 245, "type": "petit", "ancre": "gauche" },
+        { "id": "caf", "label": "CAF", "sous": "verse l'allocation (AEEH)", "x": 770, "y": 110, "type": "hors", "graphe": "secu" },
+        { "id": "en", "label": "Éducation nationale", "sous": "recrute l'AESH (PIAL, puis PAS)", "x": 760, "y": 225, "graphe": "p230" },
+        { "id": "ime", "label": "IME, ITEP, SESSAD", "sous": "souvent associatifs", "x": 770, "y": 345, "type": "hors" },
+        { "id": "attente", "label": "Liste d'attente", "sous": "des places tenues par de jeunes adultes", "x": 545, "y": 455, "type": "obligation" },
+        { "id": "ars", "label": "ARS", "sous": "autorise et finance", "x": 770, "y": 520 },
+        { "id": "cnsa", "label": "CNSA", "sous": "branche autonomie de la Sécu", "x": 545, "y": 585, "type": "hors", "graphe": "secu" },
+        { "id": "am", "label": "Assurance maladie", "sous": "crédits médico-sociaux", "x": 300, "y": 585, "type": "hors", "graphe": "secu" },
+        { "id": "vide", "label": "Responsable du résultat", "sous": "aucun lien n'y mène", "x": 300, "y": 445, "type": "vide" }
+      ],
+      "liens": [
+        { "id": "camsp", "s": "famille", "t": "camsp", "label": "s'il avait moins de six ans", "type": "demarche" },
+        { "id": "dossier", "s": "famille", "t": "mdph", "label": "dépose un dossier", "type": "demarche" },
+        { "id": "pilote", "s": "dep", "t": "mdph", "label": "pilote", "type": "regle" },
+        { "id": "eval", "s": "mdph", "t": "cdaph", "label": "transmet l'évaluation", "type": "regle" },
+        { "id": "c1", "s": "m1", "t": "cdaph", "type": "regle" },
+        { "id": "c2", "s": "m2", "t": "cdaph", "type": "regle" },
+        { "id": "c3", "s": "m3", "t": "cdaph", "type": "regle" },
+        { "id": "c4", "s": "m4", "t": "cdaph", "type": "regle" },
+        { "id": "aeeh", "s": "cdaph", "t": "caf", "label": "accorde l'allocation", "type": "regle" },
+        { "id": "aesh", "s": "cdaph", "t": "en", "label": "accorde un accompagnant", "type": "regle" },
+        { "id": "oriente", "s": "cdaph", "t": "ime", "label": "oriente : la décision s'impose", "type": "regle" },
+        { "id": "finance", "s": "ars", "t": "ime", "label": "autorise, finance", "type": "argent" },
+        { "id": "repartit", "s": "cnsa", "t": "ars", "label": "répartit", "type": "argent" },
+        { "id": "credits", "s": "am", "t": "cnsa", "label": "crédits", "type": "argent" },
+        { "id": "plein", "s": "ime", "t": "attente", "label": "s'il est plein", "type": "obligation" },
+        { "id": "attend", "s": "attente", "t": "famille", "label": "l'enfant attend", "type": "obligation" },
+        { "id": "enseignants", "s": "en", "t": "ime", "label": "y affecte des enseignants", "type": "regle" },
+        { "id": "refaire", "s": "famille", "t": "mdph", "label": "à l'échéance, refait le dossier", "type": "demarche" }
+      ],
+      "etapes": [
+        {
+          "texte": "Un enfant de six ans a un trouble du développement, et l'école ne l'accueille qu'à temps partiel. Ses parents cherchent une prise en charge.",
+          "noeuds": ["famille"],
+          "liens": []
+        },
+        {
+          "texte": "S'il avait moins de six ans, ils auraient pu s'adresser directement à un CAMSP, un centre d'action médico-sociale précoce. Au-delà, ils doivent passer par la MDPH, la Maison départementale des personnes handicapées, un groupement piloté par le département.",
+          "noeuds": ["camsp", "mdph", "dep"],
+          "liens": ["camsp", "dossier", "pilote"],
+          "sources": [
+            { "titre": "Mon Parcours Handicap, accompagnements de l'enfant", "url": "https://www.monparcourshandicap.gouv.fr/scolarite/de-quels-accompagnements-medico-sociaux-et-sanitaires-votre-enfant-peut-il-beneficier" }
+          ]
+        },
+        {
+          "texte": "L'équipe de la MDPH évalue le dossier, puis une commission, la CDAPH, décide. Elle réunit des représentants de l'État, du département, des organismes sociaux et des associations. Si elle ne répond pas en quatre mois, son silence vaut refus.",
+          "noeuds": ["cdaph", "m1", "m2", "m3", "m4"],
+          "liens": ["eval", "c1", "c2", "c3", "c4"],
+          "sources": [
+            { "titre": "Question écrite AN sur la composition de la CDAPH", "url": "https://www.assemblee-nationale.fr/dyn/13/questions/QANR5L13QE23280.pdf" },
+            { "titre": "Service-public, AEEH (délai de quatre mois)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14820" }
+          ]
+        },
+        {
+          "texte": "La CDAPH décide de plusieurs choses à la fois, mais n'en exécute aucune. L'allocation est versée par la CAF. L'accompagnant à l'école, l'AESH, est recruté par l'Éducation nationale et réparti par un pôle local, le PIAL, en train d'être remplacé par un autre, le PAS. L'orientation désigne un IME, un ITEP ou un SESSAD.",
+          "noeuds": ["caf", "en", "ime"],
+          "liens": ["aeeh", "aesh", "oriente"],
+          "sources": [
+            { "titre": "Service-public, AEEH", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14820" },
+            { "titre": "Bulletin officiel n° 27 du 4 juillet 2024 (PAS)", "url": "https://www.education.gouv.fr/bo/2024/Hebdo27/MENE2416076C" },
+            { "titre": "Question du sénateur Vial, 28 mai 2026", "url": "https://www.senat.fr/questions/base/2026/qSEQ260508943.html" }
+          ]
+        },
+        {
+          "texte": "Ces établissements et services sont souvent gérés par des associations. C'est l'ARS, l'agence régionale de santé, qui les autorise et les finance, avec des crédits de l'Assurance maladie que répartit la CNSA, la caisse chargée de la branche autonomie de la Sécurité sociale.",
+          "noeuds": ["ars", "cnsa", "am"],
+          "liens": ["finance", "repartit", "credits"]
+        },
+        {
+          "texte": "La décision d'orientation s'impose à l'établissement désigné. Mais elle ne crée pas de place : s'il est plein, l'enfant attend sur liste. Une partie des places est occupée par de jeunes adultes que la loi autorise à rester, faute de places pour adultes.",
+          "noeuds": ["attente"],
+          "liens": ["plein", "attend"],
+          "sources": [
+            { "titre": "Obligation des établissements désignés (info.gouv.fr)", "url": "https://www.info.gouv.fr/upload/media/mixed/0001/17/2f5e72b9d9e74d65c4911ec979d2a1ea982fe12a.pdf" },
+            { "titre": "Mon Parcours Handicap, amendement Creton", "url": "https://www.monparcourshandicap.gouv.fr/glossaire/creton" }
+          ]
+        },
+        {
+          "texte": "Si l'enfant obtient une place, il y suivra une scolarité assurée par des enseignants de l'Éducation nationale, dans un établissement associatif financé par l'Assurance maladie et autorisé par l'ARS. Chaque notification a une durée limitée : à son échéance, il faut refaire le dossier.",
+          "noeuds": ["en", "ime", "mdph"],
+          "liens": ["enseignants", "refaire"]
+        },
+        {
+          "texte": "Une commission qui décide sans exécuter, une agence qui finance sans admettre, des établissements obligés d'admettre sans les places pour le faire, et un ministère qui recrute à part. Chacun applique correctement sa part, et l'ensemble ne garantit rien.",
+          "noeuds": ["*", "vide"],
+          "liens": ["*"]
+        }
+      ],
+      "note": "Situation inventée, qui rassemble des cas courants. Les cases en pointillés sont hors du budget de l'État : presque tout le parcours. Les cases marquées « dans le graphe » ouvrent la fiche correspondante ; la CAF, la CNSA et l'Assurance maladie y sont regroupées dans « Sécurité sociale », le département dans « Collectivités territoriales »."
     }
   ]
 }

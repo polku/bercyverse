@@ -53,6 +53,10 @@ svg text { font-family: system-ui, sans-serif; }
 .n.hors rect { stroke-dasharray: 5 4; }
 .n.obligation rect { fill: #1b1f2c; }
 .n.petit circle { fill: var(--muted); stroke: none; }
+.n.vide rect { fill: none; stroke: var(--rouge); stroke-dasharray: 3 4; }
+.n.vide .lab { fill: var(--rouge); }
+.n.vide.actif rect { animation-name: poulsRouge; }
+@keyframes poulsRouge { 0%, 100% { stroke: var(--rouge); stroke-width: 2; } 50% { stroke: var(--rouge); stroke-width: 6; stroke-opacity: .45; } }
 .n .lab { fill: var(--text); font-size: 13px; font-weight: 600; }
 .n .sous { fill: var(--muted); font-size: 11px; }
 .n.petit .lab { font-weight: 400; font-size: 12px; fill: var(--muted); }
@@ -150,7 +154,15 @@ function bord(n, vers) {
 function dessiner() {
   const svg = $('schema')
   svg.replaceChildren()
-  svg.setAttribute('viewBox', `0 0 ${recit.largeur} ${recit.hauteur}`)
+  // cadrage : la boîte englobante des cases et des étiquettes, avec une marge
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
+  for (const n of recit.noeuds) {
+    const b = taille(n), lg = n.type === 'petit' ? n.label.length * 6.6 + 12 : 0
+    x0 = Math.min(x0, n.x - b.w - (n.ancre === 'gauche' ? lg : 0)); x1 = Math.max(x1, n.x + b.w + (n.ancre === 'gauche' ? 0 : lg))
+    y0 = Math.min(y0, n.y - b.h); y1 = Math.max(y1, n.y + b.h + (n.graphe ? 16 : 0))
+  }
+  const m = 18
+  svg.setAttribute('viewBox', `${x0 - m} ${y0 - m} ${x1 - x0 + 2 * m} ${y1 - y0 + 2 * m}`)
   svg.setAttribute('aria-label', `Schéma des acteurs : ${recit.titre}`)
   const defs = s('defs')
   for (const [t, c] of [['regle', '#8b95ad'], ['argent', '#e0b84c'], ['controle', '#e5645a'], ['demarche', '#6f8fe0'], ['obligation', '#8b95ad']])
@@ -179,7 +191,9 @@ function dessiner() {
     const b = boites[n.id]
     const g = s('g', { class: `n ${n.type || ''}`, 'data-id': n.id })
     if (n.type === 'petit') {
-      g.append(s('circle', { cx: n.x, cy: n.y, r: 5 }), s('text', { class: 'lab', x: n.x + 11, y: n.y + 4 }, n.label))
+      const gauche = n.ancre === 'gauche'
+      g.append(s('circle', { cx: n.x, cy: n.y, r: 5 }),
+        s('text', { class: 'lab', x: n.x + (gauche ? -11 : 11), y: n.y + 4, 'text-anchor': gauche ? 'end' : 'start' }, n.label))
     } else {
       const corps = [s('rect', { x: n.x - b.w, y: n.y - b.h, width: 2 * b.w, height: 2 * b.h, rx: 7 }),
         s('text', { class: 'lab', x: n.x, y: n.y + (n.sous ? -3 : 5), 'text-anchor': 'middle' }, n.label)]
@@ -199,18 +213,18 @@ function afficher() {
   const etapes = recit.etapes, e = etapes[etape]
   const vus = new Set(), vusL = new Set()
   etapes.slice(0, etape).forEach((x) => { x.noeuds.forEach((i) => vus.add(i)); x.liens.forEach((i) => vusL.add(i)) })
-  const tout = e.noeuds.includes('*')
-  const actifs = new Set(tout ? recit.noeuds.map((n) => n.id) : e.noeuds)
-  const actifsL = new Set(e.liens.includes('*') ? recit.liens.map((l) => l.id) : e.liens)
+  // « * » : tout devient visible ; seuls les éléments nommés explicitement s'allument
+  const tout = e.noeuds.includes('*'), toutL = e.liens.includes('*')
+  const actifs = new Set(e.noeuds), actifsL = new Set(e.liens)
   for (const g of $('schema').querySelectorAll('.n')) {
     const id = g.dataset.id
-    g.classList.toggle('actif', actifs.has(id) && !tout)
-    g.classList.toggle('futur', !actifs.has(id) && !vus.has(id))
+    g.classList.toggle('actif', actifs.has(id))
+    g.classList.toggle('futur', !tout && !actifs.has(id) && !vus.has(id))
   }
   for (const g of $('schema').querySelectorAll('.l')) {
     const id = g.dataset.id
-    g.classList.toggle('actif', actifsL.has(id) && !tout)
-    g.classList.toggle('futur', !actifsL.has(id) && !vusL.has(id))
+    g.classList.toggle('actif', actifsL.has(id))
+    g.classList.toggle('futur', !toutL && !actifsL.has(id) && !vusL.has(id))
   }
   $('etape').textContent = e.texte
   $('sources').replaceChildren(...(e.sources || []).map((x) => h('li', {}, h('a', { href: x.url, target: '_blank', rel: 'noreferrer' }, x.titre))))
