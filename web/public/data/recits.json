@@ -235,6 +235,105 @@
         "SESSAD": "service d'éducation spéciale et de soins à domicile"
       },
       "note": "Situation inventée, qui rassemble des cas courants. Les cases en pointillés sont hors du budget de l'État : presque tout le parcours. Les cases marquées « dans le graphe » ouvrent la fiche correspondante ; la CAF, la CNSA et l'Assurance maladie y sont regroupées dans « Sécurité sociale », le département dans « Collectivités territoriales »."
+    },
+    {
+      "id": "maprimerenov",
+      "titre": "Une maison, cinq intermédiaires",
+      "resume": "Une aide à la rénovation qui passe par un conseiller, un accompagnateur, des artisans labellisés, une agence et un budget : chacun a son délai.",
+      "largeur": 900,
+      "hauteur": 600,
+      "noeuds": [
+        { "id": "couple", "label": "Le couple", "sous": "une maison classée F", "x": 450, "y": 300, "type": "personne" },
+        { "id": "conseiller", "label": "Conseiller France Rénov'", "sous": "rendez-vous obligatoire", "x": 130, "y": 170, "type": "hors" },
+        { "id": "mar", "label": "Accompagnateur Rénov'", "sous": "obligatoire, agréé : audit et dossier", "x": 390, "y": 120, "type": "hors" },
+        { "id": "anah", "label": "Anah", "sous": "instruit, contrôle, paie", "x": 700, "y": 170, "graphe": "anah" },
+        { "id": "p135", "label": "Budget de l'État", "sous": "programme 135", "x": 760, "y": 40, "graphe": "p135" },
+        { "id": "artisan", "label": "Artisans RGE", "sous": "mandataires : reçoivent la prime", "x": 700, "y": 420, "type": "hors" },
+        { "id": "qualif", "label": "Qualibat, Qualit'EnR…", "sous": "organismes privés de qualification", "x": 720, "y": 560, "type": "hors" },
+        { "id": "energie", "label": "Fournisseurs d'énergie", "sous": "certificats d'économies d'énergie", "x": 200, "y": 470, "type": "hors" },
+        { "id": "vide", "label": "Responsable du délai total", "sous": "aucun lien n'y mène", "x": 130, "y": 320, "type": "vide" }
+      ],
+      "liens": [
+        { "id": "rdv", "s": "couple", "t": "conseiller", "label": "prend rendez-vous", "type": "demarche" },
+        { "id": "cofin", "s": "anah", "t": "conseiller", "label": "cofinance, avec les collectivités", "type": "argent" },
+        { "id": "prend", "s": "couple", "t": "mar", "label": "choisit un accompagnateur", "type": "demarche" },
+        { "id": "depot", "s": "mar", "t": "anah", "label": "dépose le dossier, en ligne seulement", "type": "demarche" },
+        { "id": "commande", "s": "couple", "t": "artisan", "label": "commande les travaux, paie le reste", "type": "argent" },
+        { "id": "mention", "s": "qualif", "t": "artisan", "label": "délivrent la mention RGE", "type": "regle" },
+        { "id": "accord", "s": "anah", "t": "couple", "label": "accorde l'aide, peut contrôler sur place", "type": "controle" },
+        { "id": "prime", "s": "anah", "t": "artisan", "label": "verse la prime, après instruction", "type": "argent" },
+        { "id": "credits", "s": "p135", "t": "anah", "label": "crédits votés, puis gelés", "type": "argent" },
+        { "id": "factures", "s": "couple", "t": "energie", "label": "paie ses factures", "type": "argent" },
+        { "id": "cee", "s": "energie", "t": "couple", "label": "prime CEE, autre dossier", "type": "argent" }
+      ],
+      "etapes": [
+        {
+          "texte": "Un couple aux revenus modestes vit dans une maison classée F au diagnostic de performance énergétique. Il veut isoler et changer de chauffage : c'est une « rénovation d'ampleur ». MaPrimeRénov' peut en couvrir 60 %.",
+          "noeuds": ["couple"],
+          "liens": [],
+          "sources": [{ "titre": "economie.gouv.fr, MaPrimeRénov' parcours accompagné", "url": "https://economie.gouv.fr/particuliers/maprimerenov-parcours-accompagne-tout-savoir-sur-cette-aide" }]
+        },
+        {
+          "texte": "Avant tout dépôt, il doit voir un conseiller France Rénov' : ce rendez-vous est obligatoire depuis février 2026. Depuis 2025, ces espaces conseil sont cofinancés par l'Anah et les collectivités.",
+          "noeuds": ["conseiller"],
+          "liens": ["rdv", "cofin"],
+          "sources": [
+            { "titre": "info.gouv.fr, réouverture de MaPrimeRénov'", "url": "https://www.info.gouv.fr/public/index.php/actualite/reouverture-de-maprimerenov" },
+            { "titre": "DREAL Hauts-de-France, service public France Rénov'", "url": "https://www.hauts-de-france.developpement-durable.gouv.fr/IMG/pdf/mt_-_france_renov_sprh.pdf" }
+          ]
+        },
+        {
+          "texte": "Il doit ensuite prendre un Accompagnateur Rénov', lui aussi obligatoire et agréé. L'accompagnateur visite la maison, fait l'audit énergétique et monte le dossier. Le dépôt se fait en ligne, sur la plateforme de l'Anah, sans autre voie : en 2022, la Défenseure des droits a demandé un canal non numérique, l'Anah ne l'a pas ouvert.",
+          "noeuds": ["mar", "anah"],
+          "liens": ["prend", "depot"],
+          "sources": [
+            { "titre": "ministère de la Transition écologique, Mon Accompagnateur Rénov'", "url": "https://www.ecologie.gouv.fr/politiques-publiques/mon-accompagnateur-renov" },
+            { "titre": "Banque des territoires, la Défenseure des droits et MaPrimeRénov'", "url": "https://www.banquedesterritoires.fr/les-dysfonctionnements-de-maprimerenov-etrilles-par-la-defenseure-des-droits" }
+          ]
+        },
+        {
+          "texte": "Les travaux doivent être faits par des entreprises « RGE », Reconnu garant de l'environnement. Ce n'est pas l'État qui délivre cette mention mais des organismes de qualification privés. Sans elle, aucun devis n'ouvre droit à l'aide.",
+          "noeuds": ["artisan", "qualif"],
+          "liens": ["commande", "mention"],
+          "sources": [{ "titre": "ANIL, éco-conditionnalité des aides", "url": "https://www.anil.org/documentation-experte/analyses-juridiques-jurisprudence/analyses-juridiques/analyses-juridiques-2014/rge-eco-conditionnalite-des-aides-publiques-a-la-renovation-energetique" }]
+        },
+        {
+          "texte": "L'Anah instruit le dossier avant travaux : 105 jours en moyenne, selon elle. Une partie des dossiers est contrôlée sur place. Les travaux faits, la prime va à l'artisan, mandataire du couple : c'est lui qui attend. L'Anah annonce 35 jours de délai moyen de paiement ; un groupe d'artisans en a recensé jusqu'à 300 entre le dépôt et le paiement.",
+          "noeuds": ["anah", "artisan", "couple"],
+          "liens": ["accord", "prime"],
+          "sources": [
+            { "titre": "Banque des territoires, délais de paiement", "url": "https://www.banquedesterritoires.fr/maprimerenov-rassemblement-de-mecontents-des-delais-de-paiement-devant-lanah" },
+            { "titre": "service-public, mandataire MaPrimeRénov'", "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F38475" }
+          ]
+        },
+        {
+          "texte": "L'Anah est un opérateur de l'État : elle paie avec les crédits votés chaque année. Le guichet a été suspendu le 23 juin 2025 ; le projet de budget 2026 ramenait sa dotation à environ 1,5 milliard d'euros, puis un gel de crédits a retiré 351 millions d'euros à l'aide. Les dossiers déjà déposés continuent, au rythme des crédits.",
+          "noeuds": ["p135", "anah"],
+          "liens": ["credits"],
+          "sources": [
+            { "titre": "question écrite AN, suspension du guichet", "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE7350.pdf" },
+            { "titre": "amendement au PLF 2026 citant la dotation", "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/1906C/AN/1206.pdf" },
+            { "titre": "LCP, gel de 351 millions d'euros", "url": "https://lcp.fr/index%2Ephp/actualites/maprimerenov-l-agence-nationale-de-l-habitat-acte-le-coup-de-rabot-de-351-millions-d" }
+          ]
+        },
+        {
+          "texte": "Une autre aide existe pour les mêmes travaux, les certificats d'économies d'énergie. Elle ne passe pas par le budget de l'État : les fournisseurs d'énergie la financent et en répercutent le coût sur les factures, 164 euros par ménage en moyenne en 2023 selon la Cour des comptes. Le couple la paie donc en partie lui-même, par un autre dossier.",
+          "noeuds": ["energie"],
+          "liens": ["factures", "cee"],
+          "sources": [{ "titre": "Cour des comptes, les CEE, un dispositif à réformer (2024)", "url": "https://www.vie-publique.fr/rapport/295401-les-certificats-deconomie-denergie-un-dispositif-reformer" }]
+        },
+        {
+          "texte": "Un conseiller, un accompagnateur, des artisans labellisés par des organismes privés, une agence qui instruit, contrôle et paie, un budget qui se décide ailleurs. Chacun a son délai ; aucun ne répond de la somme des délais.",
+          "noeuds": ["*", "vide"],
+          "liens": ["*"]
+        }
+      ],
+      "sigles": {
+        "Anah": "Agence nationale de l'habitat",
+        "CEE": "certificats d'économies d'énergie",
+        "RGE": "Reconnu garant de l'environnement"
+      },
+      "note": "Situation inventée, qui rassemble des cas courants. Les cases en pointillés sont hors du budget de l'État. Les cases marquées « dans le graphe » ouvrent la fiche correspondante."
     }
   ]
 }

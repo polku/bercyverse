@@ -190,7 +190,9 @@ function taille(n) {
 function bord(n, vers) {
   const b = boites[n.id], dx = vers.x - n.x, dy = vers.y - n.y
   if (!dx && !dy) return { x: n.x, y: n.y }
-  const t = Math.min(dx ? b.w / Math.abs(dx) : Infinity, dy ? b.h / Math.abs(dy) : Infinity)
+  // sous une case reliée au graphe, la mention « dans le graphe » prolonge la case vers le bas
+  const h = b.h + (n.graphe && dy > 0 ? 18 : 0)
+  const t = Math.min(dx ? b.w / Math.abs(dx) : Infinity, dy ? h / Math.abs(dy) : Infinity)
   return { x: n.x + dx * t, y: n.y + dy * t }
 }
 
