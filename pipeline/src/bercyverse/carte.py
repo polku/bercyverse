@@ -22,14 +22,14 @@ MER = 34.0  # mer minimale entre deux îles
 def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str]) -> tuple[dict[str, tuple[float, float]], float]:
     """Positions locales (centre = capitale) et rayon de l'île."""
     rng = random.Random(zlib.crc32(capitale.encode()))
-    progs = sorted(k for k in children.get(capitale, []) if kind[k] == "programme")
+    progs = sorted(k for k in children.get(capitale, []) if kind[k] in ("programme", "branche"))
     feuilles_prog: list[tuple[str, str | None, str]] = []  # (programme, catégorie, nœud)
     for p in progs:
         for k in sorted(children.get(p, [])):
             feuilles_prog.append((p, None, k))
             for m in sorted(children.get(k, [])):
                 feuilles_prog.append((p, k, m))
-    autres = [k for k in children.get(capitale, []) if kind[k] != "programme"]  # organisme rattaché directement
+    autres = [k for k in children.get(capitale, []) if kind[k] not in ("programme", "branche")]  # organisme rattaché directement
     for k in sorted(autres):
         feuilles_prog.append(("", None, k))
         for m in sorted(children.get(k, [])):
@@ -44,7 +44,8 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str]) ->
     for i, p in enumerate(progs):
         a = (i + 0.5) / max(1, len(progs)) * 2 * math.pi
         angle_prog[p] = a
-        pos[p] = (math.cos(a) * R * 0.24, math.sin(a) * R * 0.24)
+        k = 0.45 if kind[capitale] == "ensemble" else 0.24  # branches de la Sécu : couronne plus large, l'île n'a qu'elles
+        pos[p] = (math.cos(a) * R * k, math.sin(a) * R * k)
     angle_prog[""] = 0.0
     if not n:
         return pos, R

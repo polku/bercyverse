@@ -203,6 +203,7 @@ export class CarteCouche {
       case 'root': t(n.x, n.y, R_BERCY * 1.5); break
       case 'ensemble': t(n.x, n.y, 75); break
       case 'mission': t(n.x, n.y, 34); break
+      case 'branche':
       case 'programme': {
         t(n.x, n.y, 24)
         const tronc = this.segs.filter((x) => x.sg.source === id).reduce((m, x) => Math.max(m, x.sg.meur), 0)
@@ -412,6 +413,7 @@ export class CarteCouche {
       switch (n.kind) {
         case 'mission': cercle(x, y, 7 * kz, PAPIER, ENCRE, 1.6 * kz); cercle(x, y, 3 * kz, ENCRE, null); break
         case 'ensemble': cercle(x, y, 10 * kz, PAPIER, ENCRE, 1.8 * kz); cercle(x, y, 6.5 * kz, null, ENCRE, 1.2 * kz); cercle(x, y, 2.6 * kz, ENCRE, null); break
+        case 'branche':
         case 'programme': cercle(x, y, 5.2 * kz, PAPIER, ENCRE, 1.3 * kz); ctx.fillStyle = ENCRE; ctx.fillRect(x - 2.2 * kz, y - 2.2 * kz, 4.4 * kz, 4.4 * kz); break
         default: {
           const rr = (this.rayonSym.get(n.id) ?? 3) * kz

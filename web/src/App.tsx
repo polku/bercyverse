@@ -22,6 +22,7 @@ const TYPES: { kind: Kind; label: string }[] = [
   { kind: 'categorie', label: 'Catégories d’opérateurs' },
   { kind: 'operateur', label: 'Opérateurs' },
   { kind: 'ensemble', label: 'Sécu et collectivités' },
+  { kind: 'branche', label: 'Branches de la Sécu' },
   { kind: 'hors_liste_plf', label: 'Hors liste PLF' },
 ]
 // nœuds : disque, losange ou carré selon le type, rempli de la couleur du territoire, pictogramme sombre par-dessus ;
@@ -237,7 +238,7 @@ function Explorer({ ds }: { ds: Dataset }) {
         if (carteRef.current) {
           // sur la carte, des marqueurs discrets : le relief et les rivières portent l'information
           const k = kindOf.get(id)
-          res.size = Math.min(data.size, k === 'root' ? 10 : k === 'ensemble' ? 12 : k === 'mission' ? 8 : k === 'programme' ? 5.5 : 4)
+          res.size = Math.min(data.size, k === 'root' ? 10 : k === 'ensemble' ? 12 : k === 'mission' ? 8 : k === 'programme' || k === 'branche' ? 5.5 : 4)
           if (k === 'root') res.labelVisibility = 'hidden'
         }
         if (rev) {

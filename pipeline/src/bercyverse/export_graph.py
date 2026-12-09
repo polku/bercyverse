@@ -15,6 +15,7 @@ from pathlib import Path
 import psycopg
 
 from .controles import organismes_nommes
+from .ensembles import TABLEAU5
 from .performance import cle_indicateur, manquee
 from .referentiel import key, slugify
 
@@ -445,6 +446,19 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
                 ondam_economies=[dict(section=x["section"], libelle=x["libelle"], meur=x["meur"], doc=x["doc"], page=x["page"], extrait=x["extrait"]) for x in eco] or None)))
         children[ROOT_ID].append("secu")
         ens_terr.append(dict(id="ens-secu", name="Sécurité sociale", color="#5fd0c0"))
+        # une branche = un nœud, avec toutes les lignes du tableau 5 (colonnes avant neutralisation des transferts entre branches)
+        t5 = {(x["section"][3:], x["libelle"]): x for x in ens["secu"] if x["section"].startswith("t5_")}
+        for b, slug, nom in (("Maladie", "maladie", "Branche maladie"), ("Vieillesse", "vieillesse", "Branche vieillesse"),
+                             ("Famille", "famille", "Branche famille"),
+                             ("AT-MP", "at-mp", "Branche accidents du travail et maladies professionnelles"),
+                             ("Autonomie", "autonomie", "Branche autonomie")):
+            if ("C", b) not in t5:
+                continue
+            lignes = [dict(code=code, libelle=lib, parent=par, meur=t5[(code, b)]["meur"], doc=t5[(code, b)]["doc"],
+                           page=t5[(code, b)]["page"], extrait=t5[(code, b)]["extrait"]) for code, lib, par in TABLEAU5]
+            add(f"secu-{slug}", name=nom, kind="branche", territory="ens-secu", parent="secu", depth=2,
+                budget=t5[("C", b)]["meur"], detail=dict(branche=dict(nom=b, lignes=lignes)))
+            children["secu"].append(f"secu-{slug}")
     if ens.get("collectivites"):
         tr = [x for x in ens["collectivites"] if x["section"].startswith("transferts_")]
         apul = next(x for x in ens["collectivites"] if x["section"] == "depenses_apul")

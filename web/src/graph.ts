@@ -29,7 +29,7 @@ export function buildGraph(ds: Dataset): Graph {
       size: n.size,
       color: n.kind === 'root' ? ROOT_COLOR : (colors.get(n.territory) ?? '#8b95ad'),
       label: n.name,
-      shape: n.kind === 'programme' ? 'diamond' : n.kind === 'operateur' || n.kind === 'categorie' ? 'square' : 'circle',
+      shape: n.kind === 'programme' || n.kind === 'branche' ? 'diamond' : n.kind === 'operateur' || n.kind === 'categorie' ? 'square' : 'circle',
     })
   }
   // Une arête de flux remplace l'arête hiérarchique entre la même paire (graphe simple).

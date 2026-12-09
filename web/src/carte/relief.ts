@@ -96,6 +96,7 @@ export function champ(ds: Dataset, res = 520): Champ {
       case 'mission':
         ajouter(n.x, n.y, r, 0.3, 26, 0.08, 10)
         break
+      case 'branche':
       case 'programme':
         ajouter(n.x, n.y, r, 0.26, 18, 0, 1)
         break

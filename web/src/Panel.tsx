@@ -57,6 +57,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   d.ensemble?.fonctions?.forEach((v) => track(v.doc, v.page))
   d.ensemble?.soldes_cn?.forEach((v) => track(v.doc, v.page))
   for (const v of [d.ensemble?.total, d.ensemble?.recu_etat, d.ensemble?.depenses_apul]) if (v) track(v.doc, v.page)
+  d.branche?.lignes.forEach((v) => track(v.doc, v.page))
   d.tutelles?.forEach((t) => track(t.doc, t.page))
   groupe?.forEach((f) => track(f.doc, f.page))
   Object.values(d.personnel ?? {}).forEach((p) => track(p.doc, p.page))
@@ -216,6 +217,8 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         )
       ) : node.kind === 'ensemble' && d.ensemble ? (
         <Ensemble ds={ds} e={d.ensemble} />
+      ) : node.kind === 'branche' && d.branche ? (
+        <Branche ds={ds} b={d.branche} />
       ) : node.kind === 'programme' ? (
         d.credits ? (
           <>
@@ -600,6 +603,53 @@ function Economies({ ds, eco }: { ds: Dataset; eco: NonNullable<NonNullable<Deta
       <p className="muted small">
         Montants arrondis à 0,1 Md€ dans le document : les mesures d’un groupe peuvent différer de son total de 0,1 Md€. Ce sont des économies
         annoncées dans le PLFSS, pas des dépenses constatées.
+      </p>
+    </>
+  )
+}
+
+function Branche({ ds, b }: { ds: Dataset; b: NonNullable<Detail['branche']> }) {
+  const par = (code: string) => b.lignes.find((l) => l.code === code)
+  const enfants = (code: string) => b.lignes.filter((l) => l.parent === code && l.meur !== 0)
+  const ch = par('C'), pr = par('P')
+  if (!ch || !pr) return null
+  const arbre = (racine: string, titre: string) => {
+    const tete = par(racine)!
+    return (
+      <>
+        <h4>{titre} · {fmtM(tete.meur)} <Src ds={ds} doc={tete.doc} page={tete.page} /></h4>
+        <ul className="rel">
+          {enfants(racine).sort((x, y) => Math.abs(y.meur) - Math.abs(x.meur)).map((l) => (
+            <li key={l.code}>
+              {l.libelle} <b>{fmtM(l.meur)}</b>{' '}
+              <small className="pct">{((100 * l.meur) / tete.meur).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</small>
+              {enfants(l.code).length > 1 && (
+                <ul className="rel">
+                  {enfants(l.code).sort((x, y) => Math.abs(y.meur) - Math.abs(x.meur)).map((s) => (
+                    <li key={s.code}>{s.libelle} <b>{fmtM(s.meur)}</b></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+  return (
+    <>
+      <dl>
+        <dt>Charges nettes 2026</dt>
+        <dd><b>{fmtM(ch.meur)}</b> <Src ds={ds} doc={ch.doc} page={ch.page} /></dd>
+        <dt>Résultat net 2026</dt>
+        <dd>{fmtM(pr.meur - ch.meur)}</dd>
+      </dl>
+      {arbre('C', 'Ce que la branche dépense')}
+      {arbre('P', 'Ce qui la finance')}
+      <p className="muted small">
+        Régimes obligatoires de base, prévision du PLFSS 2026. Les montants sont arrondis à 0,1 Md€ dans le document : une ligne peut
+        différer de 0,1 Md€ de la somme de ses détails. Les transferts entre branches figurent ici en charges pour l’une et en produits pour
+        l’autre ; ils sont neutralisés dans le total des régimes de base. Ces dépenses sont hors du budget de l’État.
       </p>
     </>
   )

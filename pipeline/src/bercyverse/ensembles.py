@@ -97,6 +97,74 @@ def secu(texte: str, page: int) -> list[Ligne]:
     return out
 
 
+# Tableau 5 complet : (code, libellé imprimé, code du parent). Les lignes « C… » sont lues avant « PRODUITS N ETS », les « P… » après
+# (« Transferts nets » figure dans les deux moitiés). Chaque parent doit égaler la somme de ses enfants, branche par branche.
+TABLEAU5 = [
+    ("C", "CH ARGES N ETTES", None),
+    ("C1", "Prestations sociales nettes", "C"),
+    ("C1a", "Prestations légales nettes", "C1"),
+    ("C1b", "Prestations extralégales nettes", "C1"),
+    ("C2", "Transferts nets", "C"),
+    ("C2a", "Transferts avec d'autres régimes de base", "C2"),
+    ("C2b", "Transfert avec des fonds", "C2"),
+    ("C2c", "Autres transferts versés", "C2"),
+    ("C3", "Charges de gestion courante", "C"),
+    ("C4", "Autres charges", "C"),
+    ("C4a", "Charges financières", "C4"),
+    ("C4b", "Charges diverses", "C4"),
+    ("P", "PRODUITS N ETS", None),
+    ("P1", "Cotisations, contributions et recettes fiscales nettes", "P"),
+    ("P1a", "Cotisations sociales", "P1"),
+    ("P1b", "Cotisations prises en charge par l’État", "P1"),
+    ("P1c", "Contribution de l'employeur", "P1"),
+    ("P1d", "CSG", "P1"),
+    ("P1e", "Autres contributions sociales", "P1"),
+    ("P1f", "Recettes fiscales", "P1"),
+    ("P1g", "Charges liées au non-recouvrement", "P1"),
+    ("P2", "Transferts nets", "P"),
+    ("P2a", "Reçus des régimes de base", "P2"),
+    ("P2b", "Reçus des fonds de financement", "P2"),
+    ("P2c", "Reçus de l'Etat", "P2"),
+    ("P2d", "Autres", "P2"),
+    ("P3", "Autres produits", "P"),
+    ("P3a", "Produits financiers", "P3"),
+    ("P3b", "Produits divers", "P3"),
+]
+
+
+def tableau5(texte: str, page: int) -> list[Ligne]:
+    """Toutes les lignes du tableau 5, par branche (section « t5_<code> », libellé = branche). Lève ValueError si un parent ne
+    retombe pas sur la somme de ses enfants (à l'arrondi de 0,05 Md€ par terme près) ou si produits − charges ≠ résultat."""
+    i = texte.index("PRODUITS N ETS")
+    moities = {"C": texte[:i], "P": texte[i:]}
+    val: dict[str, tuple[list[float], str]] = {}
+    for code, lib, _ in TABLEAU5:
+        m = re.search(rf"^{re.escape(lib)}\s+([-−­]?\d.*)$", moities[code[0]], re.M)
+        if not m:
+            raise ValueError(f"tableau 5 : ligne introuvable : {lib}")
+        v = _nombres(m.group(1).replace("%", ""))[:6]
+        if len(v) != 6:
+            raise ValueError(f"tableau 5 : {lib} : {len(v)} montants au lieu de 6")
+        val[code] = (v, m.group(0).strip())
+    for code, lib, _ in TABLEAU5:
+        enfants = [c for c, _, p in TABLEAU5 if p == code]
+        if not enfants:
+            continue
+        for k, b in enumerate(BRANCHES):
+            s = sum(val[c][0][k] for c in enfants)
+            if abs(s - val[code][0][k]) > 0.05 * (len(enfants) + 1) + 1e-9:
+                raise ValueError(f"tableau 5 : {b} : {lib} ({val[code][0][k]}) ≠ somme des sous-lignes ({s:.3f})")
+    m = re.search(r"^RESULTAT N ET\s+(.*)$", texte, re.M)
+    if not m:
+        raise ValueError("tableau 5 : ligne du résultat introuvable")
+    rs = _nombres(m.group(1))[:6]
+    for k, b in enumerate(BRANCHES):
+        if abs(val["P"][0][k] - val["C"][0][k] - rs[k]) > TOL:
+            raise ValueError(f"tableau 5 : {b} : produits − charges ≠ résultat")
+    return [Ligne("secu", f"t5_{code}", b, round(val[code][0][k] * 1000), 2026, page, val[code][1])
+            for code, _, _ in TABLEAU5 for k, b in enumerate(BRANCHES)]
+
+
 ONDAM = ["ONDAM total", "Soins de ville", "Établissements de santé", "Établissements et services médico-sociaux",
          "Établissements et services pour personnes âgées", "Établissements et services pour personnes handicapées",
          "Fonds d'intervention régional et Soutien national à l'investissement", "Autres prises en charge"]
@@ -376,7 +444,7 @@ def charger(conn: psycopg.Connection) -> tuple[list[Ligne], dict[str, int]]:
     for k, (fichier, url, titre) in SOURCES.items():
         docs[k] = ingest_local_pdf(conn, DIR / fichier, DocMeta(url=url, title=titre, publisher="Assemblée nationale (annexe au PLF/PLFSS)", doc_type="annexe_budgetaire"))
     page = lambda d, n: conn.execute("select text from pages where document_id=%s and page_no=%s", (d, n)).fetchone()[0]
-    lignes = secu(page(docs["secu"], 14), 14) + ondam(page(docs["ondam"], 31), 31) + economies(page(docs["ondam"], 31), 31) + collectivites(page(docs["collectivites"], 31), 31, page(docs["collectivites"], 9), 9)
+    lignes = secu(page(docs["secu"], 14), 14) + tableau5(page(docs["secu"], 14), 14) + ondam(page(docs["ondam"], 31), 31) + economies(page(docs["ondam"], 31), 31) + collectivites(page(docs["collectivites"], 31), 31, page(docs["collectivites"], 9), 9)
     lignes += niveaux({n: page(docs["ofgl_annexes"], n) for n in (8, 9, 12, 13, 14)}) + fonctions({n: page(docs["ofgl_annexes"], n) for n in (46, 47, 48, 49)}) + soldes(page(docs["ofgl_vue"], 1), 1) + retraites(page(docs["cor"], 3), 3) + agirc_arrco(page(docs["agirc"], 1), page(docs["agirc"], 2))
     conn.execute("truncate ensemble_lignes")
     for x in lignes:

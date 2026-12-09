@@ -42,6 +42,7 @@ dd { margin: 0; text-align: right; }
 .rel, .panel ul { list-style: none; padding: 0; margin: 0; }
 .rel li, .panel ul li { padding: 3px 0; }
 .rel small { color: var(--muted); display: block; margin-left: 14px; }
+.rel .rel { margin-left: 14px; padding-left: 8px; border-left: 1px solid var(--line, #2a3142); font-size: 0.92em; }
 a { color: #7fb4ff; cursor: pointer; }
 a:hover { text-decoration: underline; }
 

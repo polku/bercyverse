@@ -2,7 +2,7 @@
 // Hiérarchie de la loi de finances : État -> mission -> programme -> [catégorie ->] organisme.
 // Montants en M€, exercice 2026 (PLF) ; LFI 2025 conservée en comparaison. Un montant absent = non documenté.
 
-export type Kind = 'root' | 'mission' | 'programme' | 'categorie' | 'operateur' | 'ensemble' | 'hors_liste_plf'
+export type Kind = 'root' | 'mission' | 'programme' | 'categorie' | 'operateur' | 'ensemble' | 'branche' | 'hors_liste_plf'
 
 export interface Financement {
   programme: number
@@ -81,6 +81,11 @@ export interface Detail {
     fonctions?: { code: string; nom: string; annee: number; doc: number; page: number; groupes: { groupe: string; meur: number; extrait: string }[] }[] | null
     soldes_cn?: { libelle: string; meur: number; doc: number; page: number; extrait: string }[] | null
     depenses_apul?: { meur: number; annee: number; doc: number; page: number; extrait: string }
+  } | null
+  /** Branche de la Sécurité sociale : toutes les lignes du tableau 5 de l'annexe 3 du PLFSS 2026 (M€), arbre par `parent`. */
+  branche?: {
+    nom: string
+    lignes: { code: string; libelle: string; parent: string | null; meur: number; doc: number; page: number; extrait: string }[]
   } | null
   /** Programme : nombre d'indicateurs du RAP et décompte des appréciations publiées (« cible atteinte »…). */
   performance?: { annee: number; n: number; atteinte: Record<string, number>; manquee_deux_ans: number } | null
@@ -175,6 +180,7 @@ export const KIND_LABEL: Record<Kind, string> = {
   operateur: 'Opérateur de l’État',
   hors_liste_plf: 'Hors liste des opérateurs PLF 2026',
   ensemble: 'Ensemble hors budget de l’État',
+  branche: 'Branche de la Sécurité sociale',
 }
 
 export async function loadDataset(): Promise<Dataset> {
