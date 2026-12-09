@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { ActionProg, Dataset, DNode, Detail, IndicateurPerf } from './dataset'
+import type { ActionProg, Dataset, DNode, Detail, IndicateurPerf, VersementSecu } from './dataset'
 import { manquee } from './dataset'
 import { loadPerformance, loadTextesActions,CONTROLE_LABEL, KIND_LABEL, TITRE_COLOR, CATEGORIE_COLOR, TITRE_LABEL, fmtM, sourceUrl } from './dataset'
 import { colorOf, coordLabel } from './graph'
@@ -59,6 +59,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   for (const v of [d.ensemble?.total, d.ensemble?.recu_etat, d.ensemble?.depenses_apul]) if (v) track(v.doc, v.page)
   d.branche?.lignes.forEach((v) => track(v.doc, v.page))
   if (d.recette) track(d.recette.doc, d.recette.page)
+  for (const v of [...(d.ressource?.regimes ?? []), ...(d.versements_secu ?? [])]) { track(v.doc, v.page); track(v.action_doc, v.action_page) }
   if (d.ressource) children.forEach((c) => c.detail.recette && track(c.detail.recette.doc, c.detail.recette.page))
   d.tutelles?.forEach((t) => track(t.doc, t.page))
   groupe?.forEach((f) => track(f.doc, f.page))
@@ -224,7 +225,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
       ) : node.kind === 'recette' && d.recette ? (
         <Recette ds={ds} r={d.recette} byId={byId} onJump={onJump} />
       ) : node.kind === 'ressource' && d.ressource ? (
-        <Ressource ds={ds} ile={d.ressource.ile} recettes={children} onJump={onJump} />
+        <Ressource ds={ds} ile={d.ressource.ile} regimes={d.ressource.regimes ?? []} recettes={children} byId={byId} onJump={onJump} />
       ) :node.kind === 'programme' ? (
         d.credits ? (
           <>
@@ -320,6 +321,24 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
           <p className="muted small">
             Recettes de taxes affectées directement à l’organisme (jaune « Opérateurs de l’État ») : elles ne
             passent pas par un programme du budget et ne sont pas incluses dans les crédits de paiement ci-dessus.
+          </p>
+        </>
+      )}
+      {d.versements_secu && d.versements_secu.length > 0 && (
+        <>
+          <h4>Versé à la Sécurité sociale</h4>
+          <ul className="rel">
+            {d.versements_secu.map((v) => (
+              <li key={v.regime}>
+                → {v.regime} <b>{fmtM(v.meur)}</b> <Src ds={ds} doc={v.doc} page={v.page} />
+                <small>action {v.action} « {v.action_libelle} » : {fmtM(v.action_cp)} <Src ds={ds} doc={v.action_doc} page={v.action_page} /></small>
+              </li>
+            ))}
+          </ul>
+          <p className="muted small">
+            Subventions d’équilibre aux régimes spéciaux de retraite (PLFSS 2026, annexe 3, tableau 17). Chaque régime est rattaché à
+            l’action du programme dont les crédits valent son montant. <a onClick={() => onJump(d.versements_secu![0].cible)}>Voir le
+            financement de la Sécurité sociale</a>
           </p>
         </>
       )}
@@ -701,9 +720,11 @@ function Recette({ ds, r, byId, onJump }: {
   )
 }
 
-function Ressource({ ds, ile, recettes, onJump }: {
-  ds: Dataset; ile: 'prelevements' | 'etat'; recettes: DNode[]; onJump: (id: string) => void
+function Ressource({ ds, ile, regimes, recettes, byId, onJump }: {
+  ds: Dataset; ile: 'prelevements' | 'etat'; regimes: VersementSecu[]; recettes: DNode[]; byId: Map<string, DNode>
+  onJump: (id: string) => void
 }) {
+  const totalRs = regimes.reduce((a, r) => a + r.meur, 0)
   const total = recettes.reduce((a, n) => a + (n.budget ?? 0), 0)
   return (
     <>
@@ -728,6 +749,24 @@ function Ressource({ ds, ile, recettes, onJump }: {
         </p>
       ) : (
         <NoteEtat ds={ds} onJump={onJump} />
+      )}
+      {regimes.length > 0 && (
+        <>
+          <h4>Subventions d’équilibre aux régimes spéciaux · {fmtM(totalRs)} <Src ds={ds} doc={regimes[0].doc} page={regimes[0].page} /></h4>
+          <ul className="rel">
+            {[...regimes].sort((a, b) => b.meur - a.meur).map((r) => (
+              <li key={r.regime}>
+                {r.regime} <b>{fmtM(r.meur)}</b>
+                <small>← <a onClick={() => onJump(r.programme)}>{byId.get(r.programme)?.name ?? r.programme}</a>, action {r.action}</small>
+              </li>
+            ))}
+          </ul>
+          <p className="muted small">
+            Tableau 17 de l’annexe 3 du PLFSS 2026 (PLF 2026). Chaque régime est rattaché à l’action du programme dont les crédits 2026
+            du PAP valent son montant. Le document ne dit pas dans quelle ligne du tableau 5 ces subventions sont comptées : elles ne
+            sont donc pas tracées vers une branche.
+          </p>
+        </>
       )}
     </>
   )

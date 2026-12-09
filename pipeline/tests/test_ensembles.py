@@ -223,3 +223,30 @@ def test_agirc_arrco_refuse_un_resultat_incoherent():
     import pytest as _p
     with _p.raises(ValueError):
         agirc_arrco(AA1.replace("1,4 milliard", "2,4 milliard"), AA2)
+
+
+T17 = """Tableau 17 ● Subventions d’équilibre
+2018 2019 2020 2021 2022 2023 2024 LFI2025 PLF2026
+Régimes de retraite de la SEITA 152,0 147,4 142,0 135,7 134,0 132,9 135,0 128,0 128,4
+Caisse autonome nationale de 
+sécurité sociale dans les mines 
+(CANSSM)
+1 167,9 1 101,5 1 056,2 993,2 957,4 924,6 920,7 859,3 830,3
+Total régimes spéciaux 1 319,9 1 248,9 1 198,2 1 128,9 1 091,4 1 057,5 1 055,7 987,3 958,7
+"""
+
+
+def test_tableau17_libelles_multilignes_et_milliers():
+    from bercyverse.ensembles import tableau17
+    l = tableau17(T17, 18)
+    assert [(x.libelle, x.meur) for x in l] == [
+        ("Régimes de retraite de la SEITA", 128.4),
+        ("Caisse autonome nationale de sécurité sociale dans les mines (CANSSM)", 830.3),
+        ("Total régimes spéciaux", 958.7),
+    ]
+
+
+def test_tableau17_total_faux():
+    from bercyverse.ensembles import tableau17
+    with pytest.raises(ValueError):
+        tableau17(T17.replace("958,7", "959,7"), 18)

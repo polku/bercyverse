@@ -4,6 +4,21 @@
 
 export type Kind = 'root' | 'mission' | 'programme' | 'categorie' | 'operateur' | 'ensemble' | 'branche' | 'ressource' | 'recette' | 'hors_liste_plf'
 
+/** Subvention d'équilibre de l'État à un régime spécial, rattachée à l'action de programme qui la paie. */
+export interface VersementSecu {
+  regime: string
+  meur: number
+  doc: number
+  page: number
+  extrait: string
+  programme: string
+  action: string
+  action_libelle: string
+  action_cp: number
+  action_doc: number
+  action_page: number
+}
+
 export interface Financement {
   programme: number
   nature: string
@@ -99,7 +114,9 @@ export interface Detail {
     branches: { id: string; nom: string; meur: number }[]
   } | null
   /** Île de financement de la Sécurité sociale (prélèvements affectés, ou État). */
-  ressource?: { ile: 'prelevements' | 'etat' } | null
+  ressource?: { ile: 'prelevements' | 'etat'; regimes?: VersementSecu[] } | null
+  /** Programme : subventions d'équilibre aux régimes spéciaux qu'il verse (tableau 17 de l'annexe 3 du PLFSS 2026). */
+  versements_secu?: (VersementSecu & { cible: string })[] | null
   /** Programme : nombre d'indicateurs du RAP et décompte des appréciations publiées (« cible atteinte »…). */
   performance?: { annee: number; n: number; atteinte: Record<string, number>; manquee_deux_ans: number } | null
   /** Programme : crédits totaux (récapitulation du PAP), en M€. Absent = non extrait. */

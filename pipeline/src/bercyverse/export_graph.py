@@ -494,6 +494,31 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             children["secu"].append(cap)
             children[cap] = feuilles
             ens_terr.append(dict(id=f"ens-secu-fin-{ile}", name=nom, color=couleur))
+        # subventions d'équilibre aux régimes spéciaux (tableau 17) : chaque régime est rattaché à l'action de programme dont
+        # les CP 2026 du PAP valent son montant (arrondi du tableau : 0,05 M€) ; à égalité, l'action dont le libellé partage le
+        # plus de mots avec celui du régime. Aucune ou plusieurs actions possibles : erreur (pas de rattachement deviné).
+        rs = [x for x in ens["secu"] if x["section"] == "regimes_speciaux" and not x["libelle"].startswith("Total")]
+        if rs and "secu-fin-etat" in nodes:
+            mots = lambda s: {m for m in re.findall(r"\w{4,}", s.lower())}  # noqa: E731
+            regimes = []
+            for x in rs:
+                cands = conn.execute("select programme_code, code, libelle, cp, document_id, page_no from actions_programmes "
+                                     "where abs(cp / 1e6 - %s) <= 0.05", (x["meur"],)).fetchall()
+                if len(cands) > 1:
+                    score = {c: len(mots(c[2]) & mots(x["libelle"])) for c in cands}
+                    best = max(score.values())
+                    cands = [c for c in cands if score[c] == best and best > 0]
+                if len(cands) != 1 or f"p{cands[0][0]}" not in nodes:
+                    raise ValueError(f"tableau 17 : {x['libelle']} ({x['meur']} M€) : rattachement à une action impossible ({len(cands)})")
+                pc, ac, al, cp, adoc, apage = cands[0]
+                r = dict(regime=x["libelle"], meur=x["meur"], doc=x["doc"], page=x["page"], extrait=x["extrait"],
+                         programme=f"p{pc}", action=ac, action_libelle=al, action_cp=round(float(cp) / 1e6, 3),
+                         action_doc=adoc, action_page=apage)
+                regimes.append(r)
+                nodes[f"p{pc}"]["detail"].setdefault("versements_secu", []).append(r | dict(cible="secu-fin-etat"))
+                docs.setdefault(adoc, dict(title=conn.execute("select title from documents where id=%s", (adoc,)).fetchone()[0],
+                                            url=conn.execute("select url from documents where id=%s", (adoc,)).fetchone()[0]))
+            nodes["secu-fin-etat"]["detail"]["ressource"]["regimes"] = regimes
     if ens.get("collectivites"):
         tr = [x for x in ens["collectivites"] if x["section"].startswith("transferts_")]
         apul = next(x for x in ens["collectivites"] if x["section"] == "depenses_apul")

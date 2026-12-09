@@ -165,6 +165,45 @@ def tableau5(texte: str, page: int) -> list[Ligne]:
             for code, _, _ in TABLEAU5 for k, b in enumerate(BRANCHES)]
 
 
+_MONTANT = re.compile(r"[-−]?\d{1,3}(?: \d{3})*,\d")  # « 1 167,9 » : séparateur de milliers = espace, une décimale
+
+
+def tableau17(texte: str, page: int) -> list[Ligne]:
+    """Subventions d'équilibre de l'État aux régimes spéciaux, PLF 2026 (tableau 17 de l'annexe 3, en M€ ; section
+    « regimes_speciaux »). Un libellé peut s'étendre sur plusieurs lignes : il court jusqu'à la ligne qui porte les 9 montants
+    (2018 à PLF 2026). Lève ValueError si une ligne n'a pas 9 montants ou si, pour une année, les régimes ne somment pas le
+    total imprimé (à 0,05 M€ par terme près)."""
+    debut = re.search(r"^2018 2019 .*PLF2026\s*$", texte, re.M)
+    if not debut:
+        raise ValueError("tableau 17 : en-tête des années introuvable")
+    lignes: list[tuple[str, list[float], str]] = []
+    tampon: list[str] = []
+    for l in texte[debut.end():].splitlines():
+        l = l.strip()
+        if not l:
+            continue
+        m = _MONTANT.search(l)
+        if not m:
+            tampon.append(l)
+            continue
+        v = [float(x.replace(" ", "").replace(",", ".").replace("−", "-")) for x in _MONTANT.findall(l[m.start():])]
+        if len(v) != 9:
+            raise ValueError(f"tableau 17 : {l} : {len(v)} montants au lieu de 9")
+        lib = " ".join(tampon + [l[:m.start()].strip()]).strip()
+        lignes.append((lib, v, " ".join(tampon + [l])))
+        tampon = []
+        if lib.startswith("Total"):
+            break
+    if not lignes or not lignes[-1][0].startswith("Total"):
+        raise ValueError("tableau 17 : ligne du total introuvable")
+    *regimes, total = lignes
+    for k in range(9):
+        s = sum(v[k] for _, v, _ in regimes)
+        if abs(s - total[1][k]) > 0.05 * len(regimes) + 1e-9:
+            raise ValueError(f"tableau 17 : colonne {k + 1} : somme des régimes {s:.1f} ≠ total {total[1][k]}")
+    return [Ligne("secu", "regimes_speciaux", lib, v[8], 2026, page, ex) for lib, v, ex in lignes]
+
+
 ONDAM = ["ONDAM total", "Soins de ville", "Établissements de santé", "Établissements et services médico-sociaux",
          "Établissements et services pour personnes âgées", "Établissements et services pour personnes handicapées",
          "Fonds d'intervention régional et Soutien national à l'investissement", "Autres prises en charge"]
@@ -444,7 +483,7 @@ def charger(conn: psycopg.Connection) -> tuple[list[Ligne], dict[str, int]]:
     for k, (fichier, url, titre) in SOURCES.items():
         docs[k] = ingest_local_pdf(conn, DIR / fichier, DocMeta(url=url, title=titre, publisher="Assemblée nationale (annexe au PLF/PLFSS)", doc_type="annexe_budgetaire"))
     page = lambda d, n: conn.execute("select text from pages where document_id=%s and page_no=%s", (d, n)).fetchone()[0]
-    lignes = secu(page(docs["secu"], 14), 14) + tableau5(page(docs["secu"], 14), 14) + ondam(page(docs["ondam"], 31), 31) + economies(page(docs["ondam"], 31), 31) + collectivites(page(docs["collectivites"], 31), 31, page(docs["collectivites"], 9), 9)
+    lignes = secu(page(docs["secu"], 14), 14) + tableau5(page(docs["secu"], 14), 14) + tableau17(page(docs["secu"], 18), 18) + ondam(page(docs["ondam"], 31), 31) + economies(page(docs["ondam"], 31), 31) + collectivites(page(docs["collectivites"], 31), 31, page(docs["collectivites"], 9), 9)
     lignes += niveaux({n: page(docs["ofgl_annexes"], n) for n in (8, 9, 12, 13, 14)}) + fonctions({n: page(docs["ofgl_annexes"], n) for n in (46, 47, 48, 49)}) + soldes(page(docs["ofgl_vue"], 1), 1) + retraites(page(docs["cor"], 3), 3) + agirc_arrco(page(docs["agirc"], 1), page(docs["agirc"], 2))
     conn.execute("truncate ensemble_lignes")
     for x in lignes:
