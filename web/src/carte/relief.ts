@@ -54,13 +54,11 @@ export function ileCentrale(ds: Dataset): DNode | undefined {
   return r && ds.nodes.find((n) => n.parent === ds.root && Math.hypot(n.x - r.x, n.y - r.y) < 1)
 }
 
-/** L'île centrale et ses presqu'îles (îles dont les terres touchent l'île centrale). */
+/** L'île centrale et ses presqu'îles. */
 export function ilesCentrales(ds: Dataset): Set<string> {
   const c = ileCentrale(ds)
   if (!c) return new Set()
-  const rc = rayonCentral(ds)
-  return new Set(ds.nodes.filter((n) => n.parent === ds.root && Math.hypot(n.x - c.x, n.y - c.y) < rc + rayonBranche(n.budget) * 1.27)
-    .map((n) => n.id))
+  return new Set([c.id, ...ds.nodes.filter((n) => n.isthme === c.id).map((n) => n.id)])
 }
 
 /** Rayon du disque central que les routes maritimes contournent. */
@@ -136,6 +134,17 @@ export function champ(ds: Dataset, res = 520): Champ {
     }
   }
   for (const n of ds.nodes) src(n)
+  // isthmes : une chaîne de petites collines basses entre la capitale d'une presqu'île et celle de son île ; leur somme
+  // dépasse à peine le trait de côte, d'où une bande de terre étroite (≈ 8 unités) au travers du bras de mer
+  for (const p of ds.nodes) {
+    const q = p.isthme ? ds.nodes.find((n) => n.id === p.isthme) : undefined
+    if (!q) continue
+    const L = Math.hypot(p.x - q.x, p.y - q.y), nb = Math.ceil(L / 5)
+    for (let i = 0; i <= nb; i++) {
+      const t = i / nb
+      ajouter(q.x + (p.x - q.x) * t, q.y + (p.y - q.y) * t, idx.get(t < 0.5 ? q.id : p.id) ?? -1, 0.1, 5, 0, 1)
+    }
+  }
   const H = new Float32Array(res * res)
   for (let k = 0; k < res * res; k++) H[k] = Math.min(B[k], COTE + 0.08) + (B[k] > COTE ? M[k] : M[k] * (B[k] / COTE) ** 4)
   const grilleSrc = new Map<number, number[]>()

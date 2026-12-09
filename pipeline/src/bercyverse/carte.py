@@ -17,7 +17,7 @@ ECART = 9.0  # écart minimal entre deux organismes
 R_BERCY = 95.0  # île centrale
 CHENAL = 120.0  # mer libre entre Bercy et la première île
 MER = 34.0  # mer minimale entre deux îles
-JOINT = 0.9  # presqu'île : distance des capitales / somme des rayons (< 1 : les terres se rejoignent)
+DETROIT = 75.0  # presqu'île : bras de mer entre elle et l'île centrale, que traverse seulement l'isthme (dessiné par la carte)
 
 
 def rayon_branche(budget_meur: float | None) -> float:
@@ -156,7 +156,8 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str],
 def disposer(children: dict[str, list[str]], kind: dict[str, str], budget: dict[str, float | None], root: str,
              centre: str | None = None, presqu_iles: tuple[str, ...] = ()) -> dict[str, tuple[float, float]]:
     """`centre` : île posée au centre à la place de Bercy (sa capitale à l'origine, comme la racine) ; les autres l'entourent.
-    `presqu_iles` : îles accolées à l'île centrale (leurs terres se rejoignent), réparties à partir du sud."""
+    `presqu_iles` : îles séparées de l'île centrale par un bras de mer étroit (la carte les relie par un isthme), réparties
+    à partir du sud."""
     iles = []
     for c in children.get(root, []):
         pos, R = _ile(c, children, kind, budget.get(c))
@@ -174,7 +175,7 @@ def disposer(children: dict[str, list[str]], kind: dict[str, str], budget: dict[
     for j, p in enumerate(presqu_iles):
         c, pos, R, _ = next(x for x in iles if x[0] == p)
         iles = [x for x in iles if x[0] != p]
-        theta, d = -math.pi / 2 + 2 * math.pi * j / len(presqu_iles), (Rc + R) * JOINT
+        theta, d = -math.pi / 2 + 2 * math.pi * j / len(presqu_iles), (Rc + R) * 1.27 + DETROIT
         cx, cy = d * math.cos(theta), d * math.sin(theta)
         posees.append((cx, cy, R * 1.27 + CHENAL - MER))
         out |= {k: (cx + x, cy + y) for k, (x, y) in pos.items()}

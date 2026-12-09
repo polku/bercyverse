@@ -155,6 +155,8 @@ export interface DNode {
   name: string
   kind: Kind
   monde?: Monde
+  /** carte : capitale d'une presqu'île, reliée par un isthme à l'île de cette capitale */
+  isthme?: string
   territory: string
   parent: string | null
   depth: number

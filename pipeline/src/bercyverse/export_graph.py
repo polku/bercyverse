@@ -578,8 +578,11 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
     xy = layout(enf_etat, sizes, ROOT_ID)  # vue graphe : disques imbriqués (coordonnées historiques)
     cxy = disposer(enf_etat, kinds, budgets, ROOT_ID)
     if "secu" in nodes:
+        presqu_iles = ("secu-fin-etat",)
         xs, cs = layout(children, sizes, "secu"), disposer(children, kinds | {"secu": "root"}, budgets, "secu",
-                                                       centre="secu-fin-prelevements", presqu_iles=("secu-fin-etat",))
+                                                       centre="secu-fin-prelevements", presqu_iles=presqu_iles)
+        for p in presqu_iles:
+            nodes[p]["isthme"] = "secu-fin-prelevements"  # la carte relie la presqu'île à l'île centrale par un isthme
         # vue graphe : le disque imbriqué colle les feuilles à la racine ; avec si peu de nœuds, tous de grande taille, ils se
         # chevaucheraient. On écarte (homothétie de centre la racine : les positions relatives sont conservées).
         for i, n in nodes.items():
