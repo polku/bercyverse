@@ -130,7 +130,7 @@ export interface Detail {
   /** Imposition affectée à la Sécurité sociale (tableau 31 de l'annexe 3), une montagne de l'île des prélèvements. */
   imposition?: ImpositionSecu | null
   /** Poste de dépense de la Sécurité sociale (ex. sous-objectif de l'ONDAM). */
-  poste?: { libelle: string; meur: number; doc: number; page: number; extrait: string; cadre: string } | null
+  poste?: { libelle: string; meur: number; doc: number; page: number; extrait: string; cadre: string; sens?: 'recette'; programme?: string; action?: string; action_libelle?: string } | null
   /** Groupe de lignes (catégorie d'impositions, ONDAM…) : un territoire sur la carte. */
   groupe?: { source: string; doc?: number; page?: number } | null
   /** Programme : subventions d'équilibre aux régimes spéciaux qu'il verse (tableau 17 de l'annexe 3 du PLFSS 2026). */

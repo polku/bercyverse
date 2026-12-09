@@ -79,9 +79,11 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   const nbActions = node.kind === 'programme' ? (actions?.length ?? 0) : 0
   // ce que le nœud reçoit / ce qu'il dépense : un organisme n'est connu que par ses financements, une recette ou un financeur
   // de la Sécu que par ce qu'ils apportent ; programmes, missions et racine dépensent
-  const groupeRecettes = node.kind === 'groupe' && children.some((c) => c.kind === 'imposition')
-  const aRecettes = isOrg || groupeRecettes || ['recette', 'ressource', 'branche', 'ensemble', 'imposition'].includes(node.kind)
-  const aDepenses = !isOrg && !groupeRecettes && !['recette', 'ressource', 'imposition'].includes(node.kind)
+  // un poste est une dépense, sauf s'il porte une somme reçue (subvention d'équilibre d'un régime) ; un groupe suit ses membres
+  const posteRecette = node.kind === 'poste' && d.poste?.sens === 'recette'
+  const groupeRecettes = node.kind === 'groupe' && children.some((c) => c.kind === 'imposition' || c.detail.poste?.sens === 'recette')
+  const aRecettes = isOrg || groupeRecettes || posteRecette || ['recette', 'ressource', 'branche', 'ensemble', 'imposition'].includes(node.kind)
+  const aDepenses = !isOrg && !groupeRecettes && !posteRecette && !['recette', 'ressource', 'imposition'].includes(node.kind)
   const onglets = ([
     aRecettes && { id: 'recettes', label: 'Recettes 2026' },
     aDepenses && { id: 'depenses', label: 'Dépenses 2026' },
@@ -110,7 +112,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
       </span>
       <h2>{node.name}</h2>
       <p className="muted">
-        {node.kind === 'operateur' ? <Gl id="operateur">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'categorie' ? <Gl id="categorie">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'programme' ? <Gl id="programme">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'mission' ? <Gl id="mission">{KIND_LABEL[node.kind]}</Gl> : KIND_LABEL[node.kind]}
+        {node.kind === 'operateur' ? <Gl id="operateur">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'categorie' ? <Gl id="categorie">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'programme' ? <Gl id="programme">{KIND_LABEL[node.kind]}</Gl> : node.kind === 'mission' ? <Gl id="mission">{KIND_LABEL[node.kind]}</Gl> : posteRecette ? 'Régime spécial de retraite subventionné par l’État' : KIND_LABEL[node.kind]}
         {d.statut ? ` · ${d.statut}` : ''}
         {d.categorie ? ` · membre de « ${d.categorie} »` : ''}
         {d.rattachement_corrige && (
@@ -250,7 +252,8 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
       {node.kind === 'branche' && d.branche && <Branche ds={ds} b={d.branche} vue="recettes" />}
       {node.kind === 'recette' && d.recette && <Recette ds={ds} r={d.recette} byId={byId} onJump={onJump} />}
       {node.kind === 'imposition' && d.imposition && <Imposition ds={ds} i={d.imposition} />}
-      {groupeRecettes && <Groupe ds={ds} node={node} membres={children} onJump={onJump} />}
+      {posteRecette && <Poste ds={ds} p={d.poste!} parent={parent} byId={byId} onJump={onJump} />}
+      {groupeRecettes && <Groupe ds={ds} node={node} membres={children} freres={[]} onJump={onJump} />}
       {node.kind === 'ressource' && d.ressource && (
         <Ressource ds={ds} ile={d.ressource.ile} regimes={d.ressource.regimes ?? []} imp={d.ressource.impositions ?? undefined} recettes={children} byId={byId} onJump={onJump} />
       )}
@@ -262,12 +265,10 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
       ) : node.kind === 'branche' && d.branche ? (
         <Branche ds={ds} b={d.branche} vue="depenses" />
       ) : node.kind === 'groupe' ? (
-        <Groupe ds={ds} node={node} membres={children} onJump={onJump} />
+        <Groupe ds={ds} node={node} membres={children} onJump={onJump}
+          freres={ds.nodes.filter((n) => n.kind === 'groupe' && n.parent === node.parent && n.id !== node.id && !ds.nodes.some((m) => m.parent === n.id && (m.kind === 'imposition' || m.detail.poste?.sens === 'recette')))} />
       ) : node.kind === 'poste' && d.poste ? (
-        <dl>
-          <dt>{d.poste.cadre}</dt>
-          <dd><b>{fmtM(d.poste.meur)}</b> <Src ds={ds} doc={d.poste.doc} page={d.poste.page} /></dd>
-        </dl>
+        <Poste ds={ds} p={d.poste} parent={parent} byId={byId} onJump={onJump} />
       ) : node.kind === 'programme' ? (
         d.credits ? (
           <>
@@ -707,6 +708,27 @@ function Branche({ ds, b, vue }: { ds: Dataset; b: NonNullable<Detail['branche']
 
 const pct = (a: number, b: number) => `${((100 * a) / b).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %`
 
+/** Un poste de la Sécurité sociale : montant, cadre, et pour une subvention de l'État, le programme qui la paie. */
+function Poste({ ds, p, parent, byId, onJump }: {
+  ds: Dataset; p: NonNullable<Detail['poste']>; parent?: DNode; byId: Map<string, DNode>; onJump: (id: string) => void
+}) {
+  return (
+    <>
+      <dl>
+        <dt>{p.cadre}</dt>
+        <dd><b>{fmtM(p.meur)}</b> <Src ds={ds} doc={p.doc} page={p.page} /></dd>
+      </dl>
+      {p.programme && (
+        <p className="small">
+          Payée par le budget de l’État : <a onClick={() => onJump(p.programme!)}>{byId.get(p.programme)?.name ?? p.programme}</a>,
+          action {p.action} « {p.action_libelle} ». C’est une recette du régime, pas une dépense de la Sécurité sociale.
+        </p>
+      )}
+      {parent && <p className="muted small">Fait partie de <a onClick={() => onJump(parent.id)}>{parent.name}</a>.</p>}
+    </>
+  )
+}
+
 /** Une imposition du tableau 31 (annexe 3 du PLFSS 2026). */
 function Imposition({ ds, i }: { ds: Dataset; i: ImpositionSecu }) {
   return (
@@ -737,7 +759,9 @@ function Imposition({ ds, i }: { ds: Dataset; i: ImpositionSecu }) {
 }
 
 /** Un groupe de lignes (catégorie d'impositions, ONDAM…) : ses membres, du plus gros au plus petit. */
-function Groupe({ ds, node, membres, onJump }: { ds: Dataset; node: DNode; membres: DNode[]; onJump: (id: string) => void }) {
+function Groupe({ ds, node, membres, freres, onJump }: {
+  ds: Dataset; node: DNode; membres: DNode[]; freres: DNode[]; onJump: (id: string) => void
+}) {
   const g = node.detail.groupe
   const total = membres.reduce((a, m) => a + (m.budget ?? 0), 0)
   return (
@@ -755,6 +779,13 @@ function Groupe({ ds, node, membres, onJump }: { ds: Dataset; node: DNode; membr
         ))}
       </ul>
       {g && <p className="muted small">{g.source}{g.doc && g.page ? <> <Src ds={ds} doc={g.doc} page={g.page} /></> : null}</p>}
+      {freres.length > 0 && !membres.some((m) => m.kind === 'imposition') && (
+        <p className="muted small">
+          Les autres territoires de cette île ({freres.map((f, i) => <span key={f.id}>{i > 0 && ', '}<a onClick={() => onJump(f.id)}>{f.name}</a></span>)})
+          viennent d’autres tableaux, qui ventilent la dépense autrement : ils peuvent décrire en partie les mêmes sommes. Ne pas les
+          additionner.
+        </p>
+      )}
     </>
   )
 }

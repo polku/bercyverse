@@ -604,6 +604,58 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
                                             doc=ls[0]["doc"], page=15)))
                 children[f"secu-{br}"] = children.get(f"secu-{br}", []) + [gid]
                 children[gid] = [f"secu-ondam-{slugify(x['libelle'])}" for x in ls]
+        # charges de chaque branche (tableau 5) : une montagne par ligne la plus fine non nulle sous « Charges nettes » (une ligne
+        # dont aucun détail n'est non nul) ; un territoire « Charges » par branche
+        par_parent = defaultdict(list)
+        for code, lib, par in TABLEAU5:
+            par_parent[par].append((code, lib))
+        for b in [i for i in nodes if nodes[i]["kind"] == "branche"]:
+            lg = {l["code"]: l for l in nodes[b]["detail"]["branche"]["lignes"]}
+            feuilles: list[dict] = []
+
+            def descendre(code: str) -> None:
+                fils = [c for c, _ in par_parent[code] if lg[c]["meur"]]
+                if not fils:
+                    if lg[code]["meur"]:
+                        feuilles.append(lg[code])
+                    return
+                for c in fils:
+                    descendre(c)
+            for c, _ in par_parent["C"]:
+                descendre(c)
+            gid = f"{b}-charges"
+            for l in feuilles:
+                add(f"{b}-{l['code'].lower()}", name=l["libelle"], kind="poste", territory=nodes[b]["territory"], parent=gid, depth=4,
+                    budget=l["meur"], detail=dict(poste=dict(libelle=l["libelle"], meur=l["meur"], doc=l["doc"], page=l["page"],
+                                                             extrait=l["extrait"], cadre="Charge 2026 de la branche (tableau 5)")))
+            add(gid, name="Charges", kind="groupe", territory=nodes[b]["territory"], parent=b, depth=3,
+                budget=round(sum(l["meur"] for l in feuilles), 3),
+                detail=dict(groupe=dict(source="Tableau 5 de l'annexe 3 du PLFSS 2026 : lignes les plus fines des charges nettes "
+                                               "(avant neutralisation des transferts entre branches)",
+                                        doc=feuilles[0]["doc"], page=feuilles[0]["page"])))
+            children[b] = children.get(b, []) + [gid]
+            children[gid] = [f"{b}-{l['code'].lower()}" for l in feuilles]
+        # régimes spéciaux de retraite subventionnés par l'État (tableau 17) : sur l'île vieillesse, chacun relié au programme
+        # dont une action le finance (rattachement établi plus haut)
+        regimes = (nodes.get("secu-fin-etat") or {}).get("detail", {}).get("ressource", {}).get("regimes") or []
+        if regimes and "secu-vieillesse" in nodes:
+            gid = "secu-vieillesse-regimes-speciaux"
+            ids = []
+            for r in regimes:
+                rid = f"secu-regime-{slugify(r['regime'])}"
+                add(rid, name=r["regime"], kind="poste", territory=nodes["secu-vieillesse"]["territory"], parent=gid, depth=4,
+                    budget=r["meur"], detail=dict(poste=dict(libelle=r["regime"], meur=r["meur"], doc=r["doc"], page=r["page"],
+                                                             extrait=r["extrait"], cadre="Subvention d'équilibre de l'État 2026 (tableau 17)", sens="recette",
+                                                             programme=r["programme"], action=r["action"],
+                                                             action_libelle=r["action_libelle"])))
+                ids.append(rid)
+            add(gid, name="Régimes spéciaux subventionnés", kind="groupe", territory=nodes["secu-vieillesse"]["territory"],
+                parent="secu-vieillesse", depth=3, budget=round(sum(r["meur"] for r in regimes), 3),
+                detail=dict(groupe=dict(source="Tableau 17 de l'annexe 3 du PLFSS 2026 : subventions d'équilibre de l'État aux régimes "
+                                               "spéciaux de retraite (montants versés par le budget de l'État, pas les dépenses des régimes)",
+                                        doc=regimes[0]["doc"], page=regimes[0]["page"])))
+            children["secu-vieillesse"] = children.get("secu-vieillesse", []) + [gid]
+            children[gid] = ids
     if ens.get("collectivites"):
         tr = [x for x in ens["collectivites"] if x["section"].startswith("transferts_")]
         apul = next(x for x in ens["collectivites"] if x["section"] == "depenses_apul")
