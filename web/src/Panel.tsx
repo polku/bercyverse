@@ -26,8 +26,8 @@ function Src({ ds, doc, page }: { ds: Dataset; doc: number; page: number }) {
   )
 }
 
-type Onglet = 'finances' | 'actions' | 'performance' | 'personnel' | 'relations' | 'controles' | 'sources'
-let dernierOnglet: Onglet = 'finances'
+type Onglet = 'recettes' | 'depenses' | 'actions' | 'performance' | 'personnel' | 'relations' | 'controles' | 'sources'
+let dernierOnglet: Onglet = 'depenses'
 
 export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, onClose, actions, actionCible }: Props) {
   const d = node.detail
@@ -74,8 +74,13 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   // de nœud ; l'onglet choisi est conservé d'une fiche à l'autre quand il existe.
   const aMissions = !!(mission || d.mission_site || d.titre || (node.kind === 'programme' && !d.documente))
   const nbActions = node.kind === 'programme' ? (actions?.length ?? 0) : 0
+  // ce que le nœud reçoit / ce qu'il dépense : un organisme n'est connu que par ses financements, une recette ou un financeur
+  // de la Sécu que par ce qu'ils apportent ; programmes, missions et racine dépensent
+  const aRecettes = isOrg || ['recette', 'ressource', 'branche', 'ensemble'].includes(node.kind)
+  const aDepenses = !isOrg && node.kind !== 'recette' && node.kind !== 'ressource'
   const onglets = ([
-    { id: 'finances', label: 'Finances 2026' },
+    aRecettes && { id: 'recettes', label: 'Recettes 2026' },
+    aDepenses && { id: 'depenses', label: 'Dépenses 2026' },
     nbActions > 0 && { id: 'actions', label: 'Actions', n: nbActions },
     node.kind === 'programme' && d.performance && { id: 'performance', label: 'Performance', n: d.performance.n },
     isOrg && { id: 'personnel', label: 'Personnel' },
@@ -173,8 +178,8 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         ))}
       </nav>
 
-      {onglet === 'finances' && <>
-      {isOrg ? (
+      {onglet === 'recettes' && <>
+      {isOrg && (
         (d.financements?.length ?? 0) > 0 ? (
           <>
             <dl>
@@ -219,15 +224,38 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         ) : (
           <p className="muted">Aucun financement documenté dans les PAP collectés.</p>
         )
-      ) : node.kind === 'ensemble' && d.ensemble ? (
-        <Ensemble ds={ds} e={d.ensemble} />
-      ) : node.kind === 'branche' && d.branche ? (
-        <Branche ds={ds} b={d.branche} />
-      ) : node.kind === 'recette' && d.recette ? (
-        <Recette ds={ds} r={d.recette} byId={byId} onJump={onJump} />
-      ) : node.kind === 'ressource' && d.ressource ? (
+      )}
+      {isOrg && d.taxes_affectees && (
+        <>
+          <dl>
+            <dt><Gl id="taxe_affectee">Taxes affectées</Gl> 2026</dt>
+            <dd>
+              <b>{fmtM(d.taxes_affectees.ta26)}</b>{' '}
+              <Src ds={ds} doc={d.taxes_affectees.doc} page={d.taxes_affectees.page} />
+            </dd>
+            <dt>Prévision 2025</dt>
+            <dd>{fmtM(d.taxes_affectees.ta25)}</dd>
+          </dl>
+          <p className="muted small">
+            Recettes de taxes affectées directement à l’organisme (jaune « Opérateurs de l’État ») : elles ne
+            passent pas par un programme du budget et ne sont pas incluses dans les crédits de paiement ci-dessus.
+          </p>
+        </>
+      )}
+      {node.kind === 'ensemble' && d.ensemble && <Ensemble ds={ds} e={d.ensemble} vue="recettes" financeurs={children} onJump={onJump} />}
+      {node.kind === 'branche' && d.branche && <Branche ds={ds} b={d.branche} vue="recettes" />}
+      {node.kind === 'recette' && d.recette && <Recette ds={ds} r={d.recette} byId={byId} onJump={onJump} />}
+      {node.kind === 'ressource' && d.ressource && (
         <Ressource ds={ds} ile={d.ressource.ile} regimes={d.ressource.regimes ?? []} imp={d.ressource.impositions ?? undefined} recettes={children} byId={byId} onJump={onJump} />
-      ) :node.kind === 'programme' ? (
+      )}
+      </>}
+
+      {onglet === 'depenses' && <>
+      {node.kind === 'ensemble' && d.ensemble ? (
+        <Ensemble ds={ds} e={d.ensemble} vue="depenses" financeurs={children} onJump={onJump} />
+      ) : node.kind === 'branche' && d.branche ? (
+        <Branche ds={ds} b={d.branche} vue="depenses" />
+      ) : node.kind === 'programme' ? (
         d.credits ? (
           <>
             <dl>
@@ -308,23 +336,6 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         </>
       )}
 
-      {isOrg && d.taxes_affectees && (
-        <>
-          <dl>
-            <dt><Gl id="taxe_affectee">Taxes affectées</Gl> 2026</dt>
-            <dd>
-              <b>{fmtM(d.taxes_affectees.ta26)}</b>{' '}
-              <Src ds={ds} doc={d.taxes_affectees.doc} page={d.taxes_affectees.page} />
-            </dd>
-            <dt>Prévision 2025</dt>
-            <dd>{fmtM(d.taxes_affectees.ta25)}</dd>
-          </dl>
-          <p className="muted small">
-            Recettes de taxes affectées directement à l’organisme (jaune « Opérateurs de l’État ») : elles ne
-            passent pas par un programme du budget et ne sont pas incluses dans les crédits de paiement ci-dessus.
-          </p>
-        </>
-      )}
       {d.versements_secu && d.versements_secu.length > 0 && (
         <>
           <h4>Versé à la Sécurité sociale</h4>
@@ -634,7 +645,7 @@ function Economies({ ds, eco }: { ds: Dataset; eco: NonNullable<NonNullable<Deta
   )
 }
 
-function Branche({ ds, b }: { ds: Dataset; b: NonNullable<Detail['branche']> }) {
+function Branche({ ds, b, vue }: { ds: Dataset; b: NonNullable<Detail['branche']>; vue: 'recettes' | 'depenses' }) {
   const par = (code: string) => b.lignes.find((l) => l.code === code)
   const enfants = (code: string) => b.lignes.filter((l) => l.parent === code && l.meur !== 0)
   const ch = par('C'), pr = par('P')
@@ -665,17 +676,17 @@ function Branche({ ds, b }: { ds: Dataset; b: NonNullable<Detail['branche']> }) 
   return (
     <>
       <dl>
-        <dt>Charges nettes 2026</dt>
-        <dd><b>{fmtM(ch.meur)}</b> <Src ds={ds} doc={ch.doc} page={ch.page} /></dd>
-        <dt>Résultat net 2026</dt>
+        {vue === 'depenses'
+          ? <><dt>Charges nettes 2026</dt><dd><b>{fmtM(ch.meur)}</b> <Src ds={ds} doc={ch.doc} page={ch.page} /></dd></>
+          : <><dt>Produits nets 2026</dt><dd><b>{fmtM(pr.meur)}</b> <Src ds={ds} doc={pr.doc} page={pr.page} /></dd></>}
+        <dt>Résultat net 2026 (produits − charges)</dt>
         <dd>{fmtM(pr.meur - ch.meur)}</dd>
       </dl>
-      {arbre('C', 'Ce que la branche dépense')}
-      {arbre('P', 'Ce qui la finance')}
+      {vue === 'depenses' ? arbre('C', 'Ce que la branche dépense') : arbre('P', 'Ce qui la finance')}
       <p className="muted small">
         Régimes obligatoires de base, prévision du PLFSS 2026. Les montants sont arrondis à 0,1 Md€ dans le document : une ligne peut
         différer de 0,1 Md€ de la somme de ses détails. Les transferts entre branches figurent ici en charges pour l’une et en produits pour
-        l’autre ; ils sont neutralisés dans le total des régimes de base. Ces dépenses sont hors du budget de l’État.
+        l’autre ; ils sont neutralisés dans le total des régimes de base. Ces montants sont hors du budget de l’État.
       </p>
     </>
   )
@@ -825,7 +836,32 @@ function Ressource({ ds, ile, regimes, imp, recettes, byId, onJump }: {
   )
 }
 
-function Ensemble({ ds, e }: { ds: Dataset; e: NonNullable<Detail['ensemble']> }) {
+function Ensemble({ ds, e, vue, financeurs, onJump }: {
+  ds: Dataset; e: NonNullable<Detail['ensemble']>; vue: 'recettes' | 'depenses'; financeurs: DNode[]; onJump: (id: string) => void
+}) {
+  if (e.branches && e.total && vue === 'recettes') {
+    const fin = financeurs.filter((n) => n.kind === 'ressource')
+    return (
+      <>
+        <dl>
+          <dt>Résultat net 2026</dt>
+          <dd>{fmtM(e.total.resultat)}</dd>
+          {e.recu_etat && (<><dt>Reçu de l’État (produits)</dt><dd>{fmtM(e.recu_etat.meur)} <Src ds={ds} doc={e.recu_etat.doc} page={e.recu_etat.page} /></dd></>)}
+        </dl>
+        {fin.length > 0 && (
+          <>
+            <h4>Qui la finance</h4>
+            <ul className="rel">
+              {fin.map((n) => (
+                <li key={n.id}>← <a onClick={() => onJump(n.id)}>{n.name}</a> <b>{fmtM(n.budget)}</b></li>
+              ))}
+            </ul>
+            <p className="muted small">Le détail de chaque recette (cotisations, CSG, impôts affectés…) est dans la fiche de chaque financeur.</p>
+          </>
+        )}
+      </>
+    )
+  }
   if (e.branches && e.total) {
     const somme = e.branches.reduce((a, b) => a + b.charges, 0)
     return (
@@ -835,7 +871,6 @@ function Ensemble({ ds, e }: { ds: Dataset; e: NonNullable<Detail['ensemble']> }
           <dd><b>{fmtM(e.total.charges)}</b> <Src ds={ds} doc={e.total.doc} page={e.total.page} /></dd>
           <dt>Résultat net 2026</dt>
           <dd>{fmtM(e.total.resultat)}</dd>
-          {e.recu_etat && (<><dt>Reçu de l’État (produits)</dt><dd>{fmtM(e.recu_etat.meur)} <Src ds={ds} doc={e.recu_etat.doc} page={e.recu_etat.page} /></dd></>)}
         </dl>
         <h4>Charges par <Gl id="branche">branche</Gl></h4>
         <ul className="rel">
@@ -862,17 +897,28 @@ function Ensemble({ ds, e }: { ds: Dataset; e: NonNullable<Detail['ensemble']> }
   const total = tr.reduce((a, t) => a + t.meur, 0)
   const groupes = Object.keys(GROUPES).filter((g) => tr.some((t) => t.groupe === g))
   const sub = (g: string) => tr.filter((t) => t.groupe === g).reduce((a, t) => a + t.meur, 0)
+  if (vue === 'depenses') return (
+    <>
+      {e.depenses_apul && (
+        <dl>
+          <dt>Dépenses des <Gl id="apul">administrations publiques locales</Gl> ({e.depenses_apul.annee})</dt>
+          <dd><b>{fmtM(e.depenses_apul.meur)}</b> <Src ds={ds} doc={e.depenses_apul.doc} page={e.depenses_apul.page} /></dd>
+        </dl>
+      )}
+      {e.niveaux && e.niveaux.length > 0 && <Niveaux ds={ds} niveaux={e.niveaux} soldes={e.soldes_cn ?? []} />}
+      {e.fonctions && e.fonctions.length > 0 && <Fonctions ds={ds} niveaux={e.fonctions} />}
+      <p className="muted small">
+        Les dépenses propres des collectivités sont des montants constatés (2024 pour les administrations publiques locales, 2025 par
+        niveau) : elles sont affichées à titre de repère, sans être comparées aux montants 2026 de l’État. Elles sont hors du budget de
+        l’État : elles ne s’ajoutent pas aux 816 Md€ de la racine.
+      </p>
+    </>
+  )
   return (
     <>
       <dl>
         <dt>Transferts financiers élargis de l’État, 2026</dt>
         <dd><b>{fmtM(total)}</b> {tr[0] && <Src ds={ds} doc={tr[0].doc} page={tr[0].page} />}</dd>
-        {e.depenses_apul && (
-          <>
-            <dt>Dépenses des <Gl id="apul">administrations publiques locales</Gl> ({e.depenses_apul.annee})</dt>
-            <dd>{fmtM(e.depenses_apul.meur)} <Src ds={ds} doc={e.depenses_apul.doc} page={e.depenses_apul.page} /></dd>
-          </>
-        )}
       </dl>
       {groupes.map((g) => (
         <div key={g}>
@@ -887,14 +933,9 @@ function Ensemble({ ds, e }: { ds: Dataset; e: NonNullable<Detail['ensemble']> }
           </ul>
         </div>
       ))}
-      {e.niveaux && e.niveaux.length > 0 && <Niveaux ds={ds} niveaux={e.niveaux} soldes={e.soldes_cn ?? []} />}
-      {e.fonctions && e.fonctions.length > 0 && <Fonctions ds={ds} niveaux={e.fonctions} />}
       <p className="muted small">
-        Les montants de transferts sont ceux du PLF 2026. Les dépenses propres des collectivités sont des montants constatés
-        (2024 pour les administrations publiques locales, 2025 par niveau) : elles sont affichées à titre de repère, sans être comparées
-        aux montants 2026. Ces ensembles sont hors du budget de
-        l’État : ils ne s’ajoutent pas aux 816 Md€ de la racine, et une partie des transferts (ex. mission « Relations avec les
-        collectivités territoriales ») est déjà comptée dans les programmes de l’État.
+        Les montants de transferts sont ceux du PLF 2026. Une partie (ex. mission « Relations avec les collectivités territoriales »)
+        est déjà comptée dans les programmes de l’État : ils ne s’ajoutent pas aux 816 Md€ de la racine.
       </p>
     </>
   )
