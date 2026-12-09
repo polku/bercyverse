@@ -19,7 +19,7 @@ const REPOS_MS = 110 // délai sans mouvement de caméra avant de repeindre
 const MARGE = 0.25 // débord de chaque côté, en fraction de l'écran
 const ENCRE = '#1b160f', PAPIER = '#f1e8cf'
 /** Devises des terres inexplorées, à la manière du « Hic sunt dracones » des vieilles cartes. */
-const DEVISES = ['Hic sunt comitia Theodulica', 'Hic sunt tributa']
+const DEVISES: Record<string, string> = { etat: 'Hic sunt comitia Theodulica', secu: 'Hic sunt tributa' } // par racine de carte
 
 const ptsD = (p: Pt[]) => 'M' + p.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')
 /** Épaisseur à l'écran (px) d'un cours d'eau ou d'une route, selon le montant. */
@@ -76,6 +76,7 @@ export class CarteCouche {
   /** Cadres des noms de territoires peints (coordonnées de la vue), pour le clic. */
   private cadresNoms: { id: string; x0: number; y0: number; x1: number; y1: number }[] = []
   private devisesPos: Pt[] = []
+  private devise = ''
   private centrale: string | undefined // île posée au centre à la place de Bercy
   private dimW = 0
   private dimH = 0
@@ -188,15 +189,26 @@ export class CarteCouche {
     for (const n of ds.nodes) if (['operateur', 'categorie', 'hors_liste_plf', 'recette', 'imposition', 'poste', 'groupe'].includes(n.kind))
       this.rayonSym.set(n.id, 2 + 3.2 * this.imp(n.kind === 'recette' ? (n.budget ?? 0) : (this.c.recu.get(n.id) ?? 0))) // une recette : ce qu'elle verse
 
-    // devises : une à gauche de l'archipel, une à droite, en mer, là où il y a le plus de place
-    const etendue = Math.max(...ds.nodes.map((n) => Math.hypot(n.x - racine.x, n.y - racine.y)))
-    // même distance des deux côtés : la plus petite où les deux emplacements sont en mer libre
-    const libre = (p: Pt) => Math.min(...ds.nodes.map((n) => Math.hypot(n.x - p[0], n.y - p[1])))
-    // un peu sous l'horizontale, pour que celle de gauche passe sous le panneau
-    const yD = racine.y - etendue * 0.2 // y du graphe vers le haut : « moins » descend à l'écran
-    let f = 1
-    while (f < 1.4 && (libre([racine.x - etendue * f, yD]) < etendue * 0.22 || libre([racine.x + etendue * f, yD]) < etendue * 0.22)) f += 0.02
-    this.devisesPos.push([racine.x - etendue * f, yD], [racine.x + etendue * f, yD])
+    // devise : une par carte, en mer, à l'intérieur de l'archipel (donc toujours dans le cadrage), au point le plus éloigné
+    // des terres ; l'écart horizontal compte trois fois moins que le vertical, le texte étant bien plus large que haut
+    const devise = DEVISES[ds.root]
+    if (devise) {
+      const xs = ds.nodes.map((n) => n.x), ys = ds.nodes.map((n) => n.y)
+      const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+      const mx = (x1 - x0) * 0.1, my = (y1 - y0) * 0.1
+      // Bercy est une grande île autour de la racine : l'écart s'y mesure depuis sa côte (avec son nom, écrit dessous)
+      const ecart = (p: Pt) => Math.min(...ds.nodes.map((n) => n.kind === 'root' && !this.centrale
+        ? Math.max(Math.hypot(n.x - p[0], n.y - p[1]) - R_BERCY * 1.4, 0)
+        : Math.max(Math.abs(n.x - p[0]) / 3, Math.abs(n.y - p[1]))))
+      let best: Pt = [(x0 + x1) / 2, y0 + my], score = -1
+      for (let i = 0; i <= 24; i++) for (let j = 0; j <= 24; j++) {
+        const p: Pt = [x0 + mx + ((x1 - x0 - 2 * mx) * i) / 24, y0 + my + ((y1 - y0 - 2 * my) * j) / 24]
+        const s = ecart(p)
+        if (s > score) { score = s; best = p }
+      }
+      this.devisesPos.push(best)
+      this.devise = devise
+    }
     this.dessiner = this.dessiner.bind(this)
     s.on('afterRender', this.dessiner)
   }
@@ -442,11 +454,11 @@ export class CarteCouche {
       ctx.fillStyle = couleur; ctx.fillText(t, x, y); ctx.globalAlpha = 1
     }
     // devises en mer, une fois chacune
-    this.devisesPos.forEach((p, i) => {
+    this.devisesPos.forEach((p) => {
       const [x, y] = ecran(p[0], p[1])
       const fs = Math.max(14, Math.min(22, 13 / Math.sqrt(r)))
       ctx.save(); ctx.translate(x, y); ctx.rotate(-0.12)
-      texte(DEVISES[i], 0, 0, `italic ${fs}px Georgia, 'Times New Roman', serif`, '#d8cba6', 3, 0.75)
+      texte(this.devise, 0, 0, `italic ${fs}px Georgia, 'Times New Roman', serif`, '#d8cba6', 3, 0.75)
       ctx.restore()
     })
     // cadres des noms déjà écrits (coordonnées du canevas) : un nom de territoire qui en chevaucherait un est omis
