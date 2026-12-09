@@ -2,7 +2,7 @@
 // Hiérarchie de la loi de finances : État -> mission -> programme -> [catégorie ->] organisme.
 // Montants en M€, exercice 2026 (PLF) ; LFI 2025 conservée en comparaison. Un montant absent = non documenté.
 
-export type Kind = 'root' | 'mission' | 'programme' | 'categorie' | 'operateur' | 'ensemble' | 'branche' | 'hors_liste_plf'
+export type Kind = 'root' | 'mission' | 'programme' | 'categorie' | 'operateur' | 'ensemble' | 'branche' | 'ressource' | 'recette' | 'hors_liste_plf'
 
 export interface Financement {
   programme: number
@@ -87,6 +87,19 @@ export interface Detail {
     nom: string
     lignes: { code: string; libelle: string; parent: string | null; meur: number; doc: number; page: number; extrait: string }[]
   } | null
+  /** Recette de la Sécurité sociale (tableau 5, produits) : total régimes de base et part de chaque branche (M€). */
+  recette?: {
+    code: string
+    libelle: string
+    ile: 'prelevements' | 'etat'
+    meur: number
+    doc: number
+    page: number
+    extrait: string
+    branches: { id: string; nom: string; meur: number }[]
+  } | null
+  /** Île de financement de la Sécurité sociale (prélèvements affectés, ou État). */
+  ressource?: { ile: 'prelevements' | 'etat' } | null
   /** Programme : nombre d'indicateurs du RAP et décompte des appréciations publiées (« cible atteinte »…). */
   performance?: { annee: number; n: number; atteinte: Record<string, number>; manquee_deux_ans: number } | null
   /** Programme : crédits totaux (récapitulation du PAP), en M€. Absent = non extrait. */
@@ -185,6 +198,8 @@ export const KIND_LABEL: Record<Kind, string> = {
   hors_liste_plf: 'Hors liste des opérateurs PLF 2026',
   ensemble: 'Ensemble hors budget de l’État',
   branche: 'Branche de la Sécurité sociale',
+  ressource: 'Financement de la Sécurité sociale',
+  recette: 'Recette de la Sécurité sociale',
 }
 
 export async function loadDataset(): Promise<Dataset> {

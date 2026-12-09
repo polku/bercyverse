@@ -178,7 +178,8 @@ export class CarteCouche {
     }
     for (const n of ds.nodes) this.voisins.set(n.id, new Set())
     for (const e of ds.edges) { this.voisins.get(e.s)?.add(e.t); this.voisins.get(e.t)?.add(e.s) }
-    for (const n of ds.nodes) if (n.kind === 'operateur' || n.kind === 'categorie' || n.kind === 'hors_liste_plf') this.rayonSym.set(n.id, 2 + 3.2 * this.imp(this.c.recu.get(n.id) ?? 0))
+    for (const n of ds.nodes) if (n.kind === 'operateur' || n.kind === 'categorie' || n.kind === 'hors_liste_plf' || n.kind === 'recette')
+      this.rayonSym.set(n.id, 2 + 3.2 * this.imp(n.kind === 'recette' ? (n.budget ?? 0) : (this.c.recu.get(n.id) ?? 0))) // une recette : ce qu'elle verse
 
     // devises : une à gauche de l'archipel, une à droite, en mer, là où il y a le plus de place
     const etendue = Math.max(...ds.nodes.map((n) => Math.hypot(n.x - racine.x, n.y - racine.y)))
@@ -203,6 +204,7 @@ export class CarteCouche {
       case 'root': t(n.x, n.y, R_BERCY * 1.5); break
       case 'ensemble': t(n.x, n.y, 75); break
       case 'branche':
+      case 'ressource':
       case 'mission': t(n.x, n.y, 34); break
       case 'programme': {
         t(n.x, n.y, 24)
@@ -412,6 +414,7 @@ export class CarteCouche {
       ctx.globalAlpha = a && n.id !== a && !lies?.has(n.id) ? 0.35 : 1
       switch (n.kind) {
         case 'branche':
+        case 'ressource':
         case 'mission': cercle(x, y, 7 * kz, PAPIER, ENCRE, 1.6 * kz); cercle(x, y, 3 * kz, ENCRE, null); break
         case 'ensemble': cercle(x, y, 10 * kz, PAPIER, ENCRE, 1.8 * kz); cercle(x, y, 6.5 * kz, null, ENCRE, 1.2 * kz); cercle(x, y, 2.6 * kz, ENCRE, null); break
         case 'programme': cercle(x, y, 5.2 * kz, PAPIER, ENCRE, 1.3 * kz); ctx.fillStyle = ENCRE; ctx.fillRect(x - 2.2 * kz, y - 2.2 * kz, 4.4 * kz, 4.4 * kz); break

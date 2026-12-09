@@ -45,7 +45,7 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str],
     R = 22.0 + math.sqrt(max(n, len(progs))) * 9.5
     if kind[capitale] == "ensemble":  # Sécurité sociale, collectivités : un seul nœud, mais un continent
         R = 62.0
-    if kind[capitale] == "branche":  # carte de la Sécu : une île par branche, à la mesure de ses charges
+    if kind[capitale] in ("branche", "ressource"):  # carte de la Sécu : une île par branche ou financeur, à la mesure de son montant
         R = max(R, rayon_branche(budget))
     pos: dict[str, tuple[float, float]] = {capitale: (0.0, 0.0)}
     angle_prog = {}

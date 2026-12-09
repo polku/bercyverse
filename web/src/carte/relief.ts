@@ -96,7 +96,8 @@ export function champ(ds: Dataset, res = 520): Champ {
       case 'mission':
         ajouter(n.x, n.y, r, 0.3, 26, 0.08, 10)
         break
-      case 'branche': // carte de la Sécu : une île par branche, à la mesure de ses charges (même rayon que pipeline/carte.py)
+      case 'ressource':
+      case 'branche': // carte de la Sécu : une île par branche ou financeur, à la mesure de son montant (même rayon que pipeline/carte.py)
         ajouter(n.x, n.y, r, 0.4, 26 + Math.sqrt(Math.max(0, n.budget ?? 0)) / 14, 0.6, 18)
         break
       case 'programme':

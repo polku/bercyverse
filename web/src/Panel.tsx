@@ -58,6 +58,8 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   d.ensemble?.soldes_cn?.forEach((v) => track(v.doc, v.page))
   for (const v of [d.ensemble?.total, d.ensemble?.recu_etat, d.ensemble?.depenses_apul]) if (v) track(v.doc, v.page)
   d.branche?.lignes.forEach((v) => track(v.doc, v.page))
+  if (d.recette) track(d.recette.doc, d.recette.page)
+  if (d.ressource) children.forEach((c) => c.detail.recette && track(c.detail.recette.doc, c.detail.recette.page))
   d.tutelles?.forEach((t) => track(t.doc, t.page))
   groupe?.forEach((f) => track(f.doc, f.page))
   Object.values(d.personnel ?? {}).forEach((p) => track(p.doc, p.page))
@@ -219,7 +221,11 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         <Ensemble ds={ds} e={d.ensemble} />
       ) : node.kind === 'branche' && d.branche ? (
         <Branche ds={ds} b={d.branche} />
-      ) : node.kind === 'programme' ? (
+      ) : node.kind === 'recette' && d.recette ? (
+        <Recette ds={ds} r={d.recette} byId={byId} onJump={onJump} />
+      ) : node.kind === 'ressource' && d.ressource ? (
+        <Ressource ds={ds} ile={d.ressource.ile} recettes={children} onJump={onJump} />
+      ) :node.kind === 'programme' ? (
         d.credits ? (
           <>
             <dl>
@@ -651,6 +657,78 @@ function Branche({ ds, b }: { ds: Dataset; b: NonNullable<Detail['branche']> }) 
         différer de 0,1 Md€ de la somme de ses détails. Les transferts entre branches figurent ici en charges pour l’une et en produits pour
         l’autre ; ils sont neutralisés dans le total des régimes de base. Ces dépenses sont hors du budget de l’État.
       </p>
+    </>
+  )
+}
+
+const pct = (a: number, b: number) => `${((100 * a) / b).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %`
+
+/** Ce que l'île « État » de la carte de la Sécu représente, et le risque de double compte. */
+function NoteEtat({ ds, onJump }: { ds: Dataset; onJump: (id: string) => void }) {
+  return (
+    <p className="muted small">
+      Ces sommes sont versées par le budget de l’État : elles y sont déjà comptées comme des dépenses, dans les programmes qui les
+      paient. Elles ne s’ajoutent donc pas aux dépenses de l’État. <a onClick={() => onJump(ds.root)}>Ouvrir la carte de l’État</a>
+    </p>
+  )
+}
+
+function Recette({ ds, r, byId, onJump }: {
+  ds: Dataset; r: NonNullable<Detail['recette']>; byId: Map<string, DNode>; onJump: (id: string) => void
+}) {
+  return (
+    <>
+      <dl>
+        <dt>Montant 2026 (régimes de base)</dt>
+        <dd><b>{fmtM(r.meur)}</b> <Src ds={ds} doc={r.doc} page={r.page} /></dd>
+      </dl>
+      <h4>Versée aux branches</h4>
+      <ul className="rel">
+        {[...r.branches].sort((a, b) => b.meur - a.meur).map((b) => (
+          <li key={b.id}>
+            → <a onClick={() => onJump(b.id)}>{byId.get(b.id)?.name ?? b.nom}</a> <b>{fmtM(b.meur)}</b>{' '}
+            <small className="pct">{pct(b.meur, r.meur)}</small>
+          </li>
+        ))}
+      </ul>
+      <p className="muted small">
+        Tableau 5 de l’annexe 3 du PLFSS 2026, prévision. Le montant des régimes de base est celui imprimé dans le document ; la somme
+        des branches peut en différer d’un arrondi.
+        {r.code === 'P1f' && ' Les recettes fiscales sont des impôts et taxes affectés à la Sécurité sociale ; leur détail impôt par impôt n’est pas encore intégré.'}
+      </p>
+      {r.ile === 'etat' && <NoteEtat ds={ds} onJump={onJump} />}
+    </>
+  )
+}
+
+function Ressource({ ds, ile, recettes, onJump }: {
+  ds: Dataset; ile: 'prelevements' | 'etat'; recettes: DNode[]; onJump: (id: string) => void
+}) {
+  const total = recettes.reduce((a, n) => a + (n.budget ?? 0), 0)
+  return (
+    <>
+      <dl>
+        <dt>Total 2026 (régimes de base)</dt>
+        <dd><b>{fmtM(total)}</b></dd>
+      </dl>
+      <h4>Recettes</h4>
+      <ul className="rel">
+        {[...recettes].sort((a, b) => (b.budget ?? 0) - (a.budget ?? 0)).map((n) => (
+          <li key={n.id}>
+            <a onClick={() => onJump(n.id)}>{n.name}</a> <b>{fmtM(n.budget ?? 0)}</b>{' '}
+            {n.detail.recette && <Src ds={ds} doc={n.detail.recette.doc} page={n.detail.recette.page} />}
+          </li>
+        ))}
+      </ul>
+      {ile === 'prelevements' ? (
+        <p className="muted small">
+          Cotisations, contributions et impôts affectés aux régimes de base (tableau 5 de l’annexe 3 du PLFSS 2026). Ne figurent pas ici
+          les charges liées au non-recouvrement, les transferts entre régimes et fonds, ni les autres produits : ils restent dans la
+          fiche de chaque branche.
+        </p>
+      ) : (
+        <NoteEtat ds={ds} onJump={onJump} />
+      )}
     </>
   )
 }

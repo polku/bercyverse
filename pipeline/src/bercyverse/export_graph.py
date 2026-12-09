@@ -424,6 +424,7 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             r = conn.execute("select title, url from documents where id=%s", (x,)).fetchone()
             docs[x] = dict(title=r[0], url=r[1]) | ({"date": dates[x]} if x in dates else {})
     ens_terr: list[dict] = []
+    flux_secu: list[dict] = []  # flux de financement vers les branches (carte de la Sécu)
     if ens.get("secu"):
         rb = next(x for x in ens["secu"] if x["section"] == "charges" and x["libelle"] == "Régimes de base")
         br = [dict(nom=b, **{k: next(x for x in ens["secu"] if x["section"] == k and x["libelle"] == b)["meur"]
@@ -461,6 +462,38 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
                 budget=t5[("C", b)]["meur"], detail=dict(branche=dict(nom=b, lignes=lignes)))
             children["secu"].append(f"secu-{slug}")
             ens_terr.append(dict(id=f"ens-secu-{slug}", name=nom, color=couleur))
+        # financement (tableau 5, produits) : deux îles d'où partent des flux vers les branches. « Prélèvements affectés » :
+        # cotisations, CSG, impôts et taxes ; « État » : ce que le budget de l'État verse (compensations d'exonérations,
+        # transferts). Montant du flux = colonne de la branche ; montant du nœud = colonne « Régimes de base » (consolidée).
+        branches_t5 = [(b, f"secu-{s}") for b, s in (("Maladie", "maladie"), ("Vieillesse", "vieillesse"), ("Famille", "famille"),
+                                                      ("AT-MP", "at-mp"), ("Autonomie", "autonomie")) if f"secu-{s}" in nodes]
+        for ile, nom, couleur, codes in (("prelevements", "Prélèvements affectés à la Sécurité sociale", "#d9925c",
+                                          (("P1a", "cotisations"), ("P1c", "employeur"), ("P1d", "csg"), ("P1e", "contributions"),
+                                           ("P1f", "fiscales"))),
+                                         ("etat", "État (budget de l'État)", "#a9b3c9",
+                                          (("P1b", "exonerations"), ("P2c", "transferts")))):
+            if not all(("P1", b) in t5 for b, _ in branches_t5) or ("P1", "Régimes de base") not in t5:
+                continue
+            cap = f"secu-fin-{ile}"
+            feuilles = []
+            for code, slug in codes:
+                lib = next(l for c, l, _ in TABLEAU5 if c == code)
+                rb5 = t5[(code, "Régimes de base")]
+                parts = [(b, i, t5[(code, b)]["meur"]) for b, i in branches_t5 if t5[(code, b)]["meur"]]
+                rid = f"{cap}-{slug}"
+                # nom affiché : le libellé imprimé, sauf « Reçus de l'Etat » qui, hors du tableau, ne dit pas ce qu'il est
+                add(rid, name="Transferts reçus de l'État" if code == "P2c" else lib, kind="recette", territory=f"ens-secu-fin-{ile}", parent=cap, depth=3, budget=rb5["meur"],
+                    detail=dict(recette=dict(code=code, libelle=lib, ile=ile, meur=rb5["meur"], doc=rb5["doc"], page=rb5["page"],
+                                             extrait=rb5["extrait"],
+                                             branches=[dict(id=i, nom=b, meur=m) for b, i, m in parts])))
+                feuilles.append(rid)
+                for b, i, m in parts:
+                    flux_secu.append(dict(s=rid, t=i, kind="flux", amount=m, natures=[lib]))
+            add(cap, name=nom, kind="ressource", territory=f"ens-secu-fin-{ile}", parent="secu", depth=2,
+                budget=round(sum(nodes[f]["budget"] for f in feuilles), 3), detail=dict(ressource=dict(ile=ile)))
+            children["secu"].append(cap)
+            children[cap] = feuilles
+            ens_terr.append(dict(id=f"ens-secu-fin-{ile}", name=nom, color=couleur))
     if ens.get("collectivites"):
         tr = [x for x in ens["collectivites"] if x["section"].startswith("transferts_")]
         apul = next(x for x in ens["collectivites"] if x["section"] == "depenses_apul")
@@ -540,7 +573,9 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
         e["amount"] = round(e["amount"] + (float(c26) / 1e6 if c26 is not None else 0.0), 3)
         e["natures"].append(nature)
     edges += list(agg.values())
-    # (le flux État -> Sécurité sociale, d'un monde à l'autre, n'est plus un lien du graphe : voir la fiche « secu »)
+    # (le flux État -> Sécurité sociale, d'un monde à l'autre, n'est plus un lien du graphe : voir la fiche « secu » ; sur la
+    # carte de la Sécu, l'île « État » porte ce que le budget de l'État verse aux branches)
+    edges += flux_secu
     if "collectivites" in nodes:
         edges.append(dict(s=ROOT_ID, t="collectivites", kind="flux", amount=nodes["collectivites"]["budget"], natures=["Transferts financiers élargis de l'État"]))
 
