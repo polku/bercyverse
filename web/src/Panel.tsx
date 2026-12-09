@@ -724,6 +724,11 @@ function Poste({ ds, p, parent, byId, onJump }: {
           action {p.action} « {p.action_libelle} ». C’est une recette du régime, pas une dépense de la Sécurité sociale.
         </p>
       )}
+      {p.rattachement && (
+        <p className="small">
+          Rattachée à cette branche par le rapport : « {p.rattachement.citation} » <Src ds={ds} doc={p.doc} page={p.rattachement.page} />
+        </p>
+      )}
       {parent && <p className="muted small">Fait partie de <a onClick={() => onJump(parent.id)}>{parent.name}</a>.</p>}
     </>
   )
@@ -769,6 +774,9 @@ function Groupe({ ds, node, membres, freres, onJump }: {
       <dl>
         <dt>Total 2026</dt>
         <dd><b>{fmtM(total)}</b></dd>
+        {g?.total !== undefined && Math.abs(g.total - total) > 2 && (
+          <><dt>Total imprimé du tableau</dt><dd>{fmtM(g.total)} {g.doc && g.page ? <Src ds={ds} doc={g.doc} page={g.page} /> : null}</dd></>
+        )}
       </dl>
       <ul className="rel">
         {[...membres].sort((a, b) => (b.budget ?? -1) - (a.budget ?? -1)).map((m) => (

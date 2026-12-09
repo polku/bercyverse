@@ -37,10 +37,14 @@ SOURCES = {
     "agirc": ("20260331_CP_Resultats-Agirc-Arrco-2025.pdf",
               "https://www.agirc-arrco.fr/storage/20260331_CP_Resultats-Agirc-Arrco-2025.pdf",
               "Agirc-Arrco - Communiqué de presse du 31 mars 2026 : résultats 2025"),
+    "ccss": ("CCSS-octobre-2025.pdf",
+             "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf",
+             "Rapport à la Commission des comptes de la Sécurité sociale, octobre 2025 (résultats 2024, prévisions 2025 et 2026)"),
     "collectivites": ("Rapport-organique-finances-locales-PLF2026.pdf",
                       "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087927/file/Rapport%20organique%20finances%20locales%20PLF%202026%20VF-1.pdf",
                       "PLF 2026 - Rapport sur la situation des finances publiques locales"),
 }
+EDITEURS = {"ccss": "Direction de la Sécurité sociale (securite-sociale.fr)"}
 BRANCHES = ["Maladie", "Vieillesse", "Famille", "AT-MP", "Autonomie", "Régimes de base"]
 TOL = 0.15
 
@@ -481,10 +485,13 @@ def soldes(texte: str, page: int) -> list[Ligne]:
 def charger(conn: psycopg.Connection) -> tuple[list[Ligne], dict[str, int]]:
     docs = {}
     for k, (fichier, url, titre) in SOURCES.items():
-        docs[k] = ingest_local_pdf(conn, DIR / fichier, DocMeta(url=url, title=titre, publisher="Assemblée nationale (annexe au PLF/PLFSS)", doc_type="annexe_budgetaire"))
+        docs[k] = ingest_local_pdf(conn, DIR / fichier, DocMeta(url=url, title=titre, publisher=EDITEURS.get(k, "Assemblée nationale (annexe au PLF/PLFSS)"), doc_type="annexe_budgetaire"))
     page = lambda d, n: conn.execute("select text from pages where document_id=%s and page_no=%s", (d, n)).fetchone()[0]
     lignes = secu(page(docs["secu"], 14), 14) + tableau5(page(docs["secu"], 14), 14) + tableau17(page(docs["secu"], 18), 18) + ondam(page(docs["ondam"], 31), 31) + economies(page(docs["ondam"], 31), 31) + collectivites(page(docs["collectivites"], 31), 31, page(docs["collectivites"], 9), 9)
     lignes += niveaux({n: page(docs["ofgl_annexes"], n) for n in (8, 9, 12, 13, 14)}) + fonctions({n: page(docs["ofgl_annexes"], n) for n in (46, 47, 48, 49)}) + soldes(page(docs["ofgl_vue"], 1), 1) + retraites(page(docs["cor"], 3), 3) + agirc_arrco(page(docs["agirc"], 1), page(docs["agirc"], 2))
+    from .ccss import famille as ccss_famille, hors_ondam as ccss_hors_ondam
+
+    lignes += ccss_famille(page(docs["ccss"], 102), 102) + ccss_hors_ondam(page(docs["ccss"], 92), 92)
     conn.execute("truncate ensemble_lignes")
     for x in lignes:
         d = docs[x.source] if x.source else docs["ondam"] if x.section.startswith("ondam") else docs["secu"] if x.ensemble == "secu" else docs["collectivites"]

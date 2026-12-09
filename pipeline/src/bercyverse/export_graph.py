@@ -656,6 +656,38 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
                                         doc=regimes[0]["doc"], page=regimes[0]["page"])))
             children["secu-vieillesse"] = children.get("secu-vieillesse", []) + [gid]
             children[gid] = ids
+        # prestations détaillées, prévision 2026 (rapport CCSS d'octobre 2025) : prestations légales de la CNAF sur l'île
+        # famille ; prestations hors ONDAM sur l'île de la branche à laquelle le rapport les rattache (citation gardée)
+        from .ccss import RATTACHEMENT
+
+        for section, branche, nom, cadre in (
+                ("ccss_famille", "secu-famille", "Prestations légales (CNAF)", "Prestation légale, prévision 2026 (tous régimes)"),
+                ("ccss_hors_ondam_AT-MP", "secu-at-mp", "Prestations hors ONDAM", "Prestation hors ONDAM, prévision 2026"),
+                ("ccss_hors_ondam_Autonomie", "secu-autonomie", "Prestations hors ONDAM", "Prestation hors ONDAM, prévision 2026")):
+            ls = [x for x in ens.get("secu", []) if x["section"] == section]
+            if not ls or branche not in nodes:
+                continue
+            gid = f"{branche}-{slugify(nom)}"
+            ids = []
+            for x in ls:
+                pid = f"{gid}-{slugify(x['libelle'])}"
+                r = RATTACHEMENT.get(x["libelle"])
+                add(pid, name=x["libelle"], kind="poste", territory=nodes[branche]["territory"], parent=gid, depth=4, budget=x["meur"],
+                    detail=dict(poste=dict(libelle=x["libelle"], meur=x["meur"], doc=x["doc"], page=x["page"], extrait=x["extrait"],
+                                           cadre=cadre, **(dict(rattachement=dict(page=r[1], citation=r[2])) if r else {}))))
+                ids.append(pid)
+            tot = next((x for x in ens["secu"] if x["section"] == f"{section}_total"), None)
+            source = ("Rapport à la Commission des comptes de la Sécurité sociale, octobre 2025, fiche 2.6, tableau 1 : prestations "
+                      "légales financées par la CNAF, tous régimes, prévision 2026 (lignes les plus fines)"
+                      if section == "ccss_famille" else
+                      "Rapport à la Commission des comptes de la Sécurité sociale, octobre 2025, fiche 2.4, tableau 1 : seules les lignes "
+                      "que le rapport rattache à cette branche")
+            add(gid, name=nom, kind="groupe", territory=nodes[branche]["territory"], parent=branche, depth=3,
+                budget=round(sum(x["meur"] for x in ls), 3),
+                detail=dict(groupe=dict(source=source, doc=ls[0]["doc"], page=ls[0]["page"],
+                                        **(dict(total=tot["meur"]) if tot else {}))))
+            children[branche] = children.get(branche, []) + [gid]
+            children[gid] = ids
     if ens.get("collectivites"):
         tr = [x for x in ens["collectivites"] if x["section"].startswith("transferts_")]
         apul = next(x for x in ens["collectivites"] if x["section"] == "depenses_apul")
@@ -776,6 +808,9 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             used_docs.add(d["remuneration"].get("doc"))
         for c in d.get("controles") or []:
             used_docs.add(c.get("doc"))
+        for k in ("poste", "imposition", "groupe", "recette"):  # carte de la Sécu
+            if isinstance(d.get(k), dict):
+                used_docs.add(d[k].get("doc"))
     used_docs.discard(None)
 
     from . import redondances as _red
