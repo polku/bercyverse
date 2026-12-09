@@ -334,6 +334,125 @@
         "RGE": "Reconnu garant de l'environnement"
       },
       "note": "Situation inventée, qui rassemble des cas courants. Les cases en pointillés sont hors du budget de l'État. Les cases marquées « dans le graphe » ouvrent la fiche correspondante."
+    },
+    {
+      "id": "maire",
+      "titre": "Un maire construit une école",
+      "resume": "Le maire signe le permis et répond devant les électeurs ; chaque clé du projet est tenue par quelqu'un d'autre.",
+      "largeur": 1000,
+      "hauteur": 650,
+      "noeuds": [
+        { "id": "maire", "label": "Le maire", "sous": "une commune de 2 500 habitants", "x": 420, "y": 320, "type": "personne" },
+        { "id": "interco", "label": "Intercommunalité", "sous": "porte le plan d'urbanisme (PLUi)", "x": 170, "y": 220, "type": "hors", "graphe": "collectivites" },
+        { "id": "cdpenaf", "label": "CDPENAF", "sous": "avis sur la zone agricole", "x": 170, "y": 80 },
+        { "id": "region", "label": "Région et SCoT", "sous": "répartissent les hectares", "x": 450, "y": 120, "type": "hors", "graphe": "collectivites" },
+        { "id": "vide", "label": "Responsable du délai", "sous": "aucun lien n'y mène", "x": 700, "y": 100, "type": "vide" },
+        { "id": "permis", "label": "Permis de construire", "sous": "signé par le maire", "x": 700, "y": 320, "type": "obligation" },
+        { "id": "prefreg", "label": "Préfet de région", "sous": "tranche en cas de recours", "x": 930, "y": 80 },
+        { "id": "abf", "label": "ABF", "sous": "architecte des Bâtiments de France", "x": 930, "y": 200 },
+        { "id": "ccdsa", "label": "Commission de sécurité", "sous": "incendie et accessibilité", "x": 930, "y": 330 },
+        { "id": "drac", "label": "DRAC", "sous": "service régional de l'archéologie", "x": 930, "y": 450 },
+        { "id": "inrap", "label": "Inrap", "sous": "fait le diagnostic", "x": 930, "y": 570, "graphe": "inrap" },
+        { "id": "normes", "label": "Normes de construction", "sous": "RE2020 : de 6 à 12 % de surcoût", "x": 640, "y": 470, "type": "obligation" },
+        { "id": "prefet", "label": "Préfet de département", "sous": "choisit l'enveloppe", "x": 170, "y": 450 },
+        { "id": "p119", "label": "Dotations d'investissement", "sous": "DETR, DSIL", "x": 100, "y": 600, "graphe": "p119" },
+        { "id": "p380", "label": "Fonds vert", "x": 320, "y": 600, "graphe": "p380" },
+        { "id": "deprg", "label": "Département et région", "sous": "chacun son dossier", "x": 500, "y": 600, "type": "hors", "graphe": "collectivites" }
+      ],
+      "liens": [
+        { "id": "demande", "s": "maire", "t": "interco", "label": "demande la modification", "type": "demarche" },
+        { "id": "avis", "s": "cdpenaf", "t": "interco", "label": "avis, sous trois mois", "type": "controle" },
+        { "id": "zan", "s": "region", "t": "interco", "label": "fixent l'enveloppe (ZAN)", "type": "regle" },
+        { "id": "hectare", "s": "interco", "t": "maire", "label": "un hectare, mutualisable", "type": "regle" },
+        { "id": "signe", "s": "maire", "t": "permis", "label": "signe", "type": "demarche" },
+        { "id": "accord", "s": "abf", "t": "permis", "label": "accord obligatoire", "type": "controle" },
+        { "id": "tranche", "s": "prefreg", "t": "abf", "label": "recours sous sept jours", "type": "regle" },
+        { "id": "securite", "s": "ccdsa", "t": "permis", "label": "avant le permis, avant l'ouverture", "type": "controle" },
+        { "id": "prescrit", "s": "drac", "t": "permis", "label": "peut prescrire une fouille", "type": "controle" },
+        { "id": "diag", "s": "drac", "t": "inrap", "label": "commande le diagnostic", "type": "regle" },
+        { "id": "surcout", "s": "normes", "t": "maire", "label": "s'imposent au projet", "type": "obligation" },
+        { "id": "dot", "s": "p119", "t": "prefet", "label": "crédits", "type": "argent" },
+        { "id": "fv", "s": "p380", "t": "prefet", "label": "crédits", "type": "argent" },
+        { "id": "subv", "s": "prefet", "t": "maire", "label": "subventionne", "type": "argent" },
+        { "id": "local", "s": "deprg", "t": "maire", "label": "subventionnent", "type": "argent" }
+      ],
+      "etapes": [
+        {
+          "texte": "Une commune de 2 500 habitants a une école trop petite, dans des préfabriqués. Le maire veut construire un groupe scolaire neuf. Le seul terrain disponible est un pré en bordure du bourg, en zone agricole, à 300 mètres de l'église classée monument historique.",
+          "noeuds": ["maire"],
+          "liens": []
+        },
+        {
+          "texte": "Pour construire sur le pré, il faut modifier le plan local d'urbanisme. Mais ce plan est intercommunal : c'est l'intercommunalité qui porte la procédure. Comme elle réduit une zone agricole, la CDPENAF, commission départementale de préservation des espaces naturels, agricoles et forestiers, doit donner son avis ; elle a trois mois.",
+          "noeuds": ["interco", "cdpenaf"],
+          "liens": ["demande", "avis"],
+          "sources": [
+            { "titre": "préfecture du Rhône, la CDPENAF", "url": "https://www.rhone.gouv.fr/contenu/telechargement/59382/404196/file/La-CDPENAF-en3volets.pdf" },
+            { "titre": "préfecture des Yvelines, modification du PLU", "url": "https://www.yvelines.gouv.fr/contenu/telechargement/29614/190975/file/20240101_schema_proc_evol_doc_urba_04_modification_droit_commun_plu.pdf" }
+          ]
+        },
+        {
+          "texte": "Le pré compte aussi pour le « zéro artificialisation nette ». Les hectares constructibles sont répartis par la région, puis par le schéma de cohérence territoriale, puis par le plan intercommunal. Une loi de 2023 garantit à chaque commune au moins un hectare jusqu'en 2031, que l'intercommunalité peut mutualiser. L'école en consomme l'essentiel. Une loi d'assouplissement est en discussion : les règles peuvent changer avant la fin du chantier.",
+          "noeuds": ["region", "interco"],
+          "liens": ["zan", "hectare"],
+          "sources": [
+            { "titre": "question écrite AN n° 19370, garantie d'un hectare", "url": "https://questions.assemblee-nationale.fr/q17/17-19370QE.htm" },
+            { "titre": "Maire info, un cadre toujours mouvant", "url": "https://maire-info.com/zero-artificialisation-nette-un-cadre-toujours-mouvant-entre-avancees-et-blocages-persistants-article2-30709" }
+          ]
+        },
+        {
+          "texte": "Le permis de construire, c'est le maire qui le signe. Mais l'église est visible depuis le pré : l'architecte des Bâtiments de France doit donner son accord. S'il refuse, la commune a sept jours pour saisir le préfet de région, qui tranche.",
+          "noeuds": ["permis", "abf", "prefreg"],
+          "liens": ["signe", "accord", "tranche"],
+          "sources": [
+            { "titre": "ministère de la Culture, autorisation d'urbanisme en espace protégé", "url": "https://www.culture.gouv.fr/Media/medias-creation-rapide/fiche-pratique-demande-autorisation-d-urbanisme-en-espace-protege.pdf" },
+            { "titre": "DRAC Hauts-de-France, recours au préfet de région", "url": "https://www.culture.gouv.fr/ar/Media/Regions/Drac-Hauts-de-France/File/POLITIQUE-ET-ACTIONS-DES-SERVICES/Pole-patrimoine/ARCHITECTURE/Recours-au-prefet-pour-les-avis-emis-dans-les-espaces-proteges" }
+          ]
+        },
+        {
+          "texte": "Une école reçoit du public : une commission départementale vérifie la sécurité incendie et l'accessibilité, avant le permis puis avant l'ouverture. Le délai d'instruction du permis passe à cinq mois au moins.",
+          "noeuds": ["ccdsa", "permis"],
+          "liens": ["securite"],
+          "sources": [{ "titre": "préfecture de l'Oise, établissements recevant du public", "url": "https://www.oise.gouv.fr/index.php/contenu/telechargement/61192/374460/file/A_04_ERP%202020.pdf" }]
+        },
+        {
+          "texte": "Avant de creuser, la DRAC, direction régionale des affaires culturelles, peut prescrire un diagnostic archéologique, réalisé par l'Inrap. Si des vestiges apparaissent, elle a trois mois pour prescrire une fouille. C'est la commune, en tant qu'aménageur, qui choisit l'opérateur de la fouille et la paie.",
+          "noeuds": ["drac", "inrap", "permis"],
+          "liens": ["prescrit", "diag"],
+          "sources": [{ "titre": "ministère de la Culture, l'archéologie préventive", "url": "https://www.culture.gouv.fr/fr/thematiques/archeologie/l-archeologie-en-france/les-operations-archeologiques/l-archeologie-preventive" }]
+        },
+        {
+          "texte": "Le bâtiment doit respecter la réglementation environnementale 2020. Le Sénat estime ses surcoûts entre 6 et 12 % pour les équipements à venir, et la hausse des dépenses de construction des collectivités à 67 % en vingt ans, sans pouvoir dire quelle part revient aux normes.",
+          "noeuds": ["normes"],
+          "liens": ["surcout"],
+          "sources": [{ "titre": "Sénat, rapport n° 120 (2025-2026) sur les surcoûts de construction", "url": "https://www.senat.fr/rap/r25-120/r25-120-syn.pdf" }]
+        },
+        {
+          "texte": "Pour financer, le maire demande des subventions à l'État, au département, à la région. Pour l'État, c'est le préfet qui choisit l'enveloppe : dotations d'investissement ou Fonds vert. Chaque financeur a son dossier et son calendrier.",
+          "noeuds": ["prefet", "p119", "p380", "deprg"],
+          "liens": ["dot", "fv", "subv", "local"],
+          "sources": [{ "titre": "Banque des territoires, soutien de l'État à l'investissement local", "url": "https://www.banquedesterritoires.fr/soutien-de-letat-linvestissement-local-quelles-nouveautes-cette-annee" }]
+        },
+        {
+          "texte": "Une intercommunalité qui tient le zonage, une région qui tient les hectares, un architecte de l'État qui tient l'aspect, une commission qui tient la sécurité, un service régional qui tient le sous-sol, un préfet qui tient l'argent. Le maire signe le permis et répond devant les électeurs. Le président de l'Association des maires de France le résume ainsi : « Plus on nous parle de simplification, plus c'est compliqué. »",
+          "noeuds": ["*", "vide"],
+          "liens": ["*"],
+          "sources": [{ "titre": "Maire info, propos de David Lisnard", "url": "https://maire-info.com/le-ministre-du-logement-veut-de-la-simplification-et-plus-de-pouvoir-pour-les-maires-article2-30214" }]
+        }
+      ],
+      "sigles": {
+        "ABF": "architecte des Bâtiments de France",
+        "CDPENAF": "commission départementale de préservation des espaces naturels, agricoles et forestiers",
+        "DETR": "dotation d'équipement des territoires ruraux",
+        "DRAC": "direction régionale des affaires culturelles",
+        "DSIL": "dotation de soutien à l'investissement local",
+        "Inrap": "Institut national de recherches archéologiques préventives",
+        "PLUi": "plan local d'urbanisme intercommunal",
+        "RE2020": "réglementation environnementale 2020",
+        "SCoT": "schéma de cohérence territoriale",
+        "ZAN": "zéro artificialisation nette"
+      },
+      "note": "Situation inventée, qui rassemble des cas courants. Les cases en pointillés sont hors du budget de l'État. Les cases marquées « dans le graphe » ouvrent la fiche correspondante ; l'intercommunalité, la région et le département y sont regroupés dans « Collectivités territoriales »."
     }
   ]
 }
