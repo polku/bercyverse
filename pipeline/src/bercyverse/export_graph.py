@@ -448,17 +448,19 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
         ens_terr.append(dict(id="ens-secu", name="Sécurité sociale", color="#5fd0c0"))
         # une branche = un nœud, avec toutes les lignes du tableau 5 (colonnes avant neutralisation des transferts entre branches)
         t5 = {(x["section"][3:], x["libelle"]): x for x in ens["secu"] if x["section"].startswith("t5_")}
-        for b, slug, nom in (("Maladie", "maladie", "Branche maladie"), ("Vieillesse", "vieillesse", "Branche vieillesse"),
-                             ("Famille", "famille", "Branche famille"),
-                             ("AT-MP", "at-mp", "Branche accidents du travail et maladies professionnelles"),
-                             ("Autonomie", "autonomie", "Branche autonomie")):
+        for b, slug, nom, couleur in (("Maladie", "maladie", "Branche maladie", "#6aa3e8"),
+                                      ("Vieillesse", "vieillesse", "Branche vieillesse", "#e0b84c"),
+                                      ("Famille", "famille", "Branche famille", "#7fd1a0"),
+                                      ("AT-MP", "at-mp", "Branche accidents du travail et maladies professionnelles", "#e5645a"),
+                                      ("Autonomie", "autonomie", "Branche autonomie", "#c58af0")):
             if ("C", b) not in t5:
                 continue
             lignes = [dict(code=code, libelle=lib, parent=par, meur=t5[(code, b)]["meur"], doc=t5[(code, b)]["doc"],
                            page=t5[(code, b)]["page"], extrait=t5[(code, b)]["extrait"]) for code, lib, par in TABLEAU5]
-            add(f"secu-{slug}", name=nom, kind="branche", territory="ens-secu", parent="secu", depth=2,
+            add(f"secu-{slug}", name=nom, kind="branche", territory=f"ens-secu-{slug}", parent="secu", depth=2,
                 budget=t5[("C", b)]["meur"], detail=dict(branche=dict(nom=b, lignes=lignes)))
             children["secu"].append(f"secu-{slug}")
+            ens_terr.append(dict(id=f"ens-secu-{slug}", name=nom, color=couleur))
     if ens.get("collectivites"):
         tr = [x for x in ens["collectivites"] if x["section"].startswith("transferts_")]
         apul = next(x for x in ens["collectivites"] if x["section"] == "depenses_apul")
@@ -486,12 +488,34 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
         children[ROOT_ID].append("collectivites")
         ens_terr.append(dict(id="ens-collectivites", name="Collectivités territoriales", color="#e58ab5"))
 
+    # mondes : la Sécurité sociale a sa propre carte (le nœud « secu » y tient le rôle de la racine) ; le reste est le monde
+    # de l'État. Les coordonnées de chaque monde sont calculées à part, dans leur propre repère.
+    mondes = {ROOT_ID: "etat"}
+    if "secu" in nodes:
+        mondes["secu"] = "secu"
+    def monde_de(i: str) -> str:
+        while i not in mondes:
+            i = nodes[i]["parent"]
+        return mondes[i]
+    for i, n in nodes.items():
+        n["monde"] = monde_de(i)
+
     # coordonnées stables
     sizes = {i: node_size(n.get("budget"), n["kind"]) for i, n in nodes.items()}
-    xy = layout(children, sizes, ROOT_ID)  # vue graphe : disques imbriqués (coordonnées historiques)
     from .carte import disposer
 
-    cxy = disposer(children, {i: n["kind"] for i, n in nodes.items()}, {i: n.get("budget") for i, n in nodes.items()}, ROOT_ID)
+    kinds = {i: n["kind"] for i, n in nodes.items()}
+    budgets = {i: n.get("budget") for i, n in nodes.items()}
+    enf_etat = {k: [c for c in v if nodes[c]["monde"] == "etat"] for k, v in children.items()}
+    xy = layout(enf_etat, sizes, ROOT_ID)  # vue graphe : disques imbriqués (coordonnées historiques)
+    cxy = disposer(enf_etat, kinds, budgets, ROOT_ID)
+    if "secu" in nodes:
+        xs, cs = layout(children, sizes, "secu"), disposer(children, kinds | {"secu": "root"}, budgets, "secu")
+        # vue graphe : le disque imbriqué colle les feuilles à la racine ; avec si peu de nœuds, tous de grande taille, ils se
+        # chevaucheraient. On écarte (homothétie de centre la racine : les positions relatives sont conservées).
+        for i, n in nodes.items():
+            if n["monde"] == "secu":
+                xy[i], cxy[i] = (xs[i][0] * 3, xs[i][1] * 3), cs[i]
     for i, n in nodes.items():
         n["x"], n["y"] = round(xy[i][0], 2), round(xy[i][1], 2)
         n["cx"], n["cy"] = round(cxy[i][0], 2), round(cxy[i][1], 2)  # vue carte : îles
@@ -516,8 +540,7 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
         e["amount"] = round(e["amount"] + (float(c26) / 1e6 if c26 is not None else 0.0), 3)
         e["natures"].append(nature)
     edges += list(agg.values())
-    if "secu" in nodes:  # flux État -> Sécurité sociale : « Reçus de l'État » (régimes de base), tableau 5
-        edges.append(dict(s=ROOT_ID, t="secu", kind="flux", amount=nodes["secu"]["detail"]["ensemble"]["recu_etat"]["meur"], natures=["Reçus de l'État"]))
+    # (le flux État -> Sécurité sociale, d'un monde à l'autre, n'est plus un lien du graphe : voir la fiche « secu »)
     if "collectivites" in nodes:
         edges.append(dict(s=ROOT_ID, t="collectivites", kind="flux", amount=nodes["collectivites"]["budget"], natures=["Transferts financiers élargis de l'État"]))
 

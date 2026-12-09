@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Sigma from 'sigma'
 import { sdfCircle, sdfDiamond, sdfSquare, layerFill, pathLine, pathCurved } from 'sigma/rendering'
 import type Graph from 'graphology'
-import { loadActions, loadDataset, fmtM, type Actions, type Dataset, type DNode, type Kind } from './dataset'
+import { loadActions, loadDataset, fmtM, type Actions, type Dataset, type DNode, type Kind, type Monde } from './dataset'
 import { buildGraph, pathFromRoot } from './graph'
 import Panel from './Panel'
 import Lexique, { LexiqueContext } from './Lexique'
@@ -21,7 +21,7 @@ const TYPES: { kind: Kind; label: string }[] = [
   { kind: 'programme', label: 'Programmes' },
   { kind: 'categorie', label: 'Catégories d’opérateurs' },
   { kind: 'operateur', label: 'Opérateurs' },
-  { kind: 'ensemble', label: 'Sécu et collectivités' },
+  { kind: 'ensemble', label: 'Ensembles hors budget de l’État' },
   { kind: 'branche', label: 'Branches de la Sécu' },
   { kind: 'hors_liste_plf', label: 'Hors liste PLF' },
 ]
@@ -57,10 +57,36 @@ export default function App() {
   }, [])
   if (error) return <div className="app center">Erreur : {error}</div>
   if (!ds) return <div className="app center">Chargement de l’administration…</div>
-  return <Explorer ds={ds} />
+  return <Explorer dsTout={ds} />
 }
 
-function Explorer({ ds }: { ds: Dataset }) {
+const MONDES: { id: Monde; label: string; racine: string }[] = [
+  { id: 'etat', label: 'État', racine: 'etat' },
+  { id: 'secu', label: 'Sécurité sociale', racine: 'secu' },
+]
+const mondeDe = (n?: DNode) => n?.monde ?? 'etat'
+
+/** Le monde affiché : ses nœuds, ses liens internes, sa racine (pour la Sécu, le nœud « secu » tient le rôle de la racine). */
+function vueMonde(ds: Dataset, monde: Monde): Dataset {
+  const racine = MONDES.find((m) => m.id === monde)!.racine
+  if (monde === 'etat' && !ds.nodes.some((n) => n.monde)) return ds // données antérieures aux mondes
+  const nodes = ds.nodes.filter((n) => mondeDe(n) === monde).map((n) => (n.id === racine && n.kind !== 'root' ? { ...n, kind: 'root' as Kind, parent: null } : n))
+  const ids = new Set(nodes.map((n) => n.id))
+  const terr = new Set(nodes.map((n) => n.territory))
+  return { ...ds, root: racine, nodes, edges: ds.edges.filter((e) => ids.has(e.s) && ids.has(e.t)), territories: ds.territories.filter((t) => terr.has(t.id)) }
+}
+
+function Explorer({ dsTout }: { dsTout: Dataset }) {
+  const byIdTout = useMemo(() => new Map<string, DNode>(dsTout.nodes.map((n) => [n.id, n])), [dsTout])
+  const [monde, setMonde] = useState<Monde>(() => {
+    const { id } = parseHash()
+    if (id && byIdTout.has(id)) return mondeDe(byIdTout.get(id))
+    try { return localStorage.getItem('bercyverse:monde') === 'secu' ? 'secu' : 'etat' } catch { return 'etat' }
+  })
+  useEffect(() => {
+    try { localStorage.setItem('bercyverse:monde', monde) } catch { /* ignoré */ }
+  }, [monde])
+  const ds = useMemo(() => vueMonde(dsTout, monde), [dsTout, monde])
   const containerRef = useRef<HTMLDivElement>(null)
   const sigmaRef = useRef<Sigma | null>(null)
   // vue « carte » (îles en relief, rivières, brouillard) ou vue « graphe » (nœuds et liens)
@@ -81,12 +107,13 @@ function Explorer({ ds }: { ds: Dataset }) {
     return { dsVue: { ...ds, nodes }, terr }
   }, [ds, carte])
   const graph: Graph = useMemo(() => buildGraph(dsVue), [dsVue])
-  const byId = useMemo(() => new Map<string, DNode>(ds.nodes.map((n) => [n.id, n])), [ds])
+  const byId = byIdTout // les fiches, la recherche et les listes voient tous les mondes
 
   const [revealed, setRevealed] = useState<Set<string>>(() => {
-    const base = loadRevealed(ds.root)
+    const base = loadRevealed(dsTout.root)
     for (const id of [...base]) if (!byId.has(id)) base.delete(id) // identifiants obsolètes
-    if (base.size === 0) base.add(ds.root)
+    base.add(dsTout.root)
+    base.add(ds.root)
     const { id, via } = parseHash()
     if (id && byId.has(id)) {
       for (const v of via) if (byId.has(v)) base.add(v)
@@ -148,7 +175,7 @@ function Explorer({ ds }: { ds: Dataset }) {
 
   const frontier = useMemo(() => {
     const f = new Set<string>()
-    for (const id of revealed) for (const n of graph.neighbors(id)) if (!revealed.has(n)) f.add(n)
+    for (const id of revealed) if (graph.hasNode(id)) for (const n of graph.neighbors(id)) if (!revealed.has(n)) f.add(n) // nœuds de l'autre monde : ignorés
     return f
   }, [revealed, graph])
   const frontierRef = useRef(frontier)
@@ -194,8 +221,17 @@ function Explorer({ ds }: { ds: Dataset }) {
     )
   }, [])
 
+  const mondeRef = useRef(monde)
+  mondeRef.current = monde
+  const changerMonde = useCallback((m: Monde) => {
+    if (m === mondeRef.current) return
+    setMonde(m)
+    const racine = MONDES.find((x) => x.id === m)!.racine
+    setRevealed((prev) => (prev.has(racine) ? prev : new Set(prev).add(racine)))
+  }, [])
   const select = useCallback(
     (id: string | null) => {
+      if (id && byIdTout.has(id)) changerMonde(mondeDe(byIdTout.get(id))) // une fiche d'un autre monde ouvre sa carte
       setSelected(id)
       if (id) {
         reveal(id)
@@ -213,7 +249,7 @@ function Explorer({ ds }: { ds: Dataset }) {
         history.replaceState(null, '', location.pathname)
       }
     },
-    [reveal],
+    [reveal, byIdTout, changerMonde],
   )
 
   // Instance Sigma (vue carte)
@@ -238,7 +274,7 @@ function Explorer({ ds }: { ds: Dataset }) {
         if (carteRef.current) {
           // sur la carte, des marqueurs discrets : le relief et les rivières portent l'information
           const k = kindOf.get(id)
-          res.size = Math.min(data.size, k === 'root' ? 10 : k === 'ensemble' ? 12 : k === 'mission' ? 8 : k === 'programme' || k === 'branche' ? 5.5 : 4)
+          res.size = Math.min(data.size, k === 'root' ? 10 : k === 'ensemble' ? 12 : k === 'mission' || k === 'branche' ? 8 : k === 'programme' ? 5.5 : 4)
           if (k === 'root') res.labelVisibility = 'hidden'
         }
         if (rev) {
@@ -346,18 +382,20 @@ function Explorer({ ds }: { ds: Dataset }) {
   }
 
   const resetFog = () => {
-    setRevealed(new Set([ds.root]))
+    setRevealed(new Set([dsTout.root, ds.root]))
     select(null)
     setTimeout(() => fitView(new Set([ds.root, ...graph.neighbors(ds.root)])), 50)
   }
-  const revealAll = () => setRevealed(new Set(ds.nodes.map((n) => n.id)))
+  const revealAll = () => setRevealed(new Set(dsTout.nodes.map((n) => n.id)))
   const jump = (id: string) => {
+    const autre = mondeDe(byIdTout.get(id)) !== monde
     select(id)
-    setTimeout(() => focusNode(id), 50)
+    if (!autre) setTimeout(() => focusNode(id), 50) // sinon la nouvelle carte se centre d'elle-même sur la sélection
   }
   // Depuis la recherche : on révèle le chemin depuis la racine (comme un lien partagé), puis on y va.
   const decouvrir = (id: string) => {
-    const chemin = pathFromRoot(graph, ds.root, id)
+    const chemin: string[] = []
+    for (let c: string | null | undefined = id; c; c = byIdTout.get(c)?.parent) chemin.push(c)
     setRevealed((prev) => new Set([...prev, ...chemin]))
     jump(id)
   }
@@ -369,10 +407,11 @@ function Explorer({ ds }: { ds: Dataset }) {
   // Dépenses de l'État révélées : crédits de paiement 2026 des programmes découverts (les programmes sont disjoints :
   // aucun montant n'est compté deux fois). Les opérateurs, flux et ensembles hors État ne s'y ajoutent pas.
   const depensesRevelees = useMemo(
-    () => ds.nodes.filter((n) => n.kind === 'programme' && revealed.has(n.id)).reduce((a, n) => a + (n.budget ?? 0), 0),
-    [ds, revealed],
+    () => dsTout.nodes.filter((n) => n.kind === 'programme' && revealed.has(n.id)).reduce((a, n) => a + (n.budget ?? 0), 0),
+    [dsTout, revealed],
   )
-  const depensesTotal = ds.nodes.find((n) => n.id === ds.root)?.budget ?? 0
+  const depensesTotal = dsTout.nodes.find((n) => n.id === dsTout.root)?.budget ?? 0
+  const decouvertsMonde = useMemo(() => ds.nodes.filter((n) => revealed.has(n.id)).length, [ds, revealed])
   const missionsSeen = carte ? ds.territories.filter((t) => revealed.has(t.id)) : ds.territories
 
   return (
@@ -381,16 +420,26 @@ function Explorer({ ds }: { ds: Dataset }) {
       {carte && <div ref={carteHote} className="carte-couche" />}
       <div ref={containerRef} className="canvas" />
 
-      <Recherche ds={ds} actions={actions} revealed={revealed} onPickNode={decouvrir} onPickAction={decouvrirAction} onPickMinistere={(id) => setMin({ focus: id })} />
+      <Recherche ds={dsTout} actions={actions} revealed={revealed} onPickNode={decouvrir} onPickAction={decouvrirAction} onPickMinistere={(id) => setMin({ focus: id })} />
 
       <header className="hud">
         <h1>Bercyverse</h1>
+        <div className="mondes" role="tablist" aria-label="Carte affichée">
+          {MONDES.map((m) => (
+            <button key={m.id} role="tab" aria-selected={monde === m.id} className={monde === m.id ? 'actif' : ''}
+                    onClick={() => { select(null); changerMonde(m.id) }}>
+              {m.label}
+            </button>
+          ))}
+        </div>
         {carte && <div className="progress">
           <div className="bar">
-            <div style={{ width: `${(revealed.size / ds.nodes.length) * 100}%` }} />
+            <div style={{ width: `${(decouvertsMonde / ds.nodes.length) * 100}%` }} />
           </div>
           <span>
-            {revealed.size} / {ds.nodes.length} nœuds découverts · {fmtM(depensesRevelees)} de dépenses de l’État révélées sur {fmtM(depensesTotal)}
+            {decouvertsMonde} / {ds.nodes.length} nœuds découverts
+            {monde === 'etat' && <> · {fmtM(depensesRevelees)} de dépenses de l’État révélées sur {fmtM(depensesTotal)}</>}
+            {monde === 'secu' && <> · régimes de base de la Sécurité sociale, hors budget de l’État</>}
           </span>
         </div>}
         <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu}>
@@ -408,7 +457,7 @@ function Explorer({ ds }: { ds: Dataset }) {
         </div>
         <fieldset className="types">
           <legend>Types affichés</legend>
-          {TYPES.map((t) => (
+          {TYPES.filter((t) => ds.nodes.some((n) => n.kind === t.kind)).map((t) => (
             <label key={t.kind}>
               <input type="checkbox" checked={!masques.has(t.kind)} onChange={() => basculer(t.kind)} />
               {t.label} <small>{nbParType.get(t.kind) ?? 0}</small>
@@ -442,10 +491,10 @@ function Explorer({ ds }: { ds: Dataset }) {
       </header>
 
       {node && (
-        <Panel ds={ds} node={node} byId={byId} actions={actions?.[node.id] ?? null} actionCible={actionCible?.prog === node.id ? actionCible.code : null} onJump={jump} onMinistere={(id) => setMin({ focus: id })} onShare={share} onClose={() => select(null)} />
+        <Panel ds={dsTout} node={node} byId={byId} actions={actions?.[node.id] ?? null} actionCible={actionCible?.prog === node.id ? actionCible.code : null} onJump={jump} onMinistere={(id) => setMin({ focus: id })} onShare={share} onClose={() => select(null)} />
       )}
-      {min && <Ministeres key={min.focus ?? 'liste'} ds={ds} byId={byId} revealed={revealed} focus={min.focus} onJump={jump} onClose={() => setMin(null)} />}
-      {dysf && <Dysfonctionnements ds={ds} byId={byId} revealed={revealed} surligne={surligne} onSurligne={setSurligne} onJump={decouvrir} onClose={() => setDysf(false)} />}
+      {min && <Ministeres key={min.focus ?? 'liste'} ds={dsTout} byId={byId} revealed={revealed} focus={min.focus} onJump={jump} onClose={() => setMin(null)} />}
+      {dysf && <Dysfonctionnements ds={dsTout} byId={byId} revealed={revealed} surligne={surligne} onSurligne={setSurligne} onJump={decouvrir} onClose={() => setDysf(false)} />}
       {lexique && <Lexique focus={lexique.focus} onClose={() => setLexique(null)} />}
       {toast && <div className="toast">{toast}</div>}
     </div>

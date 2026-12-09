@@ -19,17 +19,23 @@ CHENAL = 120.0  # mer libre entre Bercy et la première île
 MER = 34.0  # mer minimale entre deux îles
 
 
-def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str]) -> tuple[dict[str, tuple[float, float]], float]:
+def rayon_branche(budget_meur: float | None) -> float:
+    """Rayon de l'île d'une branche de la Sécu (même formule côté front, `carte/relief.ts`)."""
+    return 26.0 + math.sqrt(max(0.0, budget_meur or 0.0)) / 14.0
+
+
+def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str],
+         budget: float | None = None) -> tuple[dict[str, tuple[float, float]], float]:
     """Positions locales (centre = capitale) et rayon de l'île."""
     rng = random.Random(zlib.crc32(capitale.encode()))
-    progs = sorted(k for k in children.get(capitale, []) if kind[k] in ("programme", "branche"))
+    progs = sorted(k for k in children.get(capitale, []) if kind[k] == "programme")
     feuilles_prog: list[tuple[str, str | None, str]] = []  # (programme, catégorie, nœud)
     for p in progs:
         for k in sorted(children.get(p, [])):
             feuilles_prog.append((p, None, k))
             for m in sorted(children.get(k, [])):
                 feuilles_prog.append((p, k, m))
-    autres = [k for k in children.get(capitale, []) if kind[k] not in ("programme", "branche")]  # organisme rattaché directement
+    autres = [k for k in children.get(capitale, []) if kind[k] != "programme"]  # organisme rattaché directement
     for k in sorted(autres):
         feuilles_prog.append(("", None, k))
         for m in sorted(children.get(k, [])):
@@ -39,13 +45,14 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str]) ->
     R = 22.0 + math.sqrt(max(n, len(progs))) * 9.5
     if kind[capitale] == "ensemble":  # Sécurité sociale, collectivités : un seul nœud, mais un continent
         R = 62.0
+    if kind[capitale] == "branche":  # carte de la Sécu : une île par branche, à la mesure de ses charges
+        R = max(R, rayon_branche(budget))
     pos: dict[str, tuple[float, float]] = {capitale: (0.0, 0.0)}
     angle_prog = {}
     for i, p in enumerate(progs):
         a = (i + 0.5) / max(1, len(progs)) * 2 * math.pi
         angle_prog[p] = a
-        k = 0.45 if kind[capitale] == "ensemble" else 0.24  # branches de la Sécu : couronne plus large, l'île n'a qu'elles
-        pos[p] = (math.cos(a) * R * k, math.sin(a) * R * k)
+        pos[p] = (math.cos(a) * R * 0.24, math.sin(a) * R * 0.24)
     angle_prog[""] = 0.0
     if not n:
         return pos, R
@@ -148,15 +155,16 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str]) ->
 def disposer(children: dict[str, list[str]], kind: dict[str, str], budget: dict[str, float | None], root: str) -> dict[str, tuple[float, float]]:
     iles = []
     for c in children.get(root, []):
-        pos, R = _ile(c, children, kind)
+        pos, R = _ile(c, children, kind, budget.get(c))
         iles.append((c, pos, R, budget.get(c) or 0.0))
     # les plus gros budgets au plus près de Bercy
     iles.sort(key=lambda x: (-x[3], x[0]))
     posees: list[tuple[float, float, float]] = [(0.0, 0.0, R_BERCY + CHENAL - MER)]
     out = {root: (0.0, 0.0)}
-    for c, pos, R, _ in iles:
+    peu = len(iles) <= 8  # monde à quelques îles (carte de la Sécu) : réparties tout autour du centre, pas en spirale
+    for k, (c, pos, R, _) in enumerate(iles):
         rc = R * 1.27  # contour irrégulier : jusqu'à +25 %
-        rho, theta = R_BERCY + CHENAL + rc, 0.0
+        rho, theta = R_BERCY + CHENAL + rc, (2 * math.pi * k / len(iles) if peu else 0.0)
         while any((rho * math.cos(theta) - x) ** 2 + (rho * math.sin(theta) - y) ** 2 < (rc + r + MER) ** 2 for x, y, r in posees):
             theta += 0.11
             rho += 0.9

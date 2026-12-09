@@ -202,8 +202,8 @@ export class CarteCouche {
     switch (n.kind) {
       case 'root': t(n.x, n.y, R_BERCY * 1.5); break
       case 'ensemble': t(n.x, n.y, 75); break
-      case 'mission': t(n.x, n.y, 34); break
       case 'branche':
+      case 'mission': t(n.x, n.y, 34); break
       case 'programme': {
         t(n.x, n.y, 24)
         const tronc = this.segs.filter((x) => x.sg.source === id).reduce((m, x) => Math.max(m, x.sg.meur), 0)
@@ -411,9 +411,9 @@ export class CarteCouche {
       }
       ctx.globalAlpha = a && n.id !== a && !lies?.has(n.id) ? 0.35 : 1
       switch (n.kind) {
+        case 'branche':
         case 'mission': cercle(x, y, 7 * kz, PAPIER, ENCRE, 1.6 * kz); cercle(x, y, 3 * kz, ENCRE, null); break
         case 'ensemble': cercle(x, y, 10 * kz, PAPIER, ENCRE, 1.8 * kz); cercle(x, y, 6.5 * kz, null, ENCRE, 1.2 * kz); cercle(x, y, 2.6 * kz, ENCRE, null); break
-        case 'branche':
         case 'programme': cercle(x, y, 5.2 * kz, PAPIER, ENCRE, 1.3 * kz); ctx.fillStyle = ENCRE; ctx.fillRect(x - 2.2 * kz, y - 2.2 * kz, 4.4 * kz, 4.4 * kz); break
         default: {
           const rr = (this.rayonSym.get(n.id) ?? 3) * kz
@@ -438,9 +438,10 @@ export class CarteCouche {
       texte(DEVISES[i], 0, 0, `italic ${fs}px Georgia, 'Times New Roman', serif`, '#d8cba6', 3, 0.75)
       ctx.restore()
     })
+    const peu = this.noms.length <= 12 // monde à quelques îles (carte de la Sécu) : tous les noms restent lisibles
     for (const nm of this.noms) {
       const choisie = nm.ile.id === a
-      if (!vu(nm.ile.id) || (!choisie && ((nm.taille < 15 && r > 0.45) || (nm.taille < 6 && r > 0.25)))) continue
+      if (!vu(nm.ile.id) || (!choisie && !peu && ((nm.taille < 15 && r > 0.45) || (nm.taille < 6 && r > 0.25)))) continue
       const fs = Math.max(11, Math.min(22, 13 / Math.sqrt(r)))
       const [x, y] = ecran(nm.ile.x, nm.ile.y)
       texte(nm.ile.name, x, y - fs * 1.1, `italic 700 ${fs}px Georgia, 'Times New Roman', serif`, choisie ? '#f0d27a' : '#e8ecf4', 4, choisie ? 1 : Math.max(0, Math.min(1, (r - 0.05) / 0.15)))

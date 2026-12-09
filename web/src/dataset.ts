@@ -105,10 +105,14 @@ export interface Detail {
   couverture?: { programmes: number; chiffres: number; ventiles?: number }
 }
 
+/** Chaque monde a sa carte : l'État (racine « etat ») et la Sécurité sociale (racine « secu »). */
+export type Monde = 'etat' | 'secu'
+
 export interface DNode {
   id: string
   name: string
   kind: Kind
+  monde?: Monde
   territory: string
   parent: string | null
   depth: number
