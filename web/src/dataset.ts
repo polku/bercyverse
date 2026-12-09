@@ -2,7 +2,7 @@
 // Hiérarchie de la loi de finances : État -> mission -> programme -> [catégorie ->] organisme.
 // Montants en M€, exercice 2026 (PLF) ; LFI 2025 conservée en comparaison. Un montant absent = non documenté.
 
-export type Kind = 'root' | 'mission' | 'programme' | 'categorie' | 'operateur' | 'ensemble' | 'branche' | 'ressource' | 'recette' | 'hors_liste_plf'
+export type Kind = 'root' | 'mission' | 'programme' | 'categorie' | 'operateur' | 'ensemble' | 'branche' | 'ressource' | 'recette' | 'imposition' | 'poste' | 'groupe' | 'hors_liste_plf'
 
 /** Subvention d'équilibre de l'État à un régime spécial, rattachée à l'action de programme qui la paie. */
 export interface VersementSecu {
@@ -127,6 +127,12 @@ export interface Detail {
   } | null
   /** Île de financement de la Sécurité sociale (prélèvements affectés, ou État). */
   ressource?: { ile: 'prelevements' | 'etat'; regimes?: VersementSecu[]; impositions?: ImpositionSecu[] } | null
+  /** Imposition affectée à la Sécurité sociale (tableau 31 de l'annexe 3), une montagne de l'île des prélèvements. */
+  imposition?: ImpositionSecu | null
+  /** Poste de dépense de la Sécurité sociale (ex. sous-objectif de l'ONDAM). */
+  poste?: { libelle: string; meur: number; doc: number; page: number; extrait: string; cadre: string } | null
+  /** Groupe de lignes (catégorie d'impositions, ONDAM…) : un territoire sur la carte. */
+  groupe?: { source: string; doc?: number; page?: number } | null
   /** Programme : subventions d'équilibre aux régimes spéciaux qu'il verse (tableau 17 de l'annexe 3 du PLFSS 2026). */
   versements_secu?: (VersementSecu & { cible: string })[] | null
   /** Programme : nombre d'indicateurs du RAP et décompte des appréciations publiées (« cible atteinte »…). */
@@ -231,6 +237,9 @@ export const KIND_LABEL: Record<Kind, string> = {
   branche: 'Branche de la Sécurité sociale',
   ressource: 'Financement de la Sécurité sociale',
   recette: 'Recette de la Sécurité sociale',
+  imposition: 'Imposition affectée à la Sécurité sociale',
+  poste: 'Poste de dépense de la Sécurité sociale',
+  groupe: 'Groupe de lignes de la Sécurité sociale',
 }
 
 export async function loadDataset(): Promise<Dataset> {

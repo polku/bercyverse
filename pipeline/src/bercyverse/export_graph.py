@@ -9,6 +9,7 @@ import colorsys
 import json
 import math
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -21,6 +22,42 @@ from .referentiel import key, slugify
 
 ROOT_ID = "etat"
 GAP = 3.0
+
+
+_PETITS_MOTS = {"ET", "DE", "DU", "DES", "LE", "LA", "LES", "SUR", "AU", "AUX"}
+
+
+def _sans_accents(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
+def nom_categorie(titre: str, vocabulaire: dict[str, Counter] | None = None) -> str:
+    """Nom court d'une catégorie du tableau 31 (titre en capitales) pour la carte : sans le préfixe commun « Impôts, taxes et
+    contributions sur (les|l') », en minuscules ; les sigles (mots en capitales de 4 lettres au plus, hors petits mots) restent.
+    Les capitales du document n'ont pas d'accents : chaque mot reprend la forme minuscule la plus fréquente dans les textes
+    collectés (`vocabulaire` : forme sans accents -> formes rencontrées et leur nombre)."""
+    s = re.sub(r"^IMP[OÔ]TS, TAXES ET CONTRIBUTIONS SUR (?:LES |L'|L’)", "", titre.strip())
+
+    def mot(m: str) -> str:
+        if len(m) <= 4 and m.isalpha() and m.isupper() and m not in _PETITS_MOTS:
+            return m
+        base, ponct = re.fullmatch(r"(.*?)([,.;:]?)", m.lower()).groups()  # type: ignore[union-attr]
+        formes = (vocabulaire or {}).get(_sans_accents(base))
+        return (formes.most_common(1)[0][0] if formes else base) + ponct
+
+    out = " ".join(mot(m) for m in s.split())
+    return out[:1].upper() + out[1:]
+
+
+def vocabulaire(conn, titres: list[str]) -> dict[str, Counter]:
+    """Formes minuscules, dans tout le corpus collecté, des mots de `titres` (cherchés sans tenir compte des accents)."""
+    v: dict[str, Counter] = {}
+    for m in {_sans_accents(m.lower()) for t in titres for m in re.findall(r"[A-Za-zÀ-ÿ']+", t) if len(m) > 4}:
+        motif = "".join({"a": "[aàâä]", "e": "[eéèêë]", "i": "[iîï]", "o": "[oôö]", "u": "[uùûü]", "c": "[cç]"}.get(c, c) for c in m)
+        v[m] = Counter(f for (f,) in conn.execute(
+            r"select (regexp_matches(text, %s, 'g'))[1] from pages where text ~ %s limit 2000",
+            (rf"\m({motif})\M", rf"\m{motif}\M")).fetchall())
+    return v
 
 
 def node_size(budget_meur: float | None, kind: str) -> float:
@@ -529,6 +566,44 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
                     dict(libelles=l, categorie=c, recouvrement=r, m2026=float(a) if a is not None else None,
                          m2025=float(b) if b is not None else None, doc=d, page=p, extrait=e)
                     for l, c, r, a, b, d, p, e in imp]
+                # sur la carte : un territoire par catégorie du tableau, une montagne par imposition (à la mesure de son
+                # montant 2026 ; une cellule de montant commune à plusieurs impositions = un seul nœud)
+                ter = nodes["secu-fin-prelevements"]["territory"]
+                voc = vocabulaire(conn, list({c for _, c, *_ in imp}))
+                for c in dict.fromkeys(x["categorie"] for x in nodes["secu-fin-prelevements"]["detail"]["ressource"]["impositions"]):
+                    gid = f"secu-imp-{slugify(c)}"
+                    ms = []
+                    for k, x in enumerate(nodes["secu-fin-prelevements"]["detail"]["ressource"]["impositions"], 1):
+                        if x["categorie"] != c:
+                            continue
+                        add(f"secu-imp-{k}", name=" ; ".join(x["libelles"]), kind="imposition", territory=ter, parent=gid, depth=4,
+                            budget=x["m2026"], detail=dict(imposition=x))
+                        ms.append(f"secu-imp-{k}")
+                    add(gid, name=nom_categorie(c, voc), kind="groupe", territory=ter, parent="secu-fin-prelevements", depth=3,
+                        budget=round(sum(nodes[m]["budget"] or 0 for m in ms), 3),
+                        detail=dict(groupe=dict(source=f"Tableau 31 de l'annexe 3 du PLFSS 2026 (impositions affectées), catégorie « {c} »")))
+                    children["secu-fin-prelevements"].append(gid)
+                    children[gid] = ms
+        # ONDAM : ses sous-objectifs (annexe 5, tableau p. 31) sur l'île de la branche qui les finance. Les deux sous-objectifs
+        # médico-sociaux (établissements et services pour personnes âgées, pour personnes handicapées) sont financés par la
+        # branche autonomie (annexe 5, p. 15) ; les autres par la branche maladie.
+        ondam = [x for x in ens.get("secu", []) if x["section"] == "ondam" and x["libelle"] != "ONDAM total"]
+        if ondam and "secu-maladie" in nodes and "secu-autonomie" in nodes:
+            for br in ("maladie", "autonomie"):
+                ls = [x for x in ondam if (br == "autonomie") == x["libelle"].startswith("Établissements et services pour personnes")]
+                gid = f"secu-ondam-{br}"
+                for x in ls:
+                    sid = f"secu-ondam-{slugify(x['libelle'])}"
+                    add(sid, name=x["libelle"], kind="poste", territory=nodes[f"secu-{br}"]["territory"], parent=gid, depth=4,
+                        budget=x["meur"], detail=dict(poste=dict(libelle=x["libelle"], meur=x["meur"], doc=x["doc"], page=x["page"],
+                                                                 extrait=x["extrait"], cadre="ONDAM 2026, sous-objectif")))
+                add(gid, name="ONDAM" + (" médico-social" if br == "autonomie" else ""), kind="groupe",
+                    territory=nodes[f"secu-{br}"]["territory"], parent=f"secu-{br}", depth=3,
+                    budget=round(sum(x["meur"] for x in ls), 3),
+                    detail=dict(groupe=dict(source="Annexe 5 du PLFSS 2026 (ONDAM), sous-objectifs 2026 ; financement par branche : p. 15",
+                                            doc=ls[0]["doc"], page=15)))
+                children[f"secu-{br}"] = children.get(f"secu-{br}", []) + [gid]
+                children[gid] = [f"secu-ondam-{slugify(x['libelle'])}" for x in ls]
     if ens.get("collectivites"):
         tr = [x for x in ens["collectivites"] if x["section"].startswith("transferts_")]
         apul = next(x for x in ens["collectivites"] if x["section"] == "depenses_apul")

@@ -59,6 +59,9 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   for (const v of [d.ensemble?.total, d.ensemble?.recu_etat, d.ensemble?.depenses_apul]) if (v) track(v.doc, v.page)
   d.branche?.lignes.forEach((v) => track(v.doc, v.page))
   if (d.recette) track(d.recette.doc, d.recette.page)
+  for (const v of [d.imposition, d.poste]) if (v) track(v.doc, v.page)
+  if (d.groupe?.doc && d.groupe.page) track(d.groupe.doc, d.groupe.page)
+  if (node.kind === 'groupe') children.forEach((c) => { for (const v of [c.detail.imposition, c.detail.poste]) if (v) track(v.doc, v.page) })
   d.ressource?.impositions?.forEach((v) => track(v.doc, v.page))
   for (const v of [...(d.ressource?.regimes ?? []), ...(d.versements_secu ?? [])]) { track(v.doc, v.page); track(v.action_doc, v.action_page) }
   if (d.ressource) children.forEach((c) => c.detail.recette && track(c.detail.recette.doc, c.detail.recette.page))
@@ -76,8 +79,9 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   const nbActions = node.kind === 'programme' ? (actions?.length ?? 0) : 0
   // ce que le nœud reçoit / ce qu'il dépense : un organisme n'est connu que par ses financements, une recette ou un financeur
   // de la Sécu que par ce qu'ils apportent ; programmes, missions et racine dépensent
-  const aRecettes = isOrg || ['recette', 'ressource', 'branche', 'ensemble'].includes(node.kind)
-  const aDepenses = !isOrg && node.kind !== 'recette' && node.kind !== 'ressource'
+  const groupeRecettes = node.kind === 'groupe' && children.some((c) => c.kind === 'imposition')
+  const aRecettes = isOrg || groupeRecettes || ['recette', 'ressource', 'branche', 'ensemble', 'imposition'].includes(node.kind)
+  const aDepenses = !isOrg && !groupeRecettes && !['recette', 'ressource', 'imposition'].includes(node.kind)
   const onglets = ([
     aRecettes && { id: 'recettes', label: 'Recettes 2026' },
     aDepenses && { id: 'depenses', label: 'Dépenses 2026' },
@@ -245,6 +249,8 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
       {node.kind === 'ensemble' && d.ensemble && <Ensemble ds={ds} e={d.ensemble} vue="recettes" financeurs={children} onJump={onJump} />}
       {node.kind === 'branche' && d.branche && <Branche ds={ds} b={d.branche} vue="recettes" />}
       {node.kind === 'recette' && d.recette && <Recette ds={ds} r={d.recette} byId={byId} onJump={onJump} />}
+      {node.kind === 'imposition' && d.imposition && <Imposition ds={ds} i={d.imposition} />}
+      {groupeRecettes && <Groupe ds={ds} node={node} membres={children} onJump={onJump} />}
       {node.kind === 'ressource' && d.ressource && (
         <Ressource ds={ds} ile={d.ressource.ile} regimes={d.ressource.regimes ?? []} imp={d.ressource.impositions ?? undefined} recettes={children} byId={byId} onJump={onJump} />
       )}
@@ -255,6 +261,13 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         <Ensemble ds={ds} e={d.ensemble} vue="depenses" financeurs={children} onJump={onJump} />
       ) : node.kind === 'branche' && d.branche ? (
         <Branche ds={ds} b={d.branche} vue="depenses" />
+      ) : node.kind === 'groupe' ? (
+        <Groupe ds={ds} node={node} membres={children} onJump={onJump} />
+      ) : node.kind === 'poste' && d.poste ? (
+        <dl>
+          <dt>{d.poste.cadre}</dt>
+          <dd><b>{fmtM(d.poste.meur)}</b> <Src ds={ds} doc={d.poste.doc} page={d.poste.page} /></dd>
+        </dl>
       ) : node.kind === 'programme' ? (
         d.credits ? (
           <>
@@ -693,6 +706,58 @@ function Branche({ ds, b, vue }: { ds: Dataset; b: NonNullable<Detail['branche']
 }
 
 const pct = (a: number, b: number) => `${((100 * a) / b).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %`
+
+/** Une imposition du tableau 31 (annexe 3 du PLFSS 2026). */
+function Imposition({ ds, i }: { ds: Dataset; i: ImpositionSecu }) {
+  return (
+    <>
+      {i.libelles.length > 1 && (
+        <>
+          <p className="muted small">{i.libelles.length} impositions dont le document donne le montant en commun :</p>
+          <ul className="rel">{i.libelles.map((l) => <li key={l}>{l}</li>)}</ul>
+        </>
+      )}
+      <dl>
+        <dt>Prévision 2026</dt>
+        <dd><b>{i.m2026 === null ? 'non chiffré' : fmtM(i.m2026)}</b> <Src ds={ds} doc={i.doc} page={i.page} /></dd>
+        <dt>Prévision 2025</dt>
+        <dd>{i.m2025 === null ? 'non chiffré' : fmtM(i.m2025)}</dd>
+        <dt>Recouvrée par</dt>
+        <dd>{i.recouvrement || '—'}</dd>
+        <dt>Catégorie du tableau</dt>
+        <dd>{i.categorie}</dd>
+      </dl>
+      <p className="muted small">
+        Tableau 31 de l’annexe 3 du PLFSS 2026. Il couvre toutes les impositions affectées à la Sécurité sociale, au-delà des seuls
+        régimes de base (par exemple la CRDS, affectée à la CADES) : ces montants ne se comparent pas aux recettes du tableau 5. La
+        répartition entre caisses et fonds n’est pas reprise.
+      </p>
+    </>
+  )
+}
+
+/** Un groupe de lignes (catégorie d'impositions, ONDAM…) : ses membres, du plus gros au plus petit. */
+function Groupe({ ds, node, membres, onJump }: { ds: Dataset; node: DNode; membres: DNode[]; onJump: (id: string) => void }) {
+  const g = node.detail.groupe
+  const total = membres.reduce((a, m) => a + (m.budget ?? 0), 0)
+  return (
+    <>
+      <dl>
+        <dt>Total 2026</dt>
+        <dd><b>{fmtM(total)}</b></dd>
+      </dl>
+      <ul className="rel">
+        {[...membres].sort((a, b) => (b.budget ?? -1) - (a.budget ?? -1)).map((m) => (
+          <li key={m.id}>
+            <a onClick={() => onJump(m.id)}>{m.name}</a> <b>{m.budget === null || m.budget === undefined ? 'non chiffré' : fmtM(m.budget)}</b>{' '}
+            {m.budget ? <small className="pct">{pct(m.budget, total)}</small> : null}
+          </li>
+        ))}
+      </ul>
+      {g && <p className="muted small">{g.source}{g.doc && g.page ? <> <Src ds={ds} doc={g.doc} page={g.page} /></> : null}</p>}
+    </>
+  )
+}
 
 /** Ce que l'île « État » de la carte de la Sécu représente, et le risque de double compte. */
 function NoteEtat({ ds, onJump }: { ds: Dataset; onJump: (id: string) => void }) {

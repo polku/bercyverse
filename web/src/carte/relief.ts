@@ -74,7 +74,9 @@ export function champ(ds: Dataset, res = 520): Champ {
   const idx = new Map(iles.map((id, i) => [id, i]))
   const recu = new Map<string, number>()
   for (const e of ds.edges) if (e.kind === 'flux') recu.set(e.t, (recu.get(e.t) ?? 0) + (e.amount ?? 0))
-  const maxOp = Math.max(1, ...ds.nodes.filter((n) => n.kind === 'operateur' || n.kind === 'categorie').map((n) => recu.get(n.id) ?? 0))
+  // imposition ou poste de la Sécu : pas de flux entrant, sa montagne est à la mesure de son montant
+  for (const n of ds.nodes) if ((n.kind === 'imposition' || n.kind === 'poste') && n.budget) recu.set(n.id, n.budget)
+  const maxOp = Math.max(1, ...ds.nodes.filter((n) => ['operateur', 'categorie', 'imposition', 'poste'].includes(n.kind)).map((n) => recu.get(n.id) ?? 0))
   const imp = (m: number) => Math.log10(1 + m) / Math.log10(1 + maxOp)
 
   const borne = Math.max(...ds.nodes.map((n) => Math.max(Math.abs(n.x), Math.abs(n.y)))) + 70

@@ -116,12 +116,12 @@ const lisser = (anneaux: Pt[][]): Path2D => {
 export function territoires(nodes: DNode[]): Map<string, Territoire> {
   const byId = new Map(nodes.map((n) => [n.id, n]))
   const membres = new Map<string, DNode[]>()
-  for (const n of nodes) if (n.parent && byId.get(n.parent)?.kind === 'categorie')
+  for (const n of nodes) if (n.parent && ['categorie', 'groupe'].includes(byId.get(n.parent)?.kind ?? ''))
     membres.set(n.parent, [...(membres.get(n.parent) ?? []), n])
   const out = new Map<string, Territoire>()
   // tous les nœuds qui découpent l'espace (les catégories n'en font pas partie : leur nœud est déplacé au cœur
   // de leur propre territoire)
-  const sites = nodes.filter((n) => n.kind !== 'categorie' && n.kind !== 'root')
+  const sites = nodes.filter((n) => n.kind !== 'categorie' && n.kind !== 'groupe' && n.kind !== 'root')
   for (const [id, ms] of membres) {
     const xs = ms.map((n) => n.x), ys = ms.map((n) => n.y)
     const m = RAYON + 2 * PAS

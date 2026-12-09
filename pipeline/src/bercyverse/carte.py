@@ -29,14 +29,15 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str],
          budget: float | None = None) -> tuple[dict[str, tuple[float, float]], float]:
     """Positions locales (centre = capitale) et rayon de l'île."""
     rng = random.Random(zlib.crc32(capitale.encode()))
-    progs = sorted(k for k in children.get(capitale, []) if kind[k] == "programme")
+    # programmes, ou recettes d'un financeur de la Sécu : en couronne serrée autour de la capitale
+    progs = sorted(k for k in children.get(capitale, []) if kind[k] in ("programme", "recette"))
     feuilles_prog: list[tuple[str, str | None, str]] = []  # (programme, catégorie, nœud)
     for p in progs:
         for k in sorted(children.get(p, [])):
             feuilles_prog.append((p, None, k))
             for m in sorted(children.get(k, [])):
                 feuilles_prog.append((p, k, m))
-    autres = [k for k in children.get(capitale, []) if kind[k] != "programme"]  # organisme rattaché directement
+    autres = [k for k in children.get(capitale, []) if k not in progs]  # organisme ou groupe rattaché directement
     for k in sorted(autres):
         feuilles_prog.append(("", None, k))
         for m in sorted(children.get(k, [])):
@@ -56,14 +57,6 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str],
         pos[p] = (math.cos(a) * R * 0.24, math.sin(a) * R * 0.24)
     angle_prog[""] = 0.0
     if not n:
-        return pos, R
-    if kind[capitale] == "ressource":
-        # île d'un financeur : quelques recettes, chacune nommée sur la carte (nom écrit à droite du point) : en colonne,
-        # une par hauteur, pour que les noms ne se chevauchent pas ; la hauteur de la capitale (et de son nom) reste libre
-        ys = [R * 0.75 * (1 - 2 * i / n) for i in range(n + 1)]
-        ys.remove(min(ys, key=abs))
-        for y, (_, _, k) in zip(ys, feuilles_prog):
-            pos[k] = (-R * 0.1, y)
         return pos, R
 
     # emplacements : échantillonnage de Poisson dans une île au contour irrégulier

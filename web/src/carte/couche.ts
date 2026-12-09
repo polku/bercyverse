@@ -185,7 +185,7 @@ export class CarteCouche {
     }
     for (const n of ds.nodes) this.voisins.set(n.id, new Set())
     for (const e of ds.edges) { this.voisins.get(e.s)?.add(e.t); this.voisins.get(e.t)?.add(e.s) }
-    for (const n of ds.nodes) if (n.kind === 'operateur' || n.kind === 'categorie' || n.kind === 'hors_liste_plf' || n.kind === 'recette')
+    for (const n of ds.nodes) if (['operateur', 'categorie', 'hors_liste_plf', 'recette', 'imposition', 'poste', 'groupe'].includes(n.kind))
       this.rayonSym.set(n.id, 2 + 3.2 * this.imp(n.kind === 'recette' ? (n.budget ?? 0) : (this.c.recu.get(n.id) ?? 0))) // une recette : ce qu'elle verse
 
     // devises : une à gauche de l'archipel, une à droite, en mer, là où il y a le plus de place
@@ -427,8 +427,9 @@ export class CarteCouche {
         case 'programme': cercle(x, y, 5.2 * kz, PAPIER, ENCRE, 1.3 * kz); ctx.fillStyle = ENCRE; ctx.fillRect(x - 2.2 * kz, y - 2.2 * kz, 4.4 * kz, 4.4 * kz); break
         default: {
           const rr = (this.rayonSym.get(n.id) ?? 3) * kz
-          cercle(x, y, rr, n.kind === 'categorie' ? '#d9cba4' : PAPIER, ENCRE, 1.1 * kz)
-          if (n.kind === 'categorie') cercle(x, y, rr * 0.45, ENCRE, null)
+          const groupe = n.kind === 'categorie' || n.kind === 'groupe'
+          cercle(x, y, rr, groupe ? '#d9cba4' : PAPIER, ENCRE, 1.1 * kz)
+          if (groupe) cercle(x, y, rr * 0.45, ENCRE, null)
         }
       }
       if (n.id === a) cercle(x, y, 11 * kz, null, '#ffd77a', 2)

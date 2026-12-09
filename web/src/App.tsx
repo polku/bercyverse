@@ -26,6 +26,9 @@ const TYPES: { kind: Kind; label: string }[] = [
   { kind: 'branche', label: 'Branches de la Sécu' },
   { kind: 'ressource', label: 'Financeurs de la Sécu' },
   { kind: 'recette', label: 'Recettes de la Sécu' },
+  { kind: 'groupe', label: 'Groupes (impôts, ONDAM)' },
+  { kind: 'imposition', label: 'Impositions affectées' },
+  { kind: 'poste', label: 'Postes de dépense de la Sécu' },
   { kind: 'hors_liste_plf', label: 'Hors liste PLF' },
 ]
 // nœuds : disque, losange ou carré selon le type, rempli de la couleur du territoire, pictogramme sombre par-dessus ;
@@ -283,11 +286,6 @@ function Explorer({ dsTout }: { dsTout: Dataset }) {
           const k = kindOf.get(id)
           res.size = Math.min(data.size, k === 'root' ? 10 : k === 'ensemble' ? 12 : k === 'mission' || k === 'branche' || k === 'ressource' ? 8 : k === 'programme' ? 5.5 : 4)
           if (k === 'root') res.labelVisibility = 'hidden'
-          if (k === 'recette' && rev) { // peu nombreuses : chaque point dit ce qu'il est et combien il rapporte
-            const n = byIdTout.get(id)
-            if (n) res.label = `${n.name} · ${fmtM(n.budget ?? 0)}`
-            res.labelVisibility = 'visible'
-          }
           if (k === 'root' && racineSousIleRef.current) {
             res.visibility = 'hidden'
             return res
