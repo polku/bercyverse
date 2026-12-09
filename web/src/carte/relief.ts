@@ -54,6 +54,15 @@ export function ileCentrale(ds: Dataset): DNode | undefined {
   return r && ds.nodes.find((n) => n.parent === ds.root && Math.hypot(n.x - r.x, n.y - r.y) < 1)
 }
 
+/** L'île centrale et ses presqu'îles (îles dont les terres touchent l'île centrale). */
+export function ilesCentrales(ds: Dataset): Set<string> {
+  const c = ileCentrale(ds)
+  if (!c) return new Set()
+  const rc = rayonCentral(ds)
+  return new Set(ds.nodes.filter((n) => n.parent === ds.root && Math.hypot(n.x - c.x, n.y - c.y) < rc + rayonBranche(n.budget) * 1.27)
+    .map((n) => n.id))
+}
+
 /** Rayon du disque central que les routes maritimes contournent. */
 export function rayonCentral(ds: Dataset): number {
   const c = ileCentrale(ds)

@@ -17,6 +17,7 @@ ECART = 9.0  # écart minimal entre deux organismes
 R_BERCY = 95.0  # île centrale
 CHENAL = 120.0  # mer libre entre Bercy et la première île
 MER = 34.0  # mer minimale entre deux îles
+JOINT = 0.9  # presqu'île : distance des capitales / somme des rayons (< 1 : les terres se rejoignent)
 
 
 def rayon_branche(budget_meur: float | None) -> float:
@@ -153,8 +154,9 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str],
 
 
 def disposer(children: dict[str, list[str]], kind: dict[str, str], budget: dict[str, float | None], root: str,
-             centre: str | None = None) -> dict[str, tuple[float, float]]:
-    """`centre` : île posée au centre à la place de Bercy (sa capitale à l'origine, comme la racine) ; les autres l'entourent."""
+             centre: str | None = None, presqu_iles: tuple[str, ...] = ()) -> dict[str, tuple[float, float]]:
+    """`centre` : île posée au centre à la place de Bercy (sa capitale à l'origine, comme la racine) ; les autres l'entourent.
+    `presqu_iles` : îles accolées à l'île centrale (leurs terres se rejoignent), réparties à partir du sud."""
     iles = []
     for c in children.get(root, []):
         pos, R = _ile(c, children, kind, budget.get(c))
@@ -162,13 +164,20 @@ def disposer(children: dict[str, list[str]], kind: dict[str, str], budget: dict[
     # les plus gros budgets au plus près de Bercy
     iles.sort(key=lambda x: (-x[3], x[0]))
     out = {root: (0.0, 0.0)}
-    r0 = R_BERCY
+    r0, Rc = R_BERCY, R_BERCY
     if centre is not None:
         c, pos, R, _ = next(x for x in iles if x[0] == centre)
         iles = [x for x in iles if x[0] != centre]
-        r0 = R * 1.27
+        r0, Rc = R * 1.27, R
         out |= pos
     posees: list[tuple[float, float, float]] = [(0.0, 0.0, r0 + CHENAL - MER)]
+    for j, p in enumerate(presqu_iles):
+        c, pos, R, _ = next(x for x in iles if x[0] == p)
+        iles = [x for x in iles if x[0] != p]
+        theta, d = -math.pi / 2 + 2 * math.pi * j / len(presqu_iles), (Rc + R) * JOINT
+        cx, cy = d * math.cos(theta), d * math.sin(theta)
+        posees.append((cx, cy, R * 1.27 + CHENAL - MER))
+        out |= {k: (cx + x, cy + y) for k, (x, y) in pos.items()}
     peu = len(iles) <= 8  # monde à quelques îles (carte de la Sécu) : réparties tout autour du centre, pas en spirale
     for k, (c, pos, R, _) in enumerate(iles):
         rc = R * 1.27  # contour irrégulier : jusqu'à +25 %

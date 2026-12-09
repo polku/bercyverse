@@ -9,7 +9,7 @@
 import type Sigma from 'sigma'
 import type { Dataset, DNode } from '../dataset'
 import { fmtM } from '../dataset'
-import { champ, ileCentrale, masqueVide, R_BERCY, rayonCentral, tamponner, type Champ, type Tampon } from './relief'
+import { champ, ileCentrale, ilesCentrales, masqueVide, R_BERCY, rayonCentral, tamponner, type Champ, type Tampon } from './relief'
 import { arbre, type Nature, type Pt, type Segment } from './reseau'
 import { embouchure, type Territoire } from './territoires'
 
@@ -156,8 +156,9 @@ export class CarteCouche {
     const centrale = ileCentrale(ds)?.id, rCentre = rayonCentral(ds)
     this.centrale = centrale
     const bercy: Pt = [rc.x, rc.y], auLarge = rCentre * 1.45
-    // une route qui part de l'île centrale n'a pas à la contourner
-    const contour = (a: string, b: string) => (a === centrale || b === centrale ? 0 : auLarge)
+    // une route qui part de l'île centrale ou d'une de ses presqu'îles n'a pas à la contourner
+    const centrales = ilesCentrales(ds)
+    const contour = (a: string, b: string) => (centrales.has(a) || centrales.has(b) ? 0 : auLarge)
     const paires = new Map<string, { a: string; b: string; meur: number; n: number }>()
     for (const e of flux) {
       const a = ile.get(e.s)!, b = ile.get(e.t)!
@@ -178,7 +179,7 @@ export class CarteCouche {
     const racine = this.byId.get(ds.root)!
     for (const n of ds.nodes) if (n.parent === ds.root) {
       const a = Math.atan2(n.y - racine.y, n.x - racine.x)
-      if (n.id !== centrale)
+      if (!centrales.has(n.id))
         this.amarres.push({ ile: n, a: [racine.x + Math.cos(a) * rCentre * 1.1, racine.y + Math.sin(a) * rCentre * 1.1] })
       this.noms.push({ ile: n, taille: [...ile.values()].filter((x) => x === n.id).length })
     }
