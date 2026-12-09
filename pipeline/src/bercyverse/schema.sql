@@ -260,6 +260,20 @@ create table if not exists ensemble_lignes (
   primary key (ensemble, section, libelle, annee)
 );
 
+-- Impositions affectées à la Sécurité sociale (PLFSS 2026, annexe 3, tableau 31) : une ligne par cellule de montant ;
+-- plusieurs libellés quand le document fusionne la cellule. Montant null : cellule vide dans le document.
+create table if not exists impositions_affectees (
+  rang integer primary key,        -- ordre du tableau
+  libelles text[] not null,
+  categorie text not null,
+  recouvrement text not null,
+  m2026 numeric,                   -- M€, prévision 2026
+  m2025 numeric,                   -- M€, prévision 2025
+  document_id bigint not null references documents(id),
+  page_no integer not null,
+  extrait text not null
+);
+
 -- Actions et sous-actions des programmes (PAP 2026, tableau « Éléments de synthèse du programme »), en euros,
 -- avec le passage de présentation tiré de « Justification par action ».
 create table if not exists actions_programmes (

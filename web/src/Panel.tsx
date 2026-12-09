@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { ActionProg, Dataset, DNode, Detail, IndicateurPerf, VersementSecu } from './dataset'
+import type { ActionProg, Dataset, DNode, Detail, IndicateurPerf, ImpositionSecu, VersementSecu } from './dataset'
 import { manquee } from './dataset'
 import { loadPerformance, loadTextesActions,CONTROLE_LABEL, KIND_LABEL, TITRE_COLOR, CATEGORIE_COLOR, TITRE_LABEL, fmtM, sourceUrl } from './dataset'
 import { colorOf, coordLabel } from './graph'
@@ -59,6 +59,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   for (const v of [d.ensemble?.total, d.ensemble?.recu_etat, d.ensemble?.depenses_apul]) if (v) track(v.doc, v.page)
   d.branche?.lignes.forEach((v) => track(v.doc, v.page))
   if (d.recette) track(d.recette.doc, d.recette.page)
+  d.ressource?.impositions?.forEach((v) => track(v.doc, v.page))
   for (const v of [...(d.ressource?.regimes ?? []), ...(d.versements_secu ?? [])]) { track(v.doc, v.page); track(v.action_doc, v.action_page) }
   if (d.ressource) children.forEach((c) => c.detail.recette && track(c.detail.recette.doc, c.detail.recette.page))
   d.tutelles?.forEach((t) => track(t.doc, t.page))
@@ -225,7 +226,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
       ) : node.kind === 'recette' && d.recette ? (
         <Recette ds={ds} r={d.recette} byId={byId} onJump={onJump} />
       ) : node.kind === 'ressource' && d.ressource ? (
-        <Ressource ds={ds} ile={d.ressource.ile} regimes={d.ressource.regimes ?? []} recettes={children} byId={byId} onJump={onJump} />
+        <Ressource ds={ds} ile={d.ressource.ile} regimes={d.ressource.regimes ?? []} imp={d.ressource.impositions ?? undefined} recettes={children} byId={byId} onJump={onJump} />
       ) :node.kind === 'programme' ? (
         d.credits ? (
           <>
@@ -720,11 +721,12 @@ function Recette({ ds, r, byId, onJump }: {
   )
 }
 
-function Ressource({ ds, ile, regimes, recettes, byId, onJump }: {
-  ds: Dataset; ile: 'prelevements' | 'etat'; regimes: VersementSecu[]; recettes: DNode[]; byId: Map<string, DNode>
+function Ressource({ ds, ile, regimes, imp, recettes, byId, onJump }: {
+  ds: Dataset; ile: 'prelevements' | 'etat'; regimes: VersementSecu[]; imp?: ImpositionSecu[]; recettes: DNode[]; byId: Map<string, DNode>
   onJump: (id: string) => void
 }) {
   const totalRs = regimes.reduce((a, r) => a + r.meur, 0)
+  const impositions = imp ?? []
   const total = recettes.reduce((a, n) => a + (n.budget ?? 0), 0)
   return (
     <>
@@ -749,6 +751,37 @@ function Ressource({ ds, ile, regimes, recettes, byId, onJump }: {
         </p>
       ) : (
         <NoteEtat ds={ds} onJump={onJump} />
+      )}
+      {impositions.length > 0 && (
+        <>
+          <h4>Impôts et contributions affectés, un par un</h4>
+          {[...new Set(impositions.map((i) => i.categorie))].map((cat) => {
+            const ls = impositions.filter((i) => i.categorie === cat)
+            const s = ls.reduce((a, i) => a + (i.m2026 ?? 0), 0)
+            return (
+              <details key={cat} className="imposition">
+                <summary><small>{cat}</small> <b>{fmtM(s)}</b></summary>
+                <ul className="rel">
+                  {[...ls].sort((a, b) => (b.m2026 ?? -1) - (a.m2026 ?? -1)).map((i) => (
+                    <li key={i.extrait}>
+                      {i.libelles.length > 1 ? <>{i.libelles.length} impositions, montant commun :<ul className="rel">
+                        {i.libelles.map((l) => <li key={l}>{l}</li>)}</ul></> : i.libelles[0]}{' '}
+                      <b>{i.m2026 === null ? 'non chiffré' : fmtM(i.m2026)}</b> <Src ds={ds} doc={i.doc} page={i.page} />
+                      <small>recouvrement : {i.recouvrement || 'non indiqué'}</small>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )
+          })}
+          <p className="muted small">
+            Tableau 31 de l’annexe 3 du PLFSS 2026, prévisions 2026 ({fmtM(impositions.reduce((a, i) => a + (i.m2026 ?? 0), 0))} au
+            total). Son périmètre dépasse les régimes de base : il inclut la CRDS (affectée à la CADES) et des recettes de fonds ou
+            d’autres organismes ; il ne se compare donc pas aux montants ci-dessus. Le document n’imprime pas de total : la lecture
+            n’est contrôlée que ligne par ligne. Une cellule de montant commune à plusieurs impositions est reprise telle quelle. La
+            répartition entre caisses n’est pas reprise.
+          </p>
+        </>
       )}
       {regimes.length > 0 && (
         <>

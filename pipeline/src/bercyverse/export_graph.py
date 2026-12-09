@@ -519,6 +519,16 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
                 docs.setdefault(adoc, dict(title=conn.execute("select title from documents where id=%s", (adoc,)).fetchone()[0],
                                             url=conn.execute("select url from documents where id=%s", (adoc,)).fetchone()[0]))
             nodes["secu-fin-etat"]["detail"]["ressource"]["regimes"] = regimes
+        # impositions affectées, une par une (tableau 31) : liste dans la fiche, sans flux (affectataires = caisses et fonds,
+        # pas branches ; répartition non lue)
+        if "secu-fin-prelevements" in nodes:
+            imp = conn.execute("select libelles, categorie, recouvrement, m2026, m2025, document_id, page_no, extrait "
+                               "from impositions_affectees order by rang").fetchall()
+            if imp:
+                nodes["secu-fin-prelevements"]["detail"]["ressource"]["impositions"] = [
+                    dict(libelles=l, categorie=c, recouvrement=r, m2026=float(a) if a is not None else None,
+                         m2025=float(b) if b is not None else None, doc=d, page=p, extrait=e)
+                    for l, c, r, a, b, d, p, e in imp]
     if ens.get("collectivites"):
         tr = [x for x in ens["collectivites"] if x["section"].startswith("transferts_")]
         apul = next(x for x in ens["collectivites"] if x["section"] == "depenses_apul")

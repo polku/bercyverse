@@ -19,6 +19,18 @@ export interface VersementSecu {
   action_page: number
 }
 
+/** Imposition affectée à la Sécurité sociale (tableau 31) ; plusieurs libellés quand le document fusionne la cellule du montant. */
+export interface ImpositionSecu {
+  libelles: string[]
+  categorie: string
+  recouvrement: string
+  m2026: number | null
+  m2025: number | null
+  doc: number
+  page: number
+  extrait: string
+}
+
 export interface Financement {
   programme: number
   nature: string
@@ -114,7 +126,7 @@ export interface Detail {
     branches: { id: string; nom: string; meur: number }[]
   } | null
   /** Île de financement de la Sécurité sociale (prélèvements affectés, ou État). */
-  ressource?: { ile: 'prelevements' | 'etat'; regimes?: VersementSecu[] } | null
+  ressource?: { ile: 'prelevements' | 'etat'; regimes?: VersementSecu[]; impositions?: ImpositionSecu[] } | null
   /** Programme : subventions d'équilibre aux régimes spéciaux qu'il verse (tableau 17 de l'annexe 3 du PLFSS 2026). */
   versements_secu?: (VersementSecu & { cible: string })[] | null
   /** Programme : nombre d'indicateurs du RAP et décompte des appréciations publiées (« cible atteinte »…). */

@@ -490,4 +490,10 @@ def charger(conn: psycopg.Connection) -> tuple[list[Ligne], dict[str, int]]:
         d = docs[x.source] if x.source else docs["ondam"] if x.section.startswith("ondam") else docs["secu"] if x.ensemble == "secu" else docs["collectivites"]
         conn.execute("insert into ensemble_lignes values (%s,%s,%s,%s,%s,%s,%s,%s)",
                      (x.ensemble, x.section, x.libelle, x.meur, x.annee, d, x.page, x.extrait))
+    from .impositions import lire as lire_impositions
+
+    conn.execute("truncate impositions_affectees")
+    for k, i in enumerate(lire_impositions(DIR / SOURCES["secu"][0])):
+        conn.execute("insert into impositions_affectees values (%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                     (k, i.libelles, i.categorie, i.recouvrement, i.m2026, i.m2025, docs["secu"], i.page, i.extrait))
     return lignes, docs

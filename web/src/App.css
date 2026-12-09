@@ -228,3 +228,8 @@ a:hover { text-decoration: underline; }
 .res-extrait { color: #b9c2d6; margin-top: 0.15rem; line-height: 1.35; }
 .lienBouton { background: none; border: 0; padding: 0; color: #f0c85a; cursor: pointer; font: inherit; font-size: 0.92em; margin-right: 0.6rem; }
 .lienBouton:hover { text-decoration: underline; }
+
+/* fiche « Prélèvements affectés » : impositions par catégorie, repliables */
+details.imposition { margin: 4px 0; }
+details.imposition summary { cursor: pointer; line-height: 1.35; }
+details.imposition summary small { color: var(--muted, #9aa3b5); letter-spacing: 0.02em; }
