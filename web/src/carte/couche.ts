@@ -9,7 +9,7 @@
 import type Sigma from 'sigma'
 import type { Dataset, DNode } from '../dataset'
 import { fmtM } from '../dataset'
-import { champ, masqueVide, R_BERCY, tamponner, type Champ, type Tampon } from './relief'
+import { champ, ileCentrale, masqueVide, R_BERCY, rayonCentral, tamponner, type Champ, type Tampon } from './relief'
 import { arbre, type Nature, type Pt, type Segment } from './reseau'
 import { embouchure, type Territoire } from './territoires'
 
@@ -76,6 +76,7 @@ export class CarteCouche {
   /** Cadres des noms de territoires peints (coordonnées de la vue), pour le clic. */
   private cadresNoms: { id: string; x0: number; y0: number; x1: number; y1: number }[] = []
   private devisesPos: Pt[] = []
+  private centrale: string | undefined // île posée au centre à la place de Bercy
   private dimW = 0
   private dimH = 0
   private dernierePeinture = 0
@@ -152,7 +153,11 @@ export class CarteCouche {
     // gros flux d'abord en dessous, petits par-dessus
     this.segs.sort((a, b) => b.sg.meur - a.sg.meur)
     const rc = this.byId.get(ds.root)!
-    const bercy: Pt = [rc.x, rc.y], auLarge = R_BERCY * 1.45
+    const centrale = ileCentrale(ds)?.id, rCentre = rayonCentral(ds)
+    this.centrale = centrale
+    const bercy: Pt = [rc.x, rc.y], auLarge = rCentre * 1.45
+    // une route qui part de l'île centrale n'a pas à la contourner
+    const contour = (a: string, b: string) => (a === centrale || b === centrale ? 0 : auLarge)
     const paires = new Map<string, { a: string; b: string; meur: number; n: number }>()
     for (const e of flux) {
       const a = ile.get(e.s)!, b = ile.get(e.t)!
@@ -163,17 +168,18 @@ export class CarteCouche {
       l.meur += e.amount ?? 0; l.n += 1
       paires.set(k, l)
       const S = this.byId.get(e.s)!, T = this.byId.get(e.t)!
-      this.croises.push({ s: S, t: T, d: arcAuLarge([S.x, S.y], this.arrivee(T.id, [S.x, S.y]), 0.12, bercy, auLarge).d })
+      this.croises.push({ s: S, t: T, d: arcAuLarge([S.x, S.y], this.arrivee(T.id, [S.x, S.y]), 0.12, bercy, contour(a, b)).d })
     }
     for (const l of paires.values()) {
       const A = this.byId.get(l.a)!, B = this.byId.get(l.b)!
-      const r = arcAuLarge([A.x, A.y], [B.x, B.y], 0.15, bercy, auLarge)
+      const r = arcAuLarge([A.x, A.y], [B.x, B.y], 0.15, bercy, contour(l.a, l.b))
       this.liaisons.push({ ...l, path: new Path2D(r.d), mid: r.mid })
     }
     const racine = this.byId.get(ds.root)!
     for (const n of ds.nodes) if (n.parent === ds.root) {
       const a = Math.atan2(n.y - racine.y, n.x - racine.x)
-      this.amarres.push({ ile: n, a: [racine.x + Math.cos(a) * R_BERCY * 1.1, racine.y + Math.sin(a) * R_BERCY * 1.1] })
+      if (n.id !== centrale)
+        this.amarres.push({ ile: n, a: [racine.x + Math.cos(a) * rCentre * 1.1, racine.y + Math.sin(a) * rCentre * 1.1] })
       this.noms.push({ ile: n, taille: [...ile.values()].filter((x) => x === n.id).length })
     }
     for (const n of ds.nodes) this.voisins.set(n.id, new Set())
@@ -201,7 +207,7 @@ export class CarteCouche {
     this.eclaires.add(id)
     const t = (x: number, y: number, r: number) => { tamponner(this.c, this.masque, x, y, r); this.tampons.push({ x, y, r }) }
     switch (n.kind) {
-      case 'root': t(n.x, n.y, R_BERCY * 1.5); break
+      case 'root': t(n.x, n.y, this.centrale ? 34 : R_BERCY * 1.5); break // île centrale : dévoilée comme une capitale
       case 'ensemble': t(n.x, n.y, 75); break
       case 'branche':
       case 'ressource':
@@ -476,9 +482,11 @@ export class CarteCouche {
       this.cadresNoms.push({ id: t.id, x0: x - ox - w / 2, x1: x - ox + w / 2, y0: y0 - oy - fs, y1: y0 - oy + (t.lignes.length - 1) * lh + fs * 0.3 })
     }
 
-    const racine = this.byId.get(this.ds.root)!
-    const [sx, sy] = ecran(racine.x, racine.y - R_BERCY * 0.55)
-    texte(racine.name, sx, sy + 14, 'italic 13px Georgia, serif', '#d9c99c', 4)
+    if (!this.centrale) { // une île centrale porte son propre nom
+      const racine = this.byId.get(this.ds.root)!
+      const [sx, sy] = ecran(racine.x, racine.y - R_BERCY * 0.55)
+      texte(racine.name, sx, sy + 14, 'italic 13px Georgia, serif', '#d9c99c', 4)
+    }
 
     this.animer(cam, W, H, ox, oy)
   }

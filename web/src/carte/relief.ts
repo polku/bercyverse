@@ -45,9 +45,25 @@ export function ileDe(ds: Dataset): Map<string, string> {
   return out
 }
 
+/** Rayon de l'île d'une branche ou d'un financeur de la Sécu (même formule que pipeline/carte.py `rayon_branche`). */
+export const rayonBranche = (budget: number | null | undefined) => 26 + Math.sqrt(Math.max(0, budget ?? 0)) / 14
+
+/** Île posée au centre à la place de Bercy (pipeline/carte.py `disposer(centre=…)`) : sa capitale est sur la racine. */
+export function ileCentrale(ds: Dataset): DNode | undefined {
+  const r = ds.nodes.find((n) => n.id === ds.root)
+  return r && ds.nodes.find((n) => n.parent === ds.root && Math.hypot(n.x - r.x, n.y - r.y) < 1)
+}
+
+/** Rayon du disque central que les routes maritimes contournent. */
+export function rayonCentral(ds: Dataset): number {
+  const c = ileCentrale(ds)
+  return c ? rayonBranche(c.budget) * 1.27 : R_BERCY
+}
+
 export function champ(ds: Dataset, res = 520): Champ {
   const ile = ileDe(ds)
-  const iles = ds.nodes.filter((n) => n.parent === ds.root).map((n) => n.id)
+  const centrale = ileCentrale(ds)
+  const iles =ds.nodes.filter((n) => n.parent === ds.root).map((n) => n.id)
   const idx = new Map(iles.map((id, i) => [id, i]))
   const recu = new Map<string, number>()
   for (const e of ds.edges) if (e.kind === 'flux') recu.set(e.t, (recu.get(e.t) ?? 0) + (e.amount ?? 0))
@@ -86,6 +102,7 @@ export function champ(ds: Dataset, res = 520): Champ {
     const r = n.id === ds.root ? -1 : idx.get(ile.get(n.id)!) ?? -1
     switch (n.kind) {
       case 'root':
+        if (centrale) break // une île occupe le centre : pas de Bercy
         ajouter(n.x, n.y, -1, 0.5, R_BERCY / 1.05, 0, 1)
         for (const [t, i] of [[0.4, 0], [1.5, 1], [2.3, 2], [3.4, 0], [4.4, 1], [5.5, 2]] as const)
           ajouter(n.x + Math.cos(t) * R_BERCY * 0.62, n.y + Math.sin(t) * R_BERCY * 0.62, -1, 0.22 + 0.06 * i, R_BERCY * 0.32, 0, 1)
@@ -98,7 +115,7 @@ export function champ(ds: Dataset, res = 520): Champ {
         break
       case 'ressource':
       case 'branche': // carte de la Sécu : une île par branche ou financeur, à la mesure de son montant (même rayon que pipeline/carte.py)
-        ajouter(n.x, n.y, r, 0.4, 26 + Math.sqrt(Math.max(0, n.budget ?? 0)) / 14, 0.6, 18)
+        ajouter(n.x, n.y, r, 0.4, rayonBranche(n.budget), 0.6, 18)
         break
       case 'programme':
         ajouter(n.x, n.y, r, 0.26, 18, 0, 1)

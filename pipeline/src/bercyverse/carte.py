@@ -152,19 +152,27 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str],
     return pos, R
 
 
-def disposer(children: dict[str, list[str]], kind: dict[str, str], budget: dict[str, float | None], root: str) -> dict[str, tuple[float, float]]:
+def disposer(children: dict[str, list[str]], kind: dict[str, str], budget: dict[str, float | None], root: str,
+             centre: str | None = None) -> dict[str, tuple[float, float]]:
+    """`centre` : île posée au centre à la place de Bercy (sa capitale à l'origine, comme la racine) ; les autres l'entourent."""
     iles = []
     for c in children.get(root, []):
         pos, R = _ile(c, children, kind, budget.get(c))
         iles.append((c, pos, R, budget.get(c) or 0.0))
     # les plus gros budgets au plus près de Bercy
     iles.sort(key=lambda x: (-x[3], x[0]))
-    posees: list[tuple[float, float, float]] = [(0.0, 0.0, R_BERCY + CHENAL - MER)]
     out = {root: (0.0, 0.0)}
+    r0 = R_BERCY
+    if centre is not None:
+        c, pos, R, _ = next(x for x in iles if x[0] == centre)
+        iles = [x for x in iles if x[0] != centre]
+        r0 = R * 1.27
+        out |= pos
+    posees: list[tuple[float, float, float]] = [(0.0, 0.0, r0 + CHENAL - MER)]
     peu = len(iles) <= 8  # monde à quelques îles (carte de la Sécu) : réparties tout autour du centre, pas en spirale
     for k, (c, pos, R, _) in enumerate(iles):
         rc = R * 1.27  # contour irrégulier : jusqu'à +25 %
-        rho, theta = R_BERCY + CHENAL + rc, (2 * math.pi * k / len(iles) if peu else 0.0)
+        rho, theta = r0 + CHENAL + rc, (2 * math.pi * k / len(iles) if peu else 0.0)
         while any((rho * math.cos(theta) - x) ** 2 + (rho * math.sin(theta) - y) ** 2 < (rc + r + MER) ** 2 for x, y, r in posees):
             theta += 0.11
             rho += 0.9

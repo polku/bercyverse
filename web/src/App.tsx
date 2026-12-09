@@ -10,6 +10,7 @@ import Ministeres from './Ministeres'
 import Dysfonctionnements from './Dysfonctionnements'
 import Recherche from './Recherche'
 import { CarteCouche } from './carte/couche'
+import { ileCentrale } from './carte/relief'
 import { territoires, type Territoire } from './carte/territoires'
 import './App.css'
 
@@ -153,6 +154,10 @@ function Explorer({ dsTout }: { dsTout: Dataset }) {
   surligneRef.current = surligne
   const [masques, setMasques] = useState<Set<Kind>>(new Set())
   const kindOf = useMemo(() => new Map(ds.nodes.map((n) => [n.id, n.kind])), [ds])
+  // carte de la Sécu : une île occupe le centre à la place de Bercy ; le marqueur de la racine, posé sur sa capitale, est masqué
+  const racineSousIle = useMemo(() => !!ileCentrale(ds), [ds])
+  const racineSousIleRef = useRef(racineSousIle)
+  racineSousIleRef.current = racineSousIle
   // îles de la carte (enfants de la racine) : leur nom est écrit par la couche carte
   const iles = useMemo(() => new Set(ds.nodes.filter((n) => n.parent === ds.root).map((n) => n.id)), [ds])
   const masquesRef = useRef(masques)
@@ -278,6 +283,10 @@ function Explorer({ dsTout }: { dsTout: Dataset }) {
           const k = kindOf.get(id)
           res.size = Math.min(data.size, k === 'root' ? 10 : k === 'ensemble' ? 12 : k === 'mission' || k === 'branche' || k === 'ressource' ? 8 : k === 'programme' ? 5.5 : 4)
           if (k === 'root') res.labelVisibility = 'hidden'
+          if (k === 'root' && racineSousIleRef.current) {
+            res.visibility = 'hidden'
+            return res
+          }
         }
         if (rev) {
           res.zIndex = 2
