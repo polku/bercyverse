@@ -225,10 +225,19 @@ function Explorer({ dsTout }: { dsTout: Dataset }) {
     }
     if (!isFinite(x0)) return
     const span = Math.max(x1 - x0, y1 - y0)
-    s.getCamera().animate(
-      { x: (x0 + x1) / 2, y: (y0 + y1) / 2, ratio: Math.min(1.2, Math.max(0.05, span * 1.3)) },
-      { duration: 500 },
-    )
+    // le panneau de gauche flotte sur la carte : on cadre dans la partie visible, à sa droite (sur grand écran seulement ;
+    // sur téléphone, il est en haut et ne masque pas les côtés)
+    const W = s.getContainer().clientWidth, H = s.getContainer().clientHeight
+    const hud = document.querySelector('.hud')?.getBoundingClientRect()
+    const L = hud && hud.height < H * 0.8 && W > 760 ? Math.min(hud.right + 8, W * 0.45) : 0
+    const cx = (x0 + x1) / 2
+    const cible = { x: cx, y: (y0 + y1) / 2, ratio: Math.min(1.2, Math.max(0.05, span * 1.3 * W / (W - L))) }
+    if (L) {
+      // point de la carte qui serait affiché au milieu de la partie visible : on décale la caméra pour y mettre le centre
+      const q = s.viewportToFramedGraph({ x: (W + L) / 2, y: H / 2 }, { cameraState: { ...cible, angle: 0 } })
+      cible.x = 2 * cx - q.x
+    }
+    s.getCamera().animate(cible, { duration: 500 })
   }, [])
 
   const mondeRef = useRef(monde)

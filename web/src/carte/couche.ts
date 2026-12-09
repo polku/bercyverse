@@ -449,13 +449,21 @@ export class CarteCouche {
       texte(DEVISES[i], 0, 0, `italic ${fs}px Georgia, 'Times New Roman', serif`, '#d8cba6', 3, 0.75)
       ctx.restore()
     })
+    // cadres des noms déjà écrits (coordonnées du canevas) : un nom de territoire qui en chevaucherait un est omis
+    const occupes: { x0: number; y0: number; x1: number; y1: number }[] = []
+    const libre = (c: { x0: number; y0: number; x1: number; y1: number }) =>
+      !occupes.some((o) => c.x0 < o.x1 + 3 && c.x1 > o.x0 - 3 && c.y0 < o.y1 + 2 && c.y1 > o.y0 - 2)
     const peu = this.noms.length <= 12 // monde à quelques îles (carte de la Sécu) : tous les noms restent lisibles
     for (const nm of this.noms) {
       const choisie = nm.ile.id === a
       if (!vu(nm.ile.id) || (!choisie && !peu && ((nm.taille < 15 && r > 0.45) || (nm.taille < 6 && r > 0.25)))) continue
       const fs = Math.max(11, Math.min(22, 13 / Math.sqrt(r)))
       const [x, y] = ecran(nm.ile.x, nm.ile.y)
-      texte(nm.ile.name, x, y - fs * 1.1, `italic 700 ${fs}px Georgia, 'Times New Roman', serif`, choisie ? '#f0d27a' : '#e8ecf4', 4, choisie ? 1 : Math.max(0, Math.min(1, (r - 0.05) / 0.15)))
+      const police = `italic 700 ${fs}px Georgia, 'Times New Roman', serif`
+      ctx.font = police
+      const w = ctx.measureText(nm.ile.name).width
+      occupes.push({ x0: x - w / 2, x1: x + w / 2, y0: y - fs * 2.1, y1: y - fs * 0.8 })
+      texte(nm.ile.name, x, y - fs * 1.1, police, choisie ? '#f0d27a' : '#e8ecf4', 4, choisie ? 1 : Math.max(0, Math.min(1, (r - 0.05) / 0.15)))
     }
     for (const l of this.liaisons) {
       if (!vu(l.a) || !vu(l.b) || r >= 0.5) continue
@@ -466,19 +474,23 @@ export class CarteCouche {
     }
     // noms des territoires, en petites capitales espacées, quand la région est assez grande à l'écran
     this.cadresNoms = []
-    for (const t of this.terr.values()) {
+    // le territoire choisi d'abord, puis du plus grand au plus petit : en cas de chevauchement, le plus petit cède
+    const estChoisi = (t: Territoire) => a !== null && (a === t.id || this.byId.get(a)?.parent === t.id)
+    const ordre = [...this.terr.values()].sort((p, q) => Number(estChoisi(q)) - Number(estChoisi(p)) || q.largeur - p.largeur)
+    for (const t of ordre) {
       if (!vu(t.id) || this.masqueType(t.id) || t.largeur * z < 70) continue
-      const choisi = a !== null && (a === t.id || this.byId.get(a)?.parent === t.id)
+      const choisi = estChoisi(t)
       const fs = Math.max(8.5, Math.min(13, t.largeur * z / 14))
       const [x, y] = ecran(t.centre[0], t.centre[1])
       ctx.save(); ctx.letterSpacing = `${(fs * 0.18).toFixed(1)}px`
       ctx.font = `600 ${fs}px Georgia, 'Times New Roman', serif`
       const lh = fs * 1.25, y0 = y - ((t.lignes.length - 1) * lh) / 2 + fs * 0.35
-      let w = 0
+      const w = Math.max(...t.lignes.map((l) => ctx.measureText(l.toUpperCase()).width))
+      const cadre = { x0: x - w / 2, x1: x + w / 2, y0: y0 - fs, y1: y0 + (t.lignes.length - 1) * lh + fs * 0.3 }
+      if (!choisi && !libre(cadre)) { ctx.restore(); continue }
+      occupes.push(cadre)
       t.lignes.forEach((l, i) => {
-        const s = l.toUpperCase()
-        w = Math.max(w, ctx.measureText(s).width)
-        texte(s, x, y0 + i * lh, ctx.font, choisi ? '#f0d27a' : '#d9cba4', 3, a && !choisi ? 0.4 : 0.85)
+        texte(l.toUpperCase(), x, y0 + i * lh, ctx.font, choisi ? '#f0d27a' : '#d9cba4', 3, a && !choisi ? 0.4 : 0.85)
       })
       ctx.restore()
       this.cadresNoms.push({ id: t.id, x0: x - ox - w / 2, x1: x - ox + w / 2, y0: y0 - oy - fs, y1: y0 - oy + (t.lignes.length - 1) * lh + fs * 0.3 })
