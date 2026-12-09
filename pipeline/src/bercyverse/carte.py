@@ -17,7 +17,7 @@ ECART = 9.0  # écart minimal entre deux organismes
 R_BERCY = 95.0  # île centrale
 CHENAL = 120.0  # mer libre entre Bercy et la première île
 MER = 34.0  # mer minimale entre deux îles
-DETROIT = 75.0  # presqu'île : bras de mer entre elle et l'île centrale, que traverse seulement l'isthme (dessiné par la carte)
+DETROIT = 35.0  # presqu'île : bras de mer entre elle et l'île centrale, que traverse seulement l'isthme (dessiné par la carte)
 
 
 def rayon_branche(budget_meur: float | None) -> float:
