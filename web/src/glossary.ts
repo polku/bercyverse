@@ -300,6 +300,27 @@ export const GLOSSAIRE: Entree[] = [
     voir: ['branche', 'regimes_base'],
   },
   {
+    id: 'cotisation',
+    terme: 'Cotisation sociale',
+    court: 'Prélèvement sur les salaires (ou les revenus d’un indépendant), à la charge de l’employeur et du salarié, qui ouvre des droits : retraite, indemnités journalières, etc.',
+    detail: 'C’est la contrepartie d’une protection : le montant de la retraite dépend par exemple des cotisations versées. L’impôt, lui, n’ouvre aucun droit en échange.',
+    voir: ['csg', 'branche'],
+  },
+  {
+    id: 'csg',
+    terme: 'CSG — contribution sociale généralisée',
+    court: 'Prélèvement proportionnel sur presque tous les revenus (activité, retraites et allocations, patrimoine, placements, jeux), affecté à la Sécurité sociale.',
+    detail: 'Créée en 1991 pour élargir le financement de la Sécurité sociale au-delà des salaires. Contrairement aux cotisations, elle n’ouvre pas de droits. Elle est aujourd’hui la deuxième ressource des régimes de base, après les cotisations.',
+    voir: ['cotisation'],
+  },
+  {
+    id: 'subvention_equilibre',
+    terme: 'Subvention d’équilibre',
+    court: 'Somme versée par l’État à un régime de retraite déficitaire pour équilibrer ses comptes, quand ses cotisants sont trop peu nombreux face à ses retraités.',
+    detail: 'Elle concerne surtout des régimes spéciaux propres à une entreprise ou à une profession (SNCF, RATP, marins, mines, etc.), fermés aux nouveaux embauchés depuis 2020 (SNCF) ou 2023 (RATP, industries électriques et gazières, etc.).',
+    voir: ['branche'],
+  },
+  {
     id: 'apul',
     terme: 'APUL — administrations publiques locales',
     court: 'Communes, intercommunalités, départements, régions et leurs organismes dépendants, au sens de la comptabilité nationale.',

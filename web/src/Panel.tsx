@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { ActionProg, Dataset, DNode, Detail, IndicateurPerf, ImpositionSecu, VersementSecu } from './dataset'
 import { manquee } from './dataset'
 import { loadPerformance, loadTextesActions,CONTROLE_LABEL, KIND_LABEL, TITRE_COLOR, CATEGORIE_COLOR, TITRE_LABEL, fmtM, sourceUrl } from './dataset'
@@ -693,11 +693,32 @@ function NoteEtat({ ds, onJump }: { ds: Dataset; onJump: (id: string) => void })
   )
 }
 
+/** Ce qu'est chaque ligne de recettes du tableau 5 (annexe 3 du PLFSS 2026). `page` : la description reprend le document
+ *  (annexe 3, partie 3) ; sans page, c'est une explication de vocabulaire, comme le lexique. */
+const RECETTE_DESCR: Record<string, { texte: ReactNode; page?: number }> = {
+  P1a: { texte: <>Prélèvements calculés sur les salaires et les revenus des travailleurs indépendants, à la charge de l’employeur et du salarié. Contrairement à l’impôt, ils ouvrent des droits : retraite, indemnités journalières, etc. C’est la première ressource de la Sécurité sociale. Voir <Gl id="cotisation">cotisation sociale</Gl>.</> },
+  P1c: { texte: <>Certains régimes spéciaux comptent trop peu de cotisants pour payer les pensions de leurs retraités. Leur financement est alors assuré en grande partie par une contribution à la charge de l’employeur principal ou par une subvention d’équilibre de l’État, jusqu’à 60 % à 100 % de leurs recettes.</>, page: 17 },
+  P1d: { texte: <>Contribution sociale généralisée : un prélèvement proportionnel sur presque tous les revenus. Elle porte sur les revenus d’activité, les revenus de remplacement (retraites, allocations chômage), les revenus du patrimoine et des placements, ainsi que sur les jeux. Contrairement aux cotisations, elle n’ouvre pas de droits. Voir <Gl id="csg">CSG</Gl>.</> },
+  P1e: { texte: <>Prélèvements sociaux qui ne sont ni des cotisations, ni la CSG, ni des impôts. Le tableau 5 les regroupe sur une seule ligne, sans détail.</> },
+  P1f: { texte: <>Impôts et taxes dont le produit est affecté, en tout ou en partie, à la Sécurité sociale : une fraction de la TVA, la taxe sur les salaires, les droits sur les tabacs et les alcools, des taxes sur les contrats d’assurance, etc. Le détail impôt par impôt figure dans la fiche des prélèvements affectés.</> },
+  P1b: { texte: <>L’État accorde des exonérations de cotisations sociales pour atteindre des objectifs de politique publique (les « niches sociales »). Il doit compenser intégralement, par des crédits de son budget, la perte de recettes qu’elles causent à la Sécurité sociale. Les règles de cette compensation sont présentées en annexe 4 du PLFSS.</>, page: 17 },
+  P2c: { texte: <>Versements de l’État aux régimes de base autres que la compensation des exonérations, notamment des <Gl id="subvention_equilibre">subventions d’équilibre</Gl> à des régimes spéciaux déficitaires. Les régimes concernés figurent dans la fiche « État (budget de l’État) ».</>, page: 16 },
+}
+
 function Recette({ ds, r, byId, onJump }: {
   ds: Dataset; r: NonNullable<Detail['recette']>; byId: Map<string, DNode>; onJump: (id: string) => void
 }) {
+  const d = RECETTE_DESCR[r.code]
   return (
     <>
+      {d && (
+        <div className="enbref">
+          <p>{d.texte}{d.page && <> <Src ds={ds} doc={r.doc} page={d.page} /></>}</p>
+          <p className="muted small">
+            {d.page ? 'D’après l’annexe 3 du PLFSS 2026 (partie 3, relations financières avec l’État).' : 'Explication de vocabulaire, comme le lexique : pas une donnée extraite du document.'}
+          </p>
+        </div>
+      )}
       <dl>
         <dt>Montant 2026 (régimes de base)</dt>
         <dd><b>{fmtM(r.meur)}</b> <Src ds={ds} doc={r.doc} page={r.page} /></dd>
@@ -714,7 +735,6 @@ function Recette({ ds, r, byId, onJump }: {
       <p className="muted small">
         Tableau 5 de l’annexe 3 du PLFSS 2026, prévision. Le montant des régimes de base est celui imprimé dans le document ; la somme
         des branches peut en différer d’un arrondi.
-        {r.code === 'P1f' && ' Les recettes fiscales sont des impôts et taxes affectés à la Sécurité sociale ; leur détail impôt par impôt n’est pas encore intégré.'}
       </p>
       {r.ile === 'etat' && <NoteEtat ds={ds} onJump={onJump} />}
     </>
