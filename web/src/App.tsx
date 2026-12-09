@@ -283,6 +283,11 @@ function Explorer({ dsTout }: { dsTout: Dataset }) {
           const k = kindOf.get(id)
           res.size = Math.min(data.size, k === 'root' ? 10 : k === 'ensemble' ? 12 : k === 'mission' || k === 'branche' || k === 'ressource' ? 8 : k === 'programme' ? 5.5 : 4)
           if (k === 'root') res.labelVisibility = 'hidden'
+          if (k === 'recette' && rev) { // peu nombreuses : chaque point dit ce qu'il est et combien il rapporte
+            const n = byIdTout.get(id)
+            if (n) res.label = `${n.name} · ${fmtM(n.budget ?? 0)}`
+            res.labelVisibility = 'visible'
+          }
           if (k === 'root' && racineSousIleRef.current) {
             res.visibility = 'hidden'
             return res

@@ -57,6 +57,14 @@ def _ile(capitale: str, children: dict[str, list[str]], kind: dict[str, str],
     angle_prog[""] = 0.0
     if not n:
         return pos, R
+    if kind[capitale] == "ressource":
+        # île d'un financeur : quelques recettes, chacune nommée sur la carte (nom écrit à droite du point) : en colonne,
+        # une par hauteur, pour que les noms ne se chevauchent pas ; la hauteur de la capitale (et de son nom) reste libre
+        ys = [R * 0.75 * (1 - 2 * i / n) for i in range(n + 1)]
+        ys.remove(min(ys, key=abs))
+        for y, (_, _, k) in zip(ys, feuilles_prog):
+            pos[k] = (-R * 0.1, y)
+        return pos, R
 
     # emplacements : échantillonnage de Poisson dans une île au contour irrégulier
     ph1, ph2 = rng.random() * 6.3, rng.random() * 6.3
