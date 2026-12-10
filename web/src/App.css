@@ -181,6 +181,10 @@ a:hover { text-decoration: underline; }
 .carte-couche { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; pointer-events: none; transform-origin: 16.6667% 16.6667%; will-change: transform; }
 .carte-couche canvas, .carte-couche svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .app:has(.carte-couche) { background: #070b16; }
+.carte-couche canvas.maelstrom { inset: auto; animation: maelstrom-tourne 48s linear infinite; }
+.carte-couche canvas.maelstrom-coeur { animation-duration: 14s; }
+@keyframes maelstrom-tourne { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .carte-couche canvas.maelstrom { animation: none; } }
 .carte-couche .flux-anim { stroke: #ffe9a8; animation: carte-couler 0.8s linear infinite; }
 @keyframes carte-couler { to { stroke-dashoffset: calc(-1 * var(--pas, 10.5)); } }
 .carte-ile { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; letter-spacing: .06em; fill: #e8ecf4; paint-order: stroke; stroke: #070b16; stroke-width: 4px; }

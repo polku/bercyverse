@@ -48,6 +48,56 @@ const arcAuLarge = (a: Pt, b: Pt, k0: number, centre: Pt, rayon: number): { d: s
 
 interface Cam { kx: number; ky: number; ax: number; ay: number; ratio: number }
 
+/** Peint un disque de maelström de `S` px de côté : traînées d'écume en spirale qui s'enroulent vers un entonnoir
+ *  sombre. `large` porte le fond et l'anneau extérieur, `coeur` l'entonnoir ; aléa fixe, donc toujours le même dessin. */
+function peindreMaelstrom(ctx: CanvasRenderingContext2D, S: number, part: 'large' | 'coeur') {
+  let graine = part === 'large' ? 0x5eed : 0xc0e4
+  const alea = () => { graine = (graine * 1664525 + 1013904223) >>> 0; return graine / 2 ** 32 }
+  const R = S / 2
+  ctx.clearRect(0, 0, S, S)
+  ctx.save(); ctx.translate(R, R)
+  const disque = (r: number, stops: [number, string][]) => {
+    const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, r)
+    for (const [o, c] of stops) gr.addColorStop(o, c)
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill()
+  }
+  if (part === 'large')
+    disque(R, [[0, '#010307'], [0.22, '#04101b'], [0.5, 'rgba(12,38,56,0.92)'], [0.8, 'rgba(18,50,68,0.45)'], [1, 'rgba(18,50,68,0)']])
+  // traînées : arcs de spirale logarithmique, l'eau tournant vers le centre
+  const [n, rMin, rMax] = part === 'large' ? [170, 0.3, 0.97] : [110, 0.07, 0.42]
+  ctx.lineCap = 'round'
+  for (let i = 0; i < n; i++) {
+    const r0 = R * (rMin + (rMax - rMin) * Math.sqrt(alea())), th0 = alea() * Math.PI * 2
+    const span = 0.5 + alea() * (part === 'large' ? 1.1 : 1.8), serre = part === 'large' ? 0.22 : 0.38
+    const ecume = alea() < 0.45
+    const rel = r0 / R
+    const op = (ecume ? 0.35 + 0.45 * alea() : 0.18 + 0.25 * alea()) * Math.min(1, (1 - rel) * 3.2)
+    ctx.strokeStyle = ecume ? `rgba(222,238,246,${op.toFixed(3)})` : `rgba(96,160,186,${op.toFixed(3)})`
+    ctx.lineWidth = Math.max(0.6, (0.4 + 1.8 * alea()) * (0.5 + rel) * (S / 260))
+    ctx.beginPath()
+    for (let k = 0; k <= 22; k++) {
+      const t = (span * k) / 22, r = r0 * Math.exp(-serre * t), th = th0 + t
+      if (k === 0) ctx.moveTo(r * Math.cos(th), r * Math.sin(th)); else ctx.lineTo(r * Math.cos(th), r * Math.sin(th))
+    }
+    ctx.stroke()
+  }
+  // embruns
+  for (let i = 0; i < (part === 'large' ? 90 : 40); i++) {
+    const r = R * (rMin + (rMax - rMin) * alea()), th = alea() * Math.PI * 2
+    ctx.fillStyle = `rgba(236,246,250,${(0.25 + 0.5 * alea()).toFixed(2)})`
+    ctx.beginPath(); ctx.arc(r * Math.cos(th), r * Math.sin(th), Math.max(0.5, alea() * S / 260), 0, Math.PI * 2); ctx.fill()
+  }
+  if (part === 'coeur') { // l'entonnoir : un puits noir bordé d'une lèvre d'écume, rougi au fond (le déficit)
+    disque(R * 0.14, [[0, '#000000'], [0.55, 'rgba(40,6,8,0.98)'], [0.85, 'rgba(90,24,22,0.7)'], [1, 'rgba(90,24,22,0)']])
+    ctx.strokeStyle = 'rgba(230,240,246,0.55)'; ctx.lineWidth = Math.max(0.8, S / 300)
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.135, 0, Math.PI * 2); ctx.stroke()
+  }
+  // bord fondu dans la mer
+  ctx.globalCompositeOperation = 'destination-in'
+  disque(part === 'large' ? R : R * 0.5, [[0, 'rgba(0,0,0,1)'], [0.75, 'rgba(0,0,0,1)'], [1, 'rgba(0,0,0,0)']])
+  ctx.restore()
+}
+
 export class CarteCouche {
   private s: Sigma
   private ds: Dataset
@@ -81,6 +131,7 @@ export class CarteCouche {
   /** Gouffre du déficit : en mer, alimenté par les îles dont le résultat est négatif (fiche de l'ensemble). */
   private gouffre: { p: Pt; total: number; courants: { ile: DNode; meur: number; path: Path2D }[] } | null = null
   private cadreGouffre: { x0: number; y0: number; x1: number; y1: number } | null = null
+  private maelstrom: HTMLCanvasElement[] = []
   private centrale: string | undefined // île posée au centre à la place de Bercy
   private dimW = 0
   private dimH = 0
@@ -424,22 +475,8 @@ export class CarteCouche {
       ctx.strokeStyle = '#c4553f'; ctx.setLineDash([px(3), px(4)]); ctx.globalAlpha = 0.85
       for (const cr of g.courants) if (vu(cr.ile.id) && lieG(cr.ile.id)) { ctx.lineWidth = px(largeur(cr.meur)); ctx.stroke(cr.path) }
       ctx.globalAlpha = 1; ctx.setLineDash([])
-      const RG = RAYON_GOUFFRE, [gx, gy] = g.p
-      const fondG = ctx.createRadialGradient(gx, gy, 0, gx, gy, RG * 1.1)
-      fondG.addColorStop(0, 'rgba(10,4,6,0.95)'); fondG.addColorStop(0.5, 'rgba(60,16,14,0.55)'); fondG.addColorStop(1, 'rgba(60,16,14,0)')
-      ctx.fillStyle = fondG; ctx.beginPath(); ctx.arc(gx, gy, RG * 1.1, 0, Math.PI * 2); ctx.fill()
-      ctx.lineCap = 'round'
-      for (let bras = 0; bras < 4; bras++) {
-        const a0 = (bras * Math.PI) / 2
-        for (let i = 0; i < 48; i++) { // spirale logarithmique, de plus en plus pâle vers le large
-          const t0 = i / 48, t1 = (i + 1) / 48
-          const pt = (t: number): Pt => { const rr = RG * Math.exp(-3 * (1 - t)), th = a0 + 7 * (1 - t); return [gx + rr * Math.cos(th), gy + rr * Math.sin(th)] }
-          const [p0, p1] = [pt(t0), pt(t1)]
-          ctx.strokeStyle = `rgba(214,120,96,${(0.85 * (1 - t0)).toFixed(2)})`; ctx.lineWidth = px(0.8 + 1.4 * (1 - t0))
-          ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke()
-        }
-      }
     }
+    this.placerMaelstrom(g ? ecran(g.p[0], g.p[1]) : null, z)
 
     // territoires des catégories d'opérateurs : une région tintée, bordée d'un trait mixte comme une limite de département
     ctx.setLineDash([px(5), px(2.5), px(1), px(2.5)]); ctx.lineWidth = px(1.1)
@@ -623,6 +660,33 @@ export class CarteCouche {
       p.setAttribute('stroke-width', (Math.max(1, w * 0.5) / z).toFixed(3))
       p.setAttribute('stroke-dasharray', `${(1.5 / z).toFixed(3)} ${(9 / z).toFixed(3)}`)
       p.setAttribute('style', `--pas:${(10.5 / z).toFixed(3)}`)
+    }
+  }
+
+  /** Le maelström tourne en continu : deux disques peints une fois (le large, lent ; le cœur, rapide), que seule une
+   *  rotation CSS anime. Repeints seulement quand leur taille à l'écran change nettement. */
+  private placerMaelstrom(c: Pt | null, z: number) {
+    if (!c) { for (const cv of this.maelstrom) cv.style.display = 'none'; return }
+    if (!this.maelstrom.length) {
+      this.maelstrom = (['large', 'coeur'] as const).map((part) => {
+        const cv = document.createElement('canvas')
+        cv.className = `maelstrom maelstrom-${part}`
+        cv.dataset.part = part
+        this.hote.insertBefore(cv, this.svg)
+        return cv
+      })
+    }
+    const S = Math.max(60, Math.min(900, 2.6 * RAYON_GOUFFRE * z))
+    for (const cv of this.maelstrom) {
+      cv.style.display = ''
+      const taille = Number(cv.dataset.taille ?? 0)
+      if (Math.abs(taille - S) > 0.12 * S) {
+        cv.dataset.taille = String(S)
+        cv.width = cv.height = Math.round(S * this.dpr)
+        peindreMaelstrom(cv.getContext('2d')!, S * this.dpr, cv.dataset.part as 'large' | 'coeur')
+      }
+      const s = Number(cv.dataset.taille)
+      Object.assign(cv.style, { width: `${s}px`, height: `${s}px`, left: `${c[0] - s / 2}px`, top: `${c[1] - s / 2}px` })
     }
   }
 
