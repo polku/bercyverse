@@ -568,12 +568,11 @@ export class CarteCouche {
       const [x, yc] = ecran(g.p[0], g.p[1]), y = yc + RAYON_GOUFFRE * z // bas du tourbillon à l'écran
       const fs = Math.max(11, Math.min(18, 12 / Math.sqrt(r)))
       const choisi = a === this.ds.root
-      const titre = 'Gouffre du déficit', montant = `−${fmtM(g.total)} en 2026`
-      ctx.font = `italic 700 ${fs}px Georgia, 'Times New Roman', serif`
-      const w = Math.max(ctx.measureText(titre).width, ctx.measureText(montant).width)
-      texte(titre, x, y + fs * 1.3, ctx.font, choisi ? '#f0d27a' : '#e59a82', 4)
-      texte(montant, x, y + fs * 2.5, `italic ${fs * 0.85}px Georgia, 'Times New Roman', serif`, choisi ? '#f0d27a' : '#e59a82', 4)
-      const c = { x0: x - w / 2, x1: x + w / 2, y0: y - 2 * RAYON_GOUFFRE * z, y1: y + fs * 2.8 }
+      const montant = `−${fmtM(g.total)} en 2026`
+      ctx.font = `italic ${fs * 0.85}px Georgia, 'Times New Roman', serif`
+      const w = Math.max(ctx.measureText(montant).width, 2 * RAYON_GOUFFRE * z)
+      texte(montant, x, y + fs * 1.2, ctx.font, choisi ? '#f0d27a' : '#e59a82', 4)
+      const c = { x0: x - w / 2, x1: x + w / 2, y0: y - 2 * RAYON_GOUFFRE * z, y1: y + fs * 1.5 }
       occupes.push(c)
       this.cadreGouffre = { x0: c.x0 - ox, x1: c.x1 - ox, y0: c.y0 - oy, y1: c.y1 - oy }
     }
