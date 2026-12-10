@@ -9,7 +9,7 @@
 import type Sigma from 'sigma'
 import type { Dataset, DNode } from '../dataset'
 import { fmtM } from '../dataset'
-import { champ, ileCentrale, ilesCentrales, masqueVide, R_BERCY, rayonCentral, tamponner, type Champ, type Tampon } from './relief'
+import { champ, ileCentrale, ilesCentrales, masqueVide, R_BERCY, rayonBranche, rayonCentral, tamponner, type Champ, type Tampon } from './relief'
 import { arbre, type Nature, type Pt, type Segment } from './reseau'
 import { embouchure, type Territoire } from './territoires'
 
@@ -20,6 +20,7 @@ const MARGE = 0.25 // débord de chaque côté, en fraction de l'écran
 const ENCRE = '#1b160f', PAPIER = '#f1e8cf'
 /** Devises des terres inexplorées, à la manière du « Hic sunt dracones » des vieilles cartes. */
 const DEVISES: Record<string, string> = { etat: 'Hic sunt comitia Theodulica', secu: 'Hic sunt tributa' } // par racine de carte
+const RAYON_GOUFFRE = 44 // unités de la carte
 
 const ptsD = (p: Pt[]) => 'M' + p.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')
 /** Épaisseur à l'écran (px) d'un cours d'eau ou d'une route, selon le montant. */
@@ -77,6 +78,9 @@ export class CarteCouche {
   private cadresNoms: { id: string; x0: number; y0: number; x1: number; y1: number }[] = []
   private devisesPos: Pt[] = []
   private devise = ''
+  /** Gouffre du déficit : en mer, alimenté par les îles dont le résultat est négatif (fiche de l'ensemble). */
+  private gouffre: { p: Pt; total: number; courants: { ile: DNode; meur: number; path: Path2D }[] } | null = null
+  private cadreGouffre: { x0: number; y0: number; x1: number; y1: number } | null = null
   private centrale: string | undefined // île posée au centre à la place de Bercy
   private dimW = 0
   private dimH = 0
@@ -208,6 +212,40 @@ export class CarteCouche {
       }
       this.devisesPos.push(best)
       this.devise = devise
+    }
+
+    // gouffre : le déficit de l'ensemble posé en mer, au point libre le plus proche du centre (loin de la devise),
+    // et un courant depuis chaque île en déficit, d'autant plus large que son déficit est grand
+    const ens = racine.detail?.ensemble
+    if (ens?.total && ens.total.resultat < 0 && ens.branches) {
+      const iles = ds.nodes.filter((n) => n.parent === ds.root)
+      const deficits = ens.branches.filter((b) => b.resultat < 0).map((b) => {
+        const slug = b.nom.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-')
+        return { ile: iles.find((n) => n.id.endsWith('-' + slug)), meur: -b.resultat }
+      }).filter((d): d is { ile: DNode; meur: number } => !!d.ile)
+      const xs = iles.map((n) => n.x), ys = iles.map((n) => n.y)
+      const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+      const terre = (p: Pt) => Math.min(...ds.nodes.filter((n) => n.kind !== 'root').map((n) => Math.hypot(n.x - p[0], n.y - p[1])))
+      const dev = this.devisesPos[0]
+      let best: Pt = [0, 0], score = -Infinity
+      for (let i = 0; i <= 30; i++) for (let j = 0; j <= 30; j++) {
+        const p: Pt = [x0 + ((x1 - x0) * i) / 30, y0 + ((y1 - y0) * j) / 30]
+        if (dev && Math.abs(p[0] - dev[0]) < 160 && Math.abs(p[1] - dev[1]) < 70) continue
+        // la mer la plus dégagée, à peine retenue vers le centre de l'archipel
+        const s = terre(p) - 0.25 * Math.hypot(p[0] - racine.x, p[1] - racine.y)
+        if (s > score) { score = s; best = p }
+      }
+      this.gouffre = {
+        p: best, total: -ens.total.resultat,
+        courants: deficits.map((d) => {
+          // le courant part de la côte, côté gouffre : au-delà du nœud de l'île le plus avancé dans cette direction
+          const L = Math.hypot(best[0] - d.ile.x, best[1] - d.ile.y), ux = (best[0] - d.ile.x) / L, uy = (best[1] - d.ile.y) / L
+          const avance = Math.max(rayonBranche(d.ile.budget) * 0.6, ...ds.nodes.filter((n) => this.c.ileDe.get(n.id) === d.ile.id)
+            .map((n) => (n.x - d.ile.x) * ux + (n.y - d.ile.y) * uy)) + 14
+          const a: Pt = [d.ile.x + ux * avance, d.ile.y + uy * avance], b: Pt = [best[0] - ux * 22, best[1] - uy * 22]
+          return { ...d, path: new Path2D(arcAuLarge(a, b, 0.1, best, 0).d) }
+        }),
+      }
     }
     this.dessiner = this.dessiner.bind(this)
     s.on('afterRender', this.dessiner)
@@ -378,6 +416,31 @@ export class CarteCouche {
     }
     ctx.globalAlpha = 1; ctx.setLineDash([])
 
+    // gouffre du déficit : courants des îles en déficit, puis tourbillon
+    const g = this.gouffre
+    if (g) {
+      // courants : seulement quand on regarde le gouffre (fiche de l'ensemble) ou une île qui s'y déverse
+      const lieG = (id: string) => a === this.ds.root || (a !== null && this.c.ileDe.get(a) === id)
+      ctx.strokeStyle = '#c4553f'; ctx.setLineDash([px(3), px(4)]); ctx.globalAlpha = 0.85
+      for (const cr of g.courants) if (vu(cr.ile.id) && lieG(cr.ile.id)) { ctx.lineWidth = px(largeur(cr.meur)); ctx.stroke(cr.path) }
+      ctx.globalAlpha = 1; ctx.setLineDash([])
+      const RG = RAYON_GOUFFRE, [gx, gy] = g.p
+      const fondG = ctx.createRadialGradient(gx, gy, 0, gx, gy, RG * 1.1)
+      fondG.addColorStop(0, 'rgba(10,4,6,0.95)'); fondG.addColorStop(0.5, 'rgba(60,16,14,0.55)'); fondG.addColorStop(1, 'rgba(60,16,14,0)')
+      ctx.fillStyle = fondG; ctx.beginPath(); ctx.arc(gx, gy, RG * 1.1, 0, Math.PI * 2); ctx.fill()
+      ctx.lineCap = 'round'
+      for (let bras = 0; bras < 4; bras++) {
+        const a0 = (bras * Math.PI) / 2
+        for (let i = 0; i < 48; i++) { // spirale logarithmique, de plus en plus pâle vers le large
+          const t0 = i / 48, t1 = (i + 1) / 48
+          const pt = (t: number): Pt => { const rr = RG * Math.exp(-3 * (1 - t)), th = a0 + 7 * (1 - t); return [gx + rr * Math.cos(th), gy + rr * Math.sin(th)] }
+          const [p0, p1] = [pt(t0), pt(t1)]
+          ctx.strokeStyle = `rgba(214,120,96,${(0.85 * (1 - t0)).toFixed(2)})`; ctx.lineWidth = px(0.8 + 1.4 * (1 - t0))
+          ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke()
+        }
+      }
+    }
+
     // territoires des catégories d'opérateurs : une région tintée, bordée d'un trait mixte comme une limite de département
     ctx.setLineDash([px(5), px(2.5), px(1), px(2.5)]); ctx.lineWidth = px(1.1)
     for (const t of this.terr.values()) {
@@ -463,6 +526,20 @@ export class CarteCouche {
     })
     // cadres des noms déjà écrits (coordonnées du canevas) : un nom de territoire qui en chevaucherait un est omis
     const occupes: { x0: number; y0: number; x1: number; y1: number }[] = []
+    this.cadreGouffre = null
+    if (g) {
+      const [x, yc] = ecran(g.p[0], g.p[1]), y = yc + RAYON_GOUFFRE * z // bas du tourbillon à l'écran
+      const fs = Math.max(11, Math.min(18, 12 / Math.sqrt(r)))
+      const choisi = a === this.ds.root
+      const titre = 'Gouffre du déficit', montant = `−${fmtM(g.total)} en 2026`
+      ctx.font = `italic 700 ${fs}px Georgia, 'Times New Roman', serif`
+      const w = Math.max(ctx.measureText(titre).width, ctx.measureText(montant).width)
+      texte(titre, x, y + fs * 1.3, ctx.font, choisi ? '#f0d27a' : '#e59a82', 4)
+      texte(montant, x, y + fs * 2.5, `italic ${fs * 0.85}px Georgia, 'Times New Roman', serif`, choisi ? '#f0d27a' : '#e59a82', 4)
+      const c = { x0: x - w / 2, x1: x + w / 2, y0: y - 2 * RAYON_GOUFFRE * z, y1: y + fs * 2.8 }
+      occupes.push(c)
+      this.cadreGouffre = { x0: c.x0 - ox, x1: c.x1 - ox, y0: c.y0 - oy, y1: c.y1 - oy }
+    }
     const libre = (c: { x0: number; y0: number; x1: number; y1: number }) =>
       !occupes.some((o) => c.x0 < o.x1 + 3 && c.x1 > o.x0 - 3 && c.y0 < o.y1 + 2 && c.y1 > o.y0 - 2)
     const peu = this.noms.length <= 12 // monde à quelques îles (carte de la Sécu) : tous les noms restent lisibles
@@ -561,7 +638,9 @@ export class CarteCouche {
   nomSous(x: number, y: number): string | null {
     if (this.hote.style.transform) return null // image en cours de déplacement : cadres périmés
     const c = this.cadresNoms.find((c) => x >= c.x0 && x <= c.x1 && y >= c.y0 && y <= c.y1)
-    return c ? c.id : null
+    if (c) return c.id
+    const g = this.cadreGouffre // le gouffre ouvre la fiche de l'ensemble, qui détaille le résultat de chaque branche
+    return g && x >= g.x0 && x <= g.x1 && y >= g.y0 && y <= g.y1 ? this.ds.root : null
   }
 
   detruire() {
