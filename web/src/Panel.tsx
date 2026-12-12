@@ -949,7 +949,7 @@ function Ensemble({ ds, e, vue, financeurs, onJump }: {
       <>
         <dl>
           <dt>Résultat net 2026</dt>
-          <dd>{fmtM(e.total.resultat)}</dd>
+          <dd>{fmtM(e.total.resultat)} <Src ds={ds} doc={e.total.doc} page={e.total.page} /></dd>
           {e.recu_etat && (<><dt>Reçu de l’État (produits)</dt><dd>{fmtM(e.recu_etat.meur)} <Src ds={ds} doc={e.recu_etat.doc} page={e.recu_etat.page} /></dd></>)}
         </dl>
         {fin.length > 0 && (
@@ -974,7 +974,7 @@ function Ensemble({ ds, e, vue, financeurs, onJump }: {
           <dt><Gl id="regimes_base">Charges nettes 2026 des régimes de base</Gl></dt>
           <dd><b>{fmtM(e.total.charges)}</b> <Src ds={ds} doc={e.total.doc} page={e.total.page} /></dd>
           <dt>Résultat net 2026</dt>
-          <dd>{fmtM(e.total.resultat)}</dd>
+          <dd>{fmtM(e.total.resultat)} <Src ds={ds} doc={e.total.doc} page={e.total.page} /></dd>
         </dl>
         <h4>Charges par <Gl id="branche">branche</Gl></h4>
         <ul className="rel">
