@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment la Sécu gère sa dette</title>
+<link rel="icon" href="favicon.svg">
+<style>
+:root { --bg: #0b0e16; --panel: #131827; --line: #262d42; --text: #e8ecf4; --muted: #8b95ad; --gold: #e0b84c;
+  --deficit: #e0696a; --acoss: #e39a4f; --cades: #5aa9e6; --rembourse: #63c174; --loi: #c77dff; }
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: radial-gradient(circle at 50% 0, #121830, var(--bg) 900px) no-repeat, var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, sans-serif; }
+a { color: var(--gold); }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+header.top a.retour { font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; background: #1d2438; color: var(--text); }
+header.top a.retour:hover { border-color: var(--gold); }
+h1 { font-size: clamp(26px, 5vw, 40px); line-height: 1.15; margin: 28px 0 8px; }
+h1 em { color: var(--gold); font-style: normal; }
+.chapo { color: var(--muted); font-size: 18px; max-width: 660px; }
+h2 { font-size: 22px; margin: 56px 0 6px; }
+h2 small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.src { font-size: 12px; color: var(--muted); }
+.src a { color: var(--muted); }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* chiffres */
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+.chiffres div { border-top: 1px solid var(--line); padding-top: 8px; }
+.chiffres b { display: block; font-size: 24px; color: var(--gold); line-height: 1.2; }
+.chiffres span { font-size: 13px; color: var(--muted); }
+
+/* circuit */
+.circuit { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 8px; margin: 18px 0 6px; }
+.circuit .fleche { align-self: center; color: var(--muted); font-size: 13px; text-align: center; line-height: 1.2; }
+.circuit .fleche b { display: block; font-size: 22px; color: var(--text); }
+@media (max-width: 680px) { .circuit { grid-template-columns: 1fr; } .circuit .fleche b { transform: rotate(90deg); } }
+.case { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 10px; padding: 12px 14px; }
+.case h3 { margin: 0 0 4px; font-size: 16px; color: var(--c); }
+.case p { margin: 4px 0; font-size: 14px; }
+.case ul { margin: 4px 0; padding-left: 18px; font-size: 14px; }
+
+/* graphique */
+.graphe { position: relative; margin: 16px 0 4px; }
+.graphe svg { width: 100%; height: auto; display: block; }
+.graphe .axe { fill: var(--muted); font-size: 11px; }
+.graphe .grille { stroke: var(--line); stroke-width: 1; }
+.graphe rect.cible { fill: transparent; cursor: crosshair; }
+.graphe rect.cible:hover, .graphe rect.cible:focus { fill: rgba(255,255,255,.06); outline: none; }
+.bulle { position: absolute; pointer-events: none; background: #1d2438; border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-size: 13px; white-space: nowrap; display: none; }
+.bulle b { color: var(--gold); }
+.bulle i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+
+/* frise */
+.frise { position: relative; margin: 24px 0 0; padding-left: 34px; }
+.frise::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.etape { position: relative; margin: 0 0 16px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+.etape.vu { opacity: 1; transform: none; }
+.etape::before { content: ""; position: absolute; left: -29px; top: 16px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--c, var(--cades)); }
+.etape .quand { font-size: 13px; font-weight: 700; color: var(--c, var(--cades)); letter-spacing: .03em; }
+.etape h3 { margin: 2px 0 4px; font-size: 18px; }
+.etape p { margin: 4px 0; }
+.etape .fin { display: inline-block; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; margin: 4px 6px 0 0; color: var(--muted); }
+.etape .fin b { color: var(--text); }
+.loi { --c: var(--loi); }
+
+/* tableaux */
+table.compare { width: 100%; border-collapse: collapse; margin: 14px 0 4px; font-size: 14px; }
+table.compare th, table.compare td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+table.compare th { color: var(--muted); font-weight: 600; font-size: 13px; }
+table.compare td:first-child { color: var(--gold); font-weight: 700; }
+
+.encadre { margin: 22px 0; padding: 16px 18px; border: 1px solid var(--gold); border-radius: 10px; background: #1a1d24; }
+.encadre h3 { margin: 0 0 6px; color: var(--gold); font-size: 17px; }
+.cour { border-left: 3px solid var(--deficit); padding: 4px 0 4px 14px; margin: 14px 0; }
+.cour blockquote { margin: 6px 0; font-style: italic; color: #c8cfdf; }
+.ecarts { padding-left: 18px; }
+.ecarts li { margin: 10px 0; }
+.sources { font-size: 13px; color: var(--muted); }
+.sources li { margin: 4px 0; }
+footer { margin-top: 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .etape { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <a class="retour" href="./">← Retour à la carte</a>
+  <span class="src" style="font-size:13px">Bercyverse · dette de la Sécurité sociale 2026</span>
+</header>
+
+<h1>Comment la Sécu <em>gère sa dette</em>&nbsp;?</h1>
+<p class="chapo">La Sécurité sociale ne gère pas sa dette comme l'État. Ses déficits s'accumulent d'abord dans une caisse
+qui emprunte à court terme, l'<b>ACOSS</b>. Puis, quand une loi le décide, ils passent à une autre caisse, la <b>CADES</b>,
+qui les rembourse avec des recettes réservées à cet usage, avant une date fixée. Voici ce circuit, trente ans de reprises
+de dette, et où il en est en 2026.</p>
+
+<h2><small>Avant de commencer</small>Les chiffres clés</h2>
+<div class="chiffres">
+  <div><b>−17,5 Md€</b><span>déficit des régimes de base prévu en 2026 par le projet de loi</span></div>
+  <div><b>59,4 Md€</b><span>de dette portée par l'ACOSS fin 2025 (34,6 Md€ un an plus tôt)</span></div>
+  <div><b>121,7 Md€</b><span>restant à rembourser par la CADES fin 2025</span></div>
+  <div><b>16,2 Md€</b><span>remboursés par la CADES en 2025</span></div>
+  <div><b>15 Md€</b><span>transférés de l'ACOSS à la CADES par la loi pour 2026</span></div>
+</div>
+<p class="src">Sources : <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1089896/file/PLFSS2026-Annexe3-20251015-103900-55-4.pdf#page=14">PLFSS 2026, annexe 3, p. 14</a> ·
+  <a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=18">Sénat, avis sur les comptes 2025, p. 18</a> ·
+  <a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=19">p. 19</a> ·
+  <a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=20">p. 20</a> ·
+  <a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=21">p. 21</a></p>
+
+<h2><small>Le circuit</small>Du déficit au remboursement</h2>
+<div class="circuit">
+  <div class="case" style="--c:var(--deficit)">
+    <h3>Le déficit</h3>
+    <p>Chaque année où les branches dépensent plus qu'elles ne reçoivent, il faut trouver l'argent pour payer les prestations.</p>
+    <p class="src"><a href="./#/o/secu-dette-sociale">Le maelström sur la carte →</a></p>
+  </div>
+  <div class="fleche"><b>→</b>chaque jour</div>
+  <div class="case" style="--c:var(--acoss)">
+    <h3>L'ACOSS emprunte à court terme</h3>
+    <p>Elle gère la trésorerie du régime général. Pour couvrir le manque, elle émet des titres de court terme sur les marchés,
+    emprunte à la Caisse des dépôts et utilise l'argent placé chez elle par d'autres organismes de sécurité sociale.</p>
+    <p>Cette dette n'est pas amortie : l'ACOSS refinance ses emprunts à leur échéance, sous un plafond voté chaque année
+    (83 Md€ en 2026).</p>
+    <p class="src"><a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=18">Sénat, p. 18</a> ·
+      <a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=21">p. 21</a> ·
+      <a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=34">CCSS, p. 34</a></p>
+  </div>
+  <div class="fleche"><b>→</b>quand une loi<br>le décide</div>
+  <div class="case" style="--c:var(--cades)">
+    <h3>La CADES rembourse</h3>
+    <p>Elle reprend la dette en empruntant à long terme, puis la rembourse avec ses propres recettes. En 2025 :</p>
+    <ul>
+      <li>CRDS : 9,3 Md€</li>
+      <li>CSG (0,45 point) : 8 Md€</li>
+      <li>Fonds de réserve pour les retraites : 1,45 Md€</li>
+    </ul>
+    <p>Sept agents fin 2024 : depuis 2017, l'Agence France Trésor mène ses opérations de marché.</p>
+    <p class="src"><a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=226">CCSS, octobre 2025, p. 226</a> ·
+      <a href="https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLFSS-2026/PLFSS2026-Annexe2-20251013_avec_couverture.pdf#page=40">PLFSS 2026, annexe 2, p. 40</a> ·
+      <a href="https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLFSS-2026/PLFSS2026-Annexe2-20251013_avec_couverture.pdf#page=41">p. 41</a></p>
+  </div>
+</div>
+<div class="encadre">
+  <h3>La règle qui fait l'originalité du système</h3>
+  <p>Toute nouvelle dette transférée à la CADES doit venir avec des recettes suffisantes pour ne pas repousser la date
+  de fin du remboursement. Cette règle a valeur organique depuis 2005. Pour repousser cette date, il faut donc
+  une loi organique.</p>
+  <p class="src">Sources : <a href="https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLFSS-2026/PLFSS2026-Annexe2-20251013_avec_couverture.pdf#page=40">PLFSS 2026, annexe 2, p. 40</a> ·
+    <a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=225">CCSS, octobre 2025, p. 225</a></p>
+</div>
+
+<h2><small>L'histoire</small>Trente ans de dette transférée à la CADES</h2>
+<p>Chaque barre est la dette transférée à la CADES depuis sa création. En vert, ce qu'elle a déjà remboursé ; en bleu,
+ce qui lui reste à rembourser. Les marches montrent chaque nouvelle reprise de dette.</p>
+<div class="legende">
+  <span><i style="background:var(--rembourse)"></i>Déjà remboursé (amortissement cumulé)</span>
+  <span><i style="background:var(--cades)"></i>Reste à rembourser</span>
+  <span><i style="background:var(--cades);opacity:.45"></i>Prévision</span>
+</div>
+<div class="graphe" id="graphe">
+  <div class="bulle" id="bulle" role="status"></div>
+</div>
+<p class="src">Source : <a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=226">CCSS, octobre 2025, fiche 5.6, tableau 1, p. 226</a>
+  (même tableau dans <a href="https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLFSS-2026/PLFSS2026-Annexe2-20251013_avec_couverture.pdf#page=43">l'annexe 2 du PLFSS, p. 43</a>).
+  2025 et 2026 sont des prévisions d'octobre 2025. Elles n'incluent pas la reprise de 15 Md€ votée ensuite pour 2026.</p>
+<details class="src"><summary>Le tableau des données</summary><div id="tableau"></div></details>
+
+<div class="frise">
+  <div class="etape">
+    <div class="quand">1996</div>
+    <h3>Création de la CADES</h3>
+    <p>L'ordonnance du 24 janvier 1996 la crée pour rembourser, « sur une durée limitée », la dette sociale qui lui est
+    transférée. Elle reprend 23,2 Md€. Jusqu'en 2008, sa seule recette est la CRDS.</p>
+    <span class="fin">Fin prévue : <b>31 janvier 2009</b></span>
+  </div>
+  <div class="etape">
+    <div class="quand">1998</div>
+    <h3>Deuxième reprise</h3>
+    <p>La dette reprise passe de 25,2 à 40,3 Md€, toujours avec la seule CRDS.</p>
+    <span class="fin">Fin prévue pour cette reprise : <b>31 janvier 2014</b></span>
+  </div>
+  <div class="etape">
+    <div class="quand">2004</div>
+    <h3>La dette reprise double presque</h3>
+    <p>La dette reprise passe de 53,3 à 92,4 Md€. En 2005, la règle « pas de dette nouvelle sans recettes nouvelles »
+    reçoit valeur organique.</p>
+    <span class="fin">Fin prévue pour cette reprise : <b>31 janvier 2014</b></span>
+  </div>
+  <div class="etape">
+    <div class="quand">2008-2009</div>
+    <h3>La CSG s'ajoute à la CRDS</h3>
+    <p>La dette reprise passe de 107,6 à 134,6 Md€. En contrepartie, 0,2 point de CSG, jusque-là attribué au Fonds de
+    solidarité vieillesse, va à la CADES en 2009.</p>
+    <span class="fin">Fin prévue pour cette reprise : <b>31 janvier 2014</b></span>
+  </div>
+  <div class="etape">
+    <div class="quand">2011-2016</div>
+    <h3>La plus grosse vague avant 2020</h3>
+    <p>La dette reprise passe de 134,6 à 202,4 Md€ en 2011, puis à 260,5 Md€ en 2016. La CADES reçoit plus de CSG,
+    une part du prélèvement social sur les revenus du capital, et 2,1 Md€ par an du Fonds de réserve pour les retraites.</p>
+    <span class="fin">Fin prévue pour cette reprise : <b>31 décembre 2025</b></span>
+  </div>
+  <div class="etape">
+    <div class="quand">2020-2024</div>
+    <h3>La crise sanitaire : 136 Md€</h3>
+    <p>Les lois du 7 août 2020 transfèrent 136 Md€ : 31 Md€ de déficits passés, 92 Md€ de déficits prévus pour
+    2020 à 2023, et 13 Md€ pour soutenir l'investissement des hôpitaux. Les versements s'étalent de 2020 à 2024
+    (20, 40, 40, 27,2 puis 8,8 Md€). La date de fin du remboursement est repoussée à 2033. En échange, la CADES perd des
+    recettes : 0,15 point de CSG part à la branche autonomie en 2024, et le versement du Fonds de réserve tombe à 1,45 Md€ en 2025.</p>
+    <span class="fin">Fin prévue : <b>31 décembre 2033</b></span>
+  </div>
+  <div class="etape loi">
+    <div class="quand">2026</div>
+    <h3>Nouvelle reprise de 15 Md€</h3>
+    <p>Le projet de loi n'en prévoyait pas : la loi votée transfère 15 Md€ de l'ACOSS à la CADES. Ce sont une partie du
+    déficit 2024 de la branche maladie et les déficits 2021 à 2024 de la branche vieillesse. L'échéance de 2033 ne bouge pas,
+    grâce aux marges de remboursement de la CADES.</p>
+    <span class="fin">Fin prévue : <b>2033</b>, inchangée</span>
+  </div>
+</div>
+<p class="src">Sources : dates de fin et recettes de chaque reprise, <a href="https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLFSS-2026/PLFSS2026-Annexe2-20251013_avec_couverture.pdf#page=44">PLFSS 2026, annexe 2, graphique 1, p. 44</a> ·
+  création et règle organique, <a href="https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLFSS-2026/PLFSS2026-Annexe2-20251013_avec_couverture.pdf#page=40">même annexe, p. 40</a> ·
+  montants repris et recettes, <a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=226">CCSS, p. 226</a> (tableau et encadré 1) ·
+  reprise de 2020, <a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=225">p. 225</a> et
+  <a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=34">p. 34</a> ·
+  reprise de 2026, <a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=21">Sénat, p. 21</a>.</p>
+
+<h2><small>Aujourd'hui</small>La dette se reforme à l'ACOSS</h2>
+<p>Depuis la fin des versements de 2020-2024, les nouveaux déficits restent à l'ACOSS. Fin 2025, elle porte 59,4 Md€
+de dette sociale : les déficits 2023 à 2025 des branches maladie (30,5 Md€) et vieillesse (16,6 Md€), et ceux de 2020
+à 2025 de la caisse de retraite des agents des collectivités locales, la CNRACL (12,3 Md€).</p>
+<div class="chiffres">
+  <div><b>34,6 Md€</b><span>fin 2024</span></div>
+  <div><b>59,4 Md€</b><span>fin 2025</span></div>
+  <div><b>88,6 Md€</b><span>prévus fin 2026 avant la loi (octobre 2025)</span></div>
+  <div><b>82,3 Md€</b><span>prévus fin 2026 après la loi et sa reprise de 15 Md€ (juin 2026)</span></div>
+</div>
+<p>Pour suivre, le plafond d'emprunt de l'ACOSS a été relevé de 45 Md€ en 2024 à 65 Md€ en 2025, puis à 83 Md€ en 2026.
+Le Sénat le compare aux 95 Md€ autorisés pendant la crise sanitaire. Le taux moyen de ses emprunts est de 2,34 % en 2025,
+contre 3,67 % en 2024.</p>
+<p>Sa <b>trésorerie</b> est moins dégradée que sa dette (−29,1 Md€ fin 2025). Les excédents passés des branches famille,
+AT-MP et autonomie et du Fonds de solidarité vieillesse, ainsi que l'argent versé d'avance par la CADES pour les hôpitaux,
+en compensent une partie.</p>
+<p class="src">Sources : <a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=18">Sénat, p. 18</a> ·
+  <a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=19">p. 19</a> ·
+  <a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=21">p. 21</a> ·
+  <a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=34">CCSS, p. 34</a></p>
+
+<h2><small>La comparaison</small>Ce qui change par rapport à la dette de l'État</h2>
+<table class="compare">
+  <tr><th></th><th>État</th><th>Sécurité sociale</th></tr>
+  <tr><td>Qui emprunte</td><td>L'Agence France Trésor</td><td>L'ACOSS à court terme, la CADES à long terme</td></tr>
+  <tr><td>Remboursement</td><td>Les emprunts arrivés à échéance sont couverts par de nouveaux emprunts</td><td>La CADES rembourse avec des recettes qui lui sont réservées (CRDS, part de CSG)</td></tr>
+  <tr><td>Date de fin</td><td>Aucune</td><td>Fixée par la loi organique : 2033 aujourd'hui</td></tr>
+  <tr><td>Séparation</td><td>—</td><td>Même si l'AFT mène les opérations de la CADES, la dette sociale reste à part : signatures et programmes d'emprunt de l'État et de la CADES restent distincts</td></tr>
+</table>
+<p class="src">Sources : <a href="https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLFSS-2026/PLFSS2026-Annexe2-20251013_avec_couverture.pdf#page=40">PLFSS 2026, annexe 2, p. 40</a> ·
+  <a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087975/file/PAP2026_BG_Engagements_financiers_Etat_EB.pdf#page=24">PAP 2026 « Engagements financiers de l'État », p. 24</a> ·
+  <a href="dette.html">Comment l'État finance-t-il sa dette ? →</a></p>
+
+<h2><small>Le contrôle</small>Ce qu'en disent le Sénat et le rapport à la CCSS</h2>
+<div class="cour">
+  <p>Pour le rapporteur du Sénat, la dette sociale ne cessera de grossir que lorsque le déficit annuel sera inférieur à
+  ce que la CADES rembourse chaque année (16,2 Md€ en 2025) :</p>
+  <blockquote>« Le déficit doit être ramené en dessous de la capacité d'amortissement annuelle de la CADES »</blockquote>
+  <p class="src"><a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=21">Sénat, avis sur les comptes 2025, p. 21</a></p>
+</div>
+<div class="cour">
+  <p>Le rapport à la CCSS s'inquiète que l'ACOSS, faite pour financer la trésorerie à court terme, porte des déficits
+  d'une vingtaine de milliards chaque année. Si les marchés se tendaient, elle pourrait avoir du mal à réemprunter
+  à des taux raisonnables.</p>
+  <p class="src"><a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=34">CCSS, octobre 2025, p. 34</a></p>
+</div>
+<div class="cour">
+  <p>Le Sénat note l'autre face des reprises : elles allègent l'ACOSS et réduisent le coût des intérêts, mais de nouveaux
+  transferts risquent de repousser encore la fin du remboursement. Il demande une trajectoire de retour à l'équilibre
+  avant tout nouveau transfert.</p>
+  <p class="src"><a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=21">Sénat, p. 21</a></p>
+</div>
+
+<h2><small>À savoir</small>Quand les sources ne disent pas la même chose</h2>
+<ul class="ecarts">
+  <li><b>Durée maximale des emprunts de l'ACOSS depuis 2025.</b> 24 mois selon le rapport à la CCSS
+    (<a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=34">p. 34</a>) ;
+    le rapport du Sénat écrit « jusqu'à deux ans » dans sa synthèse
+    (<a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=6">p. 6</a>) mais « de 12 à 14 mois » plus loin
+    (<a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=19">p. 19</a>).</li>
+  <li><b>Dette restant à la CADES : 105,3 Md€, mais à quelle date ?</b> Fin 2026 selon le tableau du rapport à la CCSS
+    et de l'annexe 2 (fin 2025 : 121,7 Md€) ; fin 2025 selon le texte de l'annexe 3
+    (<a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1089896/file/PLFSS2026-Annexe3-20251015-103900-55-4.pdf#page=39">p. 39</a>).
+    Le Sénat confirme 121,7 Md€ fin 2025 : l'annexe 3 se trompe d'année.</li>
+  <li><b>Date de fin de la reprise de 2011.</b> Le 31 décembre 2025 selon le graphique de l'annexe 2
+    (<a href="https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLFSS-2026/PLFSS2026-Annexe2-20251013_avec_couverture.pdf#page=44">p. 44</a>),
+    alors que le texte de la même annexe dit que l'horizon a été repoussé « de 2024 à 2033 »
+    (<a href="https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLFSS-2026/PLFSS2026-Annexe2-20251013_avec_couverture.pdf#page=40">p. 40</a>).</li>
+  <li><b>« Dette de l'ACOSS » fin 2024 : 34,6 ou 4,1 Md€ ?</b> Les deux chiffres sont dans le rapport à la CCSS
+    (<a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=34">p. 34</a> et
+    <a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf#page=227">p. 227</a>).
+    Le premier est la dette sociale qu'elle porte ; le second correspond à son solde de trésorerie (−4 Md€ selon le
+    <a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf#page=19">Sénat, p. 19</a>).</li>
+</ul>
+
+<h2><small>Pour aller plus loin</small>Sources</h2>
+<ul class="sources">
+  <li><a href="https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf">Rapport à la Commission des comptes de la Sécurité sociale</a>, octobre 2025 (Direction de la Sécurité sociale)</li>
+  <li><a href="https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLFSS-2026/PLFSS2026-Annexe2-20251013_avec_couverture.pdf">PLFSS 2026, annexe 2</a> : comptes du FSV, de la CADES, du FRR et des fonds (Assemblée nationale)</li>
+  <li><a href="https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1089896/file/PLFSS2026-Annexe3-20251015-103900-55-4.pdf">PLFSS 2026, annexe 3</a> : équilibre financier de la Sécurité sociale (Assemblée nationale)</li>
+  <li><a href="https://www.senat.fr/rap/a25-747/a25-7471.pdf">Sénat, avis de la commission des finances sur le projet de loi d'approbation des comptes de la sécurité sociale 2025</a> (juin 2026)</li>
+</ul>
+<footer>Page explicative de Bercyverse. Chaque chiffre vient des documents cités, page par page ; aucun n'est estimé.
+Les montants des reprises sont lus dans le tableau de la CADES (dette reprise cumulée, d'une année à l'autre).</footer>
+</main>
+<script>
+// CCSS, octobre 2025, fiche 5.6, tableau 1 (M€) : année, dette reprise cumulée, amortissement cumulé, reste à rembourser
+// (= − situation nette), prévision. Extrait du texte du rapport, vérifié : reprise = amorti + reste, à 2 M€ près.
+const D = [[1996,23249,2184,21065,0],[1997,25154,5091,20063,0],[1998,40323,7535,32788,0],[1999,42228,10515,31713,0],
+  [2000,44134,13741,30393,0],[2001,45986,16762,29224,0],[2002,48986,19989,28997,0],[2003,53269,23285,29984,0],
+  [2004,92366,26630,65736,0],[2005,101976,29263,72713,0],[2006,107676,32078,75598,0],[2007,107611,34656,72955,0],
+  [2008,117611,37541,80070,0],[2009,134611,42801,91810,0],[2010,134611,47936,86675,0],[2011,202378,59614,142764,0],
+  [2012,209026,71563,137463,0],[2013,216745,84006,132739,0],[2014,226887,96723,130164,0],[2015,236887,110236,126651,0],
+  [2016,260496,124662,135834,0],[2017,260496,139706,120790,0],[2018,260496,155150,105346,0],[2019,260496,171403,89093,0],
+  [2020,280496,187492,93004,0],[2021,320496,205305,115191,0],[2022,360496,224266,136230,0],[2023,387728,242571,145157,0],
+  [2024,396496,258559,137937,0],[2025,396496,274754,121742,1],[2026,396496,291193,105304,1]]
+const md = (m) => (m / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' Md€'
+const css = getComputedStyle(document.documentElement)
+const C = { remb: css.getPropertyValue('--rembourse').trim(), reste: css.getPropertyValue('--cades').trim() }
+const W = 820, H = 340, G = 64, B = 26, T = 10, max = 400000
+const pas = (W - G - 6) / D.length, larg = pas - 2 // 2 px d'écart entre les barres
+const y = (v) => T + (H - T - B) * (1 - v / max)
+const ns = 'http://www.w3.org/2000/svg'
+const el = (n, a) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); return e }
+// petit constructeur HTML sans innerHTML : h('b', {}, 'texte', autreNoeud…)
+const h = (tag, attrs, ...enfants) => {
+  const e = document.createElement(tag)
+  for (const k in attrs) e.setAttribute(k, attrs[k])
+  for (const c of enfants) e.append(c)
+  return e
+}
+const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img',
+  'aria-label': 'Dette transférée à la CADES depuis 1996 : déjà remboursée et restant à rembourser, par année' })
+for (let v = 0; v <= max; v += 100000) {
+  svg.append(el('line', { class: 'grille', x1: G, x2: W, y1: y(v), y2: y(v) }))
+  const t = el('text', { class: 'axe', x: G - 6, y: y(v) + 4, 'text-anchor': 'end' }); t.textContent = v / 1000 + ' Md€'; svg.append(t)
+}
+const bulle = document.getElementById('bulle'), boite = document.getElementById('graphe')
+D.forEach(([an, total, remb, reste, prev], i) => {
+  const x = G + 4 + i * pas
+  const op = prev ? 0.45 : 1
+  svg.append(el('rect', { x, y: y(remb), width: larg, height: y(0) - y(remb), fill: C.remb, opacity: op, rx: 1 }))
+  // le reste à rembourser au-dessus, séparé d'un filet de 2 px
+  svg.append(el('rect', { x, y: y(remb + reste), width: larg, height: Math.max(0, y(remb) - y(remb + reste) - 2), fill: C.reste, opacity: op, rx: 1 }))
+  if (an % 5 === 1 || an === 2026) { const t = el('text', { class: 'axe', x: x + larg / 2, y: H - 8, 'text-anchor': 'middle' }); t.textContent = an; svg.append(t) }
+  const titre = `${an}${prev ? ' (prévision)' : ''}`
+  const cible = el('rect', { class: 'cible', x: x - 1, y: T, width: pas, height: H - T - B, tabindex: 0,
+    'aria-label': `${titre} : dette transférée ${md(total)}, remboursée ${md(remb)}, reste ${md(reste)}` })
+  const montrer = () => {
+    bulle.replaceChildren(
+      h('b', {}, titre), h('br', {}), `Dette transférée depuis 1996 : ${md(total)}`, h('br', {}),
+      h('i', { style: `background:${C.remb}` }), `Déjà remboursé : ${md(remb)}`, h('br', {}),
+      h('i', { style: `background:${C.reste}` }), `Reste à rembourser : ${md(reste)}`)
+    bulle.style.display = 'block'
+    const r = boite.getBoundingClientRect(), k = r.width / W
+    const bx = (x + larg / 2) * k, bw = bulle.offsetWidth
+    bulle.style.left = Math.max(0, Math.min(r.width - bw, bx - bw / 2)) + 'px'
+    bulle.style.top = Math.max(0, y(total) * k - bulle.offsetHeight - 8) + 'px'
+  }
+  const cacher = () => { bulle.style.display = 'none' }
+  cible.addEventListener('mouseenter', montrer); cible.addEventListener('focus', montrer)
+  cible.addEventListener('mouseleave', cacher); cible.addEventListener('blur', cacher)
+  svg.append(cible)
+})
+boite.prepend(svg)
+// le tableau des données (lecture sans graphique)
+document.getElementById('tableau').append(h('table', { class: 'compare' },
+  h('tr', {}, ...['Année', 'Dette transférée', 'Remboursé', 'Reste'].map((t) => h('th', {}, t))),
+  ...D.map(([an, t, a, r, p]) => h('tr', {}, h('td', {}, `${an}${p ? ' (p)' : ''}`), h('td', {}, md(t)), h('td', {}, md(a)), h('td', {}, md(r))))))
+
+// les étapes apparaissent quand on les atteint en défilant
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target) }
+}), { threshold: 0.15 }) : null
+document.querySelectorAll('.etape').forEach((e) => io ? io.observe(e) : e.classList.add('vu'))
+</script>
+</body>
+</html>

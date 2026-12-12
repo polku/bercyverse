@@ -508,6 +508,7 @@ function Explorer({ dsTout }: { dsTout: Dataset }) {
         </div>
         <a className="budgetLien" href="budget.html">Comment se fait le budget de l’État ? →</a>
         <a className="budgetLien" href="dette.html">Comment l’État finance-t-il sa dette ? →</a>
+        <a className="budgetLien" href="dette-secu.html">Comment la Sécu gère-t-elle sa dette ? →</a>
         <a className="budgetLien" href="instances.html">Commissions, comités, hauts conseils : combien, à quoi bon ? →</a>
         <a className="budgetLien" href="recits.html">L’individu face à l’administration : des récits →</a>
         <p className="demo">

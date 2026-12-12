@@ -968,6 +968,7 @@ function Dette({ ds, t }: { ds: Dataset; t: DetteSociale }) {
   const treso25 = t.acoss_tresorerie.find((x) => x.annee === 2025)
   return (
     <>
+      <p className="small"><a href="dette-secu.html">Comment la Sécu gère-t-elle sa dette ? →</a></p>
       <dl>
         <dt>Déficit {t.deficit.annee} des <Gl id="regimes_base">régimes de base</Gl></dt>
         <dd><b>{fmtM(t.deficit.meur)}</b> <Src ds={ds} doc={t.deficit.doc} page={t.deficit.page} /></dd>
