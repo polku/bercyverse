@@ -40,11 +40,15 @@ SOURCES = {
     "ccss": ("CCSS-octobre-2025.pdf",
              "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf",
              "Rapport à la Commission des comptes de la Sécurité sociale, octobre 2025 (résultats 2024, prévisions 2025 et 2026)"),
+    # téléchargé par `add-pdf` (rangé à la racine de data/raw, d'où le chemin relatif)
+    "senat_placss": ("../www.senat.fr_rap_a25-747_a25-7471.pdf",
+                     "https://www.senat.fr/rap/a25-747/a25-7471.pdf",
+                     "Sénat - Avis sur le projet de loi d'approbation des comptes de la sécurité sociale 2025 (commission des finances)"),
     "collectivites": ("Rapport-organique-finances-locales-PLF2026.pdf",
                       "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087927/file/Rapport%20organique%20finances%20locales%20PLF%202026%20VF-1.pdf",
                       "PLF 2026 - Rapport sur la situation des finances publiques locales"),
 }
-EDITEURS = {"ccss": "Direction de la Sécurité sociale (securite-sociale.fr)"}
+EDITEURS = {"ccss": "Direction de la Sécurité sociale (securite-sociale.fr)", "senat_placss": "Sénat"}
 BRANCHES = ["Maladie", "Vieillesse", "Famille", "AT-MP", "Autonomie", "Régimes de base"]
 TOL = 0.15
 
@@ -493,6 +497,9 @@ def charger(conn: psycopg.Connection) -> tuple[list[Ligne], dict[str, int]]:
 
     lignes += ccss_famille(page(docs["ccss"], 102), 102) + ccss_hors_ondam(page(docs["ccss"], 92), 92)
     lignes += ccss_dette(page(docs["ccss"], 34), 34, page(docs["ccss"], 226), 226, page(docs["ccss"], 227), 227) + dette_annexe3(page(docs["secu"], 39), 39)
+    from .senat_placss import lignes as senat_dette
+
+    lignes += senat_dette(page(docs["senat_placss"], 18), page(docs["senat_placss"], 19), page(docs["senat_placss"], 21))
     conn.execute("truncate ensemble_lignes")
     for x in lignes:
         d = docs[x.source] if x.source else docs["ondam"] if x.section.startswith("ondam") else docs["secu"] if x.ensemble == "secu" else docs["collectivites"]

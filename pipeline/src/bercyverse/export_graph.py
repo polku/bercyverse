@@ -509,7 +509,8 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
                 budget=None, detail=dict(dette=dict(
                     deficit=dict(meur=res["meur"], annee=res["annee"], doc=res["doc"], page=res["page"], extrait=res["extrait"]),
                     acoss=lig("dette_acoss"), acoss_2026=lig("dette_acoss_2026"), acoss_autre=lig("dette_acoss_autre"),
-                    cades=lig("dette_cades"), cades_ressources=lig("dette_cades_ressources"), cades_annexe3=lig("dette_cades_annexe3"))))
+                    cades=lig("dette_cades"), cades_ressources=lig("dette_cades_ressources"), cades_annexe3=lig("dette_cades_annexe3"),
+                    acoss_constat=lig("dette_acoss_constat"), acoss_tresorerie=lig("dette_acoss_tresorerie"), lfss=lig("dette_lfss2026"))))
         # financement (tableau 5, produits) : deux îles d'où partent des flux vers les branches. « Prélèvements affectés » :
         # cotisations, CSG, impôts et taxes ; « État » : ce que le budget de l'État verse (compensations d'exonérations,
         # transferts). Montant du flux = colonne de la branche ; montant du nœud = colonne « Régimes de base » (consolidée).

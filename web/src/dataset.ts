@@ -255,6 +255,11 @@ export interface DetteSociale {
   cades: LigneSourcee[]
   cades_ressources: LigneSourcee[]
   cades_annexe3: LigneSourcee[]
+  /** chiffres constatés après coup (Sénat, juin 2026) */
+  acoss_constat: LigneSourcee[]
+  acoss_tresorerie: LigneSourcee[]
+  /** ce que la loi votée (LFSS 2026) a ajouté au projet */
+  lfss: LigneSourcee[]
 }
 
 export async function loadDataset(): Promise<Dataset> {

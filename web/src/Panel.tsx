@@ -63,7 +63,8 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   if (d.groupe?.doc && d.groupe.page) track(d.groupe.doc, d.groupe.page)
   if (d.dette) {
     track(d.dette.deficit.doc, d.dette.deficit.page)
-    for (const l of [d.dette.acoss, d.dette.acoss_2026, d.dette.acoss_autre, d.dette.cades, d.dette.cades_ressources, d.dette.cades_annexe3]) l.forEach((v) => track(v.doc, v.page))
+    for (const l of [d.dette.acoss, d.dette.acoss_2026, d.dette.acoss_autre, d.dette.cades, d.dette.cades_ressources, d.dette.cades_annexe3,
+      d.dette.acoss_constat, d.dette.acoss_tresorerie, d.dette.lfss]) l.forEach((v) => track(v.doc, v.page))
   }
   if (node.kind === 'groupe') children.forEach((c) => { for (const v of [c.detail.imposition, c.detail.poste]) if (v) track(v.doc, v.page) })
   d.ressource?.impositions?.forEach((v) => track(v.doc, v.page))
@@ -962,6 +963,9 @@ function Dette({ ds, t }: { ds: Dataset; t: DetteSociale }) {
   const autreDate = reste ? t.cades_annexe3.filter((l) => Math.abs(l.meur - reste.meur) <= 100 && l.annee !== reste.annee) : []
   const acoss24 = t.acoss.find((l) => l.annee === 2024)
   const acossAutre = t.acoss_autre.filter((l) => acoss24 && l.annee === 2024 && Math.abs(l.meur - acoss24.meur) > 100)
+  // l'autre chiffre est-il, à 0,2 Md€ près, le solde de trésorerie de la même année ? (dette ≠ trésorerie)
+  const tresoDe = (l: LigneSourcee) => t.acoss_tresorerie.find((x) => x.annee === l.annee && Math.abs(Math.abs(x.meur) - l.meur) <= 200)
+  const treso25 = t.acoss_tresorerie.find((x) => x.annee === 2025)
   return (
     <>
       <dl>
@@ -977,9 +981,25 @@ function Dette({ ds, t }: { ds: Dataset; t: DetteSociale }) {
           <Src ds={ds} doc={fin26.doc} page={fin26.page} />
         </p>
       )}
-      <p className="small muted">Dette sociale portée par l’ACOSS :</p>
+      <p className="small muted">Dette sociale portée par l’ACOSS, prévisions d’octobre 2025 (avant le vote de la loi) :</p>
       {liste(t.acoss)}
       {fin26 && t.acoss_2026.length > 0 && <><p className="small muted">dont, fin 2026 :</p>{liste(t.acoss_2026)}</>}
+      {t.acoss_constat.length > 0 && <><p className="small muted">Constaté, puis revu après la loi (Sénat, juin 2026) :</p>{liste(t.acoss_constat)}</>}
+      {treso25 && (
+        <p className="small muted">
+          Sa trésorerie, elle, n’est qu’à {fmtM(treso25.meur)} fin 2025 <Src ds={ds} doc={treso25.doc} page={treso25.page} /> :
+          les excédents passés des autres branches compensent une partie de la dette.
+        </p>
+      )}
+
+      {t.lfss.length > 0 && (
+        <>
+          <h4>Ce que la loi votée a ajouté</h4>
+          <p className="small">La loi de financement pour 2026, telle que votée, va plus loin que le projet présenté ici :</p>
+          {liste(t.lfss)}
+          <p className="small muted">La reprise par la CADES ne repousse pas l’échéance de 2033.</p>
+        </>
+      )}
 
       <h4>La <Gl id="cades">CADES</Gl> rembourse l’ancienne dette</h4>
       <dl>
@@ -998,7 +1018,9 @@ function Dette({ ds, t }: { ds: Dataset; t: DetteSociale }) {
             {acoss24 && acossAutre.map((l) => (
               <li key={'a' + l.page}>
                 <span className="warn">Dette de l’ACOSS fin 2024 :</span> {fmtM(acoss24.meur)} <Src ds={ds} doc={acoss24.doc} page={acoss24.page} />
-                {' '}ou {fmtM(l.meur)} <Src ds={ds} doc={l.doc} page={l.page} />, dans le même rapport ; il n’explique pas l’écart.
+                {' '}ou {fmtM(l.meur)} <Src ds={ds} doc={l.doc} page={l.page} />, dans le même rapport.
+                {tresoDe(l) ? <> Le second correspond au solde de trésorerie de l’ACOSS ({fmtM(tresoDe(l)!.meur)}{' '}
+                  <Src ds={ds} doc={tresoDe(l)!.doc} page={tresoDe(l)!.page} />), pas à sa dette.</> : ' Le rapport n’explique pas l’écart.'}
               </li>
             ))}
             {reste && autreDate.map((l) => (
