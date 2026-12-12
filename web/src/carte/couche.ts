@@ -9,7 +9,8 @@
 import type Sigma from 'sigma'
 import type { Dataset, DNode } from '../dataset'
 import { fmtM } from '../dataset'
-import { champ, ileCentrale, ilesCentrales, masqueVide, R_BERCY, rayonBranche, rayonCentral, tamponner, type Champ, type Tampon } from './relief'
+import { DEVISES, lieuDevise, RAYON_GOUFFRE } from './mer'
+import { champ, enMer, estIle, ileCentrale, ilesCentrales, masqueVide, R_BERCY, rayonBranche, rayonCentral, tamponner, type Champ, type Tampon } from './relief'
 import { arbre, type Nature, type Pt, type Segment } from './reseau'
 import { embouchure, type Territoire } from './territoires'
 
@@ -18,9 +19,6 @@ const SCSP = 'Subvention pour charges de service public'
 const REPOS_MS = 110 // délai sans mouvement de caméra avant de repeindre
 const MARGE = 0.25 // débord de chaque côté, en fraction de l'écran
 const ENCRE = '#1b160f', PAPIER = '#f1e8cf'
-/** Devises des terres inexplorées, à la manière du « Hic sunt dracones » des vieilles cartes. */
-const DEVISES: Record<string, string> = { etat: 'Hic sunt comitia Theodulica', secu: 'Hic sunt tributa' } // par racine de carte
-const RAYON_GOUFFRE = 44 // unités de la carte
 
 const ptsD = (p: Pt[]) => 'M' + p.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')
 /** Épaisseur à l'écran (px) d'un cours d'eau ou d'une route, selon le montant. */
@@ -129,7 +127,7 @@ export class CarteCouche {
   private devisesPos: Pt[] = []
   private devise = ''
   /** Gouffre du déficit : en mer, alimenté par les îles dont le résultat est négatif (fiche de l'ensemble). */
-  private gouffre: { p: Pt; total: number; courants: { ile: DNode; meur: number; path: Path2D }[] } | null = null
+  private gouffre: { id: string; p: Pt; total: number; courants: { ile: DNode; meur: number; path: Path2D }[] } | null = null
   private cadreGouffre: { x0: number; y0: number; x1: number; y1: number } | null = null
   private maelstrom: HTMLCanvasElement[] = []
   private centrale: string | undefined // île posée au centre à la place de Bercy
@@ -233,7 +231,7 @@ export class CarteCouche {
       this.liaisons.push({ ...l, path: new Path2D(r.d), mid: r.mid })
     }
     const racine = this.byId.get(ds.root)!
-    for (const n of ds.nodes) if (n.parent === ds.root) {
+    for (const n of ds.nodes) if (estIle(n, ds.root)) {
       const a = Math.atan2(n.y - racine.y, n.x - racine.x)
       if (!centrales.has(n.id))
         this.amarres.push({ ile: n, a: [racine.x + Math.cos(a) * rCentre * 1.1, racine.y + Math.sin(a) * rCentre * 1.1] })
@@ -244,50 +242,21 @@ export class CarteCouche {
     for (const n of ds.nodes) if (['operateur', 'categorie', 'hors_liste_plf', 'recette', 'imposition', 'poste', 'groupe'].includes(n.kind))
       this.rayonSym.set(n.id, 2 + 3.2 * this.imp(n.kind === 'recette' ? (n.budget ?? 0) : (this.c.recu.get(n.id) ?? 0))) // une recette : ce qu'elle verse
 
-    // devise : une par carte, en mer, à l'intérieur de l'archipel (donc toujours dans le cadrage), au point le plus éloigné
-    // des terres ; l'écart horizontal compte trois fois moins que le vertical, le texte étant bien plus large que haut
-    const devise = DEVISES[ds.root]
-    if (devise) {
-      const xs = ds.nodes.map((n) => n.x), ys = ds.nodes.map((n) => n.y)
-      const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
-      const mx = (x1 - x0) * 0.1, my = (y1 - y0) * 0.1
-      // Bercy est une grande île autour de la racine : l'écart s'y mesure depuis sa côte (avec son nom, écrit dessous)
-      const ecart = (p: Pt) => Math.min(...ds.nodes.map((n) => n.kind === 'root' && !this.centrale
-        ? Math.max(Math.hypot(n.x - p[0], n.y - p[1]) - R_BERCY * 1.4, 0)
-        : Math.max(Math.abs(n.x - p[0]) / 3, Math.abs(n.y - p[1]))))
-      let best: Pt = [(x0 + x1) / 2, y0 + my], score = -1
-      for (let i = 0; i <= 24; i++) for (let j = 0; j <= 24; j++) {
-        const p: Pt = [x0 + mx + ((x1 - x0 - 2 * mx) * i) / 24, y0 + my + ((y1 - y0 - 2 * my) * j) / 24]
-        const s = ecart(p)
-        if (s > score) { score = s; best = p }
-      }
-      this.devisesPos.push(best)
-      this.devise = devise
-    }
+    const dv = lieuDevise(ds.nodes, ds.root)
+    if (dv) { this.devisesPos.push(dv); this.devise = DEVISES[ds.root] }
 
-    // gouffre : le déficit de l'ensemble posé en mer, au point libre le plus proche du centre (loin de la devise),
-    // et un courant depuis chaque île en déficit, d'autant plus large que son déficit est grand
-    const ens = racine.detail?.ensemble
-    if (ens?.total && ens.total.resultat < 0 && ens.branches) {
-      const iles = ds.nodes.filter((n) => n.parent === ds.root)
+    // maelström : le nœud « Dette sociale », posé en mer par l'interface (carte/mer.ts) ; un courant y part de chaque
+    // île en déficit, d'autant plus large que son déficit est grand
+    const ens = racine.detail?.ensemble, dette = ds.nodes.find(enMer)
+    if (dette && ens?.total && ens.branches) {
+      const iles = ds.nodes.filter((n) => estIle(n, ds.root))
       const deficits = ens.branches.filter((b) => b.resultat < 0).map((b) => {
         const slug = b.nom.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-')
         return { ile: iles.find((n) => n.id.endsWith('-' + slug)), meur: -b.resultat }
       }).filter((d): d is { ile: DNode; meur: number } => !!d.ile)
-      const xs = iles.map((n) => n.x), ys = iles.map((n) => n.y)
-      const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
-      const terre = (p: Pt) => Math.min(...ds.nodes.filter((n) => n.kind !== 'root').map((n) => Math.hypot(n.x - p[0], n.y - p[1])))
-      const dev = this.devisesPos[0]
-      let best: Pt = [0, 0], score = -Infinity
-      for (let i = 0; i <= 30; i++) for (let j = 0; j <= 30; j++) {
-        const p: Pt = [x0 + ((x1 - x0) * i) / 30, y0 + ((y1 - y0) * j) / 30]
-        if (dev && Math.abs(p[0] - dev[0]) < 160 && Math.abs(p[1] - dev[1]) < 70) continue
-        // la mer la plus dégagée, à peine retenue vers le centre de l'archipel
-        const s = terre(p) - 0.25 * Math.hypot(p[0] - racine.x, p[1] - racine.y)
-        if (s > score) { score = s; best = p }
-      }
+      const best: Pt = [dette.x, dette.y]
       this.gouffre = {
-        p: best, total: -ens.total.resultat,
+        id: dette.id, p: best, total: -ens.total.resultat,
         courants: deficits.map((d) => {
           // le courant part de la côte, côté gouffre : au-delà du nœud de l'île le plus avancé dans cette direction
           const L = Math.hypot(best[0] - d.ile.x, best[1] - d.ile.y), ux = (best[0] - d.ile.x) / L, uy = (best[1] - d.ile.y) / L
@@ -471,7 +440,7 @@ export class CarteCouche {
     const g = this.gouffre
     if (g) {
       // courants : seulement quand on regarde le gouffre (fiche de l'ensemble) ou une île qui s'y déverse
-      const lieG = (id: string) => a === this.ds.root || (a !== null && this.c.ileDe.get(a) === id)
+      const lieG = (id: string) => a === g.id || a === this.ds.root || (a !== null && this.c.ileDe.get(a) === id)
       ctx.strokeStyle = '#c4553f'; ctx.setLineDash([px(3), px(4)]); ctx.globalAlpha = 0.85
       for (const cr of g.courants) if (vu(cr.ile.id) && lieG(cr.ile.id)) { ctx.lineWidth = px(largeur(cr.meur)); ctx.stroke(cr.path) }
       ctx.globalAlpha = 1; ctx.setLineDash([])
@@ -519,7 +488,7 @@ export class CarteCouche {
       if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke() }
     }
     for (const n of this.ds.nodes) {
-      if (n.kind === 'root' || this.masqueType(n.id) || this.terr.has(n.id)) continue // territoire : pas de symbole, son nom suffit
+      if (n.kind === 'root' || enMer(n) || this.masqueType(n.id) || this.terr.has(n.id)) continue // territoire : pas de symbole, son nom suffit ; maelström : il se voit
       const connu = vu(n.id), rumeur = !connu && this.frontier.has(n.id)
       if (!connu && !rumeur) continue
       const [x, y] = ecran(n.x, n.y)
@@ -567,7 +536,7 @@ export class CarteCouche {
     if (g) {
       const [x, yc] = ecran(g.p[0], g.p[1]), y = yc + RAYON_GOUFFRE * z // bas du tourbillon à l'écran
       const fs = Math.max(11, Math.min(18, 12 / Math.sqrt(r)))
-      const choisi = a === this.ds.root
+      const choisi = a === g.id
       const montant = `−${fmtM(g.total)} en 2026`
       ctx.font = `italic ${fs * 0.85}px Georgia, 'Times New Roman', serif`
       const w = Math.max(ctx.measureText(montant).width, 2 * RAYON_GOUFFRE * z)
@@ -702,8 +671,8 @@ export class CarteCouche {
     if (this.hote.style.transform) return null // image en cours de déplacement : cadres périmés
     const c = this.cadresNoms.find((c) => x >= c.x0 && x <= c.x1 && y >= c.y0 && y <= c.y1)
     if (c) return c.id
-    const g = this.cadreGouffre // le gouffre ouvre la fiche de l'ensemble, qui détaille le résultat de chaque branche
-    return g && x >= g.x0 && x <= g.x1 && y >= g.y0 && y <= g.y1 ? this.ds.root : null
+    const g = this.cadreGouffre // le maelström ouvre la fiche « Dette sociale »
+    return g && this.gouffre && x >= g.x0 && x <= g.x1 && y >= g.y0 && y <= g.y1 ? this.gouffre.id : null
   }
 
   detruire() {

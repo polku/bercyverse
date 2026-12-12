@@ -499,6 +499,17 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
                 budget=t5[("C", b)]["meur"], detail=dict(branche=dict(nom=b, lignes=lignes)))
             children["secu"].append(f"secu-{slug}")
             ens_terr.append(dict(id=f"ens-secu-{slug}", name=nom, color=couleur))
+        # dette sociale : le déficit de l'année et où il s'accumule (ACOSS, CADES). Pas une île : la carte le montre en mer
+        # (maelström) ; il n'entre donc pas dans `children` (que la disposition des îles parcourt), sa position est fixée plus bas.
+        lig = lambda sec: [dict(libelle=x["libelle"], meur=x["meur"], annee=x["annee"], doc=x["doc"], page=x["page"], extrait=x["extrait"])
+                           for x in ens["secu"] if x["section"] == sec]
+        if lig("dette_acoss"):
+            res = next(x for x in ens["secu"] if x["section"] == "resultat" and x["libelle"] == "Régimes de base")
+            add("secu-dette-sociale", name="Dette sociale", kind="dette", territory="ens-secu", parent="secu", depth=2,
+                budget=None, detail=dict(dette=dict(
+                    deficit=dict(meur=res["meur"], annee=res["annee"], doc=res["doc"], page=res["page"], extrait=res["extrait"]),
+                    acoss=lig("dette_acoss"), acoss_2026=lig("dette_acoss_2026"), acoss_autre=lig("dette_acoss_autre"),
+                    cades=lig("dette_cades"), cades_ressources=lig("dette_cades_ressources"), cades_annexe3=lig("dette_cades_annexe3"))))
         # financement (tableau 5, produits) : deux îles d'où partent des flux vers les branches. « Prélèvements affectés » :
         # cotisations, CSG, impôts et taxes ; « État » : ce que le budget de l'État verse (compensations d'exonérations,
         # transferts). Montant du flux = colonne de la branche ; montant du nœud = colonne « Régimes de base » (consolidée).
@@ -745,8 +756,11 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
         # vue graphe : le disque imbriqué colle les feuilles à la racine ; avec si peu de nœuds, tous de grande taille, ils se
         # chevaucheraient. On écarte (homothétie de centre la racine : les positions relatives sont conservées).
         for i, n in nodes.items():
-            if n["monde"] == "secu":
+            if n["monde"] == "secu" and i in xs:
                 xy[i], cxy[i] = (xs[i][0] * 3, xs[i][1] * 3), cs[i]
+        if "secu-dette-sociale" in nodes:  # vue graphe : à côté de la racine ; vue carte : posée sur le maelström par l'interface
+            r = xy["secu"]
+            xy["secu-dette-sociale"], cxy["secu-dette-sociale"] = (r[0] - 260, r[1] + 260), cs["secu"]
     for i, n in nodes.items():
         n["x"], n["y"] = round(xy[i][0], 2), round(xy[i][1], 2)
         n["cx"], n["cy"] = round(cxy[i][0], 2), round(cxy[i][1], 2)  # vue carte : îles
@@ -808,6 +822,9 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             used_docs.add(d["remuneration"].get("doc"))
         for c in d.get("controles") or []:
             used_docs.add(c.get("doc"))
+        if dt := d.get("dette"):
+            used_docs.add(dt["deficit"]["doc"])
+            used_docs.update(x["doc"] for k, v in dt.items() if isinstance(v, list) for x in v)
         for k in ("poste", "imposition", "groupe", "recette"):  # carte de la Sécu
             if isinstance(d.get(k), dict):
                 used_docs.add(d[k].get("doc"))

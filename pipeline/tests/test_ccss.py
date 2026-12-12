@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from bercyverse.ccss import famille, hors_ondam
+from bercyverse.ccss import dette, famille, hors_ondam
 from bercyverse.ingest import extract_pages
 
 PDF = Path(__file__).parents[1] / "data/raw/secu_collectivites/CCSS-octobre-2025.pdf"
@@ -34,6 +34,16 @@ def test_hors_ondam_seules_les_lignes_rattachees(pages):
         ("ccss_hors_ondam_Autonomie", "Allocation d'éducation de l'enfant handicapé (AEEH)"): 1724,
         ("ccss_hors_ondam_Autonomie", "Aide aux aidants (AJPA)"): 18,
     }
+
+
+def test_dette_sociale(pages):
+    ls = {(l.section, l.libelle): l.meur for l in dette(pages[33], 34, pages[225], 226, pages[226], 227)}
+    assert ls[("dette_acoss", "Fin 2026")] == 88600
+    assert ls[("dette_acoss_2026", "Branche maladie")] == 54100
+    assert ls[("dette_cades", "Amortissement 2026")] == 16439
+    assert ls[("dette_cades", "Dette restant à amortir fin 2026")] == 105304
+    assert ls[("dette_cades_ressources", "CRDS (0,5 %)")] == 9300
+    assert ls[("dette_acoss_autre", "Fin 2024")] == 4100
 
 
 def test_arbre_faux_leve():

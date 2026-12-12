@@ -48,10 +48,15 @@ export function ileDe(ds: Dataset): Map<string, string> {
 /** Rayon de l'île d'une branche ou d'un financeur de la Sécu (même formule que pipeline/carte.py `rayon_branche`). */
 export const rayonBranche = (budget: number | null | undefined) => 26 + Math.sqrt(Math.max(0, budget ?? 0)) / 14
 
+/** Nœud montré en mer, pas comme une terre (la dette sociale : le maelström). */
+export const enMer = (n: DNode) => n.kind === 'dette'
+/** Une île de la carte : un enfant de la racine qui n'est pas en mer. */
+export const estIle = (n: DNode, root: string) => n.parent === root && !enMer(n)
+
 /** Île posée au centre à la place de Bercy (pipeline/carte.py `disposer(centre=…)`) : sa capitale est sur la racine. */
-export function ileCentrale(ds: Dataset): DNode | undefined {
+export function ileCentrale(ds: Pick<Dataset, 'nodes' | 'root'>): DNode | undefined {
   const r = ds.nodes.find((n) => n.id === ds.root)
-  return r && ds.nodes.find((n) => n.parent === ds.root && Math.hypot(n.x - r.x, n.y - r.y) < 1)
+  return r && ds.nodes.find((n) => estIle(n, ds.root) && Math.hypot(n.x - r.x, n.y - r.y) < 1)
 }
 
 /** L'île centrale et ses presqu'îles. */
@@ -70,7 +75,7 @@ export function rayonCentral(ds: Dataset): number {
 export function champ(ds: Dataset, res = 520): Champ {
   const ile = ileDe(ds)
   const centrale = ileCentrale(ds)
-  const iles =ds.nodes.filter((n) => n.parent === ds.root).map((n) => n.id)
+  const iles = ds.nodes.filter((n) => estIle(n, ds.root)).map((n) => n.id)
   const idx = new Map(iles.map((id, i) => [id, i]))
   const recu = new Map<string, number>()
   for (const e of ds.edges) if (e.kind === 'flux') recu.set(e.t, (recu.get(e.t) ?? 0) + (e.amount ?? 0))
@@ -79,7 +84,7 @@ export function champ(ds: Dataset, res = 520): Champ {
   const maxOp = Math.max(1, ...ds.nodes.filter((n) => ['operateur', 'categorie', 'imposition', 'poste'].includes(n.kind)).map((n) => recu.get(n.id) ?? 0))
   const imp = (m: number) => Math.log10(1 + m) / Math.log10(1 + maxOp)
 
-  const borne = Math.max(...ds.nodes.map((n) => Math.max(Math.abs(n.x), Math.abs(n.y)))) + 70
+  const borne = Math.max(...ds.nodes.filter((n) => !enMer(n)).map((n) => Math.max(Math.abs(n.x), Math.abs(n.y)))) + 70
   const pas = (2 * borne) / (res - 1)
   const B = new Float32Array(res * res), M = new Float32Array(res * res), best = new Float32Array(res * res)
   const dom = new Int16Array(res * res).fill(-1)
@@ -135,7 +140,7 @@ export function champ(ds: Dataset, res = 520): Champ {
       }
     }
   }
-  for (const n of ds.nodes) src(n)
+  for (const n of ds.nodes) if (!enMer(n)) src(n)
   // isthmes : une chaîne de petites collines basses entre la capitale d'une presqu'île et celle de son île ; leur somme
   // dépasse à peine le trait de côte, d'où une bande de terre étroite (≈ 8 unités) au travers du bras de mer
   for (const p of ds.nodes) {

@@ -10,7 +10,8 @@ import Ministeres from './Ministeres'
 import Dysfonctionnements from './Dysfonctionnements'
 import Recherche from './Recherche'
 import { CarteCouche } from './carte/couche'
-import { ileCentrale } from './carte/relief'
+import { lieuGouffre } from './carte/mer'
+import { enMer, estIle, ileCentrale } from './carte/relief'
 import { territoires, type Territoire } from './carte/territoires'
 import './App.css'
 
@@ -110,6 +111,9 @@ function Explorer({ dsTout }: { dsTout: Dataset }) {
       const t = terr.get(n.id)
       if (t) [n.x, n.y] = t.centre
     }
+    // la dette sociale n'est pas une terre : son nœud se pose au centre du maelström, en mer
+    const dette = nodes.find(enMer)
+    if (dette) [dette.x, dette.y] = lieuGouffre(nodes, ds.root)
     return { dsVue: { ...ds, nodes }, terr }
   }, [ds, carte])
   const graph: Graph = useMemo(() => buildGraph(dsVue), [dsVue])
@@ -162,7 +166,7 @@ function Explorer({ dsTout }: { dsTout: Dataset }) {
   const racineSousIleRef = useRef(racineSousIle)
   racineSousIleRef.current = racineSousIle
   // îles de la carte (enfants de la racine) : leur nom est écrit par la couche carte
-  const iles = useMemo(() => new Set(ds.nodes.filter((n) => n.parent === ds.root).map((n) => n.id)), [ds])
+  const iles = useMemo(() => new Set(ds.nodes.filter((n) => estIle(n, ds.root)).map((n) => n.id)), [ds])
   const masquesRef = useRef(masques)
   masquesRef.current = masques
   const estMasque = useCallback((id: string) => masquesRef.current.has(kindOf.get(id) as Kind), [kindOf])
@@ -295,7 +299,7 @@ function Explorer({ dsTout }: { dsTout: Dataset }) {
           const k = kindOf.get(id)
           res.size = Math.min(data.size, k === 'root' ? 10 : k === 'ensemble' ? 12 : k === 'mission' || k === 'branche' || k === 'ressource' ? 8 : k === 'programme' ? 5.5 : 4)
           if (k === 'root') res.labelVisibility = 'hidden'
-          if (k === 'root' && racineSousIleRef.current) {
+          if ((k === 'root' && racineSousIleRef.current) || k === 'dette') { // la racine sous l'île centrale ; la dette : le maelström
             res.visibility = 'hidden'
             return res
           }

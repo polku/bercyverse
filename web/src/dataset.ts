@@ -2,7 +2,7 @@
 // Hiérarchie de la loi de finances : État -> mission -> programme -> [catégorie ->] organisme.
 // Montants en M€, exercice 2026 (PLF) ; LFI 2025 conservée en comparaison. Un montant absent = non documenté.
 
-export type Kind = 'root' | 'mission' | 'programme' | 'categorie' | 'operateur' | 'ensemble' | 'branche' | 'ressource' | 'recette' | 'imposition' | 'poste' | 'groupe' | 'hors_liste_plf'
+export type Kind = 'root' | 'mission' | 'programme' | 'categorie' | 'operateur' | 'ensemble' | 'branche' | 'ressource' | 'recette' | 'imposition' | 'poste' | 'groupe' | 'dette' | 'hors_liste_plf'
 
 /** Subvention d'équilibre de l'État à un régime spécial, rattachée à l'action de programme qui la paie. */
 export interface VersementSecu {
@@ -133,6 +133,7 @@ export interface Detail {
   poste?: { libelle: string; meur: number; doc: number; page: number; extrait: string; cadre: string; sens?: 'recette'; rattachement?: { page: number; citation: string }; programme?: string; action?: string; action_libelle?: string } | null
   /** Groupe de lignes (catégorie d'impositions, ONDAM…) : un territoire sur la carte. */
   groupe?: { source: string; doc?: number; page?: number; total?: number } | null
+  dette?: DetteSociale | null
   /** Programme : subventions d'équilibre aux régimes spéciaux qu'il verse (tableau 17 de l'annexe 3 du PLFSS 2026). */
   versements_secu?: (VersementSecu & { cible: string })[] | null
   /** Programme : nombre d'indicateurs du RAP et décompte des appréciations publiées (« cible atteinte »…). */
@@ -240,6 +241,20 @@ export const KIND_LABEL: Record<Kind, string> = {
   imposition: 'Imposition affectée à la Sécurité sociale',
   poste: 'Poste de dépense de la Sécurité sociale',
   groupe: 'Groupe de lignes de la Sécurité sociale',
+  dette: 'Déficits accumulés de la Sécurité sociale',
+}
+
+/** Montant cité dans un document (une ligne de la fiche « Dette sociale »). */
+export interface LigneSourcee { libelle: string; meur: number; annee: number; doc: number; page: number; extrait: string }
+/** Dette sociale : le déficit de l'année, la dette portée par l'ACOSS, l'amortissement par la CADES. */
+export interface DetteSociale {
+  deficit: { meur: number; annee: number; doc: number; page: number; extrait: string }
+  acoss: LigneSourcee[]
+  acoss_2026: LigneSourcee[]
+  acoss_autre: LigneSourcee[]
+  cades: LigneSourcee[]
+  cades_ressources: LigneSourcee[]
+  cades_annexe3: LigneSourcee[]
 }
 
 export async function loadDataset(): Promise<Dataset> {

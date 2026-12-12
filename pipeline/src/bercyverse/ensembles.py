@@ -489,9 +489,10 @@ def charger(conn: psycopg.Connection) -> tuple[list[Ligne], dict[str, int]]:
     page = lambda d, n: conn.execute("select text from pages where document_id=%s and page_no=%s", (d, n)).fetchone()[0]
     lignes = secu(page(docs["secu"], 14), 14) + tableau5(page(docs["secu"], 14), 14) + tableau17(page(docs["secu"], 18), 18) + ondam(page(docs["ondam"], 31), 31) + economies(page(docs["ondam"], 31), 31) + collectivites(page(docs["collectivites"], 31), 31, page(docs["collectivites"], 9), 9)
     lignes += niveaux({n: page(docs["ofgl_annexes"], n) for n in (8, 9, 12, 13, 14)}) + fonctions({n: page(docs["ofgl_annexes"], n) for n in (46, 47, 48, 49)}) + soldes(page(docs["ofgl_vue"], 1), 1) + retraites(page(docs["cor"], 3), 3) + agirc_arrco(page(docs["agirc"], 1), page(docs["agirc"], 2))
-    from .ccss import famille as ccss_famille, hors_ondam as ccss_hors_ondam
+    from .ccss import dette as ccss_dette, dette_annexe3, famille as ccss_famille, hors_ondam as ccss_hors_ondam
 
     lignes += ccss_famille(page(docs["ccss"], 102), 102) + ccss_hors_ondam(page(docs["ccss"], 92), 92)
+    lignes += ccss_dette(page(docs["ccss"], 34), 34, page(docs["ccss"], 226), 226, page(docs["ccss"], 227), 227) + dette_annexe3(page(docs["secu"], 39), 39)
     conn.execute("truncate ensemble_lignes")
     for x in lignes:
         d = docs[x.source] if x.source else docs["ondam"] if x.section.startswith("ondam") else docs["secu"] if x.ensemble == "secu" else docs["collectivites"]

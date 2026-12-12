@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import type { ActionProg, Dataset, DNode, Detail, IndicateurPerf, ImpositionSecu, VersementSecu } from './dataset'
+import type { ActionProg, Dataset, DetteSociale, DNode, Detail, IndicateurPerf, ImpositionSecu, LigneSourcee, VersementSecu } from './dataset'
 import { manquee } from './dataset'
 import { loadPerformance, loadTextesActions,CONTROLE_LABEL, KIND_LABEL, TITRE_COLOR, CATEGORIE_COLOR, TITRE_LABEL, fmtM, sourceUrl } from './dataset'
 import { colorOf, coordLabel } from './graph'
@@ -26,7 +26,7 @@ function Src({ ds, doc, page }: { ds: Dataset; doc: number; page: number }) {
   )
 }
 
-type Onglet = 'recettes' | 'depenses' | 'actions' | 'performance' | 'personnel' | 'relations' | 'controles' | 'sources'
+type Onglet = 'recettes' | 'depenses' | 'dette' | 'actions' | 'performance' | 'personnel' | 'relations' | 'controles' | 'sources'
 let dernierOnglet: Onglet = 'depenses'
 
 export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, onClose, actions, actionCible }: Props) {
@@ -61,6 +61,10 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   if (d.recette) track(d.recette.doc, d.recette.page)
   for (const v of [d.imposition, d.poste]) if (v) track(v.doc, v.page)
   if (d.groupe?.doc && d.groupe.page) track(d.groupe.doc, d.groupe.page)
+  if (d.dette) {
+    track(d.dette.deficit.doc, d.dette.deficit.page)
+    for (const l of [d.dette.acoss, d.dette.acoss_2026, d.dette.acoss_autre, d.dette.cades, d.dette.cades_ressources, d.dette.cades_annexe3]) l.forEach((v) => track(v.doc, v.page))
+  }
   if (node.kind === 'groupe') children.forEach((c) => { for (const v of [c.detail.imposition, c.detail.poste]) if (v) track(v.doc, v.page) })
   d.ressource?.impositions?.forEach((v) => track(v.doc, v.page))
   for (const v of [...(d.ressource?.regimes ?? []), ...(d.versements_secu ?? [])]) { track(v.doc, v.page); track(v.action_doc, v.action_page) }
@@ -83,10 +87,11 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   const posteRecette = node.kind === 'poste' && d.poste?.sens === 'recette'
   const groupeRecettes = node.kind === 'groupe' && children.some((c) => c.kind === 'imposition' || c.detail.poste?.sens === 'recette')
   const aRecettes = isOrg || groupeRecettes || posteRecette || ['recette', 'ressource', 'branche', 'ensemble', 'imposition'].includes(node.kind)
-  const aDepenses = !isOrg && !groupeRecettes && !posteRecette && !['recette', 'ressource', 'imposition'].includes(node.kind)
+  const aDepenses = !isOrg && !groupeRecettes && !posteRecette && !['recette', 'ressource', 'imposition', 'dette'].includes(node.kind)
   const onglets = ([
     aRecettes && { id: 'recettes', label: 'Recettes 2026' },
     aDepenses && { id: 'depenses', label: 'Dépenses 2026' },
+    d.dette && { id: 'dette', label: 'Dette sociale' },
     nbActions > 0 && { id: 'actions', label: 'Actions', n: nbActions },
     node.kind === 'programme' && d.performance && { id: 'performance', label: 'Performance', n: d.performance.n },
     isOrg && { id: 'personnel', label: 'Personnel' },
@@ -258,6 +263,8 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
         <Ressource ds={ds} ile={d.ressource.ile} regimes={d.ressource.regimes ?? []} imp={d.ressource.impositions ?? undefined} recettes={children} byId={byId} onJump={onJump} />
       )}
       </>}
+
+      {onglet === 'dette' && d.dette && <Dette ds={ds} t={d.dette} />}
 
       {onglet === 'depenses' && <>
       {node.kind === 'ensemble' && d.ensemble ? (
@@ -934,6 +941,73 @@ function Ressource({ ds, ile, regimes, imp, recettes, byId, onJump }: {
             du PAP valent son montant. Le document ne dit pas dans quelle ligne du tableau 5 ces subventions sont comptées : elles ne
             sont donc pas tracées vers une branche.
           </p>
+        </>
+      )}
+    </>
+  )
+}
+
+/** Dette sociale : le déficit de l'année, où il s'accumule (ACOSS), ce que la CADES rembourse ; et les chiffres qui,
+ *  d'un document à l'autre ou dans le même, ne concordent pas. */
+function Dette({ ds, t }: { ds: Dataset; t: DetteSociale }) {
+  const liste = (ls: LigneSourcee[]) => (
+    <ul className="rel">
+      {ls.map((l) => <li key={l.libelle}>{l.libelle} <b>{fmtM(l.meur)}</b> <Src ds={ds} doc={l.doc} page={l.page} /></li>)}
+    </ul>
+  )
+  const fin26 = t.acoss.find((l) => l.annee === 2026)
+  const reste = t.cades.find((l) => l.libelle.startsWith('Dette restant'))
+  const amort = t.cades.find((l) => l.libelle.startsWith('Amortissement'))
+  // même encours CADES, daté d'une autre année par l'annexe 3 (à 0,1 Md€ près)
+  const autreDate = reste ? t.cades_annexe3.filter((l) => Math.abs(l.meur - reste.meur) <= 100 && l.annee !== reste.annee) : []
+  const acoss24 = t.acoss.find((l) => l.annee === 2024)
+  const acossAutre = t.acoss_autre.filter((l) => acoss24 && l.annee === 2024 && Math.abs(l.meur - acoss24.meur) > 100)
+  return (
+    <>
+      <dl>
+        <dt>Déficit {t.deficit.annee} des <Gl id="regimes_base">régimes de base</Gl></dt>
+        <dd><b>{fmtM(t.deficit.meur)}</b> <Src ds={ds} doc={t.deficit.doc} page={t.deficit.page} /></dd>
+      </dl>
+
+      <h4>Il s’accumule à l’<Gl id="acoss">ACOSS</Gl></h4>
+      {fin26 && (
+        <p className="small">
+          Les reprises de dette par la CADES décidées en 2020 se sont achevées en 2024 ; depuis, les déficits restent à l’ACOSS,
+          financés par des emprunts de court terme : « L’accumulation de dettes par l’ACOSS sans perspective d’amortissement ».{' '}
+          <Src ds={ds} doc={fin26.doc} page={fin26.page} />
+        </p>
+      )}
+      <p className="small muted">Dette sociale portée par l’ACOSS :</p>
+      {liste(t.acoss)}
+      {fin26 && t.acoss_2026.length > 0 && <><p className="small muted">dont, fin 2026 :</p>{liste(t.acoss_2026)}</>}
+
+      <h4>La <Gl id="cades">CADES</Gl> rembourse l’ancienne dette</h4>
+      <dl>
+        {amort && <><dt>Dette amortie en {amort.annee}</dt><dd><b>{fmtM(amort.meur)}</b> <Src ds={ds} doc={amort.doc} page={amort.page} /></dd></>}
+        {reste && <><dt>Dette restant à amortir fin {reste.annee}</dt><dd><b>{fmtM(reste.meur)}</b> <Src ds={ds} doc={reste.doc} page={reste.page} /></dd></>}
+      </dl>
+      {t.cades_ressources.length > 0 && <><p className="small muted">Ses ressources en {t.cades_ressources[0].annee} :</p>{liste(t.cades_ressources)}</>}
+      {t.cades_ressources.some((l) => l.libelle.startsWith('CRDS')) && (
+        <p className="small muted">La <Gl id="crds">CRDS</Gl> n’existe que pour rembourser cette dette.</p>
+      )}
+
+      {(autreDate.length > 0 || acossAutre.length > 0) && (
+        <>
+          <h4>Les sources ne concordent pas</h4>
+          <ul className="rel">
+            {acoss24 && acossAutre.map((l) => (
+              <li key={'a' + l.page}>
+                <span className="warn">Dette de l’ACOSS fin 2024 :</span> {fmtM(acoss24.meur)} <Src ds={ds} doc={acoss24.doc} page={acoss24.page} />
+                {' '}ou {fmtM(l.meur)} <Src ds={ds} doc={l.doc} page={l.page} />, dans le même rapport ; il n’explique pas l’écart.
+              </li>
+            ))}
+            {reste && autreDate.map((l) => (
+              <li key={'c' + l.page}>
+                <span className="warn">Dette restant à la CADES :</span> {fmtM(reste.meur)} fin {reste.annee} selon le rapport à la CCSS{' '}
+                <Src ds={ds} doc={reste.doc} page={reste.page} />, mais fin {l.annee} selon l’annexe 3 du PLFSS <Src ds={ds} doc={l.doc} page={l.page} />.
+              </li>
+            ))}
+          </ul>
         </>
       )}
     </>

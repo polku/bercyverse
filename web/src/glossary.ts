@@ -307,6 +307,32 @@ export const GLOSSAIRE: Entree[] = [
     voir: ['csg', 'branche'],
   },
   {
+    id: 'acoss',
+    terme: 'ACOSS — Urssaf Caisse nationale',
+    court: 'Caisse qui centralise la trésorerie du régime général de la Sécurité sociale et emprunte quand l’argent manque.',
+    detail: 'Elle collecte, par le réseau des Urssaf, les cotisations et la CSG, et paie les caisses nationales. Ses emprunts sont de court terme : ils couvrent des besoins de trésorerie, pas un remboursement. Quand les déficits s’accumulent chez elle sans être transférés à la CADES, ils ne sont pas amortis.',
+    voir: ['cades', 'dette_sociale'],
+  },
+  {
+    id: 'cades',
+    terme: 'CADES — Caisse d’amortissement de la dette sociale',
+    court: 'Caisse créée en 1996 pour rembourser, avec des ressources propres, la dette sociale que la loi lui transfère.',
+    detail: 'Elle emprunte sur les marchés pour reprendre la dette de l’ACOSS, puis la rembourse avec des recettes qui lui sont réservées (la CRDS et une part de CSG notamment). Un transfert de dette à la CADES doit s’accompagner des recettes qui permettent de la rembourser.',
+    voir: ['crds', 'acoss', 'dette_sociale'],
+  },
+  {
+    id: 'crds',
+    terme: 'CRDS — contribution au remboursement de la dette sociale',
+    court: 'Prélèvement de 0,5 % sur la plupart des revenus, entièrement affecté à la CADES pour rembourser la dette sociale.',
+    voir: ['cades', 'csg'],
+  },
+  {
+    id: 'dette_sociale',
+    terme: 'Dette sociale',
+    court: 'Dette née des déficits cumulés de la Sécurité sociale : portée par l’ACOSS tant qu’elle n’est pas transférée à la CADES.',
+    voir: ['acoss', 'cades'],
+  },
+  {
     id: 'csg',
     terme: 'CSG — contribution sociale généralisée',
     court: 'Prélèvement proportionnel sur presque tous les revenus (activité, retraites et allocations, patrimoine, placements, jeux), affecté à la Sécurité sociale.',
