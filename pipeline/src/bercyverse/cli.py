@@ -346,6 +346,17 @@ def load_ensembles() -> None:
     typer.echo(f"{len(lignes)} lignes ; documents {docs}")
 
 
+@app.command("load-lfi2026")
+def load_lfi2026() -> None:
+    """Crédits votés par la loi de finances pour 2026 (état B), validés par les totaux des missions et le total."""
+    from . import lfi2026
+    from .ingest import DATA_DIR
+
+    with db.connect() as conn:
+        n, k = lfi2026.charger(conn, DATA_DIR)
+    typer.echo(f"{n} lignes des états B, C et D ; {k} programmes rapprochés")
+
+
 @app.command("load-taxes-affectees")
 def load_taxes_affectees() -> None:
     """Taxes affectées 2025/2026 des opérateurs (jaune p. 66), validées par le « Total général »."""

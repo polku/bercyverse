@@ -50,6 +50,7 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   d.beneficiaires?.forEach((f) => track(f.doc, f.page))
   if (mission) track(mission.doc, mission.page)
   if (d.credits) track(d.credits.doc, d.credits.page)
+  if (d.vote && 'cp' in d.vote) track(d.vote.doc, d.vote.page)
   d.ventilation?.forEach((v) => track(v.doc, v.page))
   d.ensemble?.transferts?.forEach((v) => track(v.doc, v.page))
   d.ensemble?.niveaux?.forEach((v) => track(v.doc, v.page))
@@ -285,9 +286,13 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
           <>
             <dl>
               <dt><Gl id="cp">Crédits de paiement</Gl> 2026</dt>
-              <dd><b>{fmtM(d.credits.cp26)}</b> <Src ds={ds} doc={d.credits.doc} page={d.credits.page} /></dd>
+              <dd>{d.credits.cp26 != null
+                ? <ProjetVote ds={ds} p={d.credits.cp26} src={d.credits} v={d.vote && { meur: d.vote.cp, doc: d.vote.doc, page: d.vote.page }} />
+                : <b>{fmtM(null)}</b>}</dd>
               <dt><Gl id="ae">Autorisations d’engagement</Gl> 2026</dt>
-              <dd>{fmtM(d.credits.ae26)}</dd>
+              <dd>{d.vote && d.credits.ae26 != null
+                ? <span className="pv">{fmtM(d.vote.ae)} voté<small>projet : {fmtM(d.credits.ae26)}</small></span>
+                : fmtM(d.credits.ae26)}</dd>
               <dt><Gl id="lfi">LFI</Gl> 2025 (CP)</dt>
               <dd>{fmtM(d.credits.cp25)}</dd>
               <dt>Versé aux opérateurs documentés</dt>
@@ -318,10 +323,17 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
               Total des crédits du programme avant fonds de concours et attributions de produits. Le reste ne passe
               pas par un opérateur documenté (intervention, personnel de l’État, dépenses fiscales hors crédits…).
             </p>
+            {d.vote && <p className="muted small">{NOTE_VOTE_ETAT}</p>}
           </>
         ) : (
           <>
-            <p className="muted">Total du programme non extrait (format du tableau ambigu ou programme absent de la récapitulation).</p>
+            <p className="muted">Total du programme non extrait du projet (format du tableau ambigu ou programme absent de la récapitulation).</p>
+            {d.vote && (
+              <dl>
+                <dt><Gl id="cp">Crédits de paiement</Gl> 2026 votés</dt>
+                <dd><b>{fmtM(d.vote.cp)}</b> <Src ds={ds} doc={d.vote.doc} page={d.vote.page} /></dd>
+              </dl>
+            )}
             {d.verse_operateurs ? (
               <dl><dt>Versé aux opérateurs documentés</dt><dd><b>{fmtM(d.verse_operateurs)}</b></dd></dl>
             ) : null}
@@ -332,7 +344,12 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
           <dl>
             <dt>Somme des programmes chiffrés (CP)</dt>
             <dd><b>{fmtM(node.budget)}</b></dd>
+            {d.vote && (<>
+              <dt><Gl id="cp">Crédits de paiement</Gl> votés pour la mission</dt>
+              <dd><b>{fmtM(d.vote.cp)}</b> <Src ds={ds} doc={d.vote.doc} page={d.vote.page} /></dd>
+            </>)}
           </dl>
+          {d.vote && <p className="muted small">{NOTE_VOTE_ETAT}</p>}
           {d.couverture && (
             <p className="muted small">
               {d.couverture.chiffres} programme{d.couverture.chiffres > 1 ? 's' : ''} sur {d.couverture.programmes}{' '}
@@ -1064,6 +1081,9 @@ function ProjetVote({ ds, p, src, v }: {
 
 const NOTE_VOTE = 'Projet : projet de loi de financement d’octobre 2025, sur lequel reposent la carte (surface des îles) et tout le détail des fiches. ' +
   'Voté : loi de financement définitive, adoptée le 16 décembre 2025, qui ne fixe que les totaux par branche et ceux de l’ONDAM.'
+
+const NOTE_VOTE_ETAT = 'Projet : projet de loi de finances d’octobre 2025 (projets annuels de performances), sur lequel reposent la carte (surface des îles) et tout le détail des fiches. ' +
+  'Voté : loi de finances pour 2026 (loi n° 2026-103 du 19 février 2026), crédits par mission et programme, avant toute loi de finances rectificative.'
 
 function Ensemble({ ds, e, vue, financeurs, onJump }: {
   ds: Dataset; e: NonNullable<Detail['ensemble']>; vue: 'recettes' | 'depenses'; financeurs: DNode[]; onJump: (id: string) => void

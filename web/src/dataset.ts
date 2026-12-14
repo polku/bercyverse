@@ -147,6 +147,8 @@ export interface Detail {
   performance?: { annee: number; n: number; atteinte: Record<string, number>; manquee_deux_ans: number } | null
   /** Programme : crédits totaux (récapitulation du PAP), en M€. Absent = non extrait. */
   credits?: { ae26: number | null; cp26: number | null; ae25: number | null; cp25: number | null; doc: number; page: number } | null
+  /** Programme ou mission : crédits votés par la loi de finances pour 2026 (états B, C, D), en M€. */
+  vote?: { ae: number; cp: number; doc: number; page: number } | null
   /** Programme : part versée aux opérateurs documentés (somme des flux), en M€. */
   verse_operateurs?: number | null
   /** Programme : crédits de paiement 2026 par titre (nature de dépense), en M€. */

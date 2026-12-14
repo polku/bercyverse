@@ -192,6 +192,20 @@ create table if not exists credits_programmes (
     page_no integer not null
 );
 
+-- Crédits votés par la loi de finances pour 2026 (état B, texte définitif), en euros. programme_code NULL : ligne de
+-- total d'une mission, ou programme d'une mission absente de la carte (pouvoirs publics).
+create table if not exists credits_lfi_2026 (
+    id             bigserial primary key,
+    mission        text not null,           -- intitulé imprimé dans la loi
+    mission_carte  text,                    -- mission de la carte (programmes.mission), NULL si absente
+    libelle        text not null,
+    programme_code integer references programmes(code) unique,
+    est_programme  boolean not null,
+    ae numeric not null, cp numeric not null,
+    document_id bigint not null references documents(id),
+    page_no integer not null
+);
+
 -- Taxes affectées versées aux opérateurs (jaune « Opérateurs de l'État », tableau p. 66), en euros.
 create table if not exists taxes_affectees (
     organisme_id bigint not null references organismes(id),

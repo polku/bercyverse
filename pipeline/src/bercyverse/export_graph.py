@@ -393,6 +393,18 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             nodes[sl]["detail"]["ratio"] = dict(keur_par_etpt=round(v, 1), etpt=etpt, budget=nodes[sl]["budget"],
                                                  percentile=round(100 * rang), x_mediane=round(v / med, 1))
 
+    # crédits votés (loi de finances pour 2026, état B) : affichés à côté du projet, sans changer les surfaces
+    vote_prog: dict[int, dict] = {}
+    vote_mission: dict[str, dict] = {}
+    for mission, code, est_prog, ae, cp, doc, page in conn.execute(
+            """select mission_carte, programme_code, est_programme, ae, cp, document_id, page_no
+               from credits_lfi_2026"""):
+        v = dict(ae=_meur(ae), cp=_meur(cp), doc=doc, page=page)
+        if est_prog and code is not None:
+            vote_prog[code] = v
+        elif not est_prog and mission:
+            vote_mission[mission] = v
+
     # budgets : programme = crédits de paiement 2026 du programme (récapitulation du PAP) ; mission et racine = somme
     # des programmes chiffrés. Un programme non chiffré reste sans montant (jamais estimé) et est compté à part.
     for code, p in progs.items():
@@ -400,6 +412,7 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
         verse = round(sum((f["cp26"] or 0) for f in outflow.get(code, [])), 3) or None
         n["budget"] = credits[code]["cp26"] if code in credits else None
         n["detail"]["credits"] = credits.get(code)
+        n["detail"]["vote"] = vote_prog.get(code)
         n["detail"]["verse_operateurs"] = verse
         n["detail"]["ventilation"] = ventil.get(code)
         n["detail"]["interventions"] = interv.get(code)
@@ -423,6 +436,7 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
         if mid[m] in nodes:
             ps = [c for c, p in progs.items() if p["mission"] == m]
             nodes[mid[m]]["budget"] = round(sum(nodes[f"p{c}"].get("budget") or 0 for c in ps), 3) or None
+            nodes[mid[m]]["detail"]["vote"] = vote_mission.get(m) if m else None
             nodes[mid[m]]["detail"]["couverture"] = dict(programmes=len(ps), chiffres=sum(1 for c in ps if c in credits),
                                                          ventiles=sum(1 for c in ps if c in ventil))
             agg_m: dict[int, float] = defaultdict(float)
@@ -816,6 +830,8 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             used_docs.add(d["rattachement_corrige"]["doc"])
         if d.get("credits"):
             used_docs.add(d["credits"].get("doc"))
+        if isinstance(d.get("vote"), dict):
+            used_docs.add(d["vote"].get("doc"))
         if d.get("description"):
             used_docs.add(d["description"]["doc"])
         for v in d.get("ventilation") or []:
