@@ -472,15 +472,24 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
         eco = [x for x in ens["secu"] if x["section"].startswith("ondam_economies")]
         ret = [dict(libelle=x["libelle"], meur=x["meur"], annee=x["annee"], doc=x["doc"], page=x["page"], extrait=x["extrait"])
                for x in ens["secu"] if x["section"] == "retraites_cor"]
+        # loi votée (LFSS 2026 définitive) : totaux par branche et ONDAM, à côté du projet sur lequel repose la carte
+        vt = {(x["section"][5:], x["libelle"]): x for x in ens["secu"] if x["section"] in ("vote_recettes", "vote_depenses", "vote_solde")}
+        vote_de = lambda b: (dict(recettes=vt[("recettes", b)]["meur"], depenses=vt[("depenses", b)]["meur"], solde=vt[("solde", b)]["meur"],
+                                  doc=vt[("solde", b)]["doc"], page=vt[("solde", b)]["page"], extrait=vt[("solde", b)]["extrait"])
+                             if ("solde", b) in vt else None)
+        vote = dict(branches=[dict(nom=b, **vote_de(b)) for b in ("Maladie", "Vieillesse", "Famille", "AT-MP", "Autonomie") if vote_de(b)],
+                    total=vote_de("Régimes de base"),
+                    ondam=[dict(libelle=x["libelle"], meur=x["meur"], doc=x["doc"], page=x["page"], extrait=x["extrait"])
+                           for x in ens["secu"] if x["section"] == "vote_ondam"]) if vote_de("Régimes de base") else None
         aa = [dict(libelle=x["libelle"], meur=x["meur"], annee=x["annee"], doc=x["doc"], page=x["page"], extrait=x["extrait"])
               for x in ens["secu"] if x["section"] == "agirc_arrco"]
         add("secu", name="Sécurité sociale (régimes de base)", kind="ensemble", territory="ens-secu", parent=ROOT_ID, depth=1,
             budget=rb["meur"], detail=dict(ensemble=dict(
-                branches=br, total=dict(charges=rb["meur"], resultat=next(x["meur"] for x in ens["secu"] if x["section"] == "resultat" and x["libelle"] == "Régimes de base"),
+                branches=br, total=dict(charges=rb["meur"], produits=next(x["meur"] for x in ens["secu"] if x["section"] == "produits" and x["libelle"] == "Régimes de base"), resultat=next(x["meur"] for x in ens["secu"] if x["section"] == "resultat" and x["libelle"] == "Régimes de base"),
                                         doc=rb["doc"], page=rb["page"], extrait=rb["extrait"]),
                 recu_etat=dict(meur=recu["meur"], doc=recu["doc"], page=recu["page"], extrait=recu["extrait"]),
                 ondam=[dict(libelle=x["libelle"], meur=x["meur"], doc=x["doc"], page=x["page"], extrait=x["extrait"]) for x in ond] or None,
-                retraites_cor=ret or None, agirc_arrco=aa or None,
+                retraites_cor=ret or None, agirc_arrco=aa or None, vote=vote,
                 ondam_economies=[dict(section=x["section"], libelle=x["libelle"], meur=x["meur"], doc=x["doc"], page=x["page"], extrait=x["extrait"]) for x in eco] or None)))
         children[ROOT_ID].append("secu")
         ens_terr.append(dict(id="ens-secu", name="Sécurité sociale", color="#5fd0c0"))
@@ -496,7 +505,7 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             lignes = [dict(code=code, libelle=lib, parent=par, meur=t5[(code, b)]["meur"], doc=t5[(code, b)]["doc"],
                            page=t5[(code, b)]["page"], extrait=t5[(code, b)]["extrait"]) for code, lib, par in TABLEAU5]
             add(f"secu-{slug}", name=nom, kind="branche", territory=f"ens-secu-{slug}", parent="secu", depth=2,
-                budget=t5[("C", b)]["meur"], detail=dict(branche=dict(nom=b, lignes=lignes)))
+                budget=t5[("C", b)]["meur"], detail=dict(branche=dict(nom=b, lignes=lignes, vote=vote_de(b))))
             children["secu"].append(f"secu-{slug}")
             ens_terr.append(dict(id=f"ens-secu-{slug}", name=nom, color=couleur))
         # dette sociale : le déficit de l'année et où il s'accumule (ACOSS, CADES). Pas une île : la carte le montre en mer
@@ -508,6 +517,8 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             add("secu-dette-sociale", name="Dette sociale", kind="dette", territory="ens-secu", parent="secu", depth=2,
                 budget=None, detail=dict(dette=dict(
                     deficit=dict(meur=res["meur"], annee=res["annee"], doc=res["doc"], page=res["page"], extrait=res["extrait"]),
+                    deficit_vote=(dict(meur=vote["total"]["solde"], annee=2026, doc=vote["total"]["doc"], page=vote["total"]["page"],
+                                       extrait=vote["total"]["extrait"]) if vote else None),
                     acoss=lig("dette_acoss"), acoss_2026=lig("dette_acoss_2026"), acoss_autre=lig("dette_acoss_autre"),
                     cades=lig("dette_cades"), cades_ressources=lig("dette_cades_ressources"), cades_annexe3=lig("dette_cades_annexe3"),
                     acoss_constat=lig("dette_acoss_constat"), acoss_tresorerie=lig("dette_acoss_tresorerie"), lfss=lig("dette_lfss2026"))))
@@ -814,6 +825,8 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
         for x in (d.get("ensemble") or {}).get("transferts", []) + ((d.get("ensemble") or {}).get("ondam") or []) + [d.get("ensemble", {}).get("depenses_apul"), d.get("ensemble", {}).get("recu_etat"), d.get("ensemble", {}).get("total")]:
             if x:
                 used_docs.add(x.get("doc"))
+        if vo := (d.get("ensemble") or {}).get("vote"):
+            used_docs.update(x["doc"] for x in vo["branches"] + vo["ondam"] + [vo["total"]])
         for k in ("mission",):
             if isinstance(d.get(k), dict):
                 used_docs.add(d[k].get("doc"))
@@ -825,6 +838,8 @@ def export(conn: psycopg.Connection, out_path: Path) -> dict:
             used_docs.add(c.get("doc"))
         if dt := d.get("dette"):
             used_docs.add(dt["deficit"]["doc"])
+            if dt.get("deficit_vote"):
+                used_docs.add(dt["deficit_vote"]["doc"])
             used_docs.update(x["doc"] for k, v in dt.items() if isinstance(v, list) for x in v)
         for k in ("poste", "imposition", "groupe", "recette"):  # carte de la Sécu
             if isinstance(d.get(k), dict):

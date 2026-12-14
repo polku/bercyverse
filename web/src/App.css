@@ -44,6 +44,8 @@ button:hover { border-color: var(--gold); }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
 dt { color: var(--muted); }
 dd { margin: 0; text-align: right; }
+.pv { white-space: nowrap; }
+.pv small { display: block; color: var(--muted); font-size: 0.85em; }
 .rel, .panel ul { list-style: none; padding: 0; margin: 0; }
 .rel li, .panel ul li { padding: 3px 0; }
 .rel small { color: var(--muted); display: block; margin-left: 14px; }

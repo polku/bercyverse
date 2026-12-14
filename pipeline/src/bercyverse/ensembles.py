@@ -44,6 +44,9 @@ SOURCES = {
     "senat_placss": ("../www.senat.fr_rap_a25-747_a25-7471.pdf",
                      "https://www.senat.fr/rap/a25-747/a25-7471.pdf",
                      "Sénat - Avis sur le projet de loi d'approbation des comptes de la sécurité sociale 2025 (commission des finances)"),
+    "lfss2026": ("../www.assemblee-nationale.fr_dyn_17_textes_l17t0199_texte-adopte-provisoire.pdf",
+                 "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0199_texte-adopte-provisoire.pdf",
+                 "Loi de financement de la sécurité sociale pour 2026 - texte définitif adopté le 16 décembre 2025 (TA n° 199)"),
     "collectivites": ("Rapport-organique-finances-locales-PLF2026.pdf",
                       "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1087927/file/Rapport%20organique%20finances%20locales%20PLF%202026%20VF-1.pdf",
                       "PLF 2026 - Rapport sur la situation des finances publiques locales"),
@@ -500,6 +503,9 @@ def charger(conn: psycopg.Connection) -> tuple[list[Ligne], dict[str, int]]:
     from .senat_placss import lignes as senat_dette
 
     lignes += senat_dette(page(docs["senat_placss"], 18), page(docs["senat_placss"], 19), page(docs["senat_placss"], 21))
+    from .lfss2026 import equilibre as vote_equilibre, ondam as vote_ondam
+
+    lignes += vote_equilibre(page(docs["lfss2026"], 49), 49) + vote_ondam(page(docs["lfss2026"], 134), 134)
     conn.execute("truncate ensemble_lignes")
     for x in lignes:
         d = docs[x.source] if x.source else docs["ondam"] if x.section.startswith("ondam") else docs["secu"] if x.ensemble == "secu" else docs["collectivites"]

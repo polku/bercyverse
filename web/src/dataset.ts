@@ -97,7 +97,7 @@ export interface Detail {
   /** Sécurité sociale / collectivités : lignes sourcées (PLFSS 2026, rapport sur les finances locales), en M€. */
   ensemble?: {
     branches?: { nom: string; charges: number; prestations: number; produits: number; resultat: number }[]
-    total?: { charges: number; resultat: number; doc: number; page: number; extrait: string }
+    total?: { charges: number; produits?: number; resultat: number; doc: number; page: number; extrait: string }
     recu_etat?: { meur: number; doc: number; page: number; extrait: string }
     transferts?: { groupe: string; libelle: string; meur: number; doc: number; page: number; extrait: string }[]
     ondam?: { libelle: string; meur: number; doc: number; page: number; extrait: string }[] | null
@@ -108,11 +108,18 @@ export interface Detail {
     fonctions?: { code: string; nom: string; annee: number; doc: number; page: number; groupes: { groupe: string; meur: number; extrait: string }[] }[] | null
     soldes_cn?: { libelle: string; meur: number; doc: number; page: number; extrait: string }[] | null
     depenses_apul?: { meur: number; annee: number; doc: number; page: number; extrait: string }
+    /** Loi votée (LFSS 2026 définitive) : totaux par branche et ONDAM. La carte, elle, repose sur le projet. */
+    vote?: {
+      branches: ({ nom: string } & VoteBranche)[]
+      total: VoteBranche
+      ondam: { libelle: string; meur: number; doc: number; page: number; extrait: string }[]
+    } | null
   } | null
   /** Branche de la Sécurité sociale : toutes les lignes du tableau 5 de l'annexe 3 du PLFSS 2026 (M€), arbre par `parent`. */
   branche?: {
     nom: string
     lignes: { code: string; libelle: string; parent: string | null; meur: number; doc: number; page: number; extrait: string }[]
+    vote?: VoteBranche | null
   } | null
   /** Recette de la Sécurité sociale (tableau 5, produits) : total régimes de base et part de chaque branche (M€). */
   recette?: {
@@ -244,11 +251,14 @@ export const KIND_LABEL: Record<Kind, string> = {
   dette: 'Déficits accumulés de la Sécurité sociale',
 }
 
+/** Tableau d'équilibre voté (LFSS 2026), une branche ou le total des régimes de base (M€). */
+export interface VoteBranche { recettes: number; depenses: number; solde: number; doc: number; page: number; extrait: string }
 /** Montant cité dans un document (une ligne de la fiche « Dette sociale »). */
 export interface LigneSourcee { libelle: string; meur: number; annee: number; doc: number; page: number; extrait: string }
 /** Dette sociale : le déficit de l'année, la dette portée par l'ACOSS, l'amortissement par la CADES. */
 export interface DetteSociale {
   deficit: { meur: number; annee: number; doc: number; page: number; extrait: string }
+  deficit_vote?: { meur: number; annee: number; doc: number; page: number; extrait: string } | null
   acoss: LigneSourcee[]
   acoss_2026: LigneSourcee[]
   acoss_autre: LigneSourcee[]

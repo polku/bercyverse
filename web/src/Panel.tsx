@@ -58,6 +58,9 @@ export default function Panel({ ds, node, byId, onJump, onMinistere, onShare, on
   d.ensemble?.soldes_cn?.forEach((v) => track(v.doc, v.page))
   for (const v of [d.ensemble?.total, d.ensemble?.recu_etat, d.ensemble?.depenses_apul]) if (v) track(v.doc, v.page)
   d.branche?.lignes.forEach((v) => track(v.doc, v.page))
+  if (d.branche?.vote) track(d.branche.vote.doc, d.branche.vote.page)
+  if (d.ensemble?.vote) for (const v of [d.ensemble.vote.total, ...d.ensemble.vote.branches, ...d.ensemble.vote.ondam]) track(v.doc, v.page)
+  if (d.dette?.deficit_vote) track(d.dette.deficit_vote.doc, d.dette.deficit_vote.page)
   if (d.recette) track(d.recette.doc, d.recette.page)
   for (const v of [d.imposition, d.poste]) if (v) track(v.doc, v.page)
   if (d.groupe?.doc && d.groupe.page) track(d.groupe.doc, d.groupe.page)
@@ -569,14 +572,19 @@ const GROUPES: Record<string, string> = {
   tva: 'Fractions de TVA (réformes de la fiscalité locale)',
 }
 
-function Ondam({ ds, lignes, eco }: { ds: Dataset; lignes: NonNullable<NonNullable<Detail['ensemble']>['ondam']>; eco?: NonNullable<Detail['ensemble']>['ondam_economies'] }) {
+function Ondam({ ds, lignes, vote, eco }: {
+  ds: Dataset; lignes: NonNullable<NonNullable<Detail['ensemble']>['ondam']>
+  vote?: NonNullable<NonNullable<Detail['ensemble']>['vote']>['ondam']; eco?: NonNullable<Detail['ensemble']>['ondam_economies']
+}) {
   const total = lignes.find((l) => l.libelle === 'ONDAM total')
+  const voteDe = (lib: string) => vote?.find((v) => v.libelle === lib)
+  const totalVote = voteDe('ONDAM total')
   const parts = lignes.filter((l) => l.libelle !== 'ONDAM total').sort((a, b) => b.meur - a.meur)
   if (!total) return null
   const couleurs = ['#6aa3e8', '#7fd1a0', '#c58af0', '#e0b84c', '#e5645a', '#8fa0b8']
   return (
     <>
-      <h4>Dépenses de santé : l’<Gl id="ondam">ONDAM</Gl> 2026 · {fmtM(total.meur)} <Src ds={ds} doc={total.doc} page={total.page} /></h4>
+      <h4>Dépenses de santé : l’<Gl id="ondam">ONDAM</Gl> 2026 · <ProjetVote ds={ds} p={total.meur} src={total} v={totalVote} /></h4>
       <div className="ventil">
         <div className="ventil-bar">
           {parts.map((l, i) => (
@@ -590,6 +598,7 @@ function Ondam({ ds, lignes, eco }: { ds: Dataset; lignes: NonNullable<NonNullab
               <i style={{ background: couleurs[i % couleurs.length] }} />
               {l.libelle} <b>{fmtM(l.meur)}</b>{' '}
               <small className="pct">{((100 * l.meur) / total.meur).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</small>
+              {voteDe(l.libelle) && <small> · voté {fmtM(voteDe(l.libelle)!.meur)}</small>}
             </li>
           ))}
         </ul>
@@ -670,7 +679,7 @@ function Economies({ ds, eco }: { ds: Dataset; eco: NonNullable<NonNullable<Deta
 function Branche({ ds, b, vue }: { ds: Dataset; b: NonNullable<Detail['branche']>; vue: 'recettes' | 'depenses' }) {
   const par = (code: string) => b.lignes.find((l) => l.code === code)
   const enfants = (code: string) => b.lignes.filter((l) => l.parent === code && l.meur !== 0)
-  const ch = par('C'), pr = par('P')
+  const ch = par('C'), pr = par('P'), v = b.vote
   if (!ch || !pr) return null
   const arbre = (racine: string, titre: string) => {
     const tete = par(racine)!
@@ -699,11 +708,14 @@ function Branche({ ds, b, vue }: { ds: Dataset; b: NonNullable<Detail['branche']
     <>
       <dl>
         {vue === 'depenses'
-          ? <><dt>Charges nettes 2026</dt><dd><b>{fmtM(ch.meur)}</b> <Src ds={ds} doc={ch.doc} page={ch.page} /></dd></>
-          : <><dt>Produits nets 2026</dt><dd><b>{fmtM(pr.meur)}</b> <Src ds={ds} doc={pr.doc} page={pr.page} /></dd></>}
+          ? <><dt>Charges nettes 2026</dt><dd><ProjetVote ds={ds} p={ch.meur} src={ch} v={v && { meur: v.depenses, doc: v.doc, page: v.page }} /></dd></>
+          : <><dt>Produits nets 2026</dt><dd><ProjetVote ds={ds} p={pr.meur} src={pr} v={v && { meur: v.recettes, doc: v.doc, page: v.page }} /></dd></>}
         <dt>Résultat net 2026 (produits − charges)</dt>
-        <dd>{fmtM(pr.meur - ch.meur)}</dd>
+        <dd>{v
+          ? <span className="pv"><b>{fmtM(v.solde)}</b> voté <Src ds={ds} doc={v.doc} page={v.page} /><small>projet : {fmtM(pr.meur - ch.meur)}</small></span>
+          : fmtM(pr.meur - ch.meur)}</dd>
       </dl>
+      {v && <p className="muted small">{NOTE_VOTE}</p>}
       {vue === 'depenses' ? arbre('C', 'Ce que la branche dépense') : arbre('P', 'Ce qui la finance')}
       <p className="muted small">
         Régimes obligatoires de base, prévision du PLFSS 2026. Les montants sont arrondis à 0,1 Md€ dans le document : une ligne peut
@@ -971,7 +983,7 @@ function Dette({ ds, t }: { ds: Dataset; t: DetteSociale }) {
       <p className="small"><a href="dette-secu.html">Comment la Sécu gère-t-elle sa dette ? →</a></p>
       <dl>
         <dt>Déficit {t.deficit.annee} des <Gl id="regimes_base">régimes de base</Gl></dt>
-        <dd><b>{fmtM(t.deficit.meur)}</b> <Src ds={ds} doc={t.deficit.doc} page={t.deficit.page} /></dd>
+        <dd><ProjetVote ds={ds} p={t.deficit.meur} src={t.deficit} v={t.deficit_vote} /></dd>
       </dl>
 
       <h4>Il s’accumule à l’<Gl id="acoss">ACOSS</Gl></h4>
@@ -1037,16 +1049,35 @@ function Dette({ ds, t }: { ds: Dataset; t: DetteSociale }) {
   )
 }
 
+/** Montant du projet de loi (sur lequel repose la carte) suivi, s'il existe, du montant voté par le Parlement. */
+function ProjetVote({ ds, p, src, v }: {
+  ds: Dataset; p: number; src?: { doc: number; page: number }; v?: { meur: number; doc: number; page: number } | null
+}) {
+  if (!v) return <><b>{fmtM(p)}</b>{src && <> <Src ds={ds} doc={src.doc} page={src.page} /></>}</>
+  return (
+    <span className="pv">
+      <b>{fmtM(v.meur)}</b> voté <Src ds={ds} doc={v.doc} page={v.page} />
+      <small>projet : {fmtM(p)}{src && <> <Src ds={ds} doc={src.doc} page={src.page} /></>}</small>
+    </span>
+  )
+}
+
+const NOTE_VOTE = 'Projet : projet de loi de financement d’octobre 2025, sur lequel reposent la carte (surface des îles) et tout le détail des fiches. ' +
+  'Voté : loi de financement définitive, adoptée le 16 décembre 2025, qui ne fixe que les totaux par branche et ceux de l’ONDAM.'
+
 function Ensemble({ ds, e, vue, financeurs, onJump }: {
   ds: Dataset; e: NonNullable<Detail['ensemble']>; vue: 'recettes' | 'depenses'; financeurs: DNode[]; onJump: (id: string) => void
 }) {
+  const vo = e.vote
   if (e.branches && e.total && vue === 'recettes') {
     const fin = financeurs.filter((n) => n.kind === 'ressource')
     return (
       <>
         <dl>
+          {vo && e.total.produits !== undefined && (<><dt>Recettes 2026</dt>
+            <dd><ProjetVote ds={ds} p={e.total.produits ?? 0} src={e.total} v={{ meur: vo.total.recettes, doc: vo.total.doc, page: vo.total.page }} /></dd></>)}
           <dt>Résultat net 2026</dt>
-          <dd>{fmtM(e.total.resultat)} <Src ds={ds} doc={e.total.doc} page={e.total.page} /></dd>
+          <dd><ProjetVote ds={ds} p={e.total.resultat} src={e.total} v={vo && { meur: vo.total.solde, doc: vo.total.doc, page: vo.total.page }} /></dd>
           {e.recu_etat && (<><dt>Reçu de l’État (produits)</dt><dd>{fmtM(e.recu_etat.meur)} <Src ds={ds} doc={e.recu_etat.doc} page={e.recu_etat.page} /></dd></>)}
         </dl>
         {fin.length > 0 && (
@@ -1060,6 +1091,7 @@ function Ensemble({ ds, e, vue, financeurs, onJump }: {
             <p className="muted small">Le détail de chaque recette (cotisations, CSG, impôts affectés…) est dans la fiche de chaque financeur.</p>
           </>
         )}
+        {vo && <p className="muted small">{NOTE_VOTE}</p>}
       </>
     )
   }
@@ -1069,22 +1101,27 @@ function Ensemble({ ds, e, vue, financeurs, onJump }: {
       <>
         <dl>
           <dt><Gl id="regimes_base">Charges nettes 2026 des régimes de base</Gl></dt>
-          <dd><b>{fmtM(e.total.charges)}</b> <Src ds={ds} doc={e.total.doc} page={e.total.page} /></dd>
+          <dd><ProjetVote ds={ds} p={e.total.charges} src={e.total} v={vo && { meur: vo.total.depenses, doc: vo.total.doc, page: vo.total.page }} /></dd>
           <dt>Résultat net 2026</dt>
-          <dd>{fmtM(e.total.resultat)} <Src ds={ds} doc={e.total.doc} page={e.total.page} /></dd>
+          <dd><ProjetVote ds={ds} p={e.total.resultat} src={e.total} v={vo && { meur: vo.total.solde, doc: vo.total.doc, page: vo.total.page }} /></dd>
         </dl>
         <h4>Charges par <Gl id="branche">branche</Gl></h4>
         <ul className="rel">
-          {[...e.branches].sort((a, b) => b.charges - a.charges).map((b) => (
-            <li key={b.nom}>
-              {b.nom} <b>{fmtM(b.charges)}</b>{' '}
-              <small className="pct">{((100 * b.charges) / somme).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</small>
-              <small>résultat {fmtM(b.resultat)}</small>
-            </li>
-          ))}
+          {[...e.branches].sort((a, b) => b.charges - a.charges).map((b) => {
+            const v = vo?.branches.find((x) => x.nom === b.nom)
+            return (
+              <li key={b.nom}>
+                {b.nom} <b>{fmtM(b.charges)}</b>{' '}
+                <small className="pct">{((100 * b.charges) / somme).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</small>
+                <small>résultat {fmtM(b.resultat)}</small>
+                {v && <small> · voté : charges {fmtM(v.depenses)}, résultat {fmtM(v.solde)}</small>}
+              </li>
+            )
+          })}
         </ul>
+        {vo && <p className="muted small">{NOTE_VOTE}</p>}
         {e.retraites_cor && e.retraites_cor.length > 0 && <Retraites ds={ds} lignes={e.retraites_cor} aa={e.agirc_arrco} vieillesse={e.branches.find((b) => b.nom === 'Vieillesse')?.charges} />}
-        {e.ondam && e.ondam.length > 0 && <Ondam ds={ds} lignes={e.ondam} eco={e.ondam_economies} />}
+        {e.ondam && e.ondam.length > 0 && <Ondam ds={ds} lignes={e.ondam} vote={vo?.ondam} eco={e.ondam_economies} />}
         <p className="muted small">
           La somme des branches ({fmtM(somme)}) dépasse le total des régimes de base ({fmtM(e.total.charges)}) : les transferts
           entre branches sont neutralisés dans le total. Ce tableau ne couvre que les régimes obligatoires de base de la Sécurité sociale : ni les régimes complémentaires, ni

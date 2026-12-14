@@ -127,7 +127,7 @@ export class CarteCouche {
   private devisesPos: Pt[] = []
   private devise = ''
   /** Gouffre du déficit : en mer, alimenté par les îles dont le résultat est négatif (fiche de l'ensemble). */
-  private gouffre: { id: string; p: Pt; total: number; courants: { ile: DNode; meur: number; path: Path2D }[] } | null = null
+  private gouffre: { id: string; p: Pt; total: number; projet: number | null; courants: { ile: DNode; meur: number; path: Path2D }[] } | null = null
   private cadreGouffre: { x0: number; y0: number; x1: number; y1: number } | null = null
   private maelstrom: HTMLCanvasElement[] = []
   private centrale: string | undefined // île posée au centre à la place de Bercy
@@ -250,13 +250,16 @@ export class CarteCouche {
     const ens = racine.detail?.ensemble, dette = ds.nodes.find(enMer)
     if (dette && ens?.total && ens.branches) {
       const iles = ds.nodes.filter((n) => estIle(n, ds.root))
-      const deficits = ens.branches.filter((b) => b.resultat < 0).map((b) => {
+      // déficits votés (LFSS 2026 définitive) quand ils existent, sinon ceux du projet
+      const vo = ens.vote
+      const soldes = vo ? vo.branches.map((b) => ({ nom: b.nom, resultat: b.solde })) : ens.branches
+      const deficits = soldes.filter((b) => b.resultat < 0).map((b) => {
         const slug = b.nom.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-')
         return { ile: iles.find((n) => n.id.endsWith('-' + slug)), meur: -b.resultat }
       }).filter((d): d is { ile: DNode; meur: number } => !!d.ile)
       const best: Pt = [dette.x, dette.y]
       this.gouffre = {
-        id: dette.id, p: best, total: -ens.total.resultat,
+        id: dette.id, p: best, total: -(vo ? vo.total.solde : ens.total.resultat), projet: vo ? -ens.total.resultat : null,
         courants: deficits.map((d) => {
           // le courant part de la côte, côté gouffre : au-delà du nœud de l'île le plus avancé dans cette direction
           const L = Math.hypot(best[0] - d.ile.x, best[1] - d.ile.y), ux = (best[0] - d.ile.x) / L, uy = (best[1] - d.ile.y) / L
@@ -537,11 +540,13 @@ export class CarteCouche {
       const [x, yc] = ecran(g.p[0], g.p[1]), y = yc + RAYON_GOUFFRE * z // bas du tourbillon à l'écran
       const fs = Math.max(11, Math.min(18, 12 / Math.sqrt(r)))
       const choisi = a === g.id
-      const montant = `−${fmtM(g.total)} en 2026`
+      const montant = `−${fmtM(g.total)} en 2026${g.projet !== null ? ' (voté)' : ''}`
+      const projet = g.projet !== null ? `projet : −${fmtM(g.projet)}` : ''
       ctx.font = `italic ${fs * 0.85}px Georgia, 'Times New Roman', serif`
       const w = Math.max(ctx.measureText(montant).width, 2 * RAYON_GOUFFRE * z)
       texte(montant, x, y + fs * 1.2, ctx.font, choisi ? '#f0d27a' : '#e59a82', 4)
-      const c = { x0: x - w / 2, x1: x + w / 2, y0: y - 2 * RAYON_GOUFFRE * z, y1: y + fs * 1.5 }
+      if (projet) texte(projet, x, y + fs * 2.2, `italic ${fs * 0.7}px Georgia, 'Times New Roman', serif`, '#b8a49a', 3)
+      const c = { x0: x - w / 2, x1: x + w / 2, y0: y - 2 * RAYON_GOUFFRE * z, y1: y + fs * (projet ? 2.5 : 1.5) }
       occupes.push(c)
       this.cadreGouffre = { x0: c.x0 - ox, x1: c.x1 - ox, y0: c.y0 - oy, y1: c.y1 - oy }
     }
